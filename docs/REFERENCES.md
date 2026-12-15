@@ -10,4 +10,18 @@ Format:
 
 ## Entries
 
-_None yet._
+All entries were read through a fetch agent on the access date.
+
+[1] Astral, "Using workspaces," uv documentation. [Online]. Available: https://docs.astral.sh/uv/concepts/projects/workspaces/. Accessed: 2026-12-15.
+
+[2] A. Pennarun, "git-subtree(1)," Git documentation (contrib). [Online]. Available: https://github.com/git/git/blob/master/contrib/subtree/git-subtree.adoc. Accessed: 2026-12-15.
+
+[3] R. Potvin and J. Levenberg, "Why Google Stores Billions of Lines of Code in a Single Repository," Communications of the ACM, vol. 59, pp. 78-87, 2016. [Online]. Available: https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/. Accessed: 2026-12-15. Only the abstract was read.
+
+[4] Anthropic, "Hooks reference," Claude Code documentation. [Online]. Available: https://code.claude.com/docs/en/hooks. Accessed: 2026-12-15. The last part of the page was not read.
+
+[5] OWASP Gen AI Security Project, "LLM06:2025 Excessive Agency," 2025. [Online]. Available: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/. Accessed: 2026-12-15.
+
+[6] M. Thomson and D. Schinazi, "Maintaining Robust Protocols," RFC 9413 (Informational, IAB), June 2023. [Online]. Available: https://www.rfc-editor.org/rfc/rfc9413.html. Accessed: 2026-12-15.
+
+[7] T. Preston-Werner, "Semantic Versioning 2.0.0." [Online]. Available: https://semver.org/spec/v2.0.0.html. Accessed: 2026-12-15.

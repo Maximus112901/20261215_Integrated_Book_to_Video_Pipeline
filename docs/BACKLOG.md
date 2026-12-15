@@ -4,16 +4,19 @@ Not ordered and not committed. A step moves to [ROADMAP.md](ROADMAP.md) when it 
 
 ## Ideas
 
-- TODO
+- Puzzles built on Boolean satisfiability.
+- More puzzle types after the timeline puzzle.
+- More voice models.
 
 ## Later phases
 
-- TODO
+- None yet.
 
 ## Not planned
 
-- TODO things deliberately left out, with the reason.
+- A rewrite of the two projects into one package ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md)).
+- A new master research CSV. The database and the existing files hold the research.
 
 ## Planning notes
 
-- TODO seasonal or planning notes.
+- None yet.
