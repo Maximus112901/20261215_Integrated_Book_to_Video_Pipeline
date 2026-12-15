@@ -1,0 +1,37 @@
+# Historical-eras mystery pack with the series detective and a story outline (ADR 0019, 0021, 0029,
+# 0031). Drafted by Claude Code, so its wording counts as AI-written. Same as eras.v2 plus
+# [outline]: the finale reply also plans one thread through the book and one step for each case.
+# Pack art is per pack id: eras.v3 has none yet, so its pages draw props in code.
+# Never edit this file once a book uses it: make eras.v4.toml instead.
+id = "eras.v3"
+authored_by = "llm"
+character = "auburn-curls"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a different historical era and place in each mystery, such as a medieval castle, a Victorian train or a 1920s hotel"
+
+[labels]
+suspect = "guest, servant or visitor"
+place = "place in the setting"
+item = "item or weapon"
+port = "era and setting"
+
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."
+
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "water", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Step Into the Case"
+hints_heading = "Hints from the Archive"
+listing_settings = "Eras"
+
+[outline]

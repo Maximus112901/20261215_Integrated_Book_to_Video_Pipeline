@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "keyword": "puzzle book word search",
+  "captured": "2026-11-21",
+  "result_count": 60000,
+  "autocomplete": [
+    "puzzle book word search",
+    "murder mystery word search puzzle book",
+    "sudoku, crossword, word search puzzle book",
+    "birds word search puzzle book",
+    "cozy murder mystery word search puzzle book",
+    "mini word search puzzle book",
+    "500 word search puzzle book"
+  ],
+  "books": [
+    {
+      "rank_position": 1,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "over_1k",
+      "page_count": 80,
+      "age_band": "over_36m",
+      "cover_style": "photo",
+      "low_effort": false,
+      "independent_publisher": false
+    },
+    {
+      "rank_position": 2,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "over_1k",
+      "page_count": 320,
+      "age_band": "over_36m",
+      "cover_style": "photo",
+      "low_effort": false,
+      "independent_publisher": false
+    },
+    {
+      "rank_position": 3,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "100_to_1k",
+      "page_count": 144,
+      "age_band": "over_36m",
+      "cover_style": "type-led",
+      "low_effort": false,
+      "independent_publisher": false
+    }
+  ]
+}

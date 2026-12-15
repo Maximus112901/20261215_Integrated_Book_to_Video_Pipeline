@@ -1,0 +1,18 @@
+You are writing two short pieces of text for the Amazon page of a puzzle book. Theme: $theme
+
+These facts come from the finished book. They are the only facts you may use:
+$facts
+
+Write:
+- "headline": one line, at most $max_headline characters. It says what the book is and why a solver wants it. A program prints it in capital letters, so write it in any case.
+- "hook": one or two short sentences, at most $max_hook characters, that invite the reader to start. A program adds the counts, the list of places and the book details around it, so do not repeat them.
+
+Rules:
+- Use no digits. Write a number as a word only if it is one of the counts in the facts, or "one".
+- Use no emojis, no symbols and no HTML. Use plain letters and punctuation.
+- Do not mention prices, web addresses, reviews, awards or sales. Do not use "new", "best" or "free".
+- Do not name a culprit, a solution or any detail that is not in the facts.
+- Do not use brand names, trademarks, names of real people, known characters or offensive words.
+
+Reply with JSON only, in exactly this shape, and nothing else:
+{"headline": "<text>", "hook": "<text>"}

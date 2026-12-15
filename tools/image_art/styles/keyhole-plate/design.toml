@@ -1,0 +1,15 @@
+# Starter design "keyhole-plate" (ADR 0028): copy this folder to designs/<slug>/.
+template = "full"
+style = "flat"
+title_font = "bebas-neue"
+art = "art.svg"
+title_accent = true
+author_ground = true
+art_palette = ["#FFC93C", "#FFF6E0", "#0B2E33", "#1B1B1E", "#E4572E", "#8E1B3A"]
+art_clue = "#E4572E"
+
+[colours]
+background = "#11656B"
+accent = "#FFC93C"
+text = "#FFFFFF"
+on_accent = "#1B1B1E"

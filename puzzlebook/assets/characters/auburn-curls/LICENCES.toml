@@ -1,0 +1,126 @@
+# The series detective's art (ADR 0029). The master needs an [asset.likeness] record that
+# only the owner adds, after their own search for look-alike characters:
+#   [asset.likeness]
+#   checked_on = YYYY-MM-DD
+#   checked_by = "owner"
+#   compared_with = "<what was searched and compared>"
+#   result = "unlike"
+# Put it directly after the master's [[asset.part]] table.
+
+[[asset]]
+file = "master.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from its own prompt, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3314
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, a single object: an adult woman investigator, full body, front view, a clearly drawn friendly face with two dark eyes, eyebrows, a small nose and a smiling mouth behind thin oval wine red glasses, big bouncy auburn curls falling to the shoulders, parted on one side, a knee length violet purple wrap coat with a high funnel collar, an off-centre front edge and two large buttons low on the left side, a slightly flared hem, dark red gloves, a chocolate brown cross-body satchel, holding a little notebook, charcoal trousers, brown ankle boots, centred on a plain solid bright green background"
+reference = "master.png"
+tracer = "colour anchors (colour), vtracer 0.6.15"
+character = "auburn-curls"
+
+[asset.likeness]
+checked_on = 2026-12-04
+checked_by = "owner"
+compared_with = "female detective curly auburn hair glasses purple coat; reverse image search; ChatGPT check; Gemini check"
+result = "unlike"
+
+[[asset]]
+file = "pose-p1.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3401
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is standing and facing the viewer, full body."
+reference = "pose-p1.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"
+
+[[asset]]
+file = "pose-p2.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p2"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3413
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is walking to the right, seen from the side, full body."
+reference = "pose-p2.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"
+
+[[asset]]
+file = "pose-p3.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p3"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3421
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is crouching low and looking at the floor through a large magnifying glass, full body."
+reference = "pose-p3.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"
+
+[[asset]]
+file = "pose-p4.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p4"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3434
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is pointing to the left with one arm stretched out, full body."
+reference = "pose-p4.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"
+
+[[asset]]
+file = "pose-p5.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p5"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3441
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is sitting on a chair at a wooden desk and reading an open file."
+reference = "pose-p5.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"
+
+[[asset]]
+file = "pose-p6.svg"
+source = "FLUX.2 klein 4B in local ComfyUI from our master picture as the reference image, traced to vector (ADR 0029)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "detective p6"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 3454
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn shoulder length hair, thin burgundy glasses, long purple coat with a tall stand-up collar, dark burgundy gloves and dark brown cross-body leather bag. She has a clearly drawn face. She is seen from behind, looking back over her shoulder, holding up a lantern, full body."
+reference = "pose-p6.png"
+tracer = "colour anchors (grey), vtracer 0.6.15"
+character = "auburn-curls"

@@ -1,0 +1,48 @@
+[project]
+name = "puzzlebook"
+version = "0.1.0"
+description = "Puzzle Book Factory: themed puzzle books ready for Amazon KDP"
+requires-python = ">=3.12"
+dependencies = [
+    "better-profanity==0.7.0",
+    "fastapi>=0.115",
+    "jinja2>=3.1",
+    "pillow>=11",
+    "pydantic>=2.7",
+    "pypdf>=5.0",
+    "python-multipart>=0.0.9",
+    "reportlab>=4.2",
+    "sqlmodel>=0.0.22",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+puzzlebook = "puzzlebook.cli:main"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.27",
+    "pytest>=8.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["puzzlebook"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Agent guardrail scripts have their own test command (CLAUDE.md "Done"), and Ruff would reflow
+# the code snippets inside the Markdown docs; neither belongs in this gate.
+extend-exclude = [".claude", "docs", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

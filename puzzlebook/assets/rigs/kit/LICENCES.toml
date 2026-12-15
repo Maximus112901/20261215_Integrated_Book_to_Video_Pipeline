@@ -1,0 +1,22 @@
+# The kit's sheet: every allowed head and body (ADR 0040, ADR 0041).
+
+[sheet]
+file = "kit-sheet.png"
+sha256 = "57783517dc690c20358620461c11a86e63e80a7ed2f2e9c2ec7cc380ad7de686"
+
+[sheet.figures]
+kit-a = "be29ad62e31113efe3cb8c73e3cc94a2ade88dd33494c5dc5193ed7c47ae644e"
+kit-b = "67f2404a24c53623cf73657ec6d75e8b8631f88094870cec3269a6b3caf23d02"
+kit-c = "08201138d12c56ce16242cdc5f36087d3878616e7fbfd5b04f305ab50965d60b"
+kit-d = "3f20c39e6deac72e6017da3a011dc592f13079c0fc4c52aaab16631f81491daf"
+
+[sheet.groups]
+female = ["kit-b", "kit-d"]
+male = ["kit-a", "kit-c"]
+
+# Only the owner adds this record, after their own search for look-alike characters:
+[sheet.likeness]
+checked_on = 2026-12-08
+checked_by = "owner"
+compared_with = "Google Reverse Image Search; ChatGPT; Gemini"
+result = "unlike"

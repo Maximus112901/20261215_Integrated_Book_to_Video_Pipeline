@@ -1,0 +1,98 @@
+# The suspect kit (ADR 0040, 0041): figures, groups, top colours and the grey of every colour.
+figures = ["kit-a", "kit-b", "kit-c", "kit-d"]
+
+[groups]
+female = ["kit-b", "kit-d"]
+male = ["kit-a", "kit-c"]
+
+[colours.blue.kit-a]
+"#6E3311" = "#1F4E8C"
+
+[colours.blue.kit-b]
+"#038781" = "#1F4E8C"
+
+[colours.blue.kit-c]
+"#B34E08" = "#1F4E8C"
+"#994206" = "#1A4278"
+
+[colours.blue.kit-d]
+"#BC9F07" = "#1F4E8C"
+"#A88A08" = "#1A4278"
+
+[colours.green.kit-a]
+"#6E3311" = "#3B7A3F"
+
+[colours.green.kit-b]
+"#038781" = "#3B7A3F"
+
+[colours.green.kit-c]
+"#B34E08" = "#3B7A3F"
+"#994206" = "#326836"
+
+[colours.green.kit-d]
+"#BC9F07" = "#3B7A3F"
+"#A88A08" = "#326836"
+
+[colours.plum.kit-a]
+"#6E3311" = "#7A3568"
+
+[colours.plum.kit-b]
+"#038781" = "#7A3568"
+
+[colours.plum.kit-c]
+"#B34E08" = "#7A3568"
+"#994206" = "#682D58"
+
+[colours.plum.kit-d]
+"#BC9F07" = "#7A3568"
+"#A88A08" = "#682D58"
+
+[greys]
+"#038781" = "#949494"
+"#074827" = "#949494"
+"#0D0D46" = "#595959"
+"#14090B" = "#000000"
+"#1A4278" = "#595959"
+"#1F4E8C" = "#595959"
+"#326836" = "#949494"
+"#3B7A3F" = "#949494"
+"#444243" = "#595959"
+"#4A2204" = "#000000"
+"#4D5357" = "#595959"
+"#4F2208" = "#595959"
+"#682D58" = "#595959"
+"#6E3311" = "#595959"
+"#753706" = "#595959"
+"#7A0C14" = "#595959"
+"#7A3568" = "#595959"
+"#994206" = "#949494"
+"#999CA2" = "#949494"
+"#A88A08" = "#949494"
+"#B34E08" = "#949494"
+"#B96A52" = "#949494"
+"#BC9F07" = "#949494"
+"#C4745A" = "#949494"
+"#C7C7C7" = "#C7C7C7"
+"#C96B5C" = "#949494"
+"#D9745C" = "#949494"
+"#D9977C" = "#949494"
+"#E2AF87" = "#C7C7C7"
+"#E39080" = "#949494"
+"#F0946F" = "#949494"
+"#F0B996" = "#C7C7C7"
+"#F4C2A9" = "#C7C7C7"
+"#FCAF87" = "#C7C7C7"
+"#FCFBFB" = "#C7C7C7"
+"#FEC298" = "#E5E5E5"
+"#FFA661" = "#C7C7C7"
+"#FFC07B" = "#E5E5E5"
+"#FFD0AD" = "#E5E5E5"
+"#FFD7BF" = "#E5E5E5"
+"#FFFADA" = "#E5E5E5"
+"#FFFFFF" = "#FFFFFF"
+
+[skin]
+kit-a = ["#FFC07B", "#FFA661"]
+kit-b = ["#FFD7BF", "#F4C2A9"]
+kit-c = ["#FFD0AD", "#F0B996"]
+kit-d = ["#FEC298", "#FCAF87"]

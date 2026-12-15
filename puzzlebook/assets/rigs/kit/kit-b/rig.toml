@@ -1,0 +1,236 @@
+id = "kit-b"
+name = "kit-b"
+name_source = "owner"
+viewbox = [0, 0, 1024, 1536]
+palette = ["#038781", "#14090B", "#444243", "#7A0C14", "#C96B5C", "#E39080", "#F4C2A9", "#FFD7BF", "#FFFFFF"]
+
+[parts.hair_back]
+pivot = [512, 395]
+z = 5
+rest = true
+parent = "head"
+
+[parts.leg_upper_right]
+pivot = [459, 1067]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_lower_right]
+pivot = [446.2, 1247.1]
+z = 11
+rest = true
+parent = "leg_upper_right"
+
+[parts.foot_right]
+pivot = [454, 1457]
+z = 12
+rest = true
+parent = "leg_lower_right"
+
+[parts.leg_upper_left]
+pivot = [569, 1067]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_lower_left]
+pivot = [576, 1246.9]
+z = 11
+rest = true
+parent = "leg_upper_left"
+
+[parts.foot_left]
+pivot = [574, 1457]
+z = 12
+rest = true
+parent = "leg_lower_left"
+
+[parts.torso]
+pivot = [512, 1085]
+z = 20
+rest = true
+
+[parts.arm_right]
+pivot = [382, 517]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.forearm_right]
+pivot = [294.9, 694.9]
+z = 32
+rest = true
+parent = "arm_right"
+
+[parts.hand_right_open]
+pivot = [179.4, 810.7]
+z = 31
+rest = true
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_fist]
+pivot = [179.4, 810.7]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_point]
+pivot = [179.4, 810.7]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.arm_left]
+pivot = [644, 517]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.forearm_left]
+pivot = [727.8, 690.3]
+z = 32
+rest = true
+parent = "arm_left"
+
+[parts.hand_left_open]
+pivot = [846, 809.7]
+z = 31
+rest = true
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_fist]
+pivot = [846, 809.7]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_point]
+pivot = [846, 809.7]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.head]
+pivot = [512, 395]
+z = 40
+rest = true
+parent = "torso"
+
+[parts.eyes_open]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_closed]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_wide]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_narrow]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.brows_neutral]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "brows"
+
+[parts.brows_raised]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_angry]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_sad]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_skew]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.mouth_closed]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_open]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_wide]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_smile]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_frown]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_sneer]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_side]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"

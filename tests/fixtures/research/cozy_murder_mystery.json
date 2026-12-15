@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "keyword": "cozy murder mystery word search puzzle book",
+  "captured": "2026-11-21",
+  "result_count": 748,
+  "autocomplete": [
+    "cozy murder mystery word search puzzle book",
+    "cozy murder mystery word search puzzle book french",
+    "murder for breakfast a cozy murder mystery word search puzzle book",
+    "mini murder word search a cozy mystery puzzle book",
+    "cozy murder mystery word search puzzle book for adults",
+    "cozy murder mystery word search puzzle book hardcover",
+    "cozy murder mystery word search puzzle book series"
+  ],
+  "books": [
+    {
+      "rank_position": 1,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "100_to_1k",
+      "page_count": 137,
+      "age_band": "under_6m",
+      "cover_style": "type-led",
+      "low_effort": false,
+      "independent_publisher": true
+    },
+    {
+      "rank_position": 2,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "100_to_1k",
+      "page_count": 128,
+      "age_band": "6_to_12m",
+      "cover_style": "illustrated",
+      "low_effort": false,
+      "independent_publisher": false
+    },
+    {
+      "rank_position": 3,
+      "sponsored": false,
+      "bsr_band": "under_10k",
+      "review_band": "100_to_1k",
+      "page_count": 178,
+      "age_band": "under_6m",
+      "cover_style": "type-led",
+      "low_effort": false,
+      "independent_publisher": true
+    }
+  ]
+}

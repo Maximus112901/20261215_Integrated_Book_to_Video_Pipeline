@@ -1,0 +1,209 @@
+[[asset]]
+file = "key.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "key"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 703
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an old-fashioned door key lying horizontally, dark grey, with a round ring handle with a hole in it, a straight shaft and two square teeth, centred on a plain solid bright green background"
+reference = "key.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "blade.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: blade darkened, handle dark, guard black"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "blade"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 711
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a dagger lying horizontally, with one mid grey blade pointing right, a short crossguard and a dark grey handle with two black rivets, centred on a plain solid bright green background"
+reference = "blade.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "bottle.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "bottle"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 721
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an upright dark grey glass bottle with a narrow neck, a black cap and a plain light grey blank label, centred on a plain solid bright green background"
+reference = "bottle.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "books.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "books"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1161
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: two thick closed hardback books stacked flat seen from the side, one dark grey cover and one mid grey cover, wide white page edges, no black, centred on a plain solid bright green background"
+reference = "books.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "candle.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: wax and holder dark, black wick kept"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "candle"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 907
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an upright candlestick, a dark grey holder with a wide base, holding one tall mid grey candle with a black wick and a mid grey flame, no white anywhere, centred on a plain solid bright green background"
+reference = "candle.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "cards.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "cards"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1142
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: one plain playing card standing slightly tilted, a thick dark grey frame around a white face with one very large dark grey spade symbol in the middle, no letters or numbers, centred on a plain solid bright green background"
+reference = "cards.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "dance.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "dance"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 763
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: one large black musical note made of two joined eighth notes, centred on a plain solid bright green background"
+reference = "dance.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "jewel.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "jewel"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 925
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a classic cut diamond seen from the side, a wide flat top and a sharp pointed bottom, split into a few large triangle facets in dark grey and mid grey, no black, no white, centred on a plain solid bright green background"
+reference = "jewel.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "kitchen.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "kitchen"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 782
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a dark grey cooking pot with a flat lid, a black knob and two side handles, centred on a plain solid bright green background"
+reference = "kitchen.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "rope.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark, light to mid"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "rope"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1301
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a coil of very thick twisted rope lying flat with one long frayed tassel end, chunky, only a few very wide alternating dark grey and mid grey twist segments, no black, no thin lines, centred on a plain solid bright green background"
+reference = "rope.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "stage.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark except the band on the head"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "stage"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 803
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an upright old-fashioned stage microphone, a dark grey rounded head on a short stand with a black round base, centred on a plain solid bright green background"
+reference = "stage.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "tool.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "tool"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 813
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: one dark grey open-ended wrench lying diagonally, centred on a plain solid bright green background"
+reference = "tool.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "trophy.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "trophy"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 823
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a dark grey trophy cup with two handles on a black square base, centred on a plain solid bright green background"
+reference = "trophy.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "water.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); edited by hand: black top row of waves removed"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "water"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 833
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: three wide horizontal rows of rolling water waves, dark grey, centred on a plain solid bright green background"
+reference = "water.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"

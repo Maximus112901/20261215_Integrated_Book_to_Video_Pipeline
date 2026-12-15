@@ -1,0 +1,39 @@
+# Notes for the video of case 4. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "book_only"  #"video" or "book_only"
+setting = "Moonwell Glasshouse"
+rooms = ["Palm House", "Potting Shed", "Lily Pool Walk", "Seed Study", "Cactus Wing"]  # 3 to 5
+mood = ""
+era = ""
+motif = ""  # anything that returns from scene to scene
+
+[[suspect]]
+name = "Head Gardener"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Orchid Collector"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Seed Merchant"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Botany Student"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Flower Painter"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature

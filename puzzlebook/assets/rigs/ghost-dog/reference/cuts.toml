@@ -1,0 +1,126 @@
+scale = 0.5
+
+[[parts.head.cut]]
+polygon = [[240, 100], [697, 100], [697, 470], [655, 478], [630, 500], [560, 540], [470, 552], [385, 538], [335, 505], [240, 430]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4", "#0A0508"]
+skip = [{ polygon = [[320, 292], [372, 292], [372, 355], [320, 355]], fills = ["#0A0508"] }, { polygon = [[462, 312], [522, 312], [522, 380], [462, 380]], fills = ["#0A0508"] }]
+
+[[parts.head.under]]
+fill = "#CEC6E8"
+ellipse = [465, 480, 125, 68]
+
+[[parts.head.under]]
+fill = "#CEC6E8"
+ellipse = [346.0, 323.5, 30, 36]
+
+[[parts.eyes_open.cut]]
+polygon = [[320, 292], [372, 292], [372, 355], [320, 355]]
+fills = ["#0A0508"]
+
+[[parts.head.under]]
+fill = "#CEC6E8"
+ellipse = [492.0, 346.0, 30, 36]
+
+[[parts.eyes_open.cut]]
+polygon = [[462, 312], [522, 312], [522, 380], [462, 380]]
+fills = ["#0A0508"]
+
+[[parts.eyes_closed.over]]
+fill = "#0A0508"
+line = [[329, 322], [336, 329], [345, 332], [354, 329], [362, 322]]
+width = 8
+
+[[parts.eyes_closed.over]]
+fill = "#0A0508"
+line = [[471, 344], [480, 353], [492, 356], [504, 353], [513, 344]]
+width = 9
+
+[[parts.body.cut]]
+polygon = [[240, 480], [335, 480], [385, 520], [470, 540], [560, 525], [640, 480], [697, 470], [722, 560], [745, 625], [745, 690], [620, 722], [560, 715], [440, 722], [330, 712], [240, 690]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.body.under]]
+fill = "#CEC6E8"
+ellipse = [465, 545, 150, 85]
+
+[[parts.body.under]]
+fill = "#CEC6E8"
+polygon = [[330, 484], [348, 446], [370, 400], [560, 360], [640, 420], [648, 495], [692, 510], [702, 545], [640, 570], [390, 560]]
+
+[[parts.body.under]]
+fill = "#CEC6E8"
+ellipse = [690, 600, 45, 55]
+
+[[parts.body.under]]
+fill = "#CEC6E8"
+ellipse = [478, 672, 72, 46]
+
+[[parts.body.under]]
+fill = "#CEC6E8"
+ellipse = [525, 635, 88, 56]
+
+[[parts.collar.cut]]
+polygon = [[300, 440], [660, 440], [660, 660], [300, 660]]
+fills = ["#4E0610", "#9A7C22"]
+
+[[parts.tail.cut]]
+polygon = [[700, 262], [920, 262], [920, 625], [712, 632], [692, 560], [694, 500], [700, 470]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.tail.under]]
+fill = "#CEC6E8"
+ellipse = [712, 585, 30, 40]
+
+[[parts.leg_front_far.cut]]
+polygon = [[252, 680], [392, 700], [425, 750], [410, 815], [390, 885], [252, 885]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.leg_front_near.cut]]
+polygon = [[400, 690], [565, 690], [545, 750], [520, 815], [525, 905], [380, 905], [385, 840], [412, 815], [425, 750]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.leg_back_far.cut]]
+polygon = [[540, 700], [622, 705], [614, 760], [628, 868], [522, 868], [522, 800], [565, 790], [560, 745]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.leg_back_near.cut]]
+polygon = [[618, 660], [742, 665], [736, 770], [790, 815], [790, 888], [640, 888], [640, 810], [680, 800], [622, 715]]
+fills = ["#CEC6E8", "#BAB3D4", "#9F93B2", "#E3EBF4"]
+
+[[parts.leg_front_far.under]]
+fill = "#BAB3D4"
+ellipse = [362, 695, 36, 45]
+
+[[parts.leg_front_near.under]]
+fill = "#CEC6E8"
+ellipse = [482, 692, 55, 48]
+
+[[parts.leg_back_far.under]]
+fill = "#BAB3D4"
+ellipse = [580, 705, 36, 42]
+
+[[parts.leg_back_near.under]]
+fill = "#CEC6E8"
+ellipse = [678, 668, 55, 55]
+
+[[parts.haunch_far.over]]
+fill = "#BAB3D4"
+ellipse = [590, 692, 78, 72]
+
+[[parts.haunch_far.over]]
+fill = "#BAB3D4"
+line = [[610, 735], [520, 765]]
+width = 48
+
+[[parts.haunch_near.over]]
+fill = "#CEC6E8"
+ellipse = [668, 692, 78, 72]
+
+[[parts.haunch_near.over]]
+fill = "#CEC6E8"
+line = [[688, 735], [598, 765]]
+width = 48
+
+[[parts.haunch_near.over]]
+fill = "#E3EBF4"
+ellipse = [616, 772, 52, 27]

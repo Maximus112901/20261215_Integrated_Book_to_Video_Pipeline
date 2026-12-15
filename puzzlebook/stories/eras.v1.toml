@@ -1,0 +1,35 @@
+# Historical-eras mystery pack (ADR 0019, ADR 0021). Drafted by Claude Code, so its wording counts as AI-written.
+# Like cruise.v3 but every mystery is set in a different era and place (a castle, a train, a hotel),
+# not at a port. Eras stay general: no real people, no dates or events stated as fact.
+# Props: the family "eras" has no art of its own, so pages get the generic props. The place tags
+# leave out the ship ones (helm, cabin) that would look odd in a castle.
+# Never edit this file once a book uses it: make eras.v2.toml instead.
+id = "eras.v1"
+authored_by = "llm"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a different historical era and place in each mystery, such as a medieval castle, a Victorian train or a 1920s hotel"
+
+[labels]
+suspect = "guest, servant or visitor"
+place = "place in the setting"
+item = "item or weapon"
+port = "era and setting"
+
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."
+
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "water", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Step Into the Case"
+hints_heading = "Hints from the Archive"
+listing_settings = "Eras"

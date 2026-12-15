@@ -1,0 +1,41 @@
+# Haunted-places mystery pack with the series detective, a story outline and a witness ghost dog
+# (ADR 0019, 0021, 0029, 0031, 0032). Drafted by Claude Code, so its wording counts as AI-written.
+# Like eras.v3, with another setting and a [companion]. Every place in a book on it is invented.
+# Pack art is per pack id: haunted.v1 has none yet, so its pages draw props in code.
+# Never edit this file once a book uses it: make haunted.v2.toml instead.
+id = "haunted.v1"
+authored_by = "llm"
+character = "auburn-curls"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a different invented haunted place in each mystery, such as an old theatre, a lighthouse or a mountain inn, never a village and never history, where a small ghost dog who saw the first crime follows the detective until its unfinished business is done"
+
+[labels]
+suspect = "guest, staff member or visitor"
+place = "room or spot in the haunted place"
+item = "item or weapon"
+port = "haunted place"
+
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."
+
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "water", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Step Into the Haunting"
+hints_heading = "Whispered Hints"
+listing_settings = "Haunted places"
+
+[outline]
+
+[companion]
+id = "ghost-dog"
+role = "A small ghost dog who saw the first crime. It is a silent witness whose unfinished business runs through the whole book."

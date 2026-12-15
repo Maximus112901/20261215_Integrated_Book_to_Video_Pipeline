@@ -1,0 +1,10 @@
+# Cover design for one book (ADR 0020). Fonts must be ids from puzzlebook/assets/fonts/fonts.toml.
+template = "pop"
+palette = "violet"
+title_font = "bebas-neue"
+subtitle = "Cozy Cases Through the Ages"
+art = "art.svg"
+layout = "card-top"
+title_accent = true
+title_tilt = -3
+title_extrude = true

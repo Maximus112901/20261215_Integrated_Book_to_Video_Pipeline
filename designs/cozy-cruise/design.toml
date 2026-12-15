@@ -1,0 +1,11 @@
+# Cover design for one book (ADR 0020). Fonts must be ids from puzzlebook/assets/fonts/fonts.toml.
+template = "pop"
+title_font = "bebas-neue"
+subtitle = "Large-Print Cases"
+art = "art.svg"
+
+[colours]
+background = "#1E88D8"
+accent = "#FFC93C"
+text = "#FFFFFF"
+on_accent = "#1B1B1E"

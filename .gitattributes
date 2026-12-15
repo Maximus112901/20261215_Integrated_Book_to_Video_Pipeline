@@ -1,0 +1,24 @@
+# The interior art hash in book.json covers the art and licence files' bytes (ADR 0024), so a
+# checkout must not change their line endings. Only text types are listed: a reference image of any
+# format is left to git's own binary detection.
+puzzlebook/assets/interior_art/**/*.svg text eol=lf
+puzzlebook/assets/interior_art/**/*.toml text eol=lf
+designs/*/interior/**/*.svg text eol=lf
+designs/*/interior/**/*.toml text eol=lf
+# A companion folder's bytes are hashed into the interior art record too (ADR 0032).
+designs/*/companion/**/*.svg text eol=lf
+designs/*/companion/**/*.toml text eol=lf
+designs/*/companion/**/*.png binary
+puzzlebook/assets/interior_art/**/*.png binary
+puzzlebook/assets/characters/**/*.svg text eol=lf
+puzzlebook/assets/characters/**/*.toml text eol=lf
+puzzlebook/assets/characters/**/*.png binary
+# A video pack and the kit sheet record the hashes of rig files (ADR 0036, ADR 0040).
+puzzlebook/assets/rigs/**/*.svg text eol=lf
+puzzlebook/assets/rigs/**/*.toml text eol=lf
+puzzlebook/assets/rigs/**/*.png binary
+# A video approval names a picture's hash, and a pack records a background's (ADR 0042).
+designs/*/video/**/*.svg text eol=lf
+designs/*/video/**/*.toml text eol=lf
+designs/*/video/**/*.png binary
+tests/fixtures/video_pack/*.json text eol=lf

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+  <!-- Flat pop style: a sunny cruise liner, a big magnifier over one porthole, a life ring, one red drop in the sea. Solid colours, thick dark outline, no gradient, no alpha. -->
+  <rect width="420" height="300" fill="#FFE08A"/>
+  <circle cx="352" cy="62" r="34" fill="#FF8A3D" stroke="#1B1B1E" stroke-width="5"/>
+  <!-- cloud: outlines first, fills on top, so it reads as one shape -->
+  <g stroke="#1B1B1E" stroke-width="5">
+    <circle cx="60" cy="58" r="20"/><circle cx="88" cy="48" r="26"/><circle cx="120" cy="60" r="19"/><rect x="58" y="58" width="62" height="20" rx="10"/>
+  </g>
+  <g fill="#FFF6E0">
+    <circle cx="60" cy="58" r="20"/><circle cx="88" cy="48" r="26"/><circle cx="120" cy="60" r="19"/><rect x="58" y="58" width="62" height="20" rx="10"/>
+  </g>
+  <!-- funnel smoke, same outline trick -->
+  <g stroke="#1B1B1E" stroke-width="5"><circle cx="192" cy="58" r="12"/><circle cx="204" cy="38" r="15"/></g>
+  <g fill="#FFF6E0"><circle cx="192" cy="58" r="12"/><circle cx="204" cy="38" r="15"/></g>
+  <!-- back sea -->
+  <rect x="0" y="206" width="420" height="94" fill="#1E6FB8"/>
+  <path d="M0 206H420" stroke="#1B1B1E" stroke-width="5"/>
+  <!-- ship -->
+  <g stroke="#1B1B1E" stroke-width="5" stroke-linejoin="round">
+    <rect x="178" y="82" width="44" height="46" rx="4" fill="#FF8A3D"/>
+    <rect x="178" y="82" width="44" height="12" fill="#1B1B1E"/>
+    <rect x="136" y="126" width="132" height="26" rx="5" fill="#FFF6E0"/>
+    <rect x="96" y="152" width="212" height="28" rx="5" fill="#FFF6E0"/>
+    <path d="M44 180H368L338 244H74Z" fill="#D7263D"/>
+  </g>
+  <path d="M54 198H358" stroke="#FFF6E0" stroke-width="8" fill="none"/>
+  <!-- windows and portholes -->
+  <g fill="#1E6FB8">
+    <rect x="150" y="134" width="14" height="10" rx="2"/><rect x="174" y="134" width="14" height="10" rx="2"/>
+    <rect x="198" y="134" width="14" height="10" rx="2"/><rect x="222" y="134" width="14" height="10" rx="2"/>
+    <rect x="110" y="160" width="14" height="11" rx="2"/><rect x="134" y="160" width="14" height="11" rx="2"/>
+    <rect x="158" y="160" width="14" height="11" rx="2"/><rect x="182" y="160" width="14" height="11" rx="2"/>
+    <rect x="206" y="160" width="14" height="11" rx="2"/><rect x="230" y="160" width="14" height="11" rx="2"/>
+    <rect x="254" y="160" width="14" height="11" rx="2"/><rect x="278" y="160" width="14" height="11" rx="2"/>
+  </g>
+  <g fill="#FFF6E0" stroke="#1B1B1E" stroke-width="3">
+    <circle cx="150" cy="222" r="6"/><circle cx="182" cy="222" r="6"/><circle cx="214" cy="222" r="6"/><circle cx="246" cy="222" r="6"/><circle cx="278" cy="222" r="6"/>
+  </g>
+  <!-- life ring on the hull -->
+  <circle cx="92" cy="212" r="17" fill="none" stroke="#1B1B1E" stroke-width="15"/>
+  <circle cx="92" cy="212" r="17" fill="none" stroke="#FFF6E0" stroke-width="9"/>
+  <circle cx="92" cy="212" r="17" fill="none" stroke="#FF8A3D" stroke-width="9" stroke-dasharray="13.4 13.4"/>
+  <!-- front wave, over the hull's foot -->
+  <path d="M0 246q35-16 70 0t70 0 70 0 70 0 70 0 70 0V300H0z" fill="#1E6FB8"/>
+  <path d="M0 246q35-16 70 0t70 0 70 0 70 0 70 0 70 0" fill="none" stroke="#1B1B1E" stroke-width="5"/>
+  <path d="M28 276q14-8 28 0M176 282q14-8 28 0M322 276q14-8 28 0" fill="none" stroke="#FFF6E0" stroke-width="5" stroke-linecap="round"/>
+  <!-- magnifier over a porthole -->
+  <g stroke-linecap="round">
+    <path d="M262 226l30 38" stroke="#1B1B1E" stroke-width="22"/>
+    <path d="M262 226l30 38" stroke="#D7263D" stroke-width="12"/>
+    <circle cx="236" cy="190" r="44" fill="none" stroke="#1B1B1E" stroke-width="20"/>
+    <circle cx="236" cy="190" r="44" fill="none" stroke="#FF8A3D" stroke-width="10"/>
+    <path d="M210 170q10-16 28-18" fill="none" stroke="#FFF6E0" stroke-width="6"/>
+  </g>
+  <!-- the red drop, with its ripple -->
+  <ellipse cx="86" cy="282" rx="26" ry="6" fill="none" stroke="#FFF6E0" stroke-width="5"/>
+  <path d="M86 242c-14 20-17 30-6 39 6 5 15 5 21-1 8-8 4-19-15-38z" fill="#D7263D" stroke="#1B1B1E" stroke-width="5" stroke-linejoin="round"/>
+</svg>

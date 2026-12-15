@@ -1,0 +1,241 @@
+id = "auburn-curls"
+name = "Auburn Curls"
+name_source = "owner"
+viewbox = [0, 0, 1024, 1536]
+
+[parts.hair_back]
+pivot = [512, 395]
+z = 5
+rest = true
+parent = "head"
+
+[parts.leg_upper_right]
+pivot = [452, 1070]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_lower_right]
+pivot = [454.7, 1215.1]
+z = 11
+rest = true
+parent = "leg_upper_right"
+
+[parts.foot_right]
+pivot = [462, 1355]
+z = 12
+rest = true
+parent = "leg_lower_right"
+
+[parts.leg_upper_left]
+pivot = [565, 1070]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_lower_left]
+pivot = [564.7, 1215]
+z = 11
+rest = true
+parent = "leg_upper_left"
+
+[parts.foot_left]
+pivot = [560, 1355]
+z = 12
+rest = true
+parent = "leg_lower_left"
+
+[parts.torso]
+pivot = [512, 1000]
+z = 20
+rest = true
+
+[parts.arm_right]
+pivot = [372, 450]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.arm_left]
+pivot = [652, 450]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.forearm_right]
+pivot = [348.2, 614.2]
+z = 32
+rest = true
+parent = "arm_right"
+
+[parts.forearm_left]
+pivot = [673.8, 613.7]
+z = 32
+rest = true
+parent = "arm_left"
+
+[parts.hand_right_open]
+pivot = [262.5, 774.3]
+z = 31
+rest = true
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_fist]
+pivot = [262.5, 774.3]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_point]
+pivot = [262.5, 774.3]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_left_open]
+pivot = [765.8, 772]
+z = 31
+rest = true
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_fist]
+pivot = [765.8, 772]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_point]
+pivot = [765.8, 772]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.head]
+pivot = [512, 395]
+z = 40
+rest = true
+parent = "torso"
+
+[parts.glasses]
+pivot = [512, 395]
+z = 45
+rest = true
+parent = "head"
+
+[parts.eyes_open]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_closed]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_wide]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.eyes_narrow]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "eyes"
+
+[parts.brows_neutral]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "brows"
+
+[parts.brows_raised]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_angry]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_sad]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.brows_skew]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "brows"
+
+[parts.mouth_closed]
+pivot = [512, 395]
+z = 50
+rest = true
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_open]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_wide]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_smile]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_frown]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_sneer]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"
+
+[parts.mouth_side]
+pivot = [512, 395]
+z = 50
+rest = false
+parent = "head"
+swap = "mouth"

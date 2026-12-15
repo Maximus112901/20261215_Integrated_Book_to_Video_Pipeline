@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+  <!-- Flat pop style: a teacup on a stack of books, a big magnifier, one red drop falling toward the tea. Solid colours, thick dark outline, no gradient, no alpha. -->
+  <rect width="420" height="300" fill="#FFE08A"/>
+  <!-- table -->
+  <rect x="0" y="262" width="420" height="38" fill="#1F9E96"/>
+  <path d="M0 262H420" stroke="#1B1B1E" stroke-width="5"/>
+  <!-- books -->
+  <g stroke="#1B1B1E" stroke-width="5" stroke-linejoin="round">
+    <rect x="62" y="222" width="296" height="40" rx="6" fill="#FF8A3D"/>
+    <rect x="86" y="182" width="248" height="40" rx="6" fill="#D7263D"/>
+    <rect x="114" y="144" width="192" height="38" rx="6" fill="#1F9E96"/>
+  </g>
+  <g stroke="#FFF6E0" stroke-width="6" stroke-linecap="round">
+    <path d="M80 230v24M100 230v24M340 230v24"/>
+    <path d="M104 190v24M124 190v24M316 190v24"/>
+    <path d="M132 152v22M288 152v22"/>
+  </g>
+  <rect x="158" y="196" width="104" height="12" rx="3" fill="#FFF6E0"/>
+  <!-- saucer, handle, cup -->
+  <ellipse cx="210" cy="144" rx="84" ry="12" fill="#FFF6E0" stroke="#1B1B1E" stroke-width="5"/>
+  <path d="M272 90c40-6 44 38-8 34" fill="none" stroke="#1B1B1E" stroke-width="22" stroke-linecap="round"/>
+  <path d="M272 90c40-6 44 38-8 34" fill="none" stroke="#FFF6E0" stroke-width="11" stroke-linecap="round"/>
+  <path d="M146 80h128c0 38-22 62-64 62s-64-24-64-62z" fill="#FFF6E0" stroke="#1B1B1E" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M152 108q58 20 116 0" fill="none" stroke="#1F9E96" stroke-width="9" stroke-linecap="round"/>
+  <path d="M164 126q46 14 92 0" fill="none" stroke="#D7263D" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="210" cy="80" rx="64" ry="10" fill="#FF8A3D" stroke="#1B1B1E" stroke-width="5"/>
+  <!-- steam, outlined so it shows on the yellow -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M162 66c-14-16 14-26-2-42M258 66c-14-16 14-26-2-42" stroke="#1B1B1E" stroke-width="14"/>
+    <path d="M162 66c-14-16 14-26-2-42M258 66c-14-16 14-26-2-42" stroke="#FFF6E0" stroke-width="6"/>
+  </g>
+  <!-- the red drop, falling toward the tea -->
+  <path transform="translate(210 58) scale(1.6) translate(-210 -41)" d="M210 14c-9 14-11 21-4 27 4 3 10 3 14-1 5-5 3-13-10-26z" fill="#D7263D" stroke="#1B1B1E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- magnifier leaning on the books -->
+  <g stroke-linecap="round">
+    <path d="M62 140l-18 112" stroke="#1B1B1E" stroke-width="24"/>
+    <path d="M62 140l-18 112" stroke="#D7263D" stroke-width="13"/>
+    <circle cx="70" cy="96" r="40" fill="none" stroke="#1B1B1E" stroke-width="22"/>
+    <circle cx="70" cy="96" r="40" fill="none" stroke="#FF8A3D" stroke-width="11"/>
+    <path d="M48 80q8-14 24-16" fill="none" stroke="#FFF6E0" stroke-width="6"/>
+  </g>
+</svg>

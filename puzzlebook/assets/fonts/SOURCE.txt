@@ -1,0 +1,11 @@
+Atkinson Hyperlegible, Copyright 2020 Braille Institute of America, Inc.
+Licence: SIL Open Font License 1.1 (OFL.txt in this folder).
+Source: https://github.com/googlefonts/atkinson-hyperlegible (fonts/ttf), downloaded 2026-11-18.
+
+Bebas Neue (2018, Dharma Type), Copyright 2010 by Dharma Type. SIL OFL 1.1 (OFL-BebasNeue.txt).
+Source: https://github.com/dharmatype/Bebas-Neue, fonts/BebasNeue(2018)ByDhamraType/ttf, downloaded 2026-11-22.
+
+Oswald Bold, Copyright 2016 The Oswald Project Authors. SIL OFL 1.1 (OFL-Oswald.txt).
+Source: https://github.com/googlefonts/OswaldFont, fonts/ttf, downloaded 2026-11-22.
+
+Per-font licence data used by the cover build is in fonts.toml.

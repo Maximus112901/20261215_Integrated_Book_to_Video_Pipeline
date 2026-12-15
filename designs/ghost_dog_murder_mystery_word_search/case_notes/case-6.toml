@@ -1,0 +1,39 @@
+# Notes for the video of case 6. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "book_only"  #"video" or "book_only"
+setting = "Hollowstar Observatory"
+rooms = ["Dome Floor", "Map Library", "Clock Chamber", "Roof Walk", "Dark Room"]  # 3 to 5
+mood = ""
+era = ""
+motif = ""  # anything that returns from scene to scene
+
+[[suspect]]
+name = "Visiting Professor"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Lens Grinder"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Night Assistant"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Club Secretary"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+
+[[suspect]]
+name = "Amateur Poet"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature

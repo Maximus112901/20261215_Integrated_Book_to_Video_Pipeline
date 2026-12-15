@@ -1,0 +1,22 @@
+You are helping make a cozy mystery puzzle book. Theme: $theme
+
+Each mystery of the book opens with a short paragraph, printed on its own page with one picture under it. The picture is a whole scene drawn in black ink greys, with the book's detective and the book's ghost dog in it. The detective is an adult woman; her looks are fixed elsewhere. The dog's looks are fixed too: $companion The dog's role in the book: $companion_role
+
+Describe the scene for each mystery below.
+
+The openings:
+$openings
+
+Rules:
+- Give exactly one entry for each mystery listed above, with its case number.
+- "description" says what the picture shows, in at most $max_description characters, on one line: where the detective is, what she is doing, where the dog is, and a few large objects around them, all taken from that opening. For example: "She stands on a quiet station platform beside a large wooden luggage trolley, looking up at an old round clock, and the dog sits at her feet."
+- Call her "she" and call the dog "the dog". Do not describe her face, hair or clothes or the dog's looks, and do not name either of them.
+- Only she and the ghost dog are in the picture. No other people, faces or animals.
+- Nothing with writing, numbers or signs. Do not ask for a list, letter, map, label or book page to be read.
+- Choose calm poses: standing, walking, sitting or pointing. Do not have her crouch or look through a magnifying glass.
+- It must not give the answer away: do not show or suggest who did it, the place of the crime or the weapon, and do not name a suspect. A program refuses any description that names part of the case's solution.
+- The dog never points at, holds or looks at the culprit, the place of the crime or the weapon. When in doubt, it looks at her.
+- Do not use brand names, trademarks, logos, names of real people, known characters or artworks, or offensive words.
+
+Reply with JSON only, in exactly this shape, and nothing else:
+{"scenes": [{"case": <number>, "description": "<description>"}]}

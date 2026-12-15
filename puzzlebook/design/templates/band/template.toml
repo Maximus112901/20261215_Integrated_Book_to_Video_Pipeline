@@ -1,0 +1,6 @@
+# Metadata for the cover disclosure (ADR 0015). origin = "claude" means Claude Code wrote this
+# template, so a cover built from it counts as images = YES under the draft-one rule.
+id = "band"
+version = 1
+origin = "claude"
+licence = "Written by Claude Code for this project. No outside art. Fonts: Atkinson Hyperlegible, SIL OFL, from puzzlebook/assets/fonts."
