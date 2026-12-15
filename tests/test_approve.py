@@ -1,6 +1,7 @@
 """Approval by question and answer (ADR 0003): a record needs a matching receipt."""
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -191,3 +192,187 @@ def test_batch_id_that_fails_the_id_rule_is_refused(root: Path):
         propose_batch(
             "Bad Id", [BatchItem("art-approval", PICTURE)], proposals, JsonBatchStore(root), hasher
         )
+
+
+# --- likeness records (ADR 0003) ---
+
+RIG_FILE = "assets/rigs/demo/character_full.svg"
+LICENCES = """# The demo rig.
+
+[[asset]]
+file = "character_full.svg"
+source = "traced"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "full"
+seed = 1
+
+[[asset]]
+file = "arm_left.svg"
+source = "traced"
+licence = "model-traced"
+commercial_use = true
+likeness_of = "character_full.svg"
+"""
+CHECK = "Searched for look-alike detectives; no reverse image search run."
+
+
+@pytest.fixture
+def rig_root(tmp_path: Path) -> Path:
+    folder = tmp_path / "assets/rigs/demo"
+    folder.mkdir(parents=True)
+    (folder / "character_full.svg").write_text("<svg/>", encoding="utf-8")
+    (folder / "LICENCES.toml").write_text(LICENCES, encoding="utf-8", newline="\n")
+    return tmp_path
+
+
+def _propose_likeness(root: Path, compared_with: str = CHECK) -> None:
+    proposals, _, hasher = _stores(root)
+    propose(
+        "rig-1",
+        "likeness",
+        RIG_FILE,
+        {"compared_with": compared_with},
+        proposals,
+        hasher,
+        TomlRecordWriter(root),
+    )
+
+
+def _approve(root: Path, approval_id: str = "rig-1") -> None:
+    proposals, receipts, _ = _stores(root)
+    answer_in_terminal(approval_id, Answer.APPROVE, "2026-12-16", proposals, receipts)
+
+
+def _licences(root: Path) -> dict:
+    return tomllib.loads((root / "assets/rigs/demo/LICENCES.toml").read_text(encoding="utf-8"))
+
+
+def test_likeness_needs_a_receipt(rig_root: Path):
+    _propose_likeness(rig_root)
+    assert [item.result for item in _apply(rig_root)] == [ApplyResult.NO_RECEIPT]
+    assert "likeness" not in _licences(rig_root)["asset"][0]
+
+
+def test_approved_likeness_is_written_as_the_owner(rig_root: Path):
+    _propose_likeness(rig_root)
+    _approve(rig_root)
+    assert [item.result for item in _apply(rig_root)] == [ApplyResult.APPLIED]
+    data = _licences(rig_root)
+    record = data["asset"][0]["likeness"]
+    assert record["checked_by"] == "owner"
+    assert str(record["checked_on"]) == "2026-12-16"
+    assert record["result"] == "unlike"
+    assert record["compared_with"].startswith(CHECK)
+    assert "approved by the owner by question and answer" in record["compared_with"]
+    assert "likeness" not in data["asset"][1]  # the other entry is untouched
+    assert data["asset"][0]["part"][0]["seed"] == 1
+
+
+def test_likeness_keeps_every_other_byte(rig_root: Path):
+    _propose_likeness(rig_root)
+    _approve(rig_root)
+    _apply(rig_root)
+    after = (rig_root / "assets/rigs/demo/LICENCES.toml").read_text(encoding="utf-8")
+    start = after.index("[asset.likeness]")
+    end = after.index("[[asset]]", start)
+    assert after[:start] + after[end:] == LICENCES
+
+
+def test_second_record_is_refused_and_nothing_changes(rig_root: Path):
+    _propose_likeness(rig_root)
+    _approve(rig_root)
+    _apply(rig_root)
+    before = (rig_root / "assets/rigs/demo/LICENCES.toml").read_bytes()
+    proposals, _, hasher = _stores(rig_root)
+    with pytest.raises(ValueError, match="already has a likeness record"):
+        propose(
+            "rig-2",
+            "likeness",
+            RIG_FILE,
+            {"compared_with": CHECK},
+            proposals,
+            hasher,
+            TomlRecordWriter(rig_root),
+        )
+    assert (rig_root / "assets/rigs/demo/LICENCES.toml").read_bytes() == before
+
+
+def test_likeness_without_compared_with_is_refused(rig_root: Path):
+    with pytest.raises(ProposalError, match="compared_with"):
+        _propose_likeness(rig_root, "   ")
+
+
+def test_likeness_for_a_picture_with_no_entry_is_refused(rig_root: Path):
+    (rig_root / "assets/rigs/demo/other.svg").write_text("<svg/>", encoding="utf-8")
+    proposals, _, hasher = _stores(rig_root)
+    with pytest.raises(ValueError, match="no entry for other.svg"):
+        propose(
+            "rig-3",
+            "likeness",
+            "assets/rigs/demo/other.svg",
+            {"compared_with": CHECK},
+            proposals,
+            hasher,
+            TomlRecordWriter(rig_root),
+        )
+
+
+def test_changed_picture_voids_the_likeness_receipt(rig_root: Path):
+    _propose_likeness(rig_root)
+    _approve(rig_root)
+    (rig_root / RIG_FILE).write_text("<svg>changed</svg>", encoding="utf-8")
+    assert [item.result for item in _apply(rig_root)] == [ApplyResult.VOID]
+    assert "likeness" not in _licences(rig_root)["asset"][0]
+
+
+def test_rejected_likeness_writes_nothing(rig_root: Path):
+    _propose_likeness(rig_root)
+    proposals, receipts, _ = _stores(rig_root)
+    answer_in_terminal("rig-1", Answer.REJECT, "2026-12-16", proposals, receipts)
+    assert [item.result for item in _apply(rig_root)] == [ApplyResult.REJECTED]
+    assert "likeness" not in _licences(rig_root)["asset"][0]
+
+
+def test_kit_sheet_gets_a_sheet_likeness(tmp_path: Path):
+    folder = tmp_path / "assets/rigs/kit"
+    folder.mkdir(parents=True)
+    (folder / "kit-sheet.png").write_bytes(b"png")
+    (folder / "LICENCES.toml").write_text(
+        '[sheet]\nfile = "kit-sheet.png"\nsha256 = "ab"\n\n[sheet.groups]\nmale = ["kit-a"]\n',
+        encoding="utf-8",
+        newline="\n",
+    )
+    proposals, _, hasher = _stores(tmp_path)
+    propose(
+        "kit-1",
+        "likeness",
+        "assets/rigs/kit/kit-sheet.png",
+        {"compared_with": CHECK},
+        proposals,
+        hasher,
+        TomlRecordWriter(tmp_path),
+    )
+    _approve(tmp_path, "kit-1")
+    assert [item.result for item in _apply(tmp_path)] == [ApplyResult.APPLIED]
+    data = tomllib.loads((folder / "LICENCES.toml").read_text(encoding="utf-8"))
+    assert data["sheet"]["likeness"]["checked_by"] == "owner"
+    assert data["sheet"]["groups"] == {"male": ["kit-a"]}
+
+
+def test_likeness_batch_sheet_shows_the_picture_and_the_check(rig_root: Path):
+    proposals, _, hasher = _stores(rig_root)
+    batches = JsonBatchStore(rig_root)
+    propose_batch(
+        "rig-batch",
+        [BatchItem("likeness", RIG_FILE, compared_with=CHECK)],
+        proposals,
+        batches,
+        hasher,
+        TomlRecordWriter(rig_root),
+    )
+    sheet = (rig_root / "approvals/proposals/rig-batch.md").read_text(encoding="utf-8")
+    assert f"![{RIG_FILE}](../../{RIG_FILE})" in sheet
+    assert CHECK in sheet

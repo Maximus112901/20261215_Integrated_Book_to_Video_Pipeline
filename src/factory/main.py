@@ -46,10 +46,18 @@ def _parser() -> argparse.ArgumentParser:
     propose.add_argument("--kind", required=True)
     propose.add_argument("--file", required=True, help="path from the repository root")
     propose.add_argument("--basis", default="", help="why the use is allowed (video-approval)")
+    propose.add_argument(
+        "--compared-with", default="", help="what Claude compared and searched (likeness)"
+    )
     batch = steps.add_parser("propose-batch", help="prepare many items for one question")
     batch.add_argument("--id", required=True)
     batch.add_argument(
         "--item", action="append", required=True, help="kind=file or kind=file=basis, repeatable"
+    )
+    batch.add_argument(
+        "--compared-with",
+        default="",
+        help="what Claude compared and searched, for every likeness item (likeness)",
     )
     answer = steps.add_parser("answer", help="the owner answers in a terminal (fallback)")
     answer.add_argument("--id", required=True)

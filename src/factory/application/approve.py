@@ -11,6 +11,7 @@ from factory.application.approval_ports import (
 from factory.domain.approval import (
     APPROVAL_ID,
     KINDS,
+    LIKENESS,
     Answer,
     ApplyResult,
     Proposal,
@@ -36,6 +37,7 @@ def propose(
     fields: dict[str, str],
     store: ProposalStore,
     hasher: FileHasher,
+    writer: RecordWriter | None = None,
 ) -> Proposal:
     if APPROVAL_ID.fullmatch(approval_id) is None:
         raise ProposalError(f"{approval_id!r} is not an approval id")
@@ -45,6 +47,10 @@ def propose(
     if sha256 is None:
         raise ProposalError(f"{file} does not exist")
     proposal = Proposal(approval_id, kind, file, sha256, dict(fields))
+    if kind == LIKENESS and not fields.get("compared_with", "").strip():
+        raise ProposalError("a likeness proposal needs compared_with: what Claude compared")
+    if writer is not None:
+        writer.check(proposal)  # Do not ask the owner about a record that cannot be written.
     store.save(proposal)
     return proposal
 

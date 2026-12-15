@@ -28,6 +28,10 @@ class FileHasher(Protocol):
 
 
 class RecordWriter(Protocol):
+    def check(self, proposal: Proposal) -> None:
+        """Raise ValueError when `write` could not apply this proposal."""
+        ...
+
     def write(self, proposal: Proposal, answered_on: str) -> None:
         """Append the owner's record for an approved proposal. Never write the same record twice."""
         ...

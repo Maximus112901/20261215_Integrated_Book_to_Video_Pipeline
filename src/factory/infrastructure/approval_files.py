@@ -6,10 +6,12 @@ sides are plain JSON on purpose, because the hook runs without this package.
 
 import hashlib
 import json
+from datetime import date
 from pathlib import Path, PurePosixPath
 
 from factory.domain.approval import (
     ART_APPROVAL,
+    LIKENESS,
     SHA256,
     VIDEO_APPROVAL,
     Answer,
@@ -17,6 +19,7 @@ from factory.domain.approval import (
     Proposal,
     Receipt,
 )
+from factory.infrastructure.likeness_records import add_likeness
 
 PROPOSALS = Path("approvals/proposals")
 BATCHES = Path("approvals/batches")
@@ -146,12 +149,23 @@ def _quote(text: str) -> str:
 
 
 class TomlRecordWriter:
-    """Appends one `[[approval]]` entry. It never edits or removes an existing entry."""
+    """Appends one `[[approval]]` entry, or adds one likeness record to a licence entry. It never
+    edits or removes an existing entry."""
 
     def __init__(self, root: Path) -> None:
         self._root = root
 
+    def check(self, proposal: Proposal) -> None:
+        """Refuse a proposal that `write` could not apply, so the owner is not asked for nothing."""
+        if proposal.kind == LIKENESS:
+            self._likeness_text(proposal, date.today().isoformat())
+
     def write(self, proposal: Proposal, answered_on: str) -> None:
+        if proposal.kind == LIKENESS:
+            target, updated = self._likeness_text(proposal, answered_on)
+            # Bytes, so the file keeps its line endings.
+            target.write_bytes(updated.encode("utf-8"))
+            return
         if proposal.kind == ART_APPROVAL:
             target, entry = self._art_entry(proposal, answered_on)
         elif proposal.kind == VIDEO_APPROVAL:
@@ -196,3 +210,19 @@ class TomlRecordWriter:
             f"approved_on = {answered_on}\n"
         )
         return target, entry
+
+    def _likeness_text(self, proposal: Proposal, answered_on: str) -> tuple[Path, str]:
+        parts = PurePosixPath(proposal.file).parts
+        if len(parts) < 3 or parts[0] != "assets":
+            raise ValueError("a likeness record covers a picture under assets/ (ADR 0008)")
+        # Each picture has its record in the LICENCES.toml of its own folder.
+        target = self._root.joinpath(*parts[:-1]) / "LICENCES.toml"
+        if not target.is_file():
+            raise ValueError(f"{'/'.join(parts[:-1])}/LICENCES.toml does not exist")
+        updated = add_likeness(
+            target.read_bytes().decode("utf-8"),
+            parts[-1],
+            proposal.fields.get("compared_with", ""),
+            answered_on,
+        )
+        return target, updated

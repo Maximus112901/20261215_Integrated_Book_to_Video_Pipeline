@@ -133,3 +133,67 @@ def test_batch_question_writes_a_receipt_for_each_member(root: Path):
         payload("[approve:sheet] Approve all?", "Approve"), root, "2026-12-16"
     )
     assert [path.name for path in again] == ["scene-1.json"]
+
+
+# --- guard_owner_records.py ---
+
+guard_owner_records = load("guard_owner_records")
+
+OWNER = 'checked_by = "owner"'
+
+
+def _edit(path: Path, old: str, new: str, tool: str = "Edit") -> dict:
+    return {
+        "tool_name": tool,
+        "tool_input": {"file_path": str(path), "old_string": old, "new_string": new},
+    }
+
+
+def test_adding_an_owner_record_is_denied(tmp_path: Path):
+    payload = _edit(tmp_path / "LICENCES.toml", "result = x", f"{OWNER}\nresult = x")
+    assert guard_owner_records.deny_reason(payload) is not None
+
+
+def test_a_claude_record_is_allowed(tmp_path: Path):
+    payload = _edit(tmp_path / "LICENCES.toml", "a", 'checked_by = "claude"')
+    assert guard_owner_records.deny_reason(payload) is None
+
+
+def test_an_edit_that_keeps_an_owner_line_is_allowed(tmp_path: Path):
+    payload = _edit(tmp_path / "LICENCES.toml", f"{OWNER}\nx = 1", f"{OWNER}\nx = 2")
+    assert guard_owner_records.deny_reason(payload) is None
+
+
+def test_another_file_is_not_checked(tmp_path: Path):
+    assert guard_owner_records.deny_reason(_edit(tmp_path / "notes.md", "a", OWNER)) is None
+
+
+def test_write_that_adds_an_owner_line_is_denied(tmp_path: Path):
+    path = tmp_path / "LICENCES.toml"
+    path.write_text(f"{OWNER}\n", encoding="utf-8")
+    keep = {"tool_name": "Write", "tool_input": {"file_path": str(path), "content": f"{OWNER}\n"}}
+    add = {
+        "tool_name": "Write",
+        "tool_input": {"file_path": str(path), "content": f"{OWNER}\n{OWNER}\n"},
+    }
+    assert guard_owner_records.deny_reason(keep) is None
+    assert guard_owner_records.deny_reason(add) is not None
+
+
+def test_multiedit_is_summed(tmp_path: Path):
+    payload = {
+        "tool_name": "MultiEdit",
+        "tool_input": {
+            "file_path": str(tmp_path / "LICENCES.toml"),
+            "edits": [
+                {"old_string": "a", "new_string": "b"},
+                {"old_string": "c", "new_string": OWNER},
+            ],
+        },
+    }
+    assert guard_owner_records.deny_reason(payload) is not None
+
+
+def test_malformed_input_fails_closed():
+    with pytest.raises(ValueError):
+        guard_owner_records.deny_reason({"tool_name": "Edit"})
