@@ -1,0 +1,127 @@
+# Tunable audio values (Q5 plan, ADR 0003). Never put these as constants in code (CLAUDE.md).
+
+[voice]
+# Files in input/models/kokoro/, each with a LICENCES.toml entry. The hash pins the exact file.
+model_file = "kokoro-v1.0.onnx"
+voices_file = "voices-v1.0.bin"
+model_sha256 = "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+voices_sha256 = "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+# af_heart is the only English voice with grade A in Kokoro's VOICES.md. The owner picks by ear.
+voice = "af_heart"
+speed = 1.0
+lang = "en-us"
+# `plan` estimates speech with this rate, before any line is synthesized.
+speech_wpm = 165.0
+# "kokoro" is the fallback voice. "custom" reads config/voice_custom.toml (the owner's and a
+# friend's voice, run 11 slice b). Change it only after the owner picked the voice at stop B.
+engine = "kokoro"
+
+[narration]
+lead_s = 0.6
+gap_s = 0.5
+tail_s = 1.2
+# The nudge starts at this share of the solve window.
+nudge_at = 0.5
+# Each gap between two lines varies by up to this share of gap_s, the same way for the same line.
+# People do not pause by the clock (run 11 slice c).
+gap_jitter = 0.3
+# Extra silence after a line that ends with ?, ! or ... (added to the gap, not after a screen's
+# last line). The owner tunes these by ear.
+pause_question_s = 0.35
+pause_exclaim_s = 0.15
+pause_ellipsis_s = 0.5
+
+[mix]
+# Kokoro writes 24 kHz. The mix runs at that rate and ffmpeg resamples once for the output.
+sample_rate = 24000
+voice_db = 0.0
+# Beds play in turn and each crossfades into the next, so 24 min never repeats one loop.
+bed_files = ["silent_partner_calm.wav", "calm_ambient_music.wav"]
+bed_db = -30.0
+bed_crossfade_s = 3.0
+duck_db = -10.0
+attack_s = 0.05
+release_s = 0.8
+# Effects come from the YouTube Audio Library (owner, 2026-12-06). Start levels, to be set by ear
+# at owner stop B. -120.0 is off. The generated effects of `make-sounds` sit in the same folder.
+foley_files = { tick = "pen_clicking.wav", chime = "magic_chime.wav", page = "paper_folding.wav", clock = "clock_ticking.wav", thud = "thud.wav" }
+foley_db = { tick = -16.0, chime = -12.0, page = -12.0, clock = -16.0, thud = -10.0 }
+# The library files are long. Each event plays foley_max_s of the file from foley_start_s, then a
+# short fade. The page file is a quiet rustle with one snap at 11.66 s, so the window holds the snap.
+foley_start_s = { tick = 0.0, chime = 0.0, page = 11.3, clock = 0.0, thud = 0.0 }
+foley_max_s = { tick = 0.4, chime = 3.0, page = 1.5, clock = 0.9, thud = 1.0 }
+foley_fade_s = 0.05
+# Music that starts with a chapter. The key is the chapter's title. A title absent from the video
+# plays nothing.
+stinger_files = { "Opening" = "yung_logos_mysterious_strange_things.wav", "Who did it?" = "yung_logos_mysterious_strange_things.wav", "Solution" = "doug_maxwell_dramatic_swarm.wav", "More cases" = "nico_staf_friendly_dance.wav" }
+stinger_db = -26.0
+stinger_fade_s = 2.0
+# The owner's own recordings (run 11 slice c). A breath before a long line, one file after the
+# other. The room tone loops under the whole video and is not ducked. Empty breath_files is off.
+# Off for now (owner, 2026-12-07): both breath sources sounded off. Restore the list to try again:
+# breath_files = ["breath_1.wav", "breath_2.wav", "breath_3.wav"]
+breath_files = []
+breath_db = -18.0
+breath_min_line_s = 3.0
+breath_gap_s = 0.08
+# Cut each recording to its burst, round off the highs and fade both ends (the raw files are
+# longer and brighter than the voice). The owner tunes these by ear.
+breath_trim_db = 14.0
+breath_pad_s = 0.05
+breath_fade_s = 0.12
+breath_lowpass_hz = 4500.0
+# "recorded" plays the files above. "voice" has the narrator say each text in turn, so the breath
+# shares the voice's sound. breath_voice_db sets its level. Owner picks by ear.
+breath_source = "recorded"
+breath_texts = ["Hhh.", "Phhh."]
+breath_voice_db = -12.0
+# Off with the breaths. Restore "room.wav" to try again.
+room_file = ""
+room_db = -38.0
+
+[import]
+# `import-audio` scales music to this RMS and an effect to this peak, then cuts leading silence.
+bed_rms = 0.2
+effect_peak = 0.9
+silence_db = -50.0
+
+[loudness]
+# Start values. No primary source for YouTube's playback level was found (ADR 0003).
+integrated_lufs = -14.0
+true_peak_db = -1.5
+tolerance_lu = 1.0
+# Speech peaks sit about 20 dB over its loudness. A peak compressor on the voice alone, then
+# gain to the target and an oversampled limiter on the whole mix, bring the video to target.
+voice_threshold_lu = 3.0
+voice_ratio = 6.0
+voice_attack_ms = 0.2
+voice_release_ms = 150.0
+limiter_margin_db = 0.6
+limiter_rate = 96000
+gain_steps = 6
+gain_step_lu = 0.2
+
+[output]
+# YouTube's upload page: AAC-LC, stereo, 48 kHz, 384 kbps for stereo (REFERENCES [45]).
+sample_rate = 48000
+channels = 2
+bitrate = "384k"
+# ffmpeg's default coder, "twoloop", added a 5 ms click to case-004 (true peak 0.8 dBFS from a
+# master at -4.6). "fast" did not, and stayed closer to the master (measured 2026-12-08).
+aac_coder = "fast"
+
+[cold_open_mix]
+# The killer's POV cold open (ADR 0023). Files come from `make-sounds`, in input/audio/cold_open/.
+drone_fade_s = 0.4
+peak = 0.6
+[cold_open_mix.gains_db]
+drone = -14.0
+heartbeat = -5.0
+creak = -9.0
+sting = -4.0
+thud = -3.0
+fall = -10.0
+hit = -3.0
+blip = -20.0
+motif = -6.0
+title_sting = -6.0

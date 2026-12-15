@@ -1,0 +1,17 @@
+# Synthetic test fixture. Not a real licence record. Same format as the factory's records.
+[[asset]]
+file = "case-1.svg"
+source = "drawn by hand for the tests"
+licence = "own work"
+commercial_use = true
+
+[asset.likeness]
+checked_on = 2026-01-01
+checked_by = "test"
+result = "unlike"
+
+[[asset]]
+file = "cover.svg"
+source = "drawn by hand for the tests"
+licence = "own work"
+commercial_use = true

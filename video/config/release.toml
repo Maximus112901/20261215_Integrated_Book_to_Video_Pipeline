@@ -1,0 +1,145 @@
+# Values for the `release` command: the QA checks, the title rules, the thumbnail and the review
+# folder. Tunable values live here and not in code (CLAUDE.md).
+
+[qa]
+min_runtime_s = 1080          # 18 min
+max_runtime_s = 1680          # 28 min
+warn_runtime_s = 1500         # 25 min: longer passes with a WARN
+target_lufs = -14.0           # unverified: no primary source for YouTube's level (ROADMAP)
+lufs_tolerance = 1.0
+max_true_peak_dbfs = -1.0
+max_silence_s = 4.0
+silence_floor_db = -50.0      # below this level the audio counts as silent
+opening_deadline_s = 40.0     # promise, proof and plan all end by here (ADR 0021)
+first_puzzle_deadline_s = 80.0 # with the killer's POV cold open, puzzle 1 starts by here (ADR 0023)
+min_fair_clues = 3            # fewest clues that together give the culprit
+min_solution_s = 5.0
+timing_tolerance_s = 0.15     # slack when a reveal is checked against its countdown
+suspect_name_similarity = 0.8 # a caption word this close to a suspect's name, but not equal, FAILs
+
+[title]
+hard_max_chars = 60
+min_chars = 20
+target_min_chars = 30
+target_max_chars = 50
+hook_chars = 40               # the question must end inside the first 40 characters
+opener_window = 3             # "Can You Solve" opens at most opener_max of the last opener_window videos
+opener_max = 2
+variety_lookback = 6          # thumbnails: no repeat of layout + hue + expression in this many rows
+hook_types = ["challenge", "open-loop", "time-stakes", "setting-first", "contrarian", "difficulty-score"]
+# Option A: "Can You Solve ...? | <difficulty word> <tail>"
+tails = ["Word Search Mystery", "Murder Mystery Puzzle", "Detective Puzzle", "Mystery Play Along"]
+# Flop-rate check of December 2026 (docs/packaging-procedure.md).
+difficulty_words = ["Hard", "Tricky", "Impossible", "Tough", "Extreme"]
+elite_tags = ["Only 1%", "Only a Genius", "Only Real Detectives", "99% Fail"]
+elite_max_options = 1
+elite_window = 3
+mystery_nouns = ["murder", "case", "who did it", "killer", "mystery"]
+# The approved challenge variants for options B and C. The id goes in the packaging file.
+variants = [
+  "genius",       # Only a Genius Can Solve the <Case Name> Murder
+  "looks-easy",   # This Mystery Looks Easy (But It Isn't)
+  "catch-killer", # Can You Catch the Killer Before I Do?
+  "in-minutes",   # Solve the <Case Name> Murder in 20 Minutes
+  "find-clues",   # Find the Clues. Name the Killer.
+  "who-is-killer",   # Who Is the Killer?
+  "real-detectives", # Only Real Detectives Can Solve This Case
+  "sharp-eyes",      # Only Sharp Eyes Can Solve This Case
+]
+banned_phrases = ["live", "only for genius", "asmr"]
+bare_openers = ["can you solve this?", "can you solve this puzzle?"]
+
+[thumbnail]
+width = 1280
+height = 720
+max_bytes = 2000000
+text_max_words = 3
+phone_width = 168
+phone_height = 94
+font = "inter-display-black"   # letters, text and badge
+text_size_px = 98
+grid_cols = 7                  # the crop is at most 7 x 6 letters
+grid_rows = 6
+cell_px = 86
+card_padding_px = 30
+letter_size_px = 62            # a capital is then about 45 px, a cell 86 px
+card_tilt_deg = 5.0
+card_left_px = -8
+card_top_px = 120
+lens_radius_cells = 1.55       # the rim then falls between letters, so the whole word reads
+lens_radius_cells_diagonal = 0.78
+lens_zoom = 1.12
+detective_figure_height_px = 1500
+detective_centre_x_px = 1022
+detective_top_px = 200
+timestamp_width_px = 230
+timestamp_height_px = 100
+shadow_opacity = 0.6
+shadow_blur_px = 18
+card_colour = "#fff7e4"
+outline_colour = "#120818"
+ink_colour = "#180e22"
+faded_colour = "#b0a696"
+marker_colour = "#eb1e37"
+text_colour = "#ffd60a"
+badge_colour = "#e81c34"
+rim_colour = "#d6a53c"
+handle_colour = "#5c341e"
+glow_colour = "#ffdc96"
+brow_box = [430, 185, 590, 212]
+pupil_fill = "#14090B"
+
+[thumbnail.hues.night_purple]
+base = "#160c30"
+glow = "#5c2896"
+
+[thumbnail.hues.teal]
+base = "#06222c"
+glow = "#14828c"
+
+[thumbnail.hues.deep_blue]
+base = "#0a1236"
+glow = "#25489c"
+
+[thumbnail.hues.wine_red]
+base = "#240812"
+glow = "#8c1f3c"
+
+[thumbnail.expressions.gasp]
+mouth = "mouth_open"
+mouth_width_scale = 0.75
+mouth_height_scale = 1.35
+left_brow_lift = 9
+right_brow_lift = 9
+pupil_shift = 0
+pack_expression = "surprised"
+
+[thumbnail.expressions.side-eye]
+mouth = "mouth_closed"
+mouth_width_scale = 0.65
+mouth_height_scale = 0.3
+left_brow_lift = -7
+right_brow_lift = 3
+pupil_shift = 11
+pack_expression = "suspicious"
+
+[thumbnail.expressions.smug]
+mouth = "mouth_closed"
+mouth_width_scale = 1.05
+mouth_height_scale = 1.1
+left_brow_lift = -2
+right_brow_lift = 10
+pupil_shift = -4
+pack_expression = "happy"
+
+[review]
+max_keyframes = 12            # one frame per chapter, spread evenly, first and last included
+keyframe_offset_s = 3.0       # seconds after the chapter start, so a transition is over
+keyframe_width_px = 960
+keyframe_quality = 4          # ffmpeg mjpeg quality, 2 is best and 31 is worst
+
+[outliers]                    # docs/packaging-procedure.md (ADR 0020)
+min_score = 1.5               # a swipe row under this score warns
+winner_ratio = 1.5            # our views_7d over the average of the videos before
+winner_window = 5
+remix_window = 3

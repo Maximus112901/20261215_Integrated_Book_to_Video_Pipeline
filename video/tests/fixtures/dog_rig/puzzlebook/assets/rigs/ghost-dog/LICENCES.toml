@@ -1,0 +1,224 @@
+# A rig's licence records (ADR 0036, ADR 0040). Art for video packs and new scenes.
+
+[[asset]]
+file = "character_full.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+# Only the owner adds this record, after their own search for look-alike characters:
+[asset.likeness]
+checked_on = 2026-12-08
+checked_by = "owner"
+compared_with = "Google Reverse Image Search; ChatGPT Check; Gemini Check"
+result = "unlike"
+
+[[asset]]
+file = "body.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "collar.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "eyes_closed.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "eyes_open.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "haunch_far.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "haunch_near.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "head.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "leg_back_far.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "leg_back_near.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "leg_front_far.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "leg_front_near.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"
+
+[[asset]]
+file = "tail.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-08; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [139]). The card says nothing on who owns outputs or on video use, and names other terms that it does not reconcile with the tag. The owner chose on 2026-12-08 to rest the dog rig on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "rig-pose.png"
+tracer = "the companion master's trace, split with split_rig.py (shapely)"
+companion = "ghost-dog"

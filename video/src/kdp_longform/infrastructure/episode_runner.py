@@ -1,0 +1,189 @@
+"""Renders an episode plan to `video.mp4`, `chapters.txt`, `script.txt`, `rounds.json` and, for a
+narrated video, `captions.en.srt` with a process pool and ffmpeg."""
+
+import shutil
+import subprocess
+import time
+from collections.abc import Sequence
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+from kdp_longform.adapters.ffmpeg_commands import concat_args, concat_list_text
+from kdp_longform.application.captions import srt_text
+from kdp_longform.application.chapters import chapters_text
+from kdp_longform.application.episode_outputs import music_block, round_list_text, script_text
+from kdp_longform.application.render_scheduler import RenderJob, run_jobs
+from kdp_longform.application.upload_text import (
+    Listing,
+    UploadSettings,
+    description_text,
+    tags_text,
+)
+from kdp_longform.domain.art import ArtSet
+from kdp_longform.domain.case_look import CaseLook
+from kdp_longform.domain.cold_open_plan import FLASH
+from kdp_longform.domain.episode_plan import EpisodePlan, SegmentSpec
+from kdp_longform.domain.settings import ThemeSkin, VideoSettings
+from kdp_longform.infrastructure.audio_pipeline import (
+    SoundJob,
+    SoundResult,
+    add_sound,
+    credit_texts,
+)
+from kdp_longform.infrastructure.cold_open_page import ColdOpenArt
+from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
+from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, is_clue_segment
+
+
+@dataclass(frozen=True)
+class EpisodeResult:
+    video: Path
+    chapters: Path
+    segment_seconds: float  # wall time of the parallel segment render
+    slots: int
+    sound: SoundResult | None = None
+    script: Path | None = None
+    rounds: Path | None = None
+    description: Path | None = None
+    tags: Path | None = None
+
+
+def episode_folders(
+    root: Path, book_slug: str, episode_id: str, draft: bool, draft_folder: str = "draft"
+) -> tuple[Path, Path]:
+    """The output folder and the work folder of one render.
+
+    Finished files go only to output/<slug>/<episode>/ (CLAUDE.md). A partial draft has its own
+    work folder because `render_video` empties it: a shared folder would delete the segments of
+    a full render that runs at the same time."""
+    out = root / "output" / book_slug / episode_id / (draft_folder if draft else "")
+    work_name = episode_id if draft_folder == "draft" else f"{episode_id}-{draft_folder}"
+    return out, root / "work" / book_slug / work_name
+
+
+def render_episode(
+    plan: EpisodePlan,
+    *,
+    settings: VideoSettings,
+    theme: ThemeSkin,
+    root: Path,
+    book_slug: str,
+    episode_id: str,
+    badge_text: str,
+    slots: int,
+    draft: bool,
+    draft_folder: str = "draft",
+    sound: SoundJob | None = None,
+    art: ArtSet | None = None,
+    listing: Listing | None = None,
+    upload: UploadSettings | None = None,
+    look: CaseLook | None = None,
+    pov_art: ColdOpenArt | None = None,
+    pov_still: Path | None = None,
+) -> EpisodeResult:
+    out, work = episode_folders(root, book_slug, episode_id, draft, draft_folder)
+    video = out / "video.mp4"
+    silent = work / "silent.mp4" if sound else video
+    segment_seconds = render_video(
+        plan.segments,
+        silent,
+        settings=settings,
+        theme=theme,
+        root=root,
+        work=work,
+        badge_text=badge_text,
+        slots=slots,
+        art=art,
+        look=look,
+        pov_art=pov_art,
+        pov_still=pov_still,
+    )
+    out.mkdir(parents=True, exist_ok=True)  # with sound, the render wrote only to work/
+    sound_result = add_sound(plan, sound, silent, video, work) if sound else None
+    chapters = out / "chapters.txt"
+    chapters.write_text(chapters_text(plan.chapters), encoding="utf-8")
+    script, rounds = out / "script.txt", out / "rounds.json"
+    script.write_text(script_text(plan), encoding="utf-8")
+    rounds.write_text(round_list_text(plan), encoding="utf-8")
+    if plan.cues:  # the `release` command uploads these as the video's own captions
+        (out / "captions.en.srt").write_text(srt_text(plan.cues), encoding="utf-8")
+    credits = ""
+    if sound:
+        credits = music_block(credit_texts(sound.settings, root / "input" / "audio", plan))
+    description = tags = None
+    if listing and upload:
+        # The owner pastes these into YouTube. The tool never uploads.
+        description, tags = out / "description.md", out / "tags.txt"
+        description.write_text(
+            description_text(listing, upload, chapters_text(plan.chapters), credits),
+            encoding="utf-8",
+        )
+        tags.write_text(tags_text(listing, upload), encoding="utf-8")
+    elif credits:
+        (out / "description.md").write_text(credits, encoding="utf-8")
+    return EpisodeResult(
+        video, chapters, segment_seconds, slots, sound_result, script, rounds, description, tags
+    )
+
+
+def render_video(
+    segments: Sequence[SegmentSpec],
+    video: Path,
+    *,
+    settings: VideoSettings,
+    theme: ThemeSkin,
+    root: Path,
+    work: Path,
+    badge_text: str,
+    slots: int,
+    art: ArtSet | None = None,
+    look: CaseLook | None = None,
+    pov_art: ColdOpenArt | None = None,
+    pov_still: Path | None = None,
+) -> float:
+    """Render the segments and join them into `video`. Returns the parallel render wall time."""
+    # Temp clips live in work/ (CLAUDE.md).
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    video.parent.mkdir(parents=True, exist_ok=True)
+    hyperframes = HyperFramesRunner(
+        root / settings.character.hyperframes_home, settings.character.hyperframes_workers
+    )
+    renderer = PillowSegmentRenderer(
+        settings,
+        theme,
+        root / "input" / "fonts",
+        work,
+        badge_text,
+        art=art,
+        hyperframes=hyperframes,
+        look=look,
+        pov_art=pov_art,
+        pov_still=pov_still,
+    )
+    # A scene uses the capture workers of HyperFrames, so it costs that many slots.
+    jobs = [
+        RenderJob(
+            f"{segment.index:03d}_{segment.kind}",
+            min(slots, settings.character.hyperframes_workers)
+            if segment.kind == "character_scene"
+            or is_clue_segment(segment)
+            or (
+                segment.kind == "pov_cold_open"
+                and segment.pov_cold_open is not None
+                and segment.pov_cold_open.mode != FLASH
+            )
+            else 1,
+            segment,
+        )
+        for segment in segments
+    ]
+    started = time.perf_counter()
+    with ProcessPoolExecutor(max_workers=slots) as pool:
+        clips = run_jobs(jobs, renderer, pool, slots)
+    segment_seconds = time.perf_counter() - started
+    list_file = work / "concat.txt"
+    list_file.write_text(concat_list_text(clips), encoding="utf-8")
+    subprocess.run(concat_args(list_file, video), check=True)
+    return segment_seconds

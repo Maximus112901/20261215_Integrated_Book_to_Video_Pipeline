@@ -1,0 +1,79 @@
+# Written by `kdp_longform import-audio`.
+# Rerun the command after editing sources.toml. Hand edits are lost.
+
+[[file]]
+path = "silent_partner_calm.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Calm by Silent Partner (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Silent Partner - Calm.mp3"
+track = "Calm"
+artist = "Silent Partner"
+attribution = "Silent Partner - Calm"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "calm_ambient_music.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Calm ambient music by Musics For everyday (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Musics For everyday - Calm ambient music.mp3"
+track = "Calm ambient music"
+artist = "Musics For everyday"
+attribution = "Musics For everyday - Calm ambient music"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "yung_logos_mysterious_strange_things.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Mysterious Strange Things by Yung Logos (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Yung Logos - Mysterious Strange Things.mp3"
+track = "Mysterious Strange Things"
+artist = "Yung Logos"
+attribution = "Yung Logos - Mysterious Strange Things"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "doug_maxwell_dramatic_swarm.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Dramatic Swarm by Doug Maxwell (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Doug Maxwell - Dramatic Swarm.mp3"
+track = "Dramatic Swarm"
+artist = "Doug Maxwell"
+attribution = "Doug Maxwell - Dramatic Swarm"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "nico_staf_friendly_dance.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Friendly Dance by Nico Staf (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Nico Staf - Friendly Dance.mp3"
+track = "Friendly Dance"
+artist = "Nico Staf"
+attribution = "Nico Staf - Friendly Dance"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "study_noise.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"

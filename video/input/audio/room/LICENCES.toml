@@ -1,0 +1,16 @@
+# Written by `kdp_longform import-audio`.
+# Rerun the command after editing sources.toml. Hand edits are lost.
+
+[[file]]
+path = "room.wav"
+licence = "Own recording by the channel owner. No third-party material."
+source = "Room tone by channel owner (not applicable: the owner's own recording)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "room.m4a"
+track = "Room tone"
+artist = "channel owner"
+attribution = ""
+downloaded = "2026-12-07"
+terms_url = "not applicable: the owner's own recording"
+terms_note = "Recorded by the owner on 2026-12-07 in a quiet room, for use in the channel's videos."

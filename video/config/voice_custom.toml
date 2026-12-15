@@ -1,0 +1,21 @@
+# A voice from the owner's and a friend's recordings (run 11 slice b, docs/plans/voice-cloning.md).
+# It runs in an isolated environment, so uv.lock does not change. Everything stays on this PC.
+
+[voice]
+model_folder = "voice/chatterbox"
+# Every file the model loads. A file with another hash is refused.
+model_sha256 = { "ve.safetensors" = "f0921cab452fa278bc25cd23ffd59d36f816d7dc5181dd1bef9751a7fb61f63c", "t3_cfg.safetensors" = "914cb1696f47527fe8852ca8f1fe1fa63cb34f76f9c715e84e067b744dd0da81", "s3gen.safetensors" = "2b78103c654207393955e4900aac14a12de8ef25f4b09424f1ef91941f161d4e", "tokenizer.json" = "d71e3a44eabb1784df9a68e9f95b251ecbf1a7af6a9f50835856b2ca9d8c14a5", "conds.pt" = "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e" }
+python = "work/voice_env/Scripts/python.exe"
+worker = "scripts/voice/chatterbox_worker.py"
+# One reference clip each, in input/voices/. The owner is voice_1 and the friend is voice_2.
+owner_reference = "voice_1/good evening.m4a"
+friend_reference = "voice_2/good evening.m4a"
+# 0 is the owner's voice, 1 is the friend's. The owner picks by ear at stop B.
+friend_weight = 0.3
+# The friend's written statement. The voice code refuses to start without it.
+consent_file = "consent/friend-voice-consent.txt"
+exaggeration = 0.5
+cfg_weight = 0.5
+temperature = 0.8
+seed = 7
+audition_weights = [0.0, 0.3, 0.5, 1.0]

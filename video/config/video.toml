@@ -1,0 +1,252 @@
+# Tunable video values. Never put these as constants in code (CLAUDE.md, domain rules).
+# More keys arrive with the slices that use them: stage size, safe zone, pacing, audio levels.
+
+[grids]
+# Cells per side allowed for a `video` grid in a video pack (ADR 0002, ADR 0005).
+video_sizes = [12, 13, 15, 17]
+# All videos of one book together show at most this many of its printed grids (ADR 0005).
+# Extra video grids do not count.
+max_printed_per_book = 30
+
+[stage]
+width = 1920
+height = 1080
+fps = 30
+
+[safe_zone]
+# Layout boxes and text must lie inside these limits (CLAUDE.md: safe zone).
+margin = 72
+bottom_band = 120
+# Keep-clear boxes: [width, height] anchored to the named corner.
+bottom_right_box = [360, 220]
+top_right_box = [300, 110]
+
+[layout]
+board_size = 888
+panel_gap = 72
+# Share of the board the grid fills. The paper margin lets the camera push in without cutting letters.
+grid_fill = 0.90
+
+[camera]
+# ADR 0004. "bicubic" or "lanczos".
+resample = "bicubic"
+supersample = 2
+establish_zoom_end = 1.06
+max_zoom = 1.35
+# ADR 0008: 0.0 turns the drift off. A value above 0 brings it back.
+drift_amplitude_px = 0.0
+drift_period_s = 24.0
+move_s = 1.2
+
+[pacing]
+bumper_s = 3.0
+establish_s = 4.0
+reveal_per_word_s = 2.7
+sweep_s = 1.2
+recap_s = 3.0
+
+[timer]
+# ADR 0005: solve_s = clamp(base + targets * per_target_s[level] * cells / 169, min, max)
+base_s = 10.0
+min_s = 20.0
+max_s = 120.0
+per_target_s = { normal = 6.0, a_bit_tricky = 7.0, hard = 8.0, bonus_boss = 8.0 }
+low_time_s = 10.0
+
+[render]
+# Slots are CPU cores. Leave some for the OS and the ffmpeg join.
+max_slots = 12
+hyperframes_workers = 4
+x264_preset = "veryfast"
+x264_crf = 20
+# Long rounds are cut into parts of at most this many seconds, so more workers can help.
+max_segment_s = 15.0
+
+[chapters]
+# YouTube chapter rules (to be checked against the YouTube help page at Q3 review).
+min_count = 3
+min_length_s = 10.0
+
+[art]
+# ADR 0010. Book art in case file videos. `enabled = false` draws no art at all.
+enabled = true
+# A scene is rasterised at stage width x raster_scale (must exceed the largest push-in zoom).
+raster_scale = 1.35
+cover_raster_width = 1800
+# Front panel of the cover PDF: width / height with bleed. 6.125 in / 9.25 in for a 6x9 book.
+# The pack gives no trim size, so a book with another trim needs another value.
+cover_front_aspect = 0.662
+fade_s = 0.8
+# Hook screen: the scene fills the stage under a dark scrim and pushes in.
+hook_zoom_end = 1.12
+hook_scrim = 0.70
+hook_focus = [0.5, 0.5]
+# Round side panel: a cropped scene in a rounded frame, right of the word list.
+vignette_w = 232
+vignette_h = 380
+vignette_radius = 24
+vignette_frame_px = 4
+# 1.0 means no slow push during the round. The window moves only at a found word (pulse_zoom),
+# so it does not compete with the puzzle for attention. Raise it (for example 1.25) to restore it.
+vignette_zoom_end = 1.0
+vignette_focus = [0.45, 0.6]
+# One slow push and pull of the vignette, and one drift of the bumper strip, takes this long.
+drift_period_s = 20.0
+# Act bumper strip (quiz videos): slides in, then drifts.
+strip_w = 880
+strip_h = 240
+strip_slide_s = 1.2
+strip_zoom = 1.2
+strip_drift_px = 24.0
+# Cover thumbnail in the badge. height + 2 x bob must fit in the badge box (96 px).
+badge_height = 84
+badge_opacity = 1.0
+badge_bob_px = 4.0
+badge_bob_period_s = 4.0
+# Book mention (after the reveal, ADR 0021) and end screen.
+mention_s = 12.0
+end_screen_s = 20.0
+cover_height = 560
+cover_tilt_deg = 3.0
+cover_tilt_period_s = 8.0
+slot_w = 520
+slot_h = 292
+# Found words (case file rounds): the round's art window pulses at each reveal.
+pulse_s = 0.7
+pulse_zoom = 0.08
+pulse_frame_px = 6
+# Closing screen: the scene pulls out from this zoom to 1 over the screen.
+outro_zoom_start = 1.3
+# Item cards on the case board. A card whose item is a later puzzle's missing word is dark and
+# pixelated until that puzzle's board, then sharpens over card_sharpen_s.
+card_sharpen_s = 1.2
+card_locked_block_px = 14
+card_locked_dim = 0.55
+
+[character]
+# ADR 0011. A rigged character scene. Angles in degrees, sizes in rig viewbox units.
+# A floor only. A longer spoken line stretches its scene. A high floor leaves dead air.
+scene_s = 4.0
+sway_deg = 3.0
+sway_period_s = 3.2
+breathe_px = 6.0
+breathe_period_s = 2.4
+arm_deg = 5.0
+forearm_deg = 8.0
+arm_period_s = 2.8
+blink_every_s = 3.4
+blink_s = 0.14
+mouth_step_s = 0.16
+safe_area_share = 1.0
+camera_zoom = 1.06               # GSAP push over a character scene, from 1.0 (ADR 0024)
+seed = 20261212                  # dust motes of the GSAP scenes, so renders repeat
+hyperframes_home = "work/hf_cold"
+hyperframes_workers = 4
+
+# A rig whose head and torso were cut flat shows a gap when the head moves. This draws a rounded
+# skin shape under one part, which moves with it. box is x, y, width, height in viewbox units.
+[neck_connectors.auburn-curls]
+under = "torso"
+box = [473, 322, 74, 44]
+radius = 20
+fill = "#F8BE9C"
+
+[phone]
+# The phone check of `still`: the still is scaled to this width and a capital letter of the grid
+# must stay at least min_letter_px tall. 844 is a phone held sideways at full screen. Inline in
+# portrait the video is about 390 wide, and letters are then about half as tall (too small).
+# The owner sets min_letter_px after seeing one scaled still.
+width_px = 844
+min_letter_px = 10.0
+
+# A case with its own theme (ADR 0016, `theme` command). A case with no theme ignores these.
+[case_look]
+round_dim = 0.38              # brightness left in the blurred backdrop behind a puzzle
+round_blur_px = 7.0
+panel_alpha = 235             # the panel behind text. `release` checks contrast with this value
+text_contrast = 4.5           # WCAG 2.2 ratio for text
+puzzle_contrast = 7.0         # WCAG 2.2 ratio for the word list and the timer
+screen_dim = 0.45             # case board, solution and mini games
+scene_zoom = 0.06             # a clue scene zooms in by this share over its length
+# The detective stands in the foreground of a themed scene and the bottom edge cuts the legs, so
+# no room needs a floor line. Height and top of the figure, as shares of the stage height.
+figure_height = 1.02          # a gesture still fits beside the case note
+figure_top = 0.26
+close_height = 1.38           # the closer crop of a clue scene, in the stand pose only
+close_top = 0.08
+figure_outward_px = 30        # off centre, away from the case note
+# Characters act with their feet still (ADR 0020). Breathing and blinking use [character].
+gesture_s = 0.6               # the detective takes this long to reach a gesture
+motion_steps = 4              # a gesture and a tail wag are drawn in this many steps
+wag_period_s = 1.1            # one swing of the dog's tail there and back
+card_stagger_s = 0.7          # each suspect card moves this much later than the one before
+portrait_top = 0.04           # a suspect card shows the figure from here ...
+portrait_height = 0.30        # ... over this share of the rig's height: head to chest
+# A format 5 book brings a colour room for a case and a posable dog (ADR 0019).
+room_behind_puzzles = true    # false: the room is the opening backdrop only, puzzles keep drawn ones
+dog_pose = "sit"              # the dog of the title card and of two clue scenes
+culprit_expression = "sad"    # the face of the culprit, full body, on the closing screen
+busy_edge_share = 0.12        # WARN when a text panel's backdrop has more strong edges than this
+lookalike_distance = 6        # WARN at or below this many differing hash bits of 64
+
+# A case video asks the viewer to count the timed words they beat the clock on (ADR 0020).
+[score]
+ranks = ["Rookie", "Constable", "Detective", "Chief Inspector"]
+from_shares = [0.0, 0.35, 0.6, 0.85]   # of all timed words of the video
+card_s = 9.0
+
+[pov_cold_open]
+# The killer's POV cold open (ADR 0023). Beats 0 to 7, as the owner's brief times them.
+beat_s = [2.0, 5.5, 5.5, 3.5, 4.5, 4.0, 4.0, 5.5]
+silence_s = 0.5
+sting_s = 1.5
+flash_s = 3.0                 # "Remember this?" beat-7 still at the middle puzzle (Run B)
+caption_s = 4.0               # "Why it looked guilty" caption over the fake-out replay (Run B)
+min_s = 35.0
+max_s = 45.0
+line_lead_s = 0.3
+type_chars_per_s = 30.0
+read_base_s = 1.2             # the brief: read twice, 1.2 s + 0.06 s a character
+read_per_char_s = 0.06
+heartbeat_bpm = [56.0, 60.0, 72.0, 88.0, 104.0, 124.0, 0.0, 0.0]  # rises from beat 2 to 5
+stillness_s = 0.5
+grin_step_s = 0.3
+shock_breath_hz = 4.0         # the brief: about 4 breaths a second
+calm_breath_hz = 0.8
+breath_units = 9.0
+tremble_deg = 2.5
+tremble_hz = 9.0
+head_turn_deg = 11.0
+fist_at = 0.55
+void_top = -0.17
+void_height = 2.4
+mouth_margin = 4.0
+push_in = 0.10
+snap_zoom = 0.15
+snap_frames = 6
+shake_frames = 5
+shake_px = 14.0
+dutch_deg = 2.5
+rim_px = 7.0
+motion_sample_s = 0.5
+motion_level = 12
+motion_min_share = 0.002
+seed = 20261210
+# Text boxes, x, y, width, height in px. All stay inside the safe zone (tests check).
+text_box = [410.0, 790.0, 1100.0, 150.0]
+text_px = 46
+card_box = [460.0, 600.0, 1000.0, 80.0]
+title_box = [360.0, 420.0, 1200.0, 240.0]
+font = "atkinson-regular"
+title_font = "oswald-bold"
+title_card = "Detective Auburn Curls"
+hyperframes_home = "work/hf_cold"   # HyperFrames 0.10.30 + GSAP 3.14.2, pinned (ADR 0023)
+hyperframes_workers = 4
+# Beat 1 generic oblong head (not the rig's real head; no hair/hat/head-size trait leaks).
+# Sized from torso width so no head trait shows. Centre x = posed head pivot x (alignment only).
+# The fractions reproduce the owner's hand-placed ellipse (150x190 at centre (512, 360) on the
+# Retired Judge rig: torso union 327.5 wide with its top at y=373), so a cold-open re-render
+# keeps that placement instead of overwriting it. Tune these three and re-render to adjust.
+head_width_frac = 0.4580152672   # ellipse width = head_width_frac x torso bbox width (stand pose)
+head_aspect = 1.2666666667        # ellipse height = width x head_aspect (vertical oblong, aspect > 1)
+head_overlap_frac = 0.5684210526  # ellipse bottom sits (1 - this fraction) x height below torso top

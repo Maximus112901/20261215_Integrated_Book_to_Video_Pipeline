@@ -1,0 +1,85 @@
+# ADR 0009 and docs/plans/case-file-mode.md: the timings of a case file video.
+# They are start values. Nobody has tested them on viewers.
+
+[round]
+establish_s = 4.0
+# Solve timer by cells per side of the video grid.
+solve_s = { 12 = 60.0, 13 = 60.0, 15 = 90.0, 17 = 90.0 }
+reveal_per_word_s = 1.5
+sweep_s = 1.0
+missing_s = 4.0
+clue_s = 6.0
+# The clue cells light up in this part of clue_s. The sentence holds for the rest.
+clue_build_s = 4.5
+# The case note stays for words / reading_wpm, and at least note_min_s.
+reading_wpm = 180
+note_min_s = 6.0
+# Added after that time, so the viewer can also read the clue again. 0 turns it off.
+note_extra_s = 2.0
+# Spotlight rounds (docs/plans/spotlight-case-format.md): one word at a time. The prompt names
+# the word, the countdown is the search, the reveal lights the word and the host comments.
+# A reveal lasts longer when the comment needs it.
+spotlight_prompt_s = 2.0
+spotlight_countdown_s = 10.0
+spotlight_reveal_s = 4.0
+# The clock ticks in the last spotlight_tick_s seconds of a countdown.
+spotlight_tick_s = 3.0
+# Leftover letter guess (a break game inside a puzzle): the unused cells light up in reading order,
+# the viewer guesses the sentence for guess_s, then the sentence shows.
+guess_s = 10.0
+
+[episode]
+# `plan` drafts this many spotlight words per puzzle. With 5, mystery 1 of the ghost dog book
+# plans to 26.2 minutes, above the 25 minute aim of the plan. So the fallback of 4 is the value.
+spotlights_per_puzzle = 4
+# Break games that `plan` drafts. The odd one out follows these puzzles, the leftover guess is in
+# these puzzles. A number beyond the mystery's puzzle count is skipped. An empty list drafts none.
+odd_one_out_after_puzzles = [2, 6, 10]
+leftover_guess_puzzles = [4, 8]
+# A coordinate round follows these puzzles, after their odd one out. It runs like a spotlight:
+# it uses spotlight_prompt_s, spotlight_countdown_s and spotlight_reveal_s.
+coordinate_after_puzzles = [6, 10]
+# Odd one out: four words appear, the viewer answers, then the odd word shows (pack words only).
+odd_one_out_build_s = 2.0
+odd_one_out_answer_s = 6.0
+odd_one_out_reveal_s = 4.0
+# Cells per side of puzzle 1, 2, ... of a mystery. The last value repeats. If the factory
+# skipped that size, `plan` takes the nearest smaller video grid, else the nearest larger one.
+grid_by_puzzle = [12, 15, 13, 17, 12, 15, 13, 15, 12, 17]
+# Opening text: words / reading_wpm, at least opening_min_s, plus opening_extra_s.
+opening_min_s = 10.0
+opening_extra_s = 2.0
+# The suspect cards of the opening appear one after another in this time. The opening lasts at
+# least that long plus opening_extra_s.
+opening_cards_s = 5.0
+# The roadmap screen with the icon strip (ADR 0021). The proof and plan lines may stretch it.
+roadmap_s = 7.0
+# "Who did it?" countdown before the solution, with the suspects named. 0 leaves it out.
+who_did_it_s = 15.0
+# The first board: the names appear within board_build_s.
+board_s = 12.0
+board_build_s = 8.0
+# The short board after each puzzle: the new clue and any new cross-out.
+update_s = 6.0
+update_build_s = 2.0
+# Time to draw one cross-out line on a board.
+cross_out_s = 0.6
+# Every clue and cross-out, before the hints.
+case_board_s = 20.0
+case_board_build_s = 10.0
+# Countdown to think, for each of the two hints. Longer if the hint needs more reading time.
+hint_s = 25.0
+# Culprit, place, item and reveal text appear within solution_build_s. The screen lasts for that
+# plus the reading time of the reveal text, and at least solution_min_s.
+solution_min_s = 35.0
+solution_build_s = 8.0
+outro_s = 12.0
+# The project makes videos of 9 to 30 minutes. `plan` warns outside this band.
+length_min_s = 540.0
+length_max_s = 1800.0
+# Mini games of a themed case (ADR 0016): one after each of these puzzles of the mystery, counted
+# from 1. `plan` picks 4 different types. A game stays under 30 s.
+game_after_puzzles = [2, 5, 7, 10]
+game_build_s = 2.0
+game_answer_s = 10.0
+game_reveal_s = 5.0

@@ -1,0 +1,12 @@
+# Lines for `voice-audition`. One per line. They are test lines and never enter a video.
+# Blank lines and lines that start with # are skipped.
+Good evening, detective. The ghost dog was never the culprit.
+Look closely at the grid. Nine letters, hiding in plain sight.
+Ten seconds on the clock. Find the word, and the case moves forward.
+Hmm. That is a very suspicious umbrella.
+Well, well, well. Somebody has been busy tonight.
+Three suspects, one missing key, and a dog that vanishes at midnight.
+You found it! I knew you would. Well, almost knew.
+Careful now. The butler always has an alibi, and it is never a good one.
+The clue is hiding in the empty cells. Read them from left to right.
+Case closed, for now. Join me next time for another mystery.

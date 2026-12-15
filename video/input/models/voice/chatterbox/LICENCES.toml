@@ -1,0 +1,38 @@
+# Chatterbox model files (run 11 slice b). Licence read from the model card's metadata and
+# README on 2026-12-07. The README says it is MIT. The tool does not switch off the PerTh
+# watermark that every output carries. The SHA-256 of each file is pinned in config/voice_custom.toml.
+
+[[file]]
+path = "ve.safetensors"
+licence = "MIT (weights, per the ResembleAI/chatterbox model card and README)"
+source = "https://huggingface.co/ResembleAI/chatterbox (revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18)"
+commercial_use = true
+accessed = "2026-12-07"
+
+[[file]]
+path = "t3_cfg.safetensors"
+licence = "MIT (weights, per the ResembleAI/chatterbox model card and README)"
+source = "https://huggingface.co/ResembleAI/chatterbox (revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18)"
+commercial_use = true
+accessed = "2026-12-07"
+
+[[file]]
+path = "s3gen.safetensors"
+licence = "MIT (weights, per the ResembleAI/chatterbox model card and README)"
+source = "https://huggingface.co/ResembleAI/chatterbox (revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18)"
+commercial_use = true
+accessed = "2026-12-07"
+
+[[file]]
+path = "tokenizer.json"
+licence = "MIT (weights, per the ResembleAI/chatterbox model card and README)"
+source = "https://huggingface.co/ResembleAI/chatterbox (revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18)"
+commercial_use = true
+accessed = "2026-12-07"
+
+[[file]]
+path = "conds.pt"
+licence = "MIT (weights, per the ResembleAI/chatterbox model card and README)"
+source = "https://huggingface.co/ResembleAI/chatterbox (revision 5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18)"
+commercial_use = true
+accessed = "2026-12-07"

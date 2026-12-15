@@ -1,0 +1,1511 @@
+{
+  "assets": {
+    "case_art": [
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-1.svg",
+        "sha256": "d785d208d10cb9c9349877ba7a94c319859f1dbc7e8a6074e1bf62ee70329ea2"
+      },
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-2.svg",
+        "sha256": "384228d16936ede03913c42df19910749051f4a9fe68e6437231950212aef2ed"
+      },
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-3.svg",
+        "sha256": "69e6940b06ea6e18368c2a250ac6a8222ec8fcb0726d2a6ce2464dec70acd81f"
+      },
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-4.svg",
+        "sha256": "4700bafbbb47a8a0c1b4269923fd1b90b3fbbc941e5c937591667d478f435901"
+      },
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-5.svg",
+        "sha256": "afc9375487e30e833bb1bf76c2d48655d00be2d870ab5235537a70ee302dcca6"
+      },
+      {
+        "licence": "designs/historical_murder_mystery_word_search/interior/LICENCES.toml",
+        "path": "designs/historical_murder_mystery_word_search/interior/case-6.svg",
+        "sha256": "7ed3aabc8f901ea51eb9861481b9787afb8c106b4873809bae2926bc33780f06"
+      }
+    ],
+    "cover_art": {
+      "licence": "designs/historical_murder_mystery_word_search/LICENCES.toml",
+      "path": "designs/historical_murder_mystery_word_search/art.svg",
+      "sha256": "5c6a620f27117b406cdc21b9342e7953c5e21d386ff1583ca1607e235cfcb7ca"
+    },
+    "cover_pdf": {
+      "licence": "designs/historical_murder_mystery_word_search/LICENCES.toml",
+      "path": "out/historical_murder_mystery_word_search/cover.pdf",
+      "sha256": "c99d7c034122b21ce8de2d9f617c1ed6a06f869ccd751deb26cc41c8a06f6dec"
+    }
+  },
+  "book": {
+    "difficulty": "medium",
+    "grid_size": 15,
+    "seed": 20261124,
+    "slug": "historical_murder_mystery_word_search",
+    "theme": "historical murder mystery word search",
+    "title": "Historical Murder Mystery Word Search"
+  },
+  "format_version": 2,
+  "puzzles": [
+    {
+      "clue": "The Jester was in the Chapel.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-print",
+          "placements": [
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 5,
+              "word": "BATTLEMENT"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "DRAWBRIDGE"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "GATEKEEPER"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 1,
+              "word": "PORTCULLIS"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 0,
+              "word": "TORCHLIGHT"
+            },
+            {
+              "col": 14,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "CREAKING"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 14,
+              "word": "IRONBARS"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "PASSWORD"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "WATCHMAN"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 1,
+              "row": 3,
+              "word": "ARCHWAY"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 1,
+              "row": 6,
+              "word": "LANTERN"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "RAMPART"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 12,
+              "word": "HINGES"
+            },
+            {
+              "col": 12,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "SENTRY"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 1,
+              "row": 3,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "TTHEWATCHMANJES",
+            "TPOERWASINTDHEC",
+            "HAORPPASSWORDEL",
+            "RXARCCXHPCZAVKC",
+            "INXRTHLFWFKWSOB",
+            "UBTOCCLUQTMBEDN",
+            "YMACLHUIEXFRNJC",
+            "VDBTPAWLGNBITSR",
+            "RKBWTINALHDDRAE",
+            "TSHRGLDTYITGYFA",
+            "GATEKEEPERSEDEK",
+            "RAMPARTMARXWTUI",
+            "JHINGESNEZNZODN",
+            "MVDTDAUJONGPSQG",
+            "IRONBARSISTQDXF"
+          ],
+          "seed": 10936766962991470200,
+          "size": 15,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p1-v12-easy",
+          "placements": [
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "BATTLEMENT"
+            },
+            {
+              "col": 3,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "DRAWBRIDGE"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "GATEKEEPER"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "PORTCULLIS"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "TORCHLIGHT"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "CREAKING"
+            },
+            {
+              "col": 6,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "IRONBARS"
+            },
+            {
+              "col": 4,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "PASSWORD"
+            },
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "WATCHMAN"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "ARCHWAY"
+            },
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "LANTERN"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "RAMPART"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "HINGES"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "SENTRY"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "TTHDEJEBWALS",
+            "OCTRERWAARAA",
+            "RRSAPIITTCNP",
+            "CEHWARRTCHTO",
+            "HAIBSAOLHWER",
+            "LKNRSMNEMART",
+            "IIGIWPBMAYNC",
+            "GNEDOAAENNTU",
+            "HGSGRRRNHECL",
+            "THAEDTSTPELL",
+            "DGATEKEEPERI",
+            "CLUETSENTRYS"
+          ],
+          "seed": 4661207596077675296,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-v13-medium",
+          "placements": [
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "BATTLEMENT"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 5,
+              "word": "DRAWBRIDGE"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 7,
+              "word": "GATEKEEPER"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "PORTCULLIS"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "TORCHLIGHT"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "CREAKING"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "IRONBARS"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "PASSWORD"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "WATCHMAN"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 12,
+              "word": "ARCHWAY"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "LANTERN"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 6,
+              "word": "RAMPART"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "HINGES"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 8,
+              "word": "SENTRY"
+            },
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": 0,
+              "row": 8,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "THEHINGESJEST",
+            "ERTORCHLIGHTW",
+            "ACREAKINGSINT",
+            "HEPORTCULLISC",
+            "IBATTLEMENTHA",
+            "RPEDRAWBRIDGE",
+            "OLRAMPARTIUPH",
+            "NLRGATEKEEPER",
+            "BSENTRYZHCLUE",
+            "AWATCHMANNMIV",
+            "REAPASSWORDZD",
+            "SKLANTERNLOQJ",
+            "ZDFWBPARCHWAY"
+          ],
+          "seed": 2196114613004291913,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v15-hard",
+          "placements": [
+            {
+              "col": 3,
+              "dc": 0,
+              "dr": -1,
+              "row": 14,
+              "word": "BATTLEMENT"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "DRAWBRIDGE"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "GATEKEEPER"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": -1,
+              "row": 9,
+              "word": "PORTCULLIS"
+            },
+            {
+              "col": 13,
+              "dc": -1,
+              "dr": 0,
+              "row": 0,
+              "word": "TORCHLIGHT"
+            },
+            {
+              "col": 12,
+              "dc": 0,
+              "dr": -1,
+              "row": 13,
+              "word": "CREAKING"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": -1,
+              "row": 10,
+              "word": "IRONBARS"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": -1,
+              "row": 12,
+              "word": "PASSWORD"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "WATCHMAN"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 13,
+              "word": "ARCHWAY"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "LANTERN"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "RAMPART"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 14,
+              "word": "HINGES"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "SENTRY"
+            },
+            {
+              "col": 4,
+              "dc": 0,
+              "dr": -1,
+              "row": 14,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "THEJTHGILHCROTS",
+            "ESTERWASINTHEIC",
+            "HAPEWATCHMANLLK",
+            "LANTERNGVMFLSIE",
+            "DRAWBRIDGEURHJQ",
+            "RUDTBMLWMCAGFKM",
+            "AGRNWYEWTBISGGV",
+            "MSOEXHPRNMHENDC",
+            "PVWMHSOOHBYNIVT",
+            "ASSEDPRGLKWTKMU",
+            "RNSLLIVPBLXRADQ",
+            "TGATEKEEPERYEGR",
+            "QSPTUJINAUEQRUX",
+            "ELXALARCHWAYCDR",
+            "OFWBCHINGESVVIR"
+          ],
+          "seed": 3844194736192563000,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v17-hard",
+          "placements": [
+            {
+              "col": 16,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "BATTLEMENT"
+            },
+            {
+              "col": 12,
+              "dc": -1,
+              "dr": 0,
+              "row": 8,
+              "word": "DRAWBRIDGE"
+            },
+            {
+              "col": 15,
+              "dc": -1,
+              "dr": 0,
+              "row": 14,
+              "word": "GATEKEEPER"
+            },
+            {
+              "col": 9,
+              "dc": -1,
+              "dr": 0,
+              "row": 5,
+              "word": "PORTCULLIS"
+            },
+            {
+              "col": 13,
+              "dc": -1,
+              "dr": 0,
+              "row": 3,
+              "word": "TORCHLIGHT"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": -1,
+              "row": 15,
+              "word": "CREAKING"
+            },
+            {
+              "col": 14,
+              "dc": 0,
+              "dr": -1,
+              "row": 11,
+              "word": "IRONBARS"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 15,
+              "word": "PASSWORD"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "WATCHMAN"
+            },
+            {
+              "col": 10,
+              "dc": -1,
+              "dr": 1,
+              "row": 8,
+              "word": "ARCHWAY"
+            },
+            {
+              "col": 11,
+              "dc": -1,
+              "dr": 1,
+              "row": 9,
+              "word": "LANTERN"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 7,
+              "word": "RAMPART"
+            },
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "HINGES"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": -1,
+              "row": 15,
+              "word": "SENTRY"
+            },
+            {
+              "col": 3,
+              "dc": -1,
+              "dr": 1,
+              "row": 0,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "THECJESTERWASINTH",
+            "ECLHAPELWUTLCCSKL",
+            "VUKUTBQEBQEAOLRJA",
+            "EQAGTHGILHCROTXFR",
+            "SWATCHMANHINGESFB",
+            "SILLUCTROPOYEERXA",
+            "HFCUUGWBBJCSQUAET",
+            "KRAMPARTBGACTXBDT",
+            "LGDEGDIRBWARDYNCL",
+            "MNWEYHBBXRWLFROWE",
+            "RIEEIFINCYATDRRWM",
+            "WKHARZHHRNXQLGILE",
+            "DANSBNWTTEYNFQVTN",
+            "SEELMANEWFIZDHCET",
+            "URPMYEREPEEKETAGW",
+            "NCOOSNPASSWORDOXQ",
+            "RZOEPGWIPPLOLTHCF"
+          ],
+          "seed": 7477439211816139344,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "SQUIRE",
+      "mystery": 1,
+      "position": 1,
+      "subtheme": "The Castle Gatehouse",
+      "type": "casefile",
+      "words": [
+        "ARCHWAY",
+        "BATTLEMENT",
+        "CLUE",
+        "CREAKING",
+        "DRAWBRIDGE",
+        "GATEKEEPER",
+        "HINGES",
+        "IRON BARS",
+        "LANTERN",
+        "PASSWORD",
+        "PORTCULLIS",
+        "RAMPART",
+        "SENTRY",
+        "SQUIRE",
+        "TORCHLIGHT",
+        "WATCHMAN"
+      ]
+    },
+    {
+      "clue": "The Dagger was not the weapon.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-print",
+          "placements": [
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "CUPBEARER"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 6,
+              "word": "ROASTBOAR"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "MINSTREL"
+            },
+            {
+              "col": 14,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "TAPESTRY"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 5,
+              "word": "TRENCHER"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 7,
+              "word": "BANQUET"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "CANDLES"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "CARVING"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "PLATTER"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "STEWARD"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "GOBLET"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "HEARTH"
+            },
+            {
+              "col": 8,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "RUSHES"
+            },
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": 0,
+              "row": 14,
+              "word": "TOAST"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "LORD"
+            }
+          ],
+          "rows": [
+            "THEDAGGMINSTREL",
+            "ERWASNOTTHEWEAP",
+            "ONSCARVINGMDSFL",
+            "LLDSAYWARUSHESH",
+            "MJYXHISTEWARDZF",
+            "JQROOZTRENCHERR",
+            "STKRROASTBOARZT",
+            "DBANQUETMNBJVMA",
+            "KFPBTWRINCLCSIP",
+            "IMLCCUPBEARERPE",
+            "HEARTHGOBLETDPS",
+            "KUTLORDCANDLEST",
+            "UWTATDRXDLHFJLR",
+            "ABEYJVXGRLMWSEY",
+            "DLRTIPSAPTOASTP"
+          ],
+          "seed": 18294817884551804392,
+          "size": 15,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p2-v12-easy",
+          "placements": [
+            {
+              "col": 4,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "CUPBEARER"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "ROASTBOAR"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "MINSTREL"
+            },
+            {
+              "col": 3,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "TAPESTRY"
+            },
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "TRENCHER"
+            },
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "BANQUET"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "CANDLES"
+            },
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "CARVING"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "PLATTER"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "STEWARD"
+            },
+            {
+              "col": 6,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "GOBLET"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "HEARTH"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "RUSHES"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 7,
+              "word": "TOAST"
+            },
+            {
+              "col": 6,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "LORD"
+            }
+          ],
+          "rows": [
+            "HTPHCEDTACGG",
+            "EELRUWLRAABS",
+            "ANATPOOECNAT",
+            "RRTABRRNADNT",
+            "TOTPEUDCRLQH",
+            "HAEEASGHVEUS",
+            "ESRSRHOEISET",
+            "TTWTEEBRNETE",
+            "OBARRSLPGONW",
+            "AOUYJYEIUHDA",
+            "SAMINSTRELTR",
+            "TREBXOZHHXJD"
+          ],
+          "seed": 4082944931862534552,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-v13-medium",
+          "placements": [
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 6,
+              "word": "CUPBEARER"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "ROASTBOAR"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 7,
+              "word": "MINSTREL"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "TAPESTRY"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 12,
+              "word": "TRENCHER"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "BANQUET"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "CANDLES"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 8,
+              "word": "CARVING"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "PLATTER"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "STEWARD"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "GOBLET"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 5,
+              "word": "HEARTH"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "RUSHES"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "TOAST"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "LORD"
+            }
+          ],
+          "rows": [
+            "THEDPLATTERAG",
+            "GBERSTEWARDWA",
+            "CANDLESRSNOTT",
+            "HNEWEAPOUNQCT",
+            "NQDUWQTIOSHXZ",
+            "FUHEARTHFXHWF",
+            "LEGKCUPBEARER",
+            "OTMINSTRELJUS",
+            "RCARVINGJIUQI",
+            "DITOASTGOBLET",
+            "EZZVROASTBOAR",
+            "UUBQTAPESTRYL",
+            "LEYTRENCHERHX"
+          ],
+          "seed": 98332665282437350,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v15-hard",
+          "placements": [
+            {
+              "col": 13,
+              "dc": -1,
+              "dr": 0,
+              "row": 7,
+              "word": "CUPBEARER"
+            },
+            {
+              "col": 8,
+              "dc": -1,
+              "dr": 0,
+              "row": 0,
+              "word": "ROASTBOAR"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "MINSTREL"
+            },
+            {
+              "col": 11,
+              "dc": -1,
+              "dr": 0,
+              "row": 8,
+              "word": "TAPESTRY"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": -1,
+              "row": 8,
+              "word": "TRENCHER"
+            },
+            {
+              "col": 14,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "BANQUET"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 7,
+              "word": "CANDLES"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": -1,
+              "row": 7,
+              "word": "CARVING"
+            },
+            {
+              "col": 11,
+              "dc": -1,
+              "dr": 0,
+              "row": 9,
+              "word": "PLATTER"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 14,
+              "word": "STEWARD"
+            },
+            {
+              "col": 8,
+              "dc": 1,
+              "dr": -1,
+              "row": 13,
+              "word": "GOBLET"
+            },
+            {
+              "col": 7,
+              "dc": -1,
+              "dr": 1,
+              "row": 2,
+              "word": "HEARTH"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": -1,
+              "row": 13,
+              "word": "RUSHES"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": -1,
+              "row": 14,
+              "word": "TOAST"
+            },
+            {
+              "col": 10,
+              "dc": -1,
+              "dr": 0,
+              "row": 10,
+              "word": "LORD"
+            }
+          ],
+          "rows": [
+            "RAOBTSAORTHEDAG",
+            "MGERWASNOGRTTHE",
+            "IWEAPONHNEINTJV",
+            "NQKAHOEIHUMCUEG",
+            "SUNUMAVCHGATBWB",
+            "TNQRRRNXEPUWPHA",
+            "RYXTAEMBBCRHVSN",
+            "ECHCRRERAEBPUCQ",
+            "LSATYRTSEPATUTU",
+            "FEONFRETTALPEVE",
+            "THDDDFMDROLLOLT",
+            "SSIOCLBVDYBREQI",
+            "AUEXCVERGOGWKEM",
+            "ORSLAXXSGDOTNWM",
+            "TIRAQTXSTEWARDP"
+          ],
+          "seed": 6544314772643096790,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v17-hard",
+          "placements": [
+            {
+              "col": 12,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "CUPBEARER"
+            },
+            {
+              "col": 8,
+              "dc": -1,
+              "dr": 0,
+              "row": 2,
+              "word": "ROASTBOAR"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 1,
+              "row": 7,
+              "word": "MINSTREL"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 15,
+              "word": "TAPESTRY"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 13,
+              "word": "TRENCHER"
+            },
+            {
+              "col": 14,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "BANQUET"
+            },
+            {
+              "col": 13,
+              "dc": -1,
+              "dr": 0,
+              "row": 1,
+              "word": "CANDLES"
+            },
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "CARVING"
+            },
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": -1,
+              "row": 14,
+              "word": "PLATTER"
+            },
+            {
+              "col": 6,
+              "dc": 0,
+              "dr": -1,
+              "row": 10,
+              "word": "STEWARD"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "GOBLET"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "HEARTH"
+            },
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 7,
+              "word": "RUSHES"
+            },
+            {
+              "col": 12,
+              "dc": -1,
+              "dr": 0,
+              "row": 0,
+              "word": "TOAST"
+            },
+            {
+              "col": 4,
+              "dc": -1,
+              "dr": 0,
+              "row": 14,
+              "word": "LORD"
+            }
+          ],
+          "rows": [
+            "THEDAGGETSAOTRWAS",
+            "NOTTHEWSELDNACEAP",
+            "RAOBTSAORONOCYJDK",
+            "SZWURTZFSJGKUWVLN",
+            "IHYPIYDCUMWLPUBSY",
+            "SUHAKVRATYWPBIAHQ",
+            "OZEEAKARPGUPEVNQQ",
+            "SJAMBBWVVORKASQZX",
+            "RXRAIMEIVBUIRYUVD",
+            "EUTIZNTNOLSZEBEDI",
+            "TEHKEPSGMEHFRQTPU",
+            "TBHNBSGTQTEFLVTBD",
+            "APBDPQDBRYSRCPCXL",
+            "LSQBLVQTRENCHEREI",
+            "PDROLNUFXFLVXIQRY",
+            "VBJUTAPESTRYBYOMY",
+            "BYGXPSPRRWHCGSPUR"
+          ],
+          "seed": 1263539637736242009,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "JESTER",
+      "mystery": 1,
+      "position": 2,
+      "subtheme": "The Great Hall Feast",
+      "type": "casefile",
+      "words": [
+        "BANQUET",
+        "CANDLES",
+        "CARVING",
+        "CUPBEARER",
+        "GOBLET",
+        "HEARTH",
+        "JESTER",
+        "LORD",
+        "MINSTREL",
+        "PLATTER",
+        "ROAST BOAR",
+        "RUSHES",
+        "STEWARD",
+        "TAPESTRY",
+        "TOAST",
+        "TRENCHER"
+      ]
+    }
+  ],
+  "skipped": [],
+  "story": {
+    "cases": [
+      {
+        "position": 1,
+        "subtheme": "Mystery 1",
+        "value": {
+          "beats": [
+            "Wren finds a note: the Jester slipped into the Chapel just after the bells fell silent.",
+            "A sharp blade lies in the straw, but the Dagger was not the weapon: its edge is clean."
+          ],
+          "clues": [
+            {
+              "fact": "at",
+              "names": [
+                "Jester",
+                "Chapel"
+              ]
+            },
+            {
+              "fact": "not_weapon",
+              "names": [
+                "Dagger"
+              ]
+            }
+          ],
+          "hints": [
+            "Start with who was cleared, then ask which weapons nobody could have carried.",
+            "The Candlestick and the Crossbow belong to people far from the scene, and so do the Dagger and the Iron Key.",
+            "The Chamberlain, in the Buttery, with the Wine Flask."
+          ],
+          "item_tags": [
+            "blade",
+            "tool",
+            "bottle",
+            "candle",
+            "key"
+          ],
+          "items": [
+            "Dagger",
+            "Crossbow",
+            "Wine Flask",
+            "Candlestick",
+            "Iron Key"
+          ],
+          "missing_words": [
+            "SQUIRE",
+            "JESTER"
+          ],
+          "opening": "The first sealed file is stamped with a castle gate. After the evening feast, the lord's wine-keeper was found dead, and the gates were barred before anyone could leave. Wren unrolls the guest list, sets down the magnifier and asks the plain question: who was where, and what were they carrying?",
+          "place_tags": [
+            "plain",
+            "plain",
+            "kitchen",
+            "plain",
+            "books"
+          ],
+          "places": [
+            "Armoury",
+            "Chapel",
+            "Buttery",
+            "Stables",
+            "Solar"
+          ],
+          "port": "Medieval Castle",
+          "reveal": "The Blacksmith and the Abbess are cleared. The Abbess held the Candlestick and the Jester the Crossbow, and the Jester stood in the Chapel where nothing happened, so neither held the weapon. The Dagger and the Iron Key are ruled out, which leaves the Wine Flask, and only the Chamberlain could have carried it. He stood in the Buttery. Case closed.",
+          "solution": {
+            "culprit": "Chamberlain",
+            "item": "Wine Flask",
+            "place": "Buttery"
+          },
+          "suspects": [
+            "Squire",
+            "Jester",
+            "Abbess",
+            "Chamberlain",
+            "Blacksmith"
+          ]
+        }
+      }
+    ],
+    "finale": {
+      "position": 0,
+      "subtheme": "Finale",
+      "value": {
+        "confession": "Wren has read every file to the end and every culprit is named. The castle, the train, the grand hotel, the villa, the manor and the frontier town each gave up their secret to someone who looked closely and did not hurry. The shelf is empty now, and the casebook is closed.",
+        "detective": "Archivist Wren",
+        "epilogue": "The last file closes with a soft thud. Six cases, six ages, six guilty hands named at last, and Wren sets the magnifier down beside the lamp. The vault is quiet again, but the shelves are no longer full of mysteries. Wren looks at the boxes of the final puzzle, fills in the last letter, and smiles at what they say.",
+        "phrase": "EVERY ERA HIDES ITS SECRETS BUT PATIENT EYES FIND THE TRUTHS IN THE CLUES",
+        "prologue": "In the quiet vault of an old record house, Archivist Wren keeps a shelf of sealed case files, each one a deadly mystery from a different age that no one ever properly solved. Wren has no gift for magic and no way to travel, only sharp eyes, a magnifier and a great deal of patience. Tonight the first file is open on the desk. Six cases wait, and every one hides a clue for the last puzzle of all."
+      }
+    },
+    "pack": "eras.v1"
+  }
+}

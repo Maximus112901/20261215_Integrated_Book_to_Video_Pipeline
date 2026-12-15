@@ -1,0 +1,13 @@
+# The owner's approval of case pictures for video use, where the factory's licence record has no
+# `video_use` field (ADR 0018). One entry covers exactly these bytes of one file.
+# Only the owner approves. A record that says `video_use = false` is never overridden.
+
+[[approval]]
+path = "designs/ghost_dog_murder_mystery_word_search/interior/scene-1.svg"
+sha256 = "7a4e8e8d86897dafa6d20bb81870474a68dba2cad7b48580ae2279cb2290f132"
+approved_on = 2026-12-08
+
+[[approval]]
+path = "designs/ghost_dog_murder_mystery_word_search/interior/scene-2.svg"
+sha256 = "0e9a0047ed330b6b401330fab1ca0e29fd54b7d0ade696a4f7d0d21e3a18d0be"
+approved_on = 2026-12-08

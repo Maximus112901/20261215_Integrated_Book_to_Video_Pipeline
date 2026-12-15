@@ -1,0 +1,12 @@
+# ADR 0005: the scanning_standard profile. Only standard_word_search rounds are built, so the
+# planner makes grid rounds only. Mini-rounds arrive with the other round types (Q4).
+
+[length]
+# The planner adds rounds until the episode is at least min_s and fails if it passes max_s.
+min_s = 540.0
+max_s = 720.0
+
+[acts]
+# Cells per side of the video grid, and how many words to ask for, in each act.
+grid_size = { normal = 12, a_bit_tricky = 13, hard = 15, bonus_boss = 17 }
+targets = { normal = 4, a_bit_tricky = 5, hard = 6, bonus_boss = 8 }

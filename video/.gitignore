@@ -1,0 +1,33 @@
+# Claude Code: personal overrides and agent worktrees stay local
+.claude/settings.local.json
+.claude/worktrees/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+
+# Pipeline data: large or generated files stay local; licence records are kept
+/input/**
+!/input/
+!/input/**/
+!/input/**/LICENCES.toml
+!/input/**/fonts.toml
+!/input/README.md
+/cache/
+/work/
+/output/
+
+# Generated art of a themed case (ADR 0016). theme.json and the notes stay in git
+/cases/*/art/

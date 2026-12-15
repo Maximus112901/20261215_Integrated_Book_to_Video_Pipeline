@@ -1,0 +1,580 @@
+{
+  "assets": {
+    "case_art": [],
+    "cover_pdf": {
+      "licence": null,
+      "path": "out/fixture/cover.pdf",
+      "sha256": "3fa405a8301ace34d11cf44a816080b8f0e49a48fbd048b8aef1543a8c58bdb6"
+    }
+  },
+  "book": {
+    "amazon_url": "https://www.amazon.com/dp/B000000000",
+    "difficulty": "medium",
+    "grid_size": 10,
+    "mystery_count": 0,
+    "puzzle_count": 2,
+    "seed": 42,
+    "series_line": null,
+    "slug": "fixture",
+    "theme": "Fixture",
+    "title": "Fixture Book"
+  },
+  "export": {
+    "book_json_sha256": "b2c0e7e29a97e5b2c283c61f93944049e35d647929963974601dd0bd3d6a4daa",
+    "interior_sha256": "6b6b85aed8adda90f7a71069f651b0be8cdfcaab56b645a3c065319f6e5d4dcf"
+  },
+  "format_version": 4,
+  "puzzles": [
+    {
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-print",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 0,
+              "word": "APPLE"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "PEAR"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "AAYKPXELUX",
+            "JUPYYCTXEJ",
+            "FDCPFASASR",
+            "DIYBLSJAID",
+            "LPGDPEARNA",
+            "OLBTYAOUMI",
+            "OUBGRLIJUL",
+            "TMKYLEFAUX",
+            "EEIIQVEPJG",
+            "ALCMWXGBHM"
+          ],
+          "seed": 14343004183857124121,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p1-v12-easy",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 8,
+              "word": "APPLE"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "PEAR"
+            },
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "DJTUOKHBFZPX",
+            "WZLPBPLZYQHW",
+            "FXWUDMCEXFYU",
+            "FIGTREENPDHP",
+            "UJWJWOBGLNVP",
+            "GONMEIWMUGYJ",
+            "CPKZBVHPMIMK",
+            "WNIRDZTGRXZL",
+            "SKBHFQAPPLEN",
+            "BYQBDLYRRCVK",
+            "ZZFJTZTMTKVR",
+            "EJTLJGPEARAQ"
+          ],
+          "seed": 6109075928154499187,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-v13-medium",
+          "placements": [
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 1,
+              "row": 4,
+              "word": "APPLE"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 1,
+              "row": 0,
+              "word": "PEAR"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "IUHSWPJPPPGUW",
+            "KXRBTGEFYPFGG",
+            "SPFTJMMAHEBYH",
+            "RELIVEXQRSIGV",
+            "ANAUGICSXNWRH",
+            "ZPKXMTDSGUAVU",
+            "RCPNMQRHOCVOE",
+            "RBYLIQAEANOMX",
+            "ZKKZEHREEUWCH",
+            "RPZMYTGGYBUBX",
+            "JIUVVBRCFGXCD",
+            "XQTCNMDECKFGI",
+            "OITTTDAJXKIBY"
+          ],
+          "seed": 14984566912886420839,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v15-hard",
+          "placements": [
+            {
+              "col": 10,
+              "dc": -1,
+              "dr": 0,
+              "row": 7,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "APPLE"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": -1,
+              "row": 11,
+              "word": "PEAR"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 9,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "TSOPPYHIGDNPBXY",
+            "QRHNWYABPLMPGAD",
+            "ZBMIOUZCBYZXCDL",
+            "APSBDZKUQSPRKJJ",
+            "LJKFVMEBEKOAWAH",
+            "XUEPSOPSXBLRCHI",
+            "YPASPBBQLSXAVPR",
+            "TAPTEERTGIFUHIN",
+            "BBPJMFPJERTCNHR",
+            "TPLKGFLZEAIAXWL",
+            "MLERUUQCJELJDLS",
+            "AUQXKEBLGPLGKCC",
+            "VMOPUMXTNTHABSF",
+            "UNTXQVFYVLCRGJB",
+            "IIHTQEWRUQSMHFL"
+          ],
+          "seed": 5351354210705213942,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v17-hard",
+          "placements": [
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "APPLE"
+            },
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": 0,
+              "row": 14,
+              "word": "PEAR"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": -1,
+              "row": 14,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "WHDFTDLGXHNUDXPIF",
+            "BYWAPPLEPQISPEANE",
+            "UIPACUYBCIQLPSIVV",
+            "LKEUOPXIGCPXAUWAV",
+            "BSKBPJUWQHLHHIXQL",
+            "KKPTSFBYPYEPHHFUO",
+            "LZMFYOXSDGAMHRTJO",
+            "QBQGCKZZUVJIUKHAE",
+            "UOBMDPHWSLDFPCNGK",
+            "BGSBKPUHNFIGTREEF",
+            "EELFZQZYJBKPQVGNR",
+            "COZDSLEJMTMLFJEWY",
+            "BEMVBXFUPZTSSVIQV",
+            "STWGJDLLXSLYJYBYS",
+            "MZWRZPGFZPEAROJSP",
+            "HTZXTZNSFDHLRSWSN",
+            "SOQHGNHCUKFMGVWYB"
+          ],
+          "seed": 4262316972327688730,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "position": 1,
+      "subtheme": "Fruit",
+      "type": "wordsearch",
+      "words": [
+        "APPLE",
+        "FIG TREE",
+        "PEAR",
+        "PLUM"
+      ]
+    },
+    {
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-print",
+          "placements": [
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "DAISY"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "TULIP"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "LILY"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "XEHLILYDDH",
+            "ZZCOMTULIP",
+            "GIMLQDAISY",
+            "LDYNXPAHOU",
+            "BGXFNNCGLV",
+            "OFIIOUPUSJ",
+            "ZFRYYXTEQE",
+            "PMIRDXUCHN",
+            "ZRWQZTLVCW",
+            "VOQROSEIQL"
+          ],
+          "seed": 15062319838608221391,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p2-v12-easy",
+          "placements": [
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "DAISY"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "TULIP"
+            },
+            {
+              "col": 11,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "LILY"
+            },
+            {
+              "col": 6,
+              "dc": 1,
+              "dr": 0,
+              "row": 10,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "ACDNSODAISYA",
+            "MSYGBEQPOLAK",
+            "WANMJDAKKCUD",
+            "YQNMCICSQMRT",
+            "JNZREGTWVXFU",
+            "CDJOZLHHJKHL",
+            "MCDLUNZDMSPI",
+            "JKUMFAKAWESP",
+            "CJSHRRPTHLEL",
+            "UDYKJGQQVGCI",
+            "GDFHDXROSEUL",
+            "URWLWMZGLFMY"
+          ],
+          "seed": 1372883126639812689,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-v13-medium",
+          "placements": [
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "DAISY"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "TULIP"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "LILY"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "PLILYNVXPAUVE",
+            "HTKLVUBJMBLXG",
+            "SYMPJQMFEGDDM",
+            "LTULIPWMDRYKG",
+            "BECZSPWEADFOZ",
+            "YBRUDTDIIIFXI",
+            "FKOASNIJSPNOC",
+            "HQSDOCSBYTUGC",
+            "GUENDWOKDLOTP",
+            "PILKFIDDKOOPW",
+            "WAIQVMWJWLMOQ",
+            "FYSWLHWZFFEKG",
+            "PLIILLXWWYXMF"
+          ],
+          "seed": 2672545080627309429,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v15-hard",
+          "placements": [
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 1,
+              "row": 4,
+              "word": "DAISY"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "TULIP"
+            },
+            {
+              "col": 9,
+              "dc": -1,
+              "dr": 1,
+              "row": 3,
+              "word": "LILY"
+            },
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "RJQDFBRZFQEVUNC",
+            "GGBCUMTBECGZGKX",
+            "LANJJTSHTTGLWKQ",
+            "VMBXBUSCDLFAKIQ",
+            "ZSDNELYWINPHGMH",
+            "FDMANILLVSSXXKW",
+            "AZVXIPYPQAKYDYM",
+            "KQERTSJMMHPHTME",
+            "EUQTMVYNRXIETTR",
+            "GLAWOCWWOAYNXPW",
+            "NUSVBRDCSOVUUNN",
+            "FGRYVVZTEDGLXIQ",
+            "ABJJCULRMOBBYIC",
+            "QIOMJDDCQSPBAJD",
+            "XJLTOCJUQUKFQJG"
+          ],
+          "seed": 16889113244071260173,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v17-hard",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 0,
+              "dr": 1,
+              "row": 1,
+              "word": "DAISY"
+            },
+            {
+              "col": 4,
+              "dc": -1,
+              "dr": -1,
+              "row": 4,
+              "word": "TULIP"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": -1,
+              "row": 15,
+              "word": "LILY"
+            },
+            {
+              "col": 9,
+              "dc": 1,
+              "dr": -1,
+              "row": 11,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "PUHIOFRHYGDTHMWML",
+            "DIBRZIRWMUKBMRVYJ",
+            "APLEHRGMOOMGVUGCE",
+            "IMTUEBKAHHRNBQGTY",
+            "SJXDTSLBPBUKXNAVJ",
+            "YGEOWNRXIZXFJINEV",
+            "SZAYFNBHWHYRUEQTH",
+            "MXKGERXUKKWKXBHEO",
+            "CVNDPMKXHRIIEBEZT",
+            "JYHEMEUGSLASMBRTE",
+            "CQHSXMFIZEOYBYBHB",
+            "NJSWVJNYRRSTUJGEF",
+            "OYBXHWBUEXSRTSLSK",
+            "FLVSDKUGROCYDZNEL",
+            "AIMZEZPXEFGUXODGA",
+            "WLJFPOTVTDIBFFEIN",
+            "SRHELXMDTMSKVAVQM"
+          ],
+          "seed": 1066234521784074757,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "position": 2,
+      "subtheme": "Flowers",
+      "type": "wordsearch",
+      "words": [
+        "DAISY",
+        "LILY",
+        "ROSE",
+        "TULIP"
+      ]
+    }
+  ],
+  "skipped": []
+}
