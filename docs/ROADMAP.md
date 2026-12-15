@@ -35,6 +35,8 @@ Phases 0 to 3 are the smallest worthwhile upgrade. Size is S, M or L.
 | 8 | Shared scenes and a new puzzle | L | 4, 6 | One illustration appears in book and video | Not started |
 | 9 | Human voice stems | S | 1 | One recorded line renders with generated lines | Not started |
 | 10 | Repetition guard and rollout | M | 7, 8 | A copied line is reported before a render | Not started |
+| 11 | Thumbnail variety with Gemini | M | 1 | New layouts pass the owner's brand check | Not started |
+| 12 | Qwen3-TTS voices | L | 1 | A designed voice and a cloned voice each render a line on the 6 GB GPU | Not started |
 
 ## Open steps
 
@@ -114,6 +116,28 @@ The only CSV today is `metadata/outlier-swipe.csv`. It stays, and no new master 
 
 - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
 - [ ] Make one new research-backed book and video from start to end.
+
+### Phase 11: thumbnail variety
+
+- [ ] Write the brand rules that each thumbnail keeps: fonts, colours, detective identity, grid card with one circled word, text limit.
+- [ ] Plan new layouts, camera angles and detective poses. Today there are 2 layouts and 1 pose.
+- [ ] Write reusable Gemini design prompts: a fixed brand block, plus one block each for layout, angle, pose and mood.
+- [ ] The owner runs the prompts in Gemini. The app makes no call to Gemini.
+- [ ] Record the source and licence of each Gemini image that ships. The owner adds the likeness record.
+- [ ] Add the chosen layouts to the composer and to the variety check.
+- [ ] Exit: the owner approves a sheet of samples, shown also at 168 x 94.
+
+### Phase 12: Qwen3-TTS voices
+
+- [ ] Write its ADR. Check `qwen-tts` for package conflicts. Start from the Chatterbox pattern (isolated environment, child process), not the main dependency file.
+- [ ] Limits for the GTX 1660 Ti (6 GB): `float16`, `sdpa` or `eager` attention, no `flash-attn`, batch size 1, one model loaded at a time, CUDA cache cleared between models.
+- [ ] Add a smoke test: CUDA, `float16` and one short WAV.
+- [ ] Clone a voice (`0.6B-Base` or `1.7B-Base`) from a 3 to 15 second WAV and its transcript. Make it 24 kHz mono, trim silence and normalize the peak. Reuse the existing audio helpers.
+- [ ] Design a voice (`1.7B-VoiceDesign`) from a style prompt and a sample line, then unload the model.
+- [ ] Save both as one profile format in `input/voices/`: `reference.wav`, `transcript.txt`, metadata.
+- [ ] Narrate with `0.6B-Base` behind `SpeechSynth`: numbered WAVs, a merged track and `timestamps.json`.
+- [ ] Require a signed consent file before you clone another person's voice.
+- [ ] Keep voice profiles, audio output and model caches out of git.
 
 ## Done
 
