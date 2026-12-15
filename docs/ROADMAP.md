@@ -129,7 +129,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 | 1 | Item 3: story, pacing and reveal (built) | Slice | nothing |
 | 2 | Item 5a: video template feedback (built) | Slice | nothing |
 | 3 | Item 6a: repetition guard (built) | Slice | nothing |
-| 4 | Item 4: shared scenes and the timeline puzzle | Decision | its plan (the run writes the plan and ADR draft first) |
+| 4 | Item 4: shared scenes and the timeline puzzle (timeline built, scene record not) | Decision | the owner's review at the end |
 | 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Decision, plan written | the owner's look at the sample scene and notice pages, which blocks no later run |
 | 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Decision, plan written | nothing |
 | 7 | Item 5b, D2: plate prompts and approval batch | Decision, plan written | the owner makes the plates and answers the batch question |
@@ -150,10 +150,12 @@ Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisio
    - [x] Extend `case_planner.py` and the episode spec. Composers and mini games unchanged.
    - Exit met: the reveal order and counts come from the pack's `herrings` and `steps`. Not built: a drafter that writes the new keys as placeholders, so the owner or the video-flow adds them by hand.
 
-4. **Shared scenes and puzzles** (Phase 8). Run 4. It is a Decision (a new stored scene record). The run writes the plan and the ADR draft, then asks once.
-   - [ ] Give each word search one scene record that the book page and the video both use.
-   - [ ] Animate it with the existing HyperFrames engine.
-   - [ ] Add a timeline puzzle through the book's plugin registry. Exit: one solution, in both outputs.
+4. **Shared scenes and puzzles** (Phase 8). Run 4. Plan and decision: [ADR 0012](decisions/0012-shared-scenes-and-timeline-puzzle.md) (written and accepted by the run, owner reviews at the end). Built in part (2026-12-15).
+   - [ ] Give each word search one scene record that the book page and the video both use. **Not built:** it needs a recorder in `place_props`, a new key and format number in the video pack, a picture for each prop and a composer. Owner decision: do it as its own Decision.
+   - [ ] Animate it with the existing HyperFrames engine. **Not built**, same reason.
+   - [x] Add a timeline puzzle through the book's plugin registry (`timeline`, solver in `contract/pack_contract/timeline.py`). One solution is checked for the book. **Not built:** the timeline in `video_pack.json` and a video game for it (the pack knows two puzzle types, a third needs a format bump).
+   - Exit is met for the book PDF and the shared solver only.
+
 5. **Video template feedback** (owner, 2026-12-09, and the dynamic scenes of 2026-12-15).
    - **5a. Run 2 (Slice, no stop):**
      - [x] **Clue 8 leap.** Built as the `release` WARN "Clue leap". Board text must match what was said, or the spoken clue must place the person.

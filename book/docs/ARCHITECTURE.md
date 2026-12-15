@@ -84,6 +84,7 @@ puzzlebook/
   puzzles/
     base.py            # PuzzleType protocol, ContentSpec, registry (§4)
     wordsearch.py      # v1 plugin
+    timeline.py        # root ADR 0012: put 4 to 7 events in order from clues that leave one order; registered; its `words` content is the events; the solver is `contract/pack_contract/timeline.py`; not in the video pack yet
     casefile.py        # ADR 0019 grid step: word search with a missing word and a hidden clue; registered; `book_spec` gives a story book `type_id="casefile"` and `core/build.py` hands it the missing word and clue
   story/
     solver.py          # ADR 0019: the closed fact grammar and a plain-Python solver; a mystery is accepted only when its facts leave one answer
