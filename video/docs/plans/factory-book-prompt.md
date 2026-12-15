@@ -1,6 +1,6 @@
 # Factory request: the book stays on the coat in the Auburn Curls rig
 
-Paste everything below the line into a session of the Puzzle Book Factory project. Written for the agent or person who re-exports the rig. Found 2026-12-06, see the owner note in [ROADMAP](../ROADMAP.md#status-and-resume-point). This tool never edits the pack art.
+Paste everything below the line into a session of the Puzzle Book Factory project. Written for the agent or person who re-exports the rig. Found 2026-12-06, see the owner note in [ROADMAP](../../../docs/HISTORY.md#video-status-log). This tool never edits the pack art.
 
 ---
 

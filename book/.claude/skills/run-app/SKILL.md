@@ -5,7 +5,7 @@ description: Build a puzzle book or start the web UI to see a change working, on
 
 # Run the app
 
-What exists depends on the phase in `docs/ROADMAP.md` (read its status first). Do the parts that exist; say which parts do not yet. Every check runs from a throwaway folder, so it cannot touch the owner's database, `.env` or `out/`.
+What exists depends on the phase in the root `docs/ROADMAP.md` (read its status first). Do the parts that exist; say which parts do not yet. Every check runs from a throwaway folder, so it cannot touch the owner's database, `.env` or `out/`.
 
 ## Scratch folder (all phases)
 

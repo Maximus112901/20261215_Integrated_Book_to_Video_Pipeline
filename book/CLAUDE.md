@@ -5,13 +5,13 @@
 - **What it is:** Puzzle Book Factory, a local tool for one person on Windows. It turns a themed niche into a print-ready Amazon KDP puzzle book (interior, cover, listing, AI-disclosure answers, provenance log). It does **not** upload to KDP (no API exists), run ads, or serve other users. Puzzle books are print-first; no ebooks.
 - **Stack:** Python 3.12+ via `uv`, FastAPI + Jinja2 + HTMX (no frontend build), SQLModel on SQLite, ReportLab, pypdf, Microsoft Edge's command line for the cover (ADR 0015), `config.toml`, pytest, Ruff. Content is written by **Claude Code**, which runs the CLI round trip (ADR 0013); copy-paste to an outside chatbot stays as the fallback (ADR-7). The app makes no model call, needs no paid API and no key. Details: [ARCHITECTURE §2](docs/ARCHITECTURE.md).
 - **Flow:** niche → book → content → validation → puzzle plugins → PDF; cover and listing from the same book; compliance gate → export → manual KDP upload. Diagram: [ARCHITECTURE §1](docs/ARCHITECTURE.md). `web/` and `cli.py` call the pipeline; Claude Code drives the CLI, and the web page is for review and the fallback paste.
-- **Phase:** work follows `docs/ROADMAP.md`. Do not describe unbuilt parts as present.
+- **Phase:** work follows the root [ROADMAP](../docs/ROADMAP.md). Do not describe unbuilt parts as present.
 
 This is the `book/` member of the repository. The package is `puzzlebook/` in this folder. Run commands from `book/` in PowerShell. Where things are:
 
 | Need | File |
 |---|---|
-| Status, resume point, what is next | `docs/ROADMAP.md` (read the status section at the start of a session) |
+| Status, resume point, what is next | [Root ROADMAP](../docs/ROADMAP.md) (read the status section at the start of a session) |
 | Design, module layout, compliance design, export contract, ADR index | `docs/ARCHITECTURE.md` |
 | Requirements (FR/NFR IDs), KDP constraints, acceptance | `docs/REQUIREMENTS.md` |
 | Risks and mitigations | `docs/RISKS.md` |
@@ -35,7 +35,7 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
 
 - Stay inside the task. Do not refactor, rename, or reformat nearby code, and do not add a dependency, without saying why first.
 - Describe what is built. Do not document planned work as done, and do not write requirement wording ahead of a Slice.
-- Update `docs/ROADMAP.md` status once, at the end of a session, in 15 lines or fewer.
+- Update the status section of the root [ROADMAP](../docs/ROADMAP.md) once, at the end of a session, in 15 lines or fewer.
 
 ## Tests and done
 

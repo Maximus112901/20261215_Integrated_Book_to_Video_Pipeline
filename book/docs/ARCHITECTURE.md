@@ -1,6 +1,6 @@
 # Architecture: Puzzle Book Factory
 
-How the app is built. For what it must do, see [REQUIREMENTS.md](REQUIREMENTS.md); for the order of work, see [ROADMAP.md](ROADMAP.md).
+How the app is built. For what it must do, see [REQUIREMENTS.md](REQUIREMENTS.md); for the order of work, see [ROADMAP.md](../../docs/ROADMAP.md).
 
 ---
 

@@ -9,7 +9,7 @@ description: Design or redraw a book's cover art and look, as vector SVG (hand-w
 
 # Cover designer
 
-Covers are Jinja HTML/CSS templates (`story`, `pop`, `full`) printed by Edge, with per-book art in `designs/<slug>/` (ADR 0015, ADR 0020). You write the art and `design.toml`; the code owns geometry, licence checks and disclosure. Read `docs/ROADMAP.md` status first.
+Covers are Jinja HTML/CSS templates (`story`, `pop`, `full`) printed by Edge, with per-book art in `designs/<slug>/` (ADR 0015, ADR 0020). You write the art and `design.toml`; the code owns geometry, licence checks and disclosure. Read the status of the root `docs/ROADMAP.md` first.
 
 ## Hard limits (do not relax)
 

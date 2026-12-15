@@ -5,7 +5,7 @@ Read [CLAUDE.md](CLAUDE.md) for the complete project specification; this file ca
 
 ## Session Start & Current State
 
-- Read the `## Status and resume point` section of [docs/ROADMAP.md](docs/ROADMAP.md) before starting implementation work.
+- Read the `## Status and resume point` section of the root [ROADMAP](../docs/ROADMAP.md) before starting implementation work.
 - Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the **as-built** system (keep section numbers stable).
 - Read [config/detective-bible.md](config/detective-bible.md) before writing or editing any case video script, and [docs/packaging-procedure.md](docs/packaging-procedure.md) before titles, thumbnails, or scripts.
 

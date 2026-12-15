@@ -1,6 +1,6 @@
 # Backlog: Puzzle Book Factory
 
-Ideas and later work that are not ordered. The ordered work is in [ROADMAP.md](ROADMAP.md). Nothing here is built.
+Ideas and later work that are not ordered. The ordered work is in [ROADMAP.md](../../docs/ROADMAP.md). Nothing here is built.
 
 ## Phase 6: Growth (pick by results)
 
@@ -9,8 +9,8 @@ Ideas and later work that are not ordered. The ordered work is in [ROADMAP.md](R
   - **Sudoku plugin:** needs no themed content, so it's the cheapest second type.
   - **Crossword plugin:** word + clue content, plus a grid-fitting algorithm.
   - **Multi-puzzle books:** e.g. word search + crossword + sudoku, as in the transcript.
-  - **Hardcover editions** of proven sellers: now ordered as [ROADMAP](ROADMAP.md#next-be-found) K2.
-  - **Large-print 8.5×11 variants** of proven themes. The first large print edition is [ROADMAP](ROADMAP.md#next-be-found) B4.
+  - **Hardcover editions** of proven sellers: now ordered as [ROADMAP](../../docs/ROADMAP.md#runs-c-to-f) K2.
+  - **Large-print 8.5×11 variants** of proven themes. The first large print edition is [HISTORY](../../docs/HISTORY.md#book-runs-1-2-and-7) B4.
   - **New book from this one:** copy a book's settings and cover choices; series support (KDP's Details page has a series field). The series name in the upload checklist is ROADMAP B1 and B2. The 2026-12-05 research [112] also suggests numbered volumes with matching titles.
   - **KDP sales-report import**, to rank niches by real sales.
   - **Google Trends API adapter**, if alpha access is granted.
@@ -24,7 +24,7 @@ The combination score and `--niche` link are built (ADR 0014 amendment). The sam
 - **Niche down by audience:** the same puzzle for a specific reader (seniors, large print). Ties to the large-print 8.5×11 items above; needs trim values in `config.toml` and a 7 pt check.
 - **New method or format:** a different puzzle type for a topic that sells (the transcript's example is train-track logic puzzles). It is a new puzzle plugin; Sudoku and Crossword above are the nearest.
 - **Shotgun first, then a series:** publish a few distinct books, then build a series around the one that sells. Ties to "New book from this one" above; the weekly quota limits how fast.
-- **Price review for a better book:** the source argues a clearly better book can be priced above page one. The tool has no price field; the owner decides in KDP. A royalty check is [ROADMAP](ROADMAP.md#next-be-found) K1.
+- **Price review for a better book:** the source argues a clearly better book can be priced above page one. The tool has no price field; the owner decides in KDP. A royalty check is [ROADMAP](../../docs/ROADMAP.md#runs-c-to-f) K1.
 - **Discovery scans stored over time** (Step 0 of the `research` skill is chat-only): a Decision, because it is a new stored format and touches the Amazon terms question in ADR 0014.
 - **Outside the tool:** organic social media and TikTok Shop.
 
@@ -67,12 +67,12 @@ Word search variants, least change first (only the missing word and meta finale 
 
 The pairs and their verdicts are in [research/pairs.md](../research/pairs.md). `research pairs` adds new ones (ADR 0039).
 
-## Story layer leftovers (see the [Story layer](ROADMAP.md#story-layer-case-files) in the roadmap)
+## Story layer leftovers (see the [Story layer](../../docs/BACKLOG.md#story-layer-case-files) in the roadmap)
 
 - **Other story themes (future session, owner 2026-11-22):** a spy-mission pack (city, gadget, intercepted message, double agent, final codeword) to prove a theme needs no code change, and moving the case-page wording (headings, how-to, captions) out of code into the story pack. The wording half is built (`cruise.v3` and an optional `[pages]` section in `StoryPack`, ADR 0021); the spy pack stays here. Also here: interactive pages (evidence log, suspect notebook, tear-out accusation slip).
 - **Outline follow-ups (ADR 0031, not built):** a printed thread line on each reveal page; a check that each culprit is named early; a check that a reveal does not give away the payoff.
-- **Large print 8.5×11** for the case-file line: the three rival books are 6×9 and the general word-search best sellers are large print. Now ordered as [ROADMAP](ROADMAP.md#next-be-found) B4.
-- **Rework Cozy Cruise and the historical book to the ghost dog standard (video needs list, 2026-12-07):** the same puzzle quality and Detective Auburn Curls branding. Keep the existing cases and culprits unless the owner says otherwise. Each rework is a new edition with its own slug (owner, 2026-12-07). It uses a weekly slot, and the similarity warning is shown. The half and half video split ([ROADMAP](ROADMAP.md#next-be-found) V2) applies to each one.
+- **Large print 8.5×11** for the case-file line: the three rival books are 6×9 and the general word-search best sellers are large print. Now ordered as [HISTORY](../../docs/HISTORY.md#book-runs-1-2-and-7) B4.
+- **Rework Cozy Cruise and the historical book to the ghost dog standard (video needs list, 2026-12-07):** the same puzzle quality and Detective Auburn Curls branding. Keep the existing cases and culprits unless the owner says otherwise. Each rework is a new edition with its own slug (owner, 2026-12-07). It uses a weekly slot, and the similarity warning is shown. The half and half video split ([HISTORY](../../docs/HISTORY.md#book-runs-1-2-and-7) V2) applies to each one.
   - **Open:** the list also asks for "one culprit choice per case with page-jump endings, score page". Neither is built, and the ghost dog book does not have them. Ask what this means before a plan. A new page feature is a Decision that amends ADR 0019.
   - **Check:** the historical book uses pack `eras.v1`, which names no character. `eras.v2` and `eras.v3` name Auburn Curls. Check whether its saved cases can move to one of them.
 - **Chapter difficulty ramp:** easy to hard directions across the 6 mysteries (`DIRECTIONS_BY_DIFFICULTY` already exists).
@@ -84,7 +84,7 @@ The pairs and their verdicts are in [research/pairs.md](../research/pairs.md). `
 
 ## Phase 4 leftovers (not ordered)
 
-Step numbers are from the earlier roadmap. Steps 10 and 11 are now [ROADMAP](ROADMAP.md#next-be-found) B2 and B5.
+Step numbers are from the earlier roadmap. Steps 10 and 11 are now [HISTORY](../../docs/HISTORY.md#book-runs-1-2-and-7) B2 (built) and [ROADMAP](../../docs/ROADMAP.md#runs-c-to-f) B5.
 
 - **8a. Decision: per-book words per puzzle** (today 15, fixed in the plugin) and `max_word_repeats`. Needs a Book column, a migration, an ADR and a check that the words fit the grid and page.
 - **12. Decision: owner-pasted reference text in prompts.** Changes the prompt rule, so it needs an ADR and research: size cap, untrusted input, provenance record, no personal data, vocabulary only, disclosure still "yes".
@@ -96,7 +96,7 @@ Step numbers are from the earlier roadmap. Steps 10 and 11 are now [ROADMAP](ROA
 
 ## Cover leftovers
 
-Goal behind A5 and A6 (owner, 2026-11-28): better cover art and design, case pictures as real scenes, and one strong main character on the cover and in the scenes. Moved here from the roadmap on 2026-12-06. A5 (the character on the cover) went back to the [roadmap](ROADMAP.md#next-be-found) on 2026-12-07.
+Goal behind A5 and A6 (owner, 2026-11-28): better cover art and design, case pictures as real scenes, and one strong main character on the cover and in the scenes. Moved here from the roadmap on 2026-12-06. A5 (the character on the cover) went back to the [roadmap](../../docs/ROADMAP.md#runs-c-to-f) on 2026-12-07.
 
 - **A6. Scene grey palette** (owner, 2026-12-05): make neighbouring shapes in scenes stand apart more. In the ghost dog scenes her hair merges with a door of the same grey. Not started; the region tracer ([ADR 0033](decisions/0033-region-greys-for-case-scenes.md)) is the starting point.
 - Back-cover motif for the `full` template: repeat one object of the front composition on the back, clear of the blurb and barcode area (ADR 0028 keeps a plain field back).

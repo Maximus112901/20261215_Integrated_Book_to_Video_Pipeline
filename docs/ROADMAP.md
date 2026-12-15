@@ -1,5 +1,7 @@
 # 20261215_Integrated_Book_to_Video_Pipeline: Roadmap
 
+**This is the main roadmap.** It is the only one. It sets the order of work, holds the status and holds the detail of open work. The book and video roadmaps are merged into it. What was built before is in [HISTORY.md](HISTORY.md).
+
 Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not planned are in [BACKLOG.md](BACKLOG.md).
 
 ## Status and resume point
@@ -7,15 +9,17 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Runs A and B. Run D built in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), and the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)).
-- **Next:** Run D owner gates, then Runs C, E and F. Run C needs the KDP Manuscript Guide PDF, the KDP cost pages and the chart and large print themes from the owner.
-- **Run D, owner to do:** look at `book/previews/c4-scratch/` (rounded sheets, `cover-badges-*.png`, `cover-det-*.png`). Look at the three new thumbnail layouts. Open Gemini's terms page. Sign likeness records. Decide on a new Ghost Dog cover upload.
-- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve`. C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). Gemini pictures for angle, pose and mood (the owner runs them).
-- **Gate:** `.\check.ps1` passed after the Run D changes (root 487 tests, video 1239).
+- **Roadmaps:** the book and video roadmaps are merged into this file. Past work is in [HISTORY.md](HISTORY.md). Open ideas of the book are in [BACKLOG.md](BACKLOG.md).
+- **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
+- **Next:** Run D owner gates, then Runs C, E and F. Run C has the KDP Manuscript Guide PDF ([inbox](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)). It still needs the chart and large print themes from the owner.
+- **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
+- **Run D, owner to do:** look at `book/previews/c4-scratch/` (rounded sheets, `cover-badges-*.png`, `cover-det-*.png`). Look at the three new thumbnail layouts. Open Gemini's terms page. Run the Gemini prompts. Sign likeness records. Decide on a new Ghost Dog cover upload.
+- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve`. C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). The thumbnail sample sheet (exit check).
+- **Gate:** `.\check.ps1` last passed after the approval work (root 487 tests, video 1239). It did not run after the thumbnail layout commit `a12fca4`. Run it first.
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
 - **Dynamic scenes:** planned inside Run E. Format 6 carries no room geometry.
 - **Not verified:** `/simplify`, `/code-review`, `/security-review` for Run D, a Ghost Dog `interior.pdf` hash before and after, a full `release` run, a full video render, the Kiro, Kilo and Antigravity guards, the question hook outside Claude Code.
-- **Not built:** the ComfyUI Python environment. Run D needed no new generation, so it was not built.
+- **Not built:** the ComfyUI Python environment. Run D needed no new generation.
 
 ## Milestones
 
@@ -32,39 +36,60 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 |---|---|---|---|---|---|
 | A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Done 2026-12-15 |
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
-| C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | KDP Manuscript Guide PDF, KDP cost pages, chart themes and a large print theme | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
-| D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | Not started |
+| C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
+| D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | In progress (built in part 2026-12-15) |
 | E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Not started |
 | F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12 | Voice samples, written consent for another person's voice | Voice choice, watch the videos | A designed voice and a cloned voice each render a line on the 6 GB GPU | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
 
+## Books and owner steps
+
+State of the books and the owner's open steps, moved from the book roadmap (2026-12-15).
+
+- **Books:** ghost dog: recorded as submitted 2026-12-06 (paperback, ASIN B0HTYM64JT; the owner's upload is not checked by the tool). Detective Word Kit (submitted 2026-11-19, M1). Cruise story book (submitted 2026-11-22; its export is out of date). Era book `historical_murder_mystery_word_search`: published (owner, 2026-12-03; recorded as submitted 2026-12-02, no ASIN), so no new art goes into it; its page 70 wagon wheel picture is lopsided; `status` calls its export out of date (design folder changed since). The old village book stays (no delete command).
+- **Owner to do:** for Run 2: check the claude.ai training setting, run `research prompt themes` there with chart screenshots, then `research themes` and `research pairs`; pick a large print theme. for Run 1: delete the old ghost dog `video_pack.json`; open the packs' `amazon_url`; look at the PNGs. Add the era book's ASIN with `mark-published`. In KDP, fix Detective Word Kit: fiction-shelf categories, subtitle casing against the cover, broad keywords "mystery" and "clues", text disclosure YES. For ADR 0028: paste Amazon's current "License and Access" text, and check whether this account allows training use. Confirm the era book's `out/` `cover.pdf` is the uploaded file. Give the video project both fixtures and the new packs, and ask what it still lacks.
+- **Owner, outside the tool** (research advice, outcomes not shown): Sponsored Products ads. First honest reviews from real readers. A price of $9.99 or more (the royalty reason was not checked on KDP's page). Retitle a live book with the search phrase first. The title must match the cover, and `set-book` is refused once a book is submitted.
+- **Owner looks still open:** the 5 scratch `full` covers at thumbnail size (A1b), the scene pictures (A2 + A3), the scratch pages (A4). A1 has not been used on a real book. No book uses a composition yet, and none has been printed or checked in the Previewer.
+
+## Video state to know
+
+Moved from the video roadmap (state of 2026-12-12). Live items only. The rest is in [HISTORY.md](HISTORY.md#video-status-log).
+
+- **Filmed cases:** Ghost Dog 1 (`case-003`, uploaded), 2 (`case-004`, uploaded) and 3 (`case-005`, rendered and released 2026-12-12, watch pending). Cases 4 to 6 are book-only. `release` warns on two videos from one book until another book is ready. **The uploaded video shows `ROTUNDA`**, a word of book-only case 6, in an odd-one-out game. This breaks the book cap rule. The owner decides.
+- **Historical book:** six blank `cases/historical-*/case-notes.md` files wait for the owner. The cover has no licence, so there is no mention or end screen. Its spec `case-001` still has `TODO:` lines.
+- **Phone check:** on a 844 px wide screen a 12-cell grid gives 11.6 px letters (passes the 10 px minimum), a 15-cell grid 8.6 to 9.1 px (fails), a 17-cell grid about 8 px (estimated). Printed grids are 15 cells, so `case-003` fails this check. The owner accepts that for now (2026-12-07). The camera-zoom fallback is not built. The owner decides: lower `min_letter_px`, zoom the camera, or ask the factory for smaller grids (a Decision).
+- **Not verified:** the −14 LUFS loudness target (no primary source for YouTube's level), the owner's watch of the `case-005` full render, `generate` for the old `case-002` and `case-003` specs, a 17-cell round at its full 90 s, the made_for_kids check (it catches only the word "comment").
+- **Owner, before the first real `release` of a book:** set `amazon_link` in `config/upload.toml`. Confirm that `output/<slug>/<episode>/release/` and the two logs `output/packaging-log.csv` and `output/release-log.csv` are the right places.
+
 ## Run B: one factory
 
 Format 6 carries no room geometry (owner, 2026-12-15, [ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)). The video project's factory requests became the dynamic scenes item of Run E.
 
-### One rulebook (Phase 2, [ADR 0002](decisions/0002-one-pack-contract-and-format-6.md))
+### One rulebook (built 2026-12-15, Phase 2, [ADR 0002](decisions/0002-one-pack-contract-and-format-6.md))
 
-- [ ] Move the pack parser and its data classes into `contract/`: `pack_parser.py`, `case_pack.py`, `character_parser.py`, `pack_fields.py`, `strict_json.py`, `book_files.py`.
-- [ ] Run that parser in the writer. Run the old and new rules on all real books before you remove a rule.
-- [ ] Keep one set of fixtures and add a write-then-read test.
-- [ ] Add format 6: a null `amazon_url` and held cases. Keep reading formats 2 to 5.
+- [x] Move the pack parser and its data classes into `contract/`: `pack_parser.py`, `case_pack.py`, `character_parser.py`, `pack_fields.py`, `strict_json.py`, `book_files.py`.
+- [x] Run that parser in the writer. Run the old and new rules on all real books before you remove a rule.
+- [x] Keep one set of fixtures and add a write-then-read test.
+- [x] Add format 6: a null `amazon_url` and held cases. Keep reading formats 2 to 5.
 
-### Pack conflicts (Phase 3, [ADR 0002](decisions/0002-one-pack-contract-and-format-6.md))
+### Pack conflicts (built 2026-12-15, Phase 3, [ADR 0002](decisions/0002-one-pack-contract-and-format-6.md))
 
-- [ ] Judge each case alone. Write the good ones, report the held ones, exit with an error status. Exit: three cases with one bad sheet give two packs and a working import.
-- [ ] Add `factory sync --book <slug>`: write and import only what changed. Exit: a second run changes nothing.
-- [ ] Ask for a new approval when a spec uses changed words or grids.
-- [ ] Freeze the packs of finished videos. A newer export does not block the import.
-- [ ] Write a pack with no ASIN. Exit: the video renders, and `release` refuses it without a link.
+- [x] Judge each case alone. Write the good ones, report the held ones, exit with an error status. Exit: three cases with one bad sheet give two packs and a working import.
+- [x] Add `factory sync --book <slug>`: write and import only what changed. Exit: a second run changes nothing.
+- [x] Ask for a new approval when a spec uses changed words or grids.
+- [x] Freeze the packs of finished videos. A newer export does not block the import.
+- [x] Write a pack with no ASIN. Exit: the video renders, and `release` refuses it without a link.
 
 ## Runs C to F
 
-The parts of each run are in order. The detail of an old item stays in its old roadmap (`book/docs/ROADMAP.md` or `video/docs/ROADMAP.md`). The detail of a former phase is here.
+The parts of each run are in order. Each part keeps the detail of its old item, with the old run name in brackets.
 
 ### Run C: print and publish
 
-1. **Print checks** (book Run 3): the B5 pre-flight panel and the large print beats Tweak.
+1. **Print checks** (book Run 3). The owner supplied KDP's Manuscript Guide PDF on 2026-12-15 ([PDF](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)).
+   - [ ] **B5 pre-flight panel** (Slice), from KDP's Manuscript Guide checklist (accessed 2026-11-19, the owner's PDF; open the KDP page before any config value): even page count; blank-page runs; fonts embedded; 7 pt minimum; 0.75 pt line width; 10% grayscale fill; spine text rule; title and author the same on cover, title page and listing; subtitle not cut; bundle and claims wording (FR-52). Add an owner tick for "Previewer approved". Rule values go in `config.toml` with source and date.
+   - [ ] **Tweak:** check beats against the large print scale at save time.
 2. **Concept handoff** (Phase 5):
    - [ ] Add `research prompt concept` and `research concept --file`, the same pattern as research briefs.
    - [ ] Store one strict JSON file for each concept in `research/concepts/`: ID, title, niche, findings with URLs and access dates, audience, selling point, mystery direction, patterns, puzzle formats, visual direction, book and video format, risks, open questions.
@@ -72,25 +97,33 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Add `research feedback`: production lessons and video results to paste into claude.ai.
    - The only CSV today is `metadata/outlier-swipe.csv`. It stays, and no new master CSV is added.
    - Exit: only an approved concept starts a book.
-3. **First large print book** (book Run 4, L1).
-4. **Price and hardcover** (book Run 6): K1, then K2. K2 is a Decision.
+3. **First large print book** (book Run 4, L1). Start only when the owner has a stored chart theme and a large print theme (the owner step of the idea engine) and the print checks are done. Real run: theme from the `research` skill, then content, preview and export. Ends at two owner gates: the look at the pages, then the KDP draft and Previewer.
+4. **Price and hardcover** (book Run 6). Waits for the owner's own cost estimate (2026-12-15, discussed in claude.ai). Parts 1 to 3 do not need it. Both steps need the same KDP cost pages. K1 comes first, because its figures inform K2.
+   - [ ] **K1. Price and royalty check** (FR-53, open question 6): open KDP's royalty and printing cost pages first. Large trim has its own cost table.
+   - [ ] **K2. Decision: hardcover edition** of proven themes. The weekly limit counts per format.
 
 ### Run D: art and approval
 
 1. **Approval by question and answer** (Phase 4, [ADR 0003](decisions/0003-approval-by-question-and-answer.md)). It comes first, so the later records of this run use it.
-   - [ ] Test what a hook receives after a question is answered. This decides between the hook receipt and the terminal command.
-   - [ ] Add proposals, receipts, `factory approve apply` and the two guards. Exit: a changed file needs a new answer, and a rejected item stays unapproved.
-   - [ ] Change the domain rules about owner records.
-2. **Rounded ends on every moving part** (book Run 8, C4).
-3. **Cover badges and the detective on the cover** (book Run 5: B3, A5).
+   - [x] Test what a hook receives after a question is answered. The hook receipt works (ADR 0003).
+   - [x] Add proposals, receipts, `factory approve apply` and the two guards (commit `aa74e8c`). Exit: a changed file needs a new answer, and a rejected item stays unapproved.
+   - [ ] Change the domain rules about owner records. Only the kinds `art-approval` and `video-approval` moved. Likeness, licence-flag and spec re-approval kinds are open.
+2. **Rounded ends on every moving part** (book Run 8, C4, owner 2026-12-08). Scratch cuts done (commit `3264ca9`).
+   - [ ] Install into `puzzlebook/assets/rigs`. It voids signed likeness records.
+   - **C4. Round every connecting end:** each part that moves against another (head and neck, arms, hands, legs, feet and any other) gets a rounded end at its joint. This prevents clipping and cut edges in animation. It covers the detective, the four kit figures and the ghost dog.
+   - **Today** ([ADR 0041](../book/docs/decisions/0041-kit-groups-and-rounded-joints.md)): `tools/image_art/split_rig.py` rounds the arms, hands, legs, torso and feet of the detective and the kit (the `round` option, commit `3264ca9`, scratch only). The `cuts.toml` files give no rounding to a head or to any ghost dog part. Some rounded parts keep a drawn end (`flat`, `keep`), so check those too.
+   - **Check:** compose every pose on a loud background. No joint shows a gap, notch or stray shape.
+   - **After the art changes:** the owner may need to sign the likeness records again. Write the video packs again.
+3. **Cover badges and the detective on the cover** (book Run 5: B3, A5). Ends at the owner gates: the thumbnail look and the likeness records.
+   - [x] **B3. Slice: cover badges and a thumbnail check:** separate badges for the count, the format and "Solutions Included", taken from the built book, and a thumbnail-size check step in `cover-designer`. Includes the open ribbon and badge variants from A1. Built (commits `d0f4f1f`, `c0fdd6d`).
+   - [ ] **A5. Slice: the detective on the cover:** the series character from her traced colour art, in `pop` or `full`, with the likeness records the owner signs. A scratch cover is read at 500 px and 160 px. Criteria in [ADR 0029](../book/docs/decisions/0029-series-character-and-case-scenes.md). The ghost dog cover gets her and the series line first. Its interior must not change, because it has to match the videos: compare the `interior.pdf` sha256 before and after. The book is submitted, so a new upload is the owner's call. A new cover changes the `cover_pdf` hash, so write the video packs again.
 4. **Thumbnail variety with Gemini** (Phase 11):
-   - [ ] Write the brand rules that each thumbnail keeps: fonts, colours, detective identity, grid card with one circled word, text limit.
+   - [x] Write the brand rules that each thumbnail keeps: fonts, colours, detective identity, grid card with one circled word, text limit.
    - [x] Plan new layouts, camera angles and detective poses. The owner chose layouts `grid-low`, `grid-close` and evidence close-up, plus the poses `point` and `lean-in` (2026-12-15).
    - [x] Turn the owner's sample pictures into families and prompt blocks ([thumbnail-gemini-prompts.md §7](../video/docs/thumbnail-gemini-prompts.md)).
    - [x] Add the banner options and four bright hues to the composer (text only, no new art). The release log has no banner column yet, so the variety check does not compare banners.
-   - [ ] The owner runs the §7 scene prompts in Gemini and decides on likeness records for Gemini suspects.
-   - [ ] Write reusable Gemini design prompts: a fixed brand block, plus one block each for layout, angle, pose and mood.
-   - [ ] The owner runs the prompts in Gemini. The app makes no call to Gemini.
+   - [x] Write reusable Gemini design prompts: a fixed brand block, plus one block each for layout, angle, pose and mood ([§3](../video/docs/thumbnail-gemini-prompts.md)).
+   - [ ] The owner runs the prompts, including the §7 scene prompts, in Gemini and decides on likeness records for Gemini suspects. The app makes no call to Gemini.
    - [ ] Record the source and licence of each Gemini image that ships. The owner adds the likeness record.
    - [x] Add the chosen layouts to the composer and to the variety check (code-drawn, `evidence-close` is the evidence close-up). A layout may not repeat the last video's.
    - [ ] Exit: the owner approves a sheet of samples, shown also at 168 x 94.
@@ -104,7 +137,13 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Add the domain rule: no real names, events or identifiable case combinations. Keep source-case notes apart from story text.
    - [ ] Add new story pack versions. Never edit a used one.
    - Exit: exactly one culprit follows from the evidence.
-2. **Silhouette prologue per case** (book Run 9: P1 to P3).
+2. **Silhouette prologue per case** (book Run 9: P1 to P3, owner 2026-12-09). Not built. Spec: [silhouette-prologue.md](../book/docs/briefs/silhouette-prologue.md). It covers the Cozy Cruise and Historical reworks and every new book, including L1. The ghost dog book does not change, but its videos still get a cold open.
+   - [ ] **P1. Prologue pages:** a scene page before each case's suspect list, then a "What did you notice?" page. A book uses prose (large print) or 4 to 6 panels (standard print).
+   - [ ] **P2. Fair play and endings:** one silhouette detail that fits 2 or 3 suspects, and a later clue that narrows it to the culprit. About 1 case in 3 has a fake-out, never case 1. The choice page and endings point back to the prologue. The spec's QA fails become checks.
+   - [ ] **P3. Shared scene file:** replaced on 2026-12-10 by the video's cold open fact sheet ([ADR 0043](../book/docs/decisions/0043-cold-open-fact-sheet.md), built). Its fake-out (an innocent POV figure) differs from this spec's fake-out types; settle that when Run 9 is planned.
+   - **Page count:** 2 more pages a case. Report the new count and any print cost change (ADR 0021 notes the cost step at 110 pages).
+   - **Open before the build (likely a Decision):** new prompts and pack fields through the reply door; where `cold-open.md` lives (per-book files go only to `out/<slug>/`); the video pack format; silhouette art under the licence and likeness rules; the story pages have no wrong-suspect endings today, which the spec assumes; the Cruise book is submitted and the Historical book is published, so what a "rework" is stays the owner's call.
+   - **Owner gate:** approve the first reworked case's two pages before the other cases are written.
 3. **Story, pacing and reveal** (Phase 7):
    - [ ] Open on the crime scene, with the detective's accidental discovery as the hook for the first puzzle.
    - [ ] Use shorter investigation phases and hints during timers.
@@ -114,7 +153,18 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Give each word search one scene record that the book page and the video both use.
    - [ ] Animate it with the existing HyperFrames engine.
    - [ ] Add a timeline puzzle through the book's plugin registry. Exit: one solution, in both outputs.
-5. **Video template feedback** (owner, 2026-12-09): the items in `video/docs/ROADMAP.md`.
+5. **Video template feedback** (owner, 2026-12-09). It does not block the current upload. None is designed or built.
+   - [ ] **Item is given, not deduced.** Clue 3 hands over the culprit's weapon by name at 06:47, and no other item is ever cleared. It also points a finger at the culprit very early. Better: 2 to 3 clues that clear items, and one item clue that doesn't name the culprit.
+     - Note: clues are book facts from the pack. A change to them probably goes to the KDP factory.
+   - [ ] **Clue 8 leap.** The script says a witness saw the Supply Clerk "counting crates" (no place), but the board turns it into "The Supply Clerk is innocent". Board text should match what was said, or the spoken clue should place him.
+   - [ ] **Backdrop hidden.** Story, case board, solution and book screens are a dark panel covering about 90% of the frame, so the lighthouse art barely shows. Let story beats show the backdrop scene.
+   - [ ] **Setting demand.** Lighthouse wasn't in the measured settings (train, Victorian, manor, cruise score best). Fine for a book case. When the Historical and Cruise books are reworked, lean toward those settings.
+   - [ ] **Book rotation (QA WARN).** Back-to-back Ghost Dog videos. Video 3 should come from another book (reworked Historical or Cruise) or be a video-only case.
+     - Note: a video-only case has no pack. It conflicts with the domain rule "No invented book facts", so it is a Decision.
+   - [ ] **Upload sheet template.** Fix the "first video" end-screen text, drop the link-card suggestion until YPP, and pre-fill altered content = No.
+     - Note: both texts are fixed strings in `application/release_text.py`. A pre-filled answer conflicts with the domain rule that the owner answers YouTube's AI-use question, so that part is a Decision. The agent has not checked YouTube's rule for this question.
+   - [ ] **Missing pieces from the funnel update.** No `fair-play.md`, `feed-mock.png` or printable in the pack. Fine for now.
+     - Note: `release` writes `fair-play.md` to `release/`, and `case-004` has one there. It is not in `release/review/`. `feed-mock.png` is run B of [promise-proof-funnel](../video/docs/plans/promise-proof-funnel.md), not built. The printable is skipped.
    - [ ] **Dynamic scenes** (owner, 2026-12-15): several viewpoints, angles and scales in HyperFrames, in place of templated rooms. YouTube's policy on repetitive content is the reason. It needs its own Decision. The rooms are flat single-view drawings today, so plan the art first.
 6. **Repetition guard and rollout** (Phase 10):
    - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
@@ -141,6 +191,10 @@ The parts of each run are in order. The detail of an old item stays in its old r
 
 ## Done
 
+What was built before the merge of the roadmaps is in [HISTORY.md](HISTORY.md).
+
+- Run B (2026-12-15): one parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>` ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)).
+- Run D, in part (2026-12-15): approval by question and answer, C4 scratch cuts, cover badges, the Gemini polish record, thumbnail layouts and banners. The open parts are in the Run D section.
 - Run A (2026-12-15): both projects moved in ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md)). A commit made in an old repository comes over with `git subtree pull --squash`.
 
 ## Open decisions

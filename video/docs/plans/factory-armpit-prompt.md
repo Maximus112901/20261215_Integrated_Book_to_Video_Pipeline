@@ -1,6 +1,6 @@
 # Factory request: armpit spikes in the Auburn Curls rig
 
-Paste everything below the line into a session of the Puzzle Book Factory project. Written for the agent or person who re-exports the rig. Found 2026-12-06, see the owner note in [ROADMAP](../ROADMAP.md#status-and-resume-point).
+Paste everything below the line into a session of the Puzzle Book Factory project. Written for the agent or person who re-exports the rig. Found 2026-12-06, see the owner note in [ROADMAP](../../../docs/HISTORY.md#video-status-log).
 
 ---
 

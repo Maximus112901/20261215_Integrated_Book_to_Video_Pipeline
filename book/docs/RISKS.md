@@ -1,6 +1,6 @@
 # Risks: Puzzle Book Factory
 
-Moved out of [ROADMAP.md](ROADMAP.md) because it changes rarely. Re-check it before each phase.
+Moved out of [ROADMAP.md](../../docs/ROADMAP.md) because it changes rarely. Re-check it before each phase.
 
 | Risk | Impact | Mitigation |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Plan: spotlight case format ("Can You Solve the Case?")
 
-> **Status:** approved by the owner on 2026-12-06. Slices 1 to 7 are built (runs 8 and 9, 2026-12-06). Built values differ from the sample in places: 4 spotlights per puzzle (5 plans to 26.2 min), odd one out after puzzles 2, 6 and 10, leftover guess in puzzles 4 and 8, coordinate rounds after puzzles 6 and 10. The owner has not yet reviewed a render. It is the first priority in the [roadmap](../ROADMAP.md). The sample below uses mystery 1 of the ghost dog book.
+> **Status:** approved by the owner on 2026-12-06. Slices 1 to 7 are built (runs 8 and 9, 2026-12-06). Built values differ from the sample in places: 4 spotlights per puzzle (5 plans to 26.2 min), odd one out after puzzles 2, 6 and 10, leftover guess in puzzles 4 and 8, coordinate rounds after puzzles 6 and 10. The owner has not yet reviewed a render. It is the first priority in the [roadmap](../../../docs/ROADMAP.md). The sample below uses mystery 1 of the ghost dog book.
 
 Size: **Slice series**. No domain rule changes, no new dependency, no pack change, no new mode. It extends Case File (ADR 0009). Slice 1 is built. The rest waits for each slice plan.
 

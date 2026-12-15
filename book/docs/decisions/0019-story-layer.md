@@ -1,6 +1,6 @@
 # ADR 0019: Story layer for word search books (case files)
 
-Status: accepted (the owner approved it with the defaults below, 2026-11-21). The spike ran the same day and amended items 2 to 4 and the decoy answer (see "Spike result"). Date: 2026-11-21. Roadmap: [Story layer](../ROADMAP.md#story-layer-case-files). Requirements touched: FR-12, FR-20 to FR-22, FR-30 to FR-34, FR-60, FR-61, FR-62, NFR-2.
+Status: accepted (the owner approved it with the defaults below, 2026-11-21). The spike ran the same day and amended items 2 to 4 and the decoy answer (see "Spike result"). Date: 2026-11-21. Roadmap: [Story layer](../../../docs/BACKLOG.md#story-layer-case-files). Requirements touched: FR-12, FR-20 to FR-22, FR-30 to FR-34, FR-60, FR-61, FR-62, NFR-2.
 
 ## Context
 The owner wants a murder-mystery word search where a book is one story, not 120 separate grids, and a reusable template for other themes. The plan is in the roadmap: a cruise-ship mystery of 6 cases × 10 puzzles; each puzzle has a word missing from the grid and a hidden clue; the solver deduces the culprit, place and item; each puzzle also gives one letter for a final puzzle.

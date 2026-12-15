@@ -1,6 +1,6 @@
 # ADR 0021: Narrative layer for story books (beats, arc, prop tags, page wording)
 
-Status: accepted (the owner approved it as proposed, caps and back-of-book reveals included, 2026-11-24). Date: 2026-11-24. Roadmap: [Story layer](../ROADMAP.md#story-layer-case-files), steps 9a to 9f. Amends [ADR 0019](0019-story-layer.md) (its "no written story" stance). Requirements touched: FR-12, FR-30 to FR-34, FR-60 to FR-62, NFR-2, NFR-3.
+Status: accepted (the owner approved it as proposed, caps and back-of-book reveals included, 2026-11-24). Date: 2026-11-24. Roadmap: [Story layer](../../../docs/BACKLOG.md#story-layer-case-files), steps 9a to 9f. Amends [ADR 0019](0019-story-layer.md) (its "no written story" stance). Requirements touched: FR-12, FR-30 to FR-34, FR-60 to FR-62, NFR-2, NFR-3.
 
 ## Context
 A mystery today is a board, 10 clue puzzles and a verdict, with no written story, and the desk-scene props are placed from a seed, not from what happens in the mystery. On 2026-11-22 the owner asked for a book that feels alive; on 2026-11-24 the owner chose the scope: short story beats, props that follow the clues, page wording in the pack, and one running arc (a recurring detective and a thread across the six ports that the final puzzle pays off). Interactive pages are not chosen (BACKLOG).

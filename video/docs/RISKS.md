@@ -1,6 +1,6 @@
 # Word Search Faceless YouTube Channel: Risks
 
-Risks to the project and how each is handled. Status lives in [ROADMAP.md](ROADMAP.md).
+Risks to the project and how each is handled. Status lives in [ROADMAP.md](../../docs/ROADMAP.md).
 
 | Risk | Impact | Mitigation | State |
 |---|---|---|---|

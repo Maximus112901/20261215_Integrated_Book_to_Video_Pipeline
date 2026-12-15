@@ -1,6 +1,6 @@
 # KDP long-form pipeline: design plan
 
-> **Status:** approved by the owner on 2026-11-29. This is the **target design, not what is built.** What is built is in [ARCHITECTURE.md](ARCHITECTURE.md); progress is in [ROADMAP.md](ROADMAP.md). Change this plan only through an ADR in [decisions/](decisions/).
+> **Status:** approved by the owner on 2026-11-29. This is the **target design, not what is built.** What is built is in [ARCHITECTURE.md](ARCHITECTURE.md); progress is in [ROADMAP.md](../../docs/ROADMAP.md). Change this plan only through an ADR in [decisions/](decisions/).
 
 > **Amended 2026-11-29 by [ADR 0005](decisions/0005-quiz-challenge-mode.md) and [ADR 0006](decisions/0006-quiz-episode-spec.md):** a third mode, Quiz Challenge, is built first. See §11. Where §11 differs from an earlier section, §11 applies.
 

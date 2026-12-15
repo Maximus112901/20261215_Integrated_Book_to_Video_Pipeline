@@ -2,7 +2,7 @@
 
 A personal, local tool that turns a themed niche into a print-ready Amazon KDP puzzle book with as little manual work as possible.
 
-Companion docs: [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](ROADMAP.md)
+Companion docs: [ARCHITECTURE.md](ARCHITECTURE.md) · [ROADMAP.md](../../docs/ROADMAP.md)
 
 ---
 

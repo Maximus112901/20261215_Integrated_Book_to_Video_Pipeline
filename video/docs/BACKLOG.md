@@ -1,6 +1,6 @@
 # Word Search Faceless YouTube Channel: Backlog
 
-Not ordered and not committed. A step moves to [ROADMAP.md](ROADMAP.md) when it is planned.
+Not ordered and not committed. A step moves to [ROADMAP.md](../../docs/ROADMAP.md) when it is planned.
 
 ## Ideas
 
@@ -20,7 +20,7 @@ Left out of [ADR 0022](decisions/0022-silhouette-cold-open.md) by the owner on 2
 
 ## Custom narrator voice (idea, owner, 2026-12-06)
 
-Scheduled (owner, 2026-12-06): the clone of the owner's and a friend's voices comes before the first final video. See [ROADMAP](ROADMAP.md#next-runs) runs 10 and 11. Human delivery items (gap jitter, breaths, room tone, own lines) are run 11 slice (c). The steps below are the research notes.
+Scheduled (owner, 2026-12-06): the clone of the owner's and a friend's voices comes before the first final video. See [ROADMAP](../../docs/HISTORY.md#video-runs-10-to-14) runs 10 and 11. Human delivery items (gap jitter, breaths, room tone, own lines) are run 11 slice (c). The steps below are the research notes.
 
 **Put off to a later phase (owner, 2026-12-07):** the blends, the recorded breaths and the spoken breaths all sounded off, so videos use plain `af_heart`. Breaths and room tone are switched off in `config/audio.toml` (restore `breath_files` and `room_file` to try again). The code stays: `shaped_breath`, `breath_source = "voice"`, punctuation pauses and the `af_heart_human*.wav` audition files. Likely next try: one shared EQ and room reverb for voice, breath and room tone, or a cloned voice with breaths from the same speaker.
 
@@ -57,7 +57,7 @@ Also open: the owner answers YouTube's AI-use question for a synthetic voice.
 
 ## Release pipeline, later (owner prompts, 2026-12-07)
 
-Leftovers from the owner's "titles and thumbnails" and "pipeline end" prompts. [Run 14](ROADMAP.md#next-runs) takes only the minimum for the first upload. None of these is designed. Each needs its own Slice. The release folder is under `output/` (domain rule), not the top-level `release/` and `metadata/` paths of the prompts.
+Leftovers from the owner's "titles and thumbnails" and "pipeline end" prompts. [Run 14](../../docs/HISTORY.md#video-runs-10-to-14) takes only the minimum for the first upload. None of these is designed. Each needs its own Slice. The release folder is under `output/` (domain rule), not the top-level `release/` and `metadata/` paths of the prompts.
 
 **Checks that need a second video:**
 - Voice lock: `config/voice-lock.json` with voice or blend, speed and post-processing, and a hash in the release log. Any difference is a FAIL. It depends on the voice choice at stop B.

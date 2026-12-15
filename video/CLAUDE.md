@@ -13,7 +13,7 @@ This is the `video/` member of the repository. Run commands from `video/`. Where
 
 | Need | File |
 |---|---|
-| Status, resume point, what is next | [docs/ROADMAP.md](docs/ROADMAP.md) (read the status section when a session starts; its header says how to update it) |
+| Status, resume point, what is next | [root ROADMAP](../docs/ROADMAP.md) (read the status section when a session starts; its header says how to update it) |
 | Target design (approved, not built) | [docs/PLAN.md](docs/PLAN.md) |
 | Niche research worksheet (owner fills in) | [docs/research/youtube-niche-worksheet.md](docs/research/youtube-niche-worksheet.md) |
 | Design as built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |

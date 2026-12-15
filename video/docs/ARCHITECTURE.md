@@ -1,6 +1,6 @@
 # Word Search Faceless YouTube Channel: Architecture
 
-This file describes the system **as built** ([CLAUDE.md](../CLAUDE.md#workflow-three-sizes-of-change)); plans go in [ROADMAP.md](ROADMAP.md). Keep section numbers stable, because other files cite them.
+This file describes the system **as built** ([CLAUDE.md](../CLAUDE.md#workflow-three-sizes-of-change)); plans go in [ROADMAP.md](../../docs/ROADMAP.md). Keep section numbers stable, because other files cite them.
 
 ## 1. Overview
 
