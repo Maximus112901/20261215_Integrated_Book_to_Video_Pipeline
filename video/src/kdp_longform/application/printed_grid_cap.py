@@ -6,9 +6,9 @@ any mode counts, and a spec that no longer parses is still counted.
 
 from collections.abc import Iterable
 
-from kdp_longform.application.strict_json import loads_strict
-from kdp_longform.domain.book import Book
-from kdp_longform.domain.errors import PackError
+from pack_contract.book import Book
+from pack_contract.errors import PackError
+from pack_contract.strict_json import loads_strict
 
 
 def _grid_ids(node: object) -> Iterable[str]:

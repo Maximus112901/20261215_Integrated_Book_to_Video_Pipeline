@@ -4,10 +4,12 @@ import shutil
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_fixtures import PACKS
 
 from kdp_longform.application.episode_spec import parse_episode_spec
 from kdp_longform.application.quiz_drafter import draft_episode
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.round_plan import LEVELS
 from kdp_longform.infrastructure.config import ConfigError, load_profile
 from kdp_longform.main import main
@@ -93,7 +95,7 @@ def test_profile_with_a_missing_level_is_rejected(tmp_path):
 def test_plan_command_writes_a_draft_and_never_overwrites(book, tmp_path, capsys):
     folder = tmp_path / "input" / "books" / book.slug
     folder.mkdir(parents=True)
-    pack = ROOT / "tests" / "fixtures" / "video_pack" / "quiz_book_v2.video_pack.json"
+    pack = PACKS / "quiz_book_v2.video_pack.json"
     (folder / "video_pack.json").write_bytes(pack.read_bytes())
     shutil.copytree(ROOT / "config", tmp_path / "config")
     args = ["--root", str(tmp_path), "plan", "--book", book.slug, "--seed", "7"]

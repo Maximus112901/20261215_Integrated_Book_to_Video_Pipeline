@@ -6,10 +6,11 @@ the clue sentence builds as the cells that spell it light up.
 
 import math
 
+from pack_contract.clue import clue_letters
 from PIL import Image, ImageDraw
 
 from kdp_longform.domain.case_round import CaseRoundPlan, CaseRoundState, case_state_at
-from kdp_longform.domain.clue import clue_letters, clue_prefix, leftover_shown, leftover_text
+from kdp_longform.domain.clue import clue_prefix, leftover_shown, leftover_text
 from kdp_longform.domain.layout import Layout
 from kdp_longform.domain.settings import Rect, ThemeSkin, VideoSettings
 from kdp_longform.infrastructure.art_painter import ArtPainter

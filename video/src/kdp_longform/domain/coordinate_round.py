@@ -6,9 +6,10 @@ The answer is the pack's placement of the word, so it can never be wrong. Pure f
 import dataclasses
 from dataclasses import dataclass
 
-from kdp_longform.domain.book import Grid, Placement
+from pack_contract.book import Grid, Placement
+from pack_contract.errors import PackError
+
 from kdp_longform.domain.camera import CameraPose
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.settings import CaseRoundSettings
 
 # One name for each of the 8 directions a word can run: (row step, column step).

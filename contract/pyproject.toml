@@ -1,0 +1,15 @@
+[project]
+name = "pack-contract"
+version = "0.1.0"
+description = "The video pack: one parser that the book writer and the video reader share"
+# The floor of the book member, which depends on this package.
+requires-python = ">=3.12"
+# Standard library only (ADR 0002).
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["pack_contract"]

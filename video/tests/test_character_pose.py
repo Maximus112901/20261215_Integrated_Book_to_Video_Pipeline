@@ -5,8 +5,9 @@ import math
 from pathlib import Path
 
 import pytest
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.domain.acting import MOUTH_CYCLE
 from kdp_longform.domain.character_pose import (
     IDENTITY,
@@ -26,7 +27,7 @@ SIZES = frozenset({12, 13, 15, 17})
 def character():
     data = json.loads((FIXTURES / "pack" / "video_pack.json").read_text(encoding="utf-8"))
     data["assets"]["characters"] = json.loads(
-        (FIXTURES / "video_pack" / "characters_block.json").read_text(encoding="utf-8")
+        (PACKS / "characters_block.json").read_text(encoding="utf-8")
     )
     data["assets"] = dict(sorted(data["assets"].items()))
     return parse_pack(json.dumps(data), video_grid_sizes=SIZES).characters[0]

@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.book import Placement
+from pack_contract.book import Placement
+
 from kdp_longform.domain.settings import Rect
 
 

@@ -6,9 +6,10 @@ key can hold the inputs.
 
 from dataclasses import dataclass
 
+from pack_contract.character import Character
+
 from kdp_longform.domain.acting import face_picks
 from kdp_longform.domain.art_motion import wave
-from kdp_longform.domain.character import Character
 from kdp_longform.domain.character_pose import Matrix, PartPose, chosen_swaps, part_transforms
 from kdp_longform.domain.settings import CharacterSettings, Rect
 

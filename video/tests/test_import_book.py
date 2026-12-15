@@ -4,10 +4,10 @@ import shutil
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
 
 from kdp_longform.adapters.filesystem_book import FilesystemBookStore, FilesystemPackSource
 from kdp_longform.application.import_book import import_book
-from kdp_longform.domain.errors import PackError
 from kdp_longform.main import main
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures" / "pack"

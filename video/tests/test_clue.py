@@ -1,7 +1,6 @@
 import pytest
-
-from kdp_longform.domain.book import Grid, Placement, grid_form
-from kdp_longform.domain.clue import (
+from pack_contract.book import Grid, Placement, grid_form
+from pack_contract.clue import (
     check_case_grid,
     clue_cells,
     clue_letters,

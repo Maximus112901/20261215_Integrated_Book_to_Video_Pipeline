@@ -5,9 +5,10 @@ import re
 from pathlib import Path
 
 import pytest
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.adapters.ffmpeg_commands import encode_segment_args, transcode_clip_args
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.domain.character_scene import CharacterScenePlan
 from kdp_longform.infrastructure.character_page import SceneLook, write_scene_project
 from kdp_longform.infrastructure.hyperframes_runner import (
@@ -37,7 +38,7 @@ def scene_data(project: Path) -> dict:
 def character():
     data = json.loads((FIXTURES / "pack" / "video_pack.json").read_text(encoding="utf-8"))
     data["assets"]["characters"] = json.loads(
-        (FIXTURES / "video_pack" / "characters_block.json").read_text(encoding="utf-8")
+        (PACKS / "characters_block.json").read_text(encoding="utf-8")
     )
     data["assets"] = dict(sorted(data["assets"].items()))
     book = parse_pack(json.dumps(data), video_grid_sizes=frozenset({12, 13, 15, 17}))

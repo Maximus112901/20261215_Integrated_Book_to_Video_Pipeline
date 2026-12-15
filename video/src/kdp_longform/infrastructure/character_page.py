@@ -14,10 +14,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
+from pack_contract.character import Character
 from PIL import ImageFont
 
 from kdp_longform.domain.acting import dog_state
-from kdp_longform.domain.character import Character
 from kdp_longform.domain.character_scene import (
     CharacterScenePlan,
     entrance_offset,

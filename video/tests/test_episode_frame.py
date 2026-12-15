@@ -7,12 +7,13 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.book import attribution_badge
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.book import attribution_badge
 from kdp_longform.domain.case_screen import screen_state_at
 from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.layout import build_screen_layout
@@ -28,7 +29,7 @@ from kdp_longform.infrastructure.screen_composer import ScreenComposer
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 TIMING = NarrationSettings(lead_s=0.5, gap_s=0.3, tail_s=0.5, nudge_at=0.5)
 
 

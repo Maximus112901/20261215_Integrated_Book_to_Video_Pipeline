@@ -7,9 +7,9 @@ pastes a small cached panel image.
 
 import math
 
+from pack_contract.book import Placement
 from PIL import Image, ImageDraw, ImageFilter
 
-from kdp_longform.domain.book import Placement
 from kdp_longform.domain.geometry import GridGeometry
 from kdp_longform.domain.layout import Layout
 from kdp_longform.domain.round_plan import RoundPlan, RoundState, camera_box, state_at

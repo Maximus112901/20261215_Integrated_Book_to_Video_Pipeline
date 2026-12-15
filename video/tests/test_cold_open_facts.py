@@ -3,10 +3,10 @@
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.story import Mystery, Solution
 
 from kdp_longform.application.cold_open_facts import parse_cold_open_facts, sheet_name
-from kdp_longform.domain.errors import PackError
-from kdp_longform.domain.story import Mystery, Solution
 
 # A synthetic sheet in the factory's format (its ADR 0043). The names are invented: no book data.
 SAMPLE = (Path(__file__).parent / "fixtures" / "cold_open" / "case-003-cold-open.md").read_text(

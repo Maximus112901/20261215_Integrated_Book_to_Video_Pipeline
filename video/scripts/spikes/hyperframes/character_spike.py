@@ -6,7 +6,8 @@ Then render with scripts/spikes/hyperframes/character_render.ps1.
 
 from pathlib import Path
 
-from kdp_longform.application.pack_parser import parse_pack
+from pack_contract.pack_parser import parse_pack
+
 from kdp_longform.infrastructure.character_page import write_scene_project
 from kdp_longform.infrastructure.config import load_video_settings
 

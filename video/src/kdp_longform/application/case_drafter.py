@@ -5,13 +5,15 @@ import json
 import random
 from dataclasses import dataclass
 
+from pack_contract.book import Book, Placement, Puzzle
+from pack_contract.story import Mystery
+
 from kdp_longform.application.case_break import decoy_candidates
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.case_spec import MODE, PROFILE, parse_case_spec
 from kdp_longform.application.episode_spec import PLACEHOLDER_PREFIX, count_placeholders
 from kdp_longform.application.mini_games import CLUE_GAMES, WORD_GAMES, clue_answer
-from kdp_longform.domain.book import Book, Placement, Puzzle
 from kdp_longform.domain.case_episode import (
     BREAK_LINES,
     BREAK_TYPES,
@@ -24,7 +26,6 @@ from kdp_longform.domain.case_episode import (
 from kdp_longform.domain.episode_plan import EpisodePlan
 from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.settings import CaseEpisodeSettings, CaseRoundSettings, VideoSettings
-from kdp_longform.domain.story import Mystery
 
 
 @dataclass(frozen=True)

@@ -1,8 +1,9 @@
 from pathlib import Path
 
 import pytest
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.infrastructure.config import load_theme, load_video_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,7 +22,7 @@ def theme():
 
 @pytest.fixture(scope="session")
 def book():
-    pack = ROOT / "tests" / "fixtures" / "video_pack" / "quiz_book_v2.video_pack.json"
+    pack = PACKS / "quiz_book_v2.video_pack.json"
     return parse_pack(
         pack.read_text(encoding="utf-8"), video_grid_sizes=frozenset({12, 13, 15, 17})
     )

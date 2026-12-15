@@ -1,7 +1,7 @@
 """Reads the two fields `generate` needs before it can pick a parser. The spec is untrusted."""
 
-from kdp_longform.application.strict_json import ObjectReader, loads_strict
-from kdp_longform.domain.errors import PackError
+from pack_contract.errors import PackError
+from pack_contract.strict_json import ObjectReader, loads_strict
 
 
 def read_spec_header(raw: bytes) -> tuple[str, str, str]:

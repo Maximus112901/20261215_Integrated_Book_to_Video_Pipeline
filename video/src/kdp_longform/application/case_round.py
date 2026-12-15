@@ -2,12 +2,14 @@
 
 from collections.abc import Sequence
 
+from pack_contract.book import Book, Puzzle, puzzles_of
+from pack_contract.errors import PackError
+from pack_contract.story import Mystery
+
 from kdp_longform.application.still_round import find_puzzle, find_video_grid
-from kdp_longform.domain.book import Book, Puzzle, puzzles_of
 from kdp_longform.domain.case_round import CaseRoundPlan, plan_case_timeline
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.settings import CaseRoundSettings
-from kdp_longform.domain.story import Mystery
 
 
 def find_mystery(book: Book, number: int) -> tuple[Mystery, list[Puzzle]]:

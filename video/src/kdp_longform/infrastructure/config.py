@@ -6,7 +6,8 @@ import re
 import tomllib
 from pathlib import Path
 
-from kdp_longform.application.pack_parser import SHA256_PATTERN
+from pack_contract.pack_parser import SHA256_PATTERN
+
 from kdp_longform.domain.cold_open_timeline import SOUNDS as COLD_OPEN_SOUNDS
 from kdp_longform.domain.connector import Connector
 from kdp_longform.domain.layout import BADGE_BOX_HEIGHT

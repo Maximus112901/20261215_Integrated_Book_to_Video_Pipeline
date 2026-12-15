@@ -4,10 +4,11 @@ Each retold line sits beside the pack text it replaces. The machine check of the
 only a dropped name, so this side-by-side read is the real gate for an added or changed fact.
 """
 
+from pack_contract.book import Puzzle
+from pack_contract.story import Mystery
+
 from kdp_longform.application.case_spec import retold_sources
-from kdp_longform.domain.book import Puzzle
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
-from kdp_longform.domain.story import Mystery
 
 
 def review_text(spec: CaseEpisodeSpec, mystery: Mystery, puzzles: list[Puzzle]) -> str:

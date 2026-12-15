@@ -1,9 +1,9 @@
 from dataclasses import replace
 
 import pytest
+from pack_contract.errors import PackError
 
 from kdp_longform.application.still_round import plan_still_round
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.geometry import GridGeometry
 from kdp_longform.domain.layout import build_layout, safe_zone_violations
 from kdp_longform.domain.round_plan import plan_round, solve_seconds, state_at

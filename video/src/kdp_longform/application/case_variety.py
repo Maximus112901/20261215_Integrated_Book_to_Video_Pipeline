@@ -6,9 +6,10 @@
 
 import re
 
+from pack_contract.book import Book
+
 from kdp_longform.application.case_theme import BookTheme, ContrastResult
 from kdp_longform.application.release_qa import FAIL, PASS, WARN, Check
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
 
 NUMBER_WORDS = (

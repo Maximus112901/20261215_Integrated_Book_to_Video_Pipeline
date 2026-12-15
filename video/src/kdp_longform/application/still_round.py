@@ -1,7 +1,8 @@
 """Builds a one-round plan for a single puzzle grid. Used by `still` to preview the look."""
 
-from kdp_longform.domain.book import Book, Grid, Puzzle
-from kdp_longform.domain.errors import PackError
+from pack_contract.book import Book, Grid, Puzzle
+from pack_contract.errors import PackError
+
 from kdp_longform.domain.round_plan import LEVELS, RoundPlan, plan_round
 from kdp_longform.domain.settings import VideoSettings
 

@@ -4,6 +4,8 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.book import Grid, Placement
+from pack_contract.errors import PackError
 from PIL import Image
 
 from kdp_longform.application import packaging as pack
@@ -12,8 +14,7 @@ from kdp_longform.application.captions import srt_text, srt_timestamp
 from kdp_longform.application.release_settings import SETTING_CUES
 from kdp_longform.application.release_text import ReleaseFacts, review_readme, upload_text
 from kdp_longform.application.thumbnail_grid import crop_around, find_placement, words_shown
-from kdp_longform.domain.book import Grid, Placement
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.narration import Cue
 from kdp_longform.domain.settings import ChapterSettings
 from kdp_longform.infrastructure.fonts import FontRegistry

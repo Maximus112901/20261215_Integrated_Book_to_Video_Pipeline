@@ -127,6 +127,8 @@ from puzzlebook.video_pack import VideoPacks, write_video_pack
 from puzzlebook.video_status import pack_status
 
 # Self-reported and unchecked (ADR 0013); the flag keeps its old name so saved commands still work.
+# `video-pack` wrote some packs and held others (ADR 0005). Exit 1 means it wrote none.
+HELD_STATUS = 3
 WRITER_HELP = "Who wrote the reply: 'Claude Code (<model id>)' or a chatbot name, as you report it"
 
 
@@ -453,7 +455,8 @@ def _parser() -> argparse.ArgumentParser:
     )
     video = book_command(
         "video-pack",
-        "Write the video pack beside an up-to-date export, for the video project (ADR 0027, 0038)",
+        "Write the video pack beside an up-to-date export. A case that fails a check is held and "
+        "the others are written: exit 3 (ADR 0027, 0038, 0005)",
     )
     video.add_argument("--out", type=Path, help="Export folder; defaults to out/<slug>")
     published = book_command(
@@ -626,9 +629,16 @@ def _print_video_packs(packs: VideoPacks, folder: Path, root: Path) -> None:
         )
     for path, document in packs.written:
         grids = sum(len(puzzle["grids"]) for puzzle in document["puzzles"])
-        print(f"Wrote {path} ({len(document['puzzles'])} puzzles, {grids} grids)")
+        verb = "Wrote" if path in packs.changed else "Unchanged"
+        print(f"{verb} {path} ({len(document['puzzles'])} puzzles, {grids} grids)")
         for skipped in document["skipped"]:
             print(f"Skipped {skipped['grid_id']}: no placement found")
+    if not packs.written[0][1]["book"]["amazon_url"]:
+        print(
+            "The book has no ASIN yet, so the pack has no Amazon link. `release` refuses a video."
+        )
+    for number, reasons in sorted(packs.held.items()):
+        print(f"HELD case {number}: no new pack. {' | '.join(reasons)}")
     if packs.no_background:
         print(f"No background in the pack of case(s) {', '.join(map(str, packs.no_background))}")
     if packs.book_only:
@@ -1400,11 +1410,10 @@ def _book_command(args, config: Config, session: Session) -> int:
         return _export_command(args, config, session, book, spec, rules, screens, root)
     elif args.command == "video-pack":
         folder = args.out or root / "out" / book.slug
-        _print_video_packs(
-            write_video_pack(session, book, config, spec, rules, screens, folder, root),
-            folder,
-            root,
-        )
+        packs = write_video_pack(session, book, config, spec, rules, screens, folder, root)
+        _print_video_packs(packs, folder, root)
+        if packs.held:
+            return HELD_STATUS
     elif args.command == "case-notes":
         return _case_notes_command(session, book, root)
     elif args.command == "cold-open":

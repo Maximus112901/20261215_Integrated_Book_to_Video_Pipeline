@@ -6,6 +6,9 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 from PIL import Image
 
 from kdp_longform.application import packaging as pack
@@ -31,9 +34,8 @@ from kdp_longform.application.case_variety import (
     rotation_check,
 )
 from kdp_longform.application.mini_games import build_game, changed_crop, scrambled, with_blanks
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.domain.case_look import CaseLook
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.mini_game import GAME_TITLES, MAX_GAME_S
 from kdp_longform.domain.pose import motif_puzzles, pose_sequence
 from kdp_longform.domain.settings import NarrationSettings
@@ -52,7 +54,7 @@ from kdp_longform.infrastructure.segment_renderer import frame_source
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 TIMING = NarrationSettings(lead_s=0.5, gap_s=0.3, tail_s=0.5, nudge_at=0.5)
 SLUG = "synthetic-case"
 

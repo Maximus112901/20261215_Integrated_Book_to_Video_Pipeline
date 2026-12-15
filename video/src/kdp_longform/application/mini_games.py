@@ -8,10 +8,11 @@ import random
 import re
 import string
 
-from kdp_longform.domain.book import Grid, Puzzle
-from kdp_longform.domain.errors import PackError
+from pack_contract.book import Grid, Puzzle
+from pack_contract.errors import PackError
+from pack_contract.story import FACT_SLOTS, Mystery, gives_away
+
 from kdp_longform.domain.mini_game import GamePlan
-from kdp_longform.domain.story import FACT_SLOTS, Mystery, gives_away
 
 BLANK = "_____"
 CROP = 6  # cells per side of a "spot the difference" crop

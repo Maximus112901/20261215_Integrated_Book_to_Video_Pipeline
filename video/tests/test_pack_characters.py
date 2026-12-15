@@ -5,12 +5,12 @@ import json
 from pathlib import Path
 
 import pytest
-
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.errors import PackError
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 PACK = Path(__file__).parent / "fixtures" / "pack" / "video_pack.json"
-BLOCK = Path(__file__).parent / "fixtures" / "video_pack" / "characters_block.json"
+BLOCK = PACKS / "characters_block.json"
 SIZES = frozenset({12, 13, 15, 17})
 
 

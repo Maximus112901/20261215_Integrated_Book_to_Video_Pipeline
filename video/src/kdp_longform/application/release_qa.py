@@ -9,11 +9,12 @@ import difflib
 import re
 from dataclasses import dataclass
 
+from pack_contract.errors import PackError
+
 from kdp_longform.application.chapters import check_chapters
 from kdp_longform.application.release_settings import QaSettings
 from kdp_longform.application.upload_text import play_along_lines
 from kdp_longform.domain.episode_plan import Chapter
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.settings import ChapterSettings
 
 PASS, FAIL = "PASS", "FAIL"

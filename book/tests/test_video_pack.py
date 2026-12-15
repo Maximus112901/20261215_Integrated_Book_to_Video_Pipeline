@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 from briefs import add_brief_to_file
+from pack_contract.book_files import parse_book_files
 from story_fixtures import (
     PHRASE,
     cold_open_sheet,
@@ -30,10 +31,11 @@ from puzzlebook.video_pack import (
     placement_problems,
     render_document,
 )
-from puzzlebook.video_pack_checks import document_problems
+from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
 
 REPLY = Path(__file__).parent / "fixtures" / "replies" / "valid.txt"
-FIXTURE = Path(__file__).parent / "fixtures" / "video_pack" / "small.video_pack.json"
+PACKS = Path(__file__).resolve().parents[2] / "contract" / "tests" / "fixtures" / "video_pack"
+FIXTURE = PACKS / "small_v6.video_pack.json"
 EXPORT_FILES = {"interior.pdf", "cover.pdf", "listing.md", "disclosure.md", "provenance.json"}
 EXPORT_FILES |= {"book.json"}
 REPORTLAB = ["--renderer", "reportlab", "--template", "band"]
@@ -122,9 +124,9 @@ def test_the_shared_fixture_is_the_current_format():
     document = small_document()
     assert FIXTURE.read_bytes() == render_document(document), (
         "video_pack.json changed: this is a contract change, so decide the format_version "
-        "and then refresh tests/fixtures/video_pack/ and tell the video project"
+        "and then refresh contract/tests/fixtures/video_pack/ and the pack contract"
     )
-    assert document["format_version"] == 5 and "story" not in document
+    assert document["format_version"] == 6 and "story" not in document
     assert document_problems(document) == []
     for puzzle in document["puzzles"]:
         sources = [grid["source"] for grid in puzzle["grids"]]
@@ -210,12 +212,16 @@ def test_a_plain_book_writes_one_new_file_and_leaves_the_export_alone(tmp_path, 
     folder = tmp_path / "out"
     assert _export(db, folder) == 0
     before = {path.name: path.read_bytes() for path in folder.iterdir()}
-    assert main([*db, "video-pack", "--book", "garden", "--out", str(folder)]) == 1
-    assert "ASIN" in capsys.readouterr().err
+    # No ASIN yet: the pack is written with no Amazon link, and `release` will refuse the video.
+    assert main([*db, "video-pack", "--book", "garden", "--out", str(folder)]) == 0
+    printed = capsys.readouterr().out
+    assert "no ASIN" in printed and "2 puzzles" in printed
+    unlinked = json.loads((folder / "video_pack.json").read_bytes())
+    assert unlinked["book"]["amazon_url"] is None and unlinked["format_version"] == 6
     _record_asin(db, "garden")
 
     assert main([*db, "video-pack", "--book", "garden", "--out", str(folder)]) == 0
-    assert "2 puzzles" in capsys.readouterr().out
+    assert "Wrote" in capsys.readouterr().out  # the link changed the file
     assert {path.name for path in folder.iterdir()} == EXPORT_FILES | {"video_pack.json"}
     assert all((folder / name).read_bytes() == data for name, data in before.items())
 
@@ -238,6 +244,7 @@ def test_a_plain_book_writes_one_new_file_and_leaves_the_export_alone(tmp_path, 
     assert pack["export"]["interior_sha256"] == hashlib.sha256(interior).hexdigest()
 
     assert main([*db, "video-pack", "--book", "garden", "--out", str(folder)]) == 0
+    assert "Unchanged" in capsys.readouterr().out  # a second run changes nothing
     assert (folder / "video_pack.json").read_bytes() == first
 
 
@@ -288,7 +295,7 @@ def test_a_story_book_writes_a_pack_for_each_video_case_only(tmp_path, monkeypat
         path = write_reply(tmp_path, f"{part}.json", reply)
         save = ["save-cases", "--book", "cruise", "--chatbot", "Claude Code (test)"]
         assert main([*db, *save, "--part", part, "--file", str(path)]) == 0
-    folder = tmp_path / "out"
+    folder = root / "out"  # inside the project: a '..' path in a pack is never importable
     export = ["export", "--book", "cruise", *REPORTLAB, "--keyword", "Cruise"]
     assert main([*db, *export, "--related", "A", "--related", "B", "--out", str(folder)]) == 0
     _record_asin(db, "cruise")
@@ -328,7 +335,9 @@ def test_a_story_book_writes_a_pack_for_each_video_case_only(tmp_path, monkeypat
     capsys.readouterr()
     assert main(command) == 0
     pack_files = sorted(path.name for path in (folder / "video_pack").iterdir())
-    assert pack_files == ["case-001-cold-open.md", "case-001.json"]
+    assert pack_files == ["case-001-cold-open.md", "case-001.json", "index.json"]
+    index = json.loads((folder / "video_pack" / "index.json").read_bytes())
+    assert index == {"format_version": 6, "held_cases": []}
     copied = (folder / "video_pack" / "case-001-cold-open.md").read_bytes()
     assert copied == sheets[0].read_bytes()
     raw = (folder / "video_pack" / "case-001.json").read_bytes()
@@ -371,7 +380,7 @@ def test_a_story_book_writes_a_pack_for_each_video_case_only(tmp_path, monkeypat
     sheets[1].write_bytes(cold_open_sheet(2, replies[2][1]).encode("utf-8"))
     assert main(command) == 0
     pack_files = sorted(path.name for path in (folder / "video_pack").iterdir())
-    assert pack_files == ["case-002-cold-open.md", "case-002.json"]
+    assert pack_files == ["case-002-cold-open.md", "case-002.json", "index.json"]
 
     # A corrected ASIN leaves the written link wrong.
     assert main([*db, "mark-published", "--book", "cruise", "--asin", "B000000002"]) == 0
@@ -382,7 +391,7 @@ def test_a_story_book_writes_a_pack_for_each_video_case_only(tmp_path, monkeypat
     # A refused run still takes away the pack of a case now kept for the book.
     _mark(notes[1], "book_only")
     assert main(command) == 1
-    assert not list((folder / "video_pack").iterdir())
+    assert [path.name for path in (folder / "video_pack").iterdir()] == ["index.json"]
 
 
 def test_a_made_case_keeps_its_pack_and_needs_no_sheet(tmp_path, monkeypatch, capsys):
@@ -396,7 +405,7 @@ def test_a_made_case_keeps_its_pack_and_needs_no_sheet(tmp_path, monkeypatch, ca
         path = write_reply(tmp_path, f"{part}.json", reply)
         save = ["save-cases", "--book", "cruise", "--chatbot", "Claude Code (test)"]
         assert main([*db, *save, "--part", part, "--file", str(path)]) == 0
-    folder = tmp_path / "out"
+    folder = root / "out"  # inside the project: a '..' path in a pack is never importable
     export = ["export", "--book", "cruise", *REPORTLAB, "--keyword", "Cruise"]
     assert main([*db, *export, "--related", "A", "--related", "B", "--out", str(folder)]) == 0
     _record_asin(db, "cruise")
@@ -423,6 +432,8 @@ def test_a_made_case_keeps_its_pack_and_needs_no_sheet(tmp_path, monkeypatch, ca
     assert "Kept the packs of made case(s) 1" in capsys.readouterr().out
     assert {path.name: path.read_bytes() for path in pack_folder.glob("case-001*")} == case_1
     assert (pack_folder / "case-003.json").is_file()
+    index = json.loads((pack_folder / "index.json").read_bytes())
+    assert index["held_cases"] == [1]  # a made case is held: its pack is frozen
     pack = json.loads((pack_folder / "case-003.json").read_text(encoding="utf-8"))
     assert pack["case"]["book_only_remaining"] == 2  # a made case is not kept for the book
 
@@ -465,3 +476,77 @@ def test_a_published_book_is_accepted_when_only_its_cover_changed(tmp_path, monk
     assert main([*db, *edit, ",".join(["GRAPEFRUIT", *words[1:]])]) == 0
     assert main(command) == 1  # a list changed too
     assert not (folder / "video_pack.json").exists()
+
+
+def _read_folder(pack_folder: Path) -> dict[str, str]:
+    """The case folder as the video project reads it (its `read_pack_files`)."""
+    return {
+        f"video_pack/{path.name}": path.read_text(encoding="utf-8")
+        for path in sorted(pack_folder.iterdir())
+        if re.fullmatch(r"case-\d{3}\.json|index\.json", path.name)
+    }
+
+
+def test_one_bad_case_is_held_and_the_others_are_written(tmp_path, monkeypatch, capsys):
+    root = _project(tmp_path, monkeypatch, repeats=18)  # a 60-puzzle book repeats more
+    db = ["--db", str(make_book(tmp_path, puzzles=60))]
+    assert main([*db, "set-story", "--book", "cruise", "--pack", "cruise.v1"]) == 0
+    ports = ["Lisbon", "Rome", "Oslo", "Malta", "Bari", "Cork"]
+    replies = {number: mystery_reply(ports[number - 1], number + 3) for number in range(1, 7)}
+    for part, reply in [
+        ("finale", finale_reply(PHRASE * 3)),
+        *((str(n), r) for n, r in replies.items()),
+    ]:
+        path = write_reply(tmp_path, f"{part}.json", reply)
+        save = ["save-cases", "--book", "cruise", "--chatbot", "Claude Code (test)"]
+        assert main([*db, *save, "--part", part, "--file", str(path)]) == 0
+    folder = root / "out"
+    export = ["export", "--book", "cruise", *REPORTLAB, "--keyword", "Cruise"]
+    assert main([*db, *export, "--related", "A", "--related", "B", "--out", str(folder)]) == 0
+    assert main([*db, "case-notes", "--book", "cruise"]) == 0
+    designs = root / "designs" / "cruise"
+    notes = {n: designs / "case_notes" / f"case-{n}.toml" for n in replies}
+    for number in replies:
+        _mark(notes[number], "video" if number in (1, 3, 5) else "book_only")
+    sheets = {n: designs / "cold_open" / f"case-{n}.md" for n in (1, 3, 5)}
+    sheets[1].parent.mkdir(exist_ok=True)
+    for number in (1, 3):  # case 5 has no sheet
+        sheets[number].write_bytes(cold_open_sheet(number, replies[number]).encode("utf-8"))
+    command = [*db, "video-pack", "--book", "cruise", "--out", str(folder)]
+    pack_folder = folder / "video_pack"
+    capsys.readouterr()
+
+    # No ASIN: the packs have no link. Case 5 has no sheet, so it is held, and the run exits 3.
+    assert main(command) == 3
+    printed = capsys.readouterr().out
+    assert "HELD case 5" in printed and "run cold-open first" in printed
+    assert sorted(path.name for path in pack_folder.glob("case-*.json")) == [
+        "case-001.json",
+        "case-003.json",
+    ]
+    index = json.loads((pack_folder / "index.json").read_bytes())
+    assert index == {"format_version": 6, "held_cases": [5]}
+    book = parse_book_files(_read_folder(pack_folder), video_grid_sizes=VIDEO_SIZES)
+    assert book.filmed == (1, 3) and book.held_cases == (5,) and book.amazon_url == ""
+
+    # A second run changes nothing, and it holds the same case.
+    before = {path.name: path.stat().st_mtime_ns for path in pack_folder.iterdir()}
+    assert main(command) == 3
+    assert {path.name: path.stat().st_mtime_ns for path in pack_folder.iterdir()} == before
+
+    # Case 5 is fixed: three packs, an empty index and exit 0.
+    sheets[5].write_bytes(cold_open_sheet(5, replies[5]).encode("utf-8"))
+    assert main(command) == 0
+    assert json.loads((pack_folder / "index.json").read_bytes())["held_cases"] == []
+    assert len(list(pack_folder.glob("case-*.json"))) == 3
+
+    # Case 3 breaks later: it is held, its earlier pack stays, and the folder still reads.
+    older = (pack_folder / "case-003.json").read_bytes()
+    sheets[3].write_text("TYPE: culprit\n", encoding="utf-8")
+    capsys.readouterr()
+    assert main(command) == 3
+    assert (pack_folder / "case-003.json").read_bytes() == older
+    book = parse_book_files(_read_folder(pack_folder), video_grid_sizes=VIDEO_SIZES)
+    assert book.held_cases == (3,) and book.filmed == (1, 3, 5)
+    assert main([*db, "status", "--book", "cruise", "--out", str(folder)]) == 0
+    assert "held back at the last run: case 3" in capsys.readouterr().out

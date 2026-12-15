@@ -8,7 +8,7 @@ cheap for five suspects.
 from collections.abc import Sequence
 from itertools import permutations
 
-from kdp_longform.domain.story import ClueFact
+from pack_contract.story import ClueFact
 
 
 def possible_culprits(

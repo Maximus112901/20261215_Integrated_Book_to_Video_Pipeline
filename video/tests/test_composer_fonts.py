@@ -1,7 +1,7 @@
 import pytest
+from pack_contract.book import attribution_badge
 
 from kdp_longform.application.still_round import plan_still_round
-from kdp_longform.domain.book import attribution_badge
 from kdp_longform.domain.layout import build_layout
 from kdp_longform.infrastructure.fonts import FontLicenceError, FontRegistry
 from kdp_longform.infrastructure.pillow_composer import RoundComposer

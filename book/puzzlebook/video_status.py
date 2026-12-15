@@ -106,6 +106,15 @@ def _case_is_current(path: Path, notes: Path, book_only: int, records: Path) -> 
         return False
 
 
+def _held_cases(index: Path) -> list[int]:
+    """The cases that the last `video-pack` run held, from its index. Unreadable counts as none."""
+    try:
+        held = json.loads(index.read_text(encoding="utf-8"))["held_cases"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return []
+    return [number for number in held if isinstance(number, int)]
+
+
 def _sheet_is_current(copy: Path, source: Path) -> bool:
     """The pack's cold open sheet is still the approved sheet, byte for byte (ADR 0043)."""
     try:
@@ -179,6 +188,18 @@ def pack_status(
         stale = [] if current else [FILE_NAME]
     problems = [f"out of date: {', '.join(stale)}"] if stale else []
     problems += [f"not written: {', '.join(missing)}"] if missing else []
+    # A case that failed a check at the last run keeps its older pack or has none. Say so, or the
+    # owner may film the old words (ADR 0005). Run video-pack again to see why.
+    held = (
+        [
+            f"case {number}"
+            for number in _held_cases(folder / CASE_FOLDER / "index.json")
+            if marks.get(number) == VIDEO
+        ]
+        if case_packs
+        else []
+    )
+    problems += [f"held back at the last run: {', '.join(held)}"] if held else []
     if made:
         note = f"; kept as made: case {', '.join(map(str, made))}{note}"
     if not problems:

@@ -7,10 +7,11 @@ so a spec that uses them fails loudly instead of rendering something wrong.
 import re
 from collections.abc import Iterable
 
-from kdp_longform.application.strict_json import ObjectReader, loads_strict
-from kdp_longform.domain.book import Book
+from pack_contract.book import Book
+from pack_contract.errors import PackError
+from pack_contract.strict_json import ObjectReader, loads_strict
+
 from kdp_longform.domain.episode import ActSpec, EpisodeSpec, RoundSpec
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.narration import Line
 from kdp_longform.domain.round_plan import LEVELS
 

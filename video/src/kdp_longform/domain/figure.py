@@ -8,7 +8,8 @@ its rest part. A part turns about its own pivot and then follows each parent. Pa
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from kdp_longform.domain.character import Character, CharacterPart
+from pack_contract.character import Character, CharacterPart
+
 from kdp_longform.domain.character_pose import Matrix, PartPose, chosen_swaps, part_transforms
 
 # An outstretched arm can pass the viewbox, so each side gets this share of its width as margin.

@@ -11,8 +11,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from pack_contract.character import CharacterPart
+
 from kdp_longform.domain.art import CharacterRig
-from kdp_longform.domain.character import CharacterPart
 from kdp_longform.domain.character_pose import Matrix, multiply
 from kdp_longform.domain.cold_open_mask import HIDDEN_GROUPS, HIDDEN_PARTS
 from kdp_longform.domain.cold_open_puppet import void_pose

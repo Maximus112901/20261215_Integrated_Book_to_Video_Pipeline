@@ -6,7 +6,7 @@ It shows only what a clue states and deduces nothing (ADR 0009, item 8).
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from kdp_longform.domain.story import CROSS_OUT_SLOTS, ClueFact
+from pack_contract.story import CROSS_OUT_SLOTS, ClueFact
 
 
 @dataclass(frozen=True)

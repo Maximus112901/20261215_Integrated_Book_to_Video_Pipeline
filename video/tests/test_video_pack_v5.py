@@ -8,15 +8,17 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.book import AssetRef
+from pack_contract.book_files import parse_book_files
+from pack_contract.character import Character, CharacterPart, RigExpression, RigPose
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 from PIL import Image, ImageChops
 
-from kdp_longform.application.book_files import parse_book_files
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.domain.art import CharacterRig
-from kdp_longform.domain.book import AssetRef
 from kdp_longform.domain.case_look import with_room
-from kdp_longform.domain.character import Character, CharacterPart, RigExpression, RigPose
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.infrastructure.art_library import build_art
 from kdp_longform.infrastructure.art_licences import ArtLicenceError, ArtLicences
 from kdp_longform.infrastructure.case_files import _dog_states
@@ -25,8 +27,8 @@ from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser, ra
 from kdp_longform.infrastructure.room_composer import FigurePlacement, compose_room
 
 FIXTURES = Path(__file__).parent / "fixtures"
-SMALL = FIXTURES / "video_pack" / "small_v5.video_pack.json"
-STORY = FIXTURES / "video_pack" / "story_v5.video_pack.json"
+SMALL = PACKS / "small_v5.video_pack.json"
+STORY = PACKS / "story_v5.video_pack.json"
 DOG_RIG = FIXTURES / "dog_rig"
 PINNED_SHA256 = {
     SMALL: "5f5831fa32997e881ffd1f8c20af8c0b44c857de7a235969f49ff0c8d11eef90",
@@ -92,8 +94,8 @@ def test_a_case_pack_may_have_no_background():
 
 def test_an_unknown_version_is_refused_with_the_versions_that_are_read():
     data = story_data()
-    data["format_version"] = 6
-    with pytest.raises(PackError, match="unsupported version 6, expected 2, 3, 4 or 5"):
+    data["format_version"] = 7
+    with pytest.raises(PackError, match="unsupported version 7, expected 2, 3, 4, 5 or 6"):
         parse(data)
 
 

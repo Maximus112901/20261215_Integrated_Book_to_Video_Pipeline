@@ -10,9 +10,10 @@ import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
+from pack_contract.errors import PackError
+
 from kdp_longform.application.release_qa import PASS, WARN, Check
 from kdp_longform.application.release_settings import OutlierSettings
-from kdp_longform.domain.errors import PackError
 
 SWIPE_COLUMNS = (
     "date_added",

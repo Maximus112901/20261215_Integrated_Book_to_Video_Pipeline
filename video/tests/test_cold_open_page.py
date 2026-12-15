@@ -8,9 +8,10 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from pack_contract.character import Character, CharacterPart, RigPose
+from pack_fixtures import PACKS
 
 from kdp_longform.domain.art import CharacterRig
-from kdp_longform.domain.character import Character, CharacterPart, RigPose
 from kdp_longform.domain.cold_open_timeline import (
     location_card_line,
     place_lines,
@@ -422,7 +423,7 @@ def test_a_missing_fact_sheet_names_the_file_and_the_factory_commands(tmp_path, 
     book = tmp_path / "input" / "books" / "synthetic-case"
     book.mkdir(parents=True)
     shutil.copy(
-        ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json",
+        PACKS / "story_v2.video_pack.json",
         book / "video_pack.json",
     )
     episodes = tmp_path / "input" / "episodes" / "synthetic-case"

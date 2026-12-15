@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.book import Grid, Placement
+from pack_contract.book import Grid, Placement
+
 from kdp_longform.domain.camera import CameraPose, blend, clamp_box, drift_offset
 from kdp_longform.domain.geometry import GridGeometry
 from kdp_longform.domain.settings import CameraSettings, PacingSettings, Rect, TimerSettings

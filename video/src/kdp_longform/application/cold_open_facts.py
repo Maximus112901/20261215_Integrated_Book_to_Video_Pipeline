@@ -8,6 +8,9 @@ video must not trust a file it did not check, even though the factory checked it
 
 import re
 
+from pack_contract.errors import PackError
+from pack_contract.story import Mystery, says_name
+
 from kdp_longform.domain.cold_open_facts import (
     CULPRIT,
     FAKE_OUT,
@@ -16,8 +19,6 @@ from kdp_longform.domain.cold_open_facts import (
     ColdOpenFacts,
     Fact,
 )
-from kdp_longform.domain.errors import PackError
-from kdp_longform.domain.story import Mystery, says_name
 
 FIELDS = (
     "TYPE",

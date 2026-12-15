@@ -3,12 +3,12 @@
 from pathlib import Path
 
 import pytest
+from pack_contract.story import ClueFact, Mystery, Solution
 
 from kdp_longform.application.fair_play_report import fair_play_checks, fair_play_text
 from kdp_longform.application.opening_check import opening_checks
 from kdp_longform.application.release_qa import FAIL, PASS
 from kdp_longform.domain.fair_play import needed_clues, possible_culprits
-from kdp_longform.domain.story import ClueFact, Mystery, Solution
 from kdp_longform.infrastructure.release_config import load_release_settings
 
 ROOT = Path(__file__).resolve().parents[1]

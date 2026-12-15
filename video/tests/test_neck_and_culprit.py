@@ -6,13 +6,13 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.character import Character, CharacterPart, RigPose
 from PIL import Image
 
 from kdp_longform.domain.acting import card_key
 from kdp_longform.domain.art import CharacterRig
 from kdp_longform.domain.case_look import CaseLook
 from kdp_longform.domain.case_screen import CaseScreenPlan
-from kdp_longform.domain.character import Character, CharacterPart, RigPose
 from kdp_longform.domain.connector import Connector
 from kdp_longform.domain.layout import build_screen_layout
 from kdp_longform.infrastructure import case_files

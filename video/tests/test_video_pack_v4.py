@@ -6,13 +6,15 @@ import json
 from pathlib import Path
 
 import pytest
+from pack_contract.book import AssetRef
+from pack_contract.book_files import parse_book_files
+from pack_contract.character import Character, CharacterPart, RigExpression, RigPose
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.book_files import parse_book_files
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.domain.art import CharacterRig
-from kdp_longform.domain.book import AssetRef
-from kdp_longform.domain.character import Character, CharacterPart, RigExpression, RigPose
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.figure import figure_parts, framed_viewbox
 from kdp_longform.infrastructure import case_files
 from kdp_longform.infrastructure.art_licences import (
@@ -22,7 +24,7 @@ from kdp_longform.infrastructure.art_licences import (
 )
 from kdp_longform.infrastructure.figure_composer import figure_svg, read_paths
 
-FOLDER = Path(__file__).parent / "fixtures" / "video_pack"
+FOLDER = PACKS
 SMALL = FOLDER / "small_v4.video_pack.json"
 STORY = FOLDER / "story_v4.video_pack.json"
 PINNED_SHA256 = {

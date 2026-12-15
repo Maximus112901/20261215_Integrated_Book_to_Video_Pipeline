@@ -1,7 +1,9 @@
-"""Writes the video pack of a book for a separate video project (ADR 0027, 0038, 0042, 0043).
+"""Writes the video pack of a book for a separate video project (ADR 0027, 0038, 0042, 0043,
+and ADR 0002 and 0005 of the repository root).
 
 A book with no cases gets out/<slug>/video_pack.json. A case book gets one pack per case the owner
-marked `video`, in out/<slug>/video_pack/.
+marked `video`, in out/<slug>/video_pack/, with an `index.json` that names the held cases. Each
+case is judged alone: a case that fails a check is held and reported, and the others are written.
 
 A pack adds grids and placements to what `book.json` already records. The printed grids are rebuilt
 from the stored seeds with the build's own function, then compared letter by letter with the
@@ -20,6 +22,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from random import Random
 
+from pack_contract.book_files import INDEX_NAME, parse_book_files
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack, unexpected_warnings
 from pypdf import PdfReader
 from sqlmodel import Session
 
@@ -56,9 +61,10 @@ from puzzlebook.puzzles.wordsearch import PlacementError, _grid_form
 from puzzlebook.stage import EXPORT_CURRENT, export_state, published_cover_cause
 from puzzlebook.story import load_pack
 from puzzlebook.video_case import case_document, render_picture, screenshot_html
-from puzzlebook.video_pack_checks import document_problems
+from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
 
-FORMAT_VERSION = 5
+FORMAT_VERSION = 6
+INDEX_FORMAT = 6
 FILE_NAME = "video_pack.json"
 CASE_FOLDER = "video_pack"
 AMAZON_URL = "https://www.amazon.com/dp/{asin}"
@@ -482,10 +488,15 @@ def _case_marks(
     return found, removed
 
 
-def _write(path: Path, data: bytes) -> None:
+def _write(path: Path, data: bytes) -> bool:
+    """Write one file whole, or not at all. A file with the same bytes is left alone, so a second
+    run changes nothing. Returns whether the file changed."""
+    if path.is_file() and path.read_bytes() == data:
+        return False
     temporary = path.with_name(path.name + ".tmp")
     temporary.write_bytes(data)
-    os.replace(temporary, path)  # one file appears whole, or not at all
+    os.replace(temporary, path)
+    return True
 
 
 def _figure_sheets(
@@ -568,6 +579,34 @@ def _background(
     return [(pack_folder / name, png.read_bytes())]
 
 
+def contract_problems(document: dict) -> list[str]:
+    """What the video project's parser says about this pack: a refusal, or a warning that the
+    writer does not expect. An unknown key is one, so a field written here is read there."""
+    text = render_document(document).decode("utf-8")
+    try:
+        book = parse_pack(text, video_grid_sizes=VIDEO_SIZES)
+    except PackError as error:
+        return [str(error)]
+    return unexpected_warnings(book)
+
+
+def _pack_problems(path: Path, document: dict, root: Path, narrative: bool) -> list[str]:
+    """Every check of one finished pack: this project's own rules, then the shared parser."""
+    problems = character_file_problems(document["assets"].get("characters", []), root)
+    problems += document_problems(document, narrative)
+    problems += contract_problems(document)
+    return [f"{path.name}: {problem}" for problem in problems]
+
+
+@dataclass
+class CaseResult:
+    number: int
+    path: Path
+    document: dict | None  # None when the case is held
+    pictures: list[tuple[Path, bytes]]
+    problems: list[str]
+
+
 def _case_packs(
     document: dict,
     marks: dict[int, tuple[CaseNotes, bytes]],
@@ -575,63 +614,89 @@ def _case_packs(
     root: Path,
     config: Config,
     slug: str,
-) -> tuple[list[tuple[Path, dict]], list[tuple[Path, bytes]]]:
-    """Each video case's document, and the bytes of its pictures and cold open sheet. Writes no
-    file. A case whose picture is not approved loses its earlier files, and the run is refused. A
-    missing or failing sheet refuses the run too (ADR 0043)."""
+    narrative: bool = False,
+) -> tuple[list[CaseResult], list[str]]:
+    """Each video case judged on its own, and the files removed. Writes no file. A case that
+    fails a check has `problems` and no document. A case whose picture is not approved loses its
+    earlier files, as a withdrawn approval must not stay on disk to be handed over. A missing or
+    failing cold open sheet holds only that case (ADR 0043)."""
     videos = [number for number, (notes, _) in sorted(marks.items()) if notes.use == VIDEO]
     book_only = sum(notes.use == BOOK_ONLY for notes, _ in marks.values())
-    packs: list[tuple[Path, dict]] = []
-    pictures: list[tuple[Path, bytes]] = []
+    results: list[CaseResult] = []
     drawn: dict[str, bytes] = {}
-    unapproved: dict[int, list[str]] = {}
-    sheet_failures: list[str] = []
+    unapproved: set[int] = set()
     records = video_folder(root, slug)
     with tempfile.TemporaryDirectory(prefix="puzzlebook-video-") as scratch:
         for number in videos:
             notes, raw = marks[number]
+            path = pack_folder / f"case-{number:03}.json"
             case = case_document(document, number, notes.filled(), book_only)
             case["export"] = document["export"] | {"notes_sha256": hashlib.sha256(raw).hexdigest()}
             if found := _approve_case_art(case, records):
-                unapproved[number] = found
-            value = case["story"]["cases"][0]["value"]
+                unapproved.add(number)
+                results.append(CaseResult(number, path, None, [], found))
+                continue
+            pictures: list[tuple[Path, bytes]] = []
             try:
+                value = case["story"]["cases"][0]["value"]
                 sheet = load_sheet(sheet_path(root, slug, number), value, number)
                 pictures.append((pack_folder / pack_name(number), sheet))
-            except ValueError as error:
-                sheet_failures.append(str(error))
-            for entry in case["assets"]["case_art"]:
-                name = f"case-{number:03}.png"
-                png = Path(scratch) / name
-                render_picture(root / entry["path"], png, config)
-                shown = pack_path(pack_folder / name, root, pack_folder)
-                entry["png"] = _asset(shown, png, entry["licence"])
-                pictures.append((pack_folder / name, png.read_bytes()))
-            pictures += _background(case, number, pack_folder, root, records, config, scratch)
-            pictures += _figure_sheets(
-                case, number, notes, pack_folder, root, config, scratch, drawn
-            )
-            packs.append((pack_folder / f"case-{number:03}.json", case))
+                for entry in case["assets"]["case_art"]:
+                    name = f"case-{number:03}.png"
+                    png = Path(scratch) / name
+                    render_picture(root / entry["path"], png, config)
+                    shown = pack_path(pack_folder / name, root, pack_folder)
+                    entry["png"] = _asset(shown, png, entry["licence"])
+                    pictures.append((pack_folder / name, png.read_bytes()))
+                pictures += _background(case, number, pack_folder, root, records, config, scratch)
+                pictures += _figure_sheets(
+                    case, number, notes, pack_folder, root, config, scratch, drawn
+                )
+                problems = _pack_problems(path, case, root, narrative)
+            except ValueError as error:  # a sheet, a rig, the kit or Edge fails: this case only
+                problems = [f"{path.name}: {error}"]
+            results.append(CaseResult(number, path, None if problems else case, pictures, problems))
+    removed = []
     if unapproved:
-        # As for a book_only case: a withdrawn picture must not stay on disk to be handed over.
         removed = _remove_case_files(pack_folder, lambda _, number: number in unapproved)
-        gone = f". Removed packs of those cases: {', '.join(removed)}" if removed else ""
-        reasons = "; ".join(reason for found in unapproved.values() for reason in found)
-        raise ValueError(f"Not approved for video: {reasons}{gone}")
-    if sheet_failures:
-        raise ValueError("Cold open sheets fail their checks: " + " | ".join(sheet_failures))
-    return packs, pictures
+    return results, removed
 
 
 @dataclass(frozen=True)
 class VideoPacks:
-    written: list[tuple[Path, dict]]  # each pack file and its document
+    written: list[tuple[Path, dict]]  # each new pack file and its document
     cover_cause: str | None  # why a published book's stale cover was accepted (ADR 0034)
     book_only: list[int]  # cases that got no pack
     made: list[int]  # cases whose video exists: their files were kept as they were (ADR 0044)
     removed: list[str]  # case files of an earlier run that no longer belong
     old_pack: Path | None  # a whole-book pack a case book no longer writes
     no_background: list[int]  # video cases whose pack has no background (ADR 0042)
+    held: dict[int, list[str]]  # video cases that failed a check, with the reasons (ADR 0005)
+    changed: list[Path]  # files whose bytes differ from the last run
+
+
+def _index_bytes(held: list[int]) -> bytes:
+    return render_document({"format_version": INDEX_FORMAT, "held_cases": sorted(held)})
+
+
+def _check_the_book(
+    fresh: list[tuple[Path, dict]], held: list[int], pack_folder: Path, index: bytes
+) -> None:
+    """Read the whole folder as the video project will, before any file is written. A held case
+    brings its older pack as it is on disk."""
+    texts = {
+        f"video_pack/{path.name}": render_document(document).decode("utf-8")
+        for path, document in fresh
+    }
+    for number in held:
+        older = pack_folder / f"case-{number:03}.json"
+        if older.is_file():
+            texts[f"video_pack/{older.name}"] = older.read_text(encoding="utf-8")
+    texts[f"video_pack/{INDEX_NAME}"] = index.decode("utf-8")
+    try:
+        parse_book_files(texts, video_grid_sizes=VIDEO_SIZES)
+    except PackError as error:
+        raise ValueError(f"The packs together fail the shared parser: {error}") from error
 
 
 def write_video_pack(
@@ -645,10 +710,11 @@ def write_video_pack(
     root: Path,
 ) -> VideoPacks:
     """Checks everything, then writes the pack or the case packs. Raises ValueError, and writes
-    nothing, when the export is missing or out of date, the ASIN or a case mark is missing, or any
-    check fails.
+    nothing, when the export is missing or out of date, a case mark is missing, or a fault holds
+    for the whole book. A fault in one case holds only that case (`VideoPacks.held`).
 
-    A published book whose cover alone changed since the export is accepted (ADR 0034)."""
+    A published book whose cover alone changed since the export is accepted (ADR 0034). A book
+    with no ASIN yet gets a pack with no Amazon link (ADR 0005); `release` refuses its video."""
     config = book_config(config, book)  # the book's trim and type scale (ADR 0035)
     state = export_state(session, book, folder, root)
     cover_cause = None
@@ -660,11 +726,6 @@ def write_video_pack(
                 "then run video-pack again: the pack must match the files you upload."
             )
     event = latest_publish(session, book.id, config.kdp.quota.formats[0])
-    if event is None or not event.asin:
-        raise ValueError(
-            "The pack needs the book's ASIN for its Amazon link. Record it with "
-            f"mark-published --book {book.slug} --on <date submitted> --asin <ASIN>"
-        )
     data = book_spec(session, book, spec, rules, screens, config)
     printed = generate_puzzles(data, config)
     reader = PdfReader(folder / "interior.pdf")
@@ -689,7 +750,7 @@ def write_video_pack(
         "grid_size": book.grid_size,
         "difficulty": data.params["difficulty"],
         "seed": book.seed,
-        "amazon_url": AMAZON_URL.format(asin=event.asin),
+        "amazon_url": AMAZON_URL.format(asin=event.asin) if event and event.asin else None,
         "series_line": series_line(pack.character) if pack else None,
         # Counted from the built book, never from the plan.
         "puzzle_count": len(printed),
@@ -701,27 +762,41 @@ def write_video_pack(
     document = build_document(data, config, book_info, printed, story, assets)
     document["export"] = export_hashes(folder)
     narrative = pack is not None and pack.narrative is not None
-    problems = []
+    held: dict[int, list[str]] = {}
+    pictures: list[tuple[Path, bytes]] = []
     if story:
-        written, files = _case_packs(document, marks, pack_folder, root, config, book.slug)
+        results, gone = _case_packs(
+            document, marks, pack_folder, root, config, book.slug, narrative
+        )
+        removed += gone
+        written = [(item.path, item.document) for item in results if item.document is not None]
+        held = {item.number: item.problems for item in results if item.document is None}
+        pictures = [picture for item in results if item.document for picture in item.pictures]
+        if not written:
+            reasons = " | ".join(line for lines in held.values() for line in lines)
+            raise ValueError("No case pack passes its checks, so nothing is written: " + reasons)
     else:
-        written, files = [(folder / FILE_NAME, document)], []
-    for path, pack_document in written:
-        problems += character_file_problems(pack_document["assets"].get("characters", []), root)
-        found = document_problems(pack_document, narrative)
-        problems += [f"{path.name}: {problem}" for problem in found]
-    if problems:
-        raise ValueError("The video pack fails its checks: " + "; ".join(problems))
-    files += [(path, render_document(pack_document)) for path, pack_document in written]
+        path = folder / FILE_NAME
+        found = _pack_problems(path, document, root, narrative)
+        if found:
+            raise ValueError("The video pack fails its checks: " + "; ".join(found))
+        written = [(path, document)]
 
-    pack_folder.mkdir(exist_ok=True)
-    for path, content in files:
-        _write(path, content)
     made = sorted(number for number, (notes, _) in marks.items() if notes.use == MADE)
+    index = _index_bytes([*held, *made])
+    if story:
+        _check_the_book(written, [*held, *made], pack_folder, index)
+    pack_folder.mkdir(exist_ok=True)
+    files = [*pictures, *((path, render_document(item)) for path, item in written)]
+    if story:
+        files.append((pack_folder / INDEX_NAME, index))
+    changed = [path for path, content in files if _write(path, content)]
     if story:
         kept = {path.name for path, _ in files}
+        # The earlier files of a held case stay: its older pack is what the video side keeps.
         removed += _remove_case_files(
-            pack_folder, lambda name, number: name not in kept and number not in made
+            pack_folder,
+            lambda name, number: name not in kept and number not in made and number not in held,
         )
     old = folder / FILE_NAME
     book_only = sorted(number for number, (notes, _) in marks.items() if notes.use == BOOK_ONLY)
@@ -731,4 +806,6 @@ def write_video_pack(
         if story and "backgrounds" not in pack_document["assets"]
     ]
     old_pack = old if story and old.is_file() else None
-    return VideoPacks(written, cover_cause, book_only, made, removed, old_pack, no_background)
+    return VideoPacks(
+        written, cover_cause, book_only, made, removed, old_pack, no_background, held, changed
+    )

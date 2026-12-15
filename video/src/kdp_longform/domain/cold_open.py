@@ -6,7 +6,7 @@ that both the spec parser and `release` must refuse, so the list lives in one pl
 
 from collections.abc import Sequence
 
-from kdp_longform.domain.story import says_name
+from pack_contract.story import says_name
 
 # Words that show harm. The cold open may imply a crime, never show or say it (ADR 0023).
 VIOLENCE_WORDS = (

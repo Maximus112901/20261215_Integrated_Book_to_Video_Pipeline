@@ -1,7 +1,7 @@
 """The rules of a break game. The words are the book's: a break never invents a word."""
 
-from kdp_longform.domain.book import Book, Grid, Puzzle
-from kdp_longform.domain.errors import PackError
+from pack_contract.book import Book, Grid, Puzzle
+from pack_contract.errors import PackError
 
 OPTION_COUNT = 4
 

@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
 
 from kdp_longform.application import packaging as pack
 from kdp_longform.application.outliers import (
@@ -15,7 +16,6 @@ from kdp_longform.application.outliers import (
     winners,
 )
 from kdp_longform.application.release_qa import PASS, WARN
-from kdp_longform.domain.errors import PackError
 from kdp_longform.infrastructure.release_config import load_release_settings
 
 HEADER = ",".join(SWIPE_COLUMNS)

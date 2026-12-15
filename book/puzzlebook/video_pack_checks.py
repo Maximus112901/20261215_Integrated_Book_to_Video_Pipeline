@@ -384,8 +384,11 @@ def _book_problems(document: dict) -> list[str]:
     """The format 3 book fields and the hashes of the export (ADR 0038)."""
     book = document.get("book", {})
     problems = []
-    if not re.fullmatch(r"https://www\.amazon\.com/dp/[A-Z0-9]{10}", str(book.get("amazon_url"))):
-        problems.append("book: amazon_url is not an Amazon product link")
+    link = book.get("amazon_url")  # null until the book has an ASIN (format 6)
+    if link is not None and not re.fullmatch(
+        r"https://www\.amazon\.com/dp/[A-Z0-9]{10}", str(link)
+    ):
+        problems.append("book: amazon_url is not an Amazon product link, or null")
     line = book.get("series_line", "")
     if line is not None and not str(line).strip():
         problems.append("book: series_line must be text or null")

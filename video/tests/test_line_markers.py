@@ -7,13 +7,14 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.speech import estimated_speech_s, speech_cache_key
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.narration import Line, pause_after_s, speed_of
 from kdp_longform.domain.settings import NarrationSettings, VoiceSettings
 from kdp_longform.infrastructure import kokoro_synth
@@ -25,7 +26,7 @@ from kdp_longform.infrastructure.config import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 TIMING = NarrationSettings(lead_s=0.5, gap_s=0.3, tail_s=0.5, nudge_at=0.5)
 VOICE = VoiceSettings("m.onnx", "v.bin", "a" * 64, "b" * 64, "af_test", 1.0, "en-us", 150.0)
 

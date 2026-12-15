@@ -9,8 +9,9 @@ times and a clue count, which `release` checks and takes keyframes from.
 import json
 from collections.abc import Iterable, Iterator
 
+from pack_contract.book import Placement
+
 from kdp_longform.application.chapters import format_timestamp
-from kdp_longform.domain.book import Placement
 from kdp_longform.domain.case_round import CaseRoundPlan
 from kdp_longform.domain.case_screen import CaseScreenPlan
 from kdp_longform.domain.cold_open_plan import MASKED, PovColdOpenPlan

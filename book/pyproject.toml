@@ -7,6 +7,7 @@ dependencies = [
     "better-profanity==0.7.0",
     "fastapi>=0.115",
     "jinja2>=3.1",
+    "pack-contract",
     "pillow>=11",
     "pydantic>=2.7",
     "pypdf>=5.0",
@@ -15,6 +16,9 @@ dependencies = [
     "sqlmodel>=0.0.22",
     "uvicorn>=0.30",
 ]
+
+[tool.uv.sources]
+pack-contract = { workspace = true }
 
 [project.scripts]
 puzzlebook = "puzzlebook.cli:main"

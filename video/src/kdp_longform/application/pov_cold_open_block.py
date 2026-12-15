@@ -8,15 +8,16 @@ ADR 0022 word checks, kept under ADR 0023).
 import re
 from dataclasses import dataclass
 
+from pack_contract.book import Book
+from pack_contract.errors import PackError
+from pack_contract.story import Mystery
+from pack_contract.strict_json import ObjectReader, loads_strict
+
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.episode_spec import ID_PATTERN, read_line
-from kdp_longform.application.strict_json import ObjectReader, loads_strict
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_episode import PovColdOpenChoice
 from kdp_longform.domain.cold_open import VIOLENCE_WORDS, banned_words
 from kdp_longform.domain.cold_open_facts import GENDERED_PRONOUNS
-from kdp_longform.domain.errors import PackError
-from kdp_longform.domain.story import Mystery
 
 BLOCK = "pov_cold_open"
 MIN_LINES, MAX_LINES = 5, 7  # the brief: 5 to 7 lines in total

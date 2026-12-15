@@ -5,12 +5,13 @@ import json
 import shutil
 from pathlib import Path
 
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.book import Book
+from pack_contract.book import Book
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "tests" / "fixtures" / "art"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 SLUG = "synthetic-case"
 
 

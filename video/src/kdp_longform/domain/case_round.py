@@ -9,10 +9,11 @@ import dataclasses
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from kdp_longform.domain.book import Grid, Placement
+from pack_contract.book import Grid, Placement
+from pack_contract.clue import clue_cells, clue_letters
+from pack_contract.errors import PackError
+
 from kdp_longform.domain.camera import CameraPose
-from kdp_longform.domain.clue import clue_cells, clue_letters
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.round_plan import round_camera
 from kdp_longform.domain.settings import CameraSettings, CaseRoundSettings
 

@@ -3,9 +3,9 @@
 from pathlib import Path
 
 import pytest
+from pack_contract.character import Character, CharacterPart, RigExpression, RigPose
 
 from kdp_longform.domain.acting import card_state, gesture_blend
-from kdp_longform.domain.character import Character, CharacterPart, RigExpression, RigPose
 from kdp_longform.domain.character_pose import IDENTITY
 from kdp_longform.domain.character_scene import scene_frame
 from kdp_longform.domain.figure import figure_parts

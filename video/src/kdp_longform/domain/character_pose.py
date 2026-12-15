@@ -7,7 +7,7 @@ so the page that draws the frame only plays numbers and repeats no maths (ADR 00
 import math
 from dataclasses import dataclass
 
-from kdp_longform.domain.character import Character, CharacterPart
+from pack_contract.character import Character, CharacterPart
 
 # SVG matrix(a b c d e f): x' = a*x + c*y + e and y' = b*x + d*y + f.
 Matrix = tuple[float, float, float, float, float, float]

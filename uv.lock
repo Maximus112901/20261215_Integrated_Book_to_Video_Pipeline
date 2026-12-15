@@ -6,6 +6,7 @@ requires-python = ">=3.13"
 members = [
     "20261215-integrated-book-to-video-pipeline",
     "kdp-longform",
+    "pack-contract",
     "puzzlebook",
 ]
 
@@ -373,6 +374,7 @@ source = { editable = "video" }
 dependencies = [
     { name = "kokoro-onnx" },
     { name = "numpy" },
+    { name = "pack-contract" },
     { name = "pillow" },
     { name = "pymupdf" },
 ]
@@ -388,6 +390,7 @@ dev = [
 requires-dist = [
     { name = "kokoro-onnx", specifier = "==0.6.1" },
     { name = "numpy", specifier = ">=2.0.2" },
+    { name = "pack-contract", editable = "contract" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pymupdf", specifier = ">=2.2" },
 ]
@@ -623,6 +626,11 @@ wheels = [
 ]
 
 [[package]]
+name = "pack-contract"
+version = "0.1.0"
+source = { editable = "contract" }
+
+[[package]]
 name = "packaging"
 version = "26.4"
 source = { registry = "https://pypi.org/simple" }
@@ -768,6 +776,7 @@ dependencies = [
     { name = "better-profanity" },
     { name = "fastapi" },
     { name = "jinja2" },
+    { name = "pack-contract" },
     { name = "pillow" },
     { name = "pydantic" },
     { name = "pypdf" },
@@ -790,6 +799,7 @@ requires-dist = [
     { name = "better-profanity", specifier = "==0.7.0" },
     { name = "fastapi", specifier = ">=0.115" },
     { name = "jinja2", specifier = ">=3.1" },
+    { name = "pack-contract", editable = "contract" },
     { name = "pillow", specifier = ">=11" },
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pypdf", specifier = ">=5.0" },

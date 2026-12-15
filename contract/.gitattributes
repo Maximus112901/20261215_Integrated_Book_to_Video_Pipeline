@@ -1,0 +1,2 @@
+# Tests pin these bytes by sha256, so Git must not convert their line endings.
+tests/fixtures/** -text

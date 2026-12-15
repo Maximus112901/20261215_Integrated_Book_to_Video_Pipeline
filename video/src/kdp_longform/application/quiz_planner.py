@@ -2,8 +2,9 @@
 
 import dataclasses
 
+from pack_contract.book import Book
+
 from kdp_longform.application.chapters import check_chapters
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.episode import EpisodeSpec
 from kdp_longform.domain.episode_plan import (
     Chapter,

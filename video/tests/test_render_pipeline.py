@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
 from spec_data import VALID, _text
 
 from kdp_longform.adapters.ffmpeg_commands import (
@@ -17,7 +18,6 @@ from kdp_longform.application.episode_spec import parse_episode_spec
 from kdp_longform.application.quiz_planner import plan_episode
 from kdp_longform.application.render_scheduler import RenderError, RenderJob, run_jobs
 from kdp_longform.domain.episode_plan import Chapter
-from kdp_longform.domain.errors import PackError
 
 
 @pytest.mark.parametrize(

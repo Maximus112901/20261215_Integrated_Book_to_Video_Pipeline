@@ -6,11 +6,12 @@ import json
 import re
 from dataclasses import dataclass, replace
 
-from kdp_longform.application.strict_json import ObjectReader, loads_strict
-from kdp_longform.domain.book import Book, is_valid_slug
-from kdp_longform.domain.errors import PackError
+from pack_contract.book import Book, is_valid_slug
+from pack_contract.errors import PackError
+from pack_contract.story import Mystery
+from pack_contract.strict_json import ObjectReader, loads_strict
+
 from kdp_longform.domain.settings import CaseLookSettings, ThemeSkin
-from kdp_longform.domain.story import Mystery
 
 COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 SLUG = re.compile(r"[a-z0-9][a-z0-9_-]*")

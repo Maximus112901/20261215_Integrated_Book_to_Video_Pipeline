@@ -5,14 +5,15 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.case_spec import parse_case_spec, retold_sources
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.retold_review import review_text
-from kdp_longform.domain.errors import PackError
 from kdp_longform.infrastructure.config import (
     load_audio_settings,
     load_case_episode,
@@ -21,7 +22,7 @@ from kdp_longform.infrastructure.config import (
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 
 
 @pytest.fixture(scope="module")

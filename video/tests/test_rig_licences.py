@@ -4,8 +4,8 @@ import hashlib
 from pathlib import Path
 
 import pytest
+from pack_contract.character import Character, CharacterPart
 
-from kdp_longform.domain.character import Character, CharacterPart
 from kdp_longform.infrastructure.art_licences import ArtLicenceError, ArtLicences
 
 RIG = "puzzlebook/assets/rigs/tester"
@@ -94,7 +94,8 @@ def test_a_missing_part_file_is_refused(tmp_path):
 def test_build_art_draws_a_cleared_rig_and_skips_an_uncleared_one(tmp_path, settings):
     from dataclasses import replace
 
-    from kdp_longform.domain.book import Book
+    from pack_contract.book import Book
+
     from kdp_longform.infrastructure.art_library import build_art
     from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser
 

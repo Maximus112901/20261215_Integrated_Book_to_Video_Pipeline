@@ -1,8 +1,8 @@
 from dataclasses import replace
 
 import pytest
+from pack_contract.book import Placement
 
-from kdp_longform.domain.book import Placement
 from kdp_longform.domain.camera import CameraPose, blend, clamp_box, drift_offset, ease_in_out_cubic
 from kdp_longform.domain.geometry import GridGeometry
 from kdp_longform.domain.settings import Rect

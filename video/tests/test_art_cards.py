@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 from art_data import ROOT, make_art_book
+from pack_contract.story import ClueFact, Mystery, Solution
 from PIL import ImageChops
 
 from kdp_longform.application.case_round import plan_case_round
@@ -15,7 +16,6 @@ from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.item_card import card_sharpness, not_carried_by
 from kdp_longform.domain.layout import build_layout, build_screen_layout
 from kdp_longform.domain.settings import Rect
-from kdp_longform.domain.story import ClueFact, Mystery, Solution
 from kdp_longform.infrastructure.art_library import build_art
 from kdp_longform.infrastructure.art_painter import ArtPainter
 from kdp_longform.infrastructure.case_composer import CaseRoundComposer

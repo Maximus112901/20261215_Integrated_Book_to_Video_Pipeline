@@ -8,12 +8,14 @@ import dataclasses
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
+from pack_contract.book import Book
+from pack_contract.story import FACT_SLOTS
+
 from kdp_longform.application.case_break import odd_one_out_index
 from kdp_longform.application.case_round import find_mystery, plan_case_round
 from kdp_longform.application.chapters import check_chapters
 from kdp_longform.application.mini_games import build_game
 from kdp_longform.application.speech import SpeechClip, SpeechSynth
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_board import board_clues
 from kdp_longform.domain.case_episode import (
     BEAT_RETOLD_PREFIX,
@@ -76,7 +78,6 @@ from kdp_longform.domain.settings import (
     NarrationSettings,
     VideoSettings,
 )
-from kdp_longform.domain.story import FACT_SLOTS
 
 COLD_OPEN_QUESTION = "Who is the killer?"
 ROADMAP_TITLE = "The plan"

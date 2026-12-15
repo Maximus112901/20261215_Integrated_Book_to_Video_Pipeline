@@ -2,7 +2,8 @@
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.character import Character
+from pack_contract.character import Character
+
 from kdp_longform.domain.connector import Connector
 
 

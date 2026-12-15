@@ -195,6 +195,10 @@ def test_a_refused_case_loses_its_earlier_pack_files(tmp_path, monkeypatch):
     monkeypatch.setattr(video_pack, "_background", lambda *_: [])
     monkeypatch.setattr(video_pack, "_figure_sheets", lambda *_: [])
     marks = {1: (SimpleNamespace(use="video", filled=dict), b"")}
-    with pytest.raises(ValueError, match="Removed packs of those cases: case-001.json"):
-        video_pack._case_packs({"export": {}}, marks, pack_folder, tmp_path, None, "x")
+    results, removed = video_pack._case_packs(
+        {"export": {}}, marks, pack_folder, tmp_path, None, "x"
+    )
+    # The case is held, not a refusal of the run, and its earlier pack is still taken away.
+    assert results[0].document is None and "scene-1.svg" in results[0].problems[0]
+    assert removed == ["case-001.json"]
     assert [path.name for path in pack_folder.iterdir()] == ["case-002.json"]

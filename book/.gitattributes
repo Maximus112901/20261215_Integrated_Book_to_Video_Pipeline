@@ -21,4 +21,3 @@ puzzlebook/assets/rigs/**/*.png binary
 designs/*/video/**/*.svg text eol=lf
 designs/*/video/**/*.toml text eol=lf
 designs/*/video/**/*.png binary
-tests/fixtures/video_pack/*.json text eol=lf

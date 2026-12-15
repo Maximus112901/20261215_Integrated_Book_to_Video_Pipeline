@@ -19,7 +19,8 @@ from puzzlebook.video_case import case_document
 from puzzlebook.video_pack import VIDEO_GRIDS, build_document, render_document
 from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
 
-FIXTURE = Path(__file__).parent / "fixtures" / "video_pack" / "story.video_pack.json"
+PACKS = Path(__file__).resolve().parents[2] / "contract" / "tests" / "fixtures" / "video_pack"
+FIXTURE = PACKS / "story_v6.video_pack.json"
 LICENCE = "designs/story_fixture/LICENCES.toml"
 
 
@@ -354,7 +355,7 @@ def test_the_shared_case_pack_fixture_is_the_current_format(document):
     pack = case_pack(document)
     assert FIXTURE.read_bytes() == render_document(pack), (
         "video_pack.json changed: this is a contract change, so decide the format_version "
-        "and then refresh tests/fixtures/video_pack/ and tell the video project"
+        "and then refresh contract/tests/fixtures/video_pack/ and the pack contract"
     )
     assert document_problems(pack, narrative=True) == []
     assert b"Grey Harbour" not in render_document(pack)  # the other case

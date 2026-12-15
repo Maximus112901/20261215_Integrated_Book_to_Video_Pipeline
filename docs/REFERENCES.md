@@ -29,3 +29,7 @@ All entries were read through a fetch agent on the access date.
 [8] Anthropic, "Claude Code settings," Claude Code documentation. [Online]. Available: https://code.claude.com/docs/en/settings. Accessed: 2026-12-15.
 
 [9] "Basic Principles Of Information Protection," web document. [Online]. Available: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html. Accessed: 2026-12-15. The page states no authors or venue. The last part of the page was not read.
+
+[10] J. Cappos, T. K. Kuppusamy, J. Lock, M. Moore, and L. Pühringer, "The Update Framework Specification," version 1.0.37, 2026. [Online]. Available: https://theupdateframework.github.io/specification/latest/. Accessed: 2026-12-15. The last part of the page was not read word for word.
+
+[11] A. Rundgren, B. Jordan, and S. Erdtman, "JSON Canonicalization Scheme (JCS)," RFC 8785 (Informational, Independent Submission), June 2020. [Online]. Available: https://www.rfc-editor.org/rfc/rfc8785.html. Accessed: 2026-12-15.

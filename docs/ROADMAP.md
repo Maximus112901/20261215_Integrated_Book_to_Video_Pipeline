@@ -7,12 +7,14 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Run A. The owner confirmed the data folders. A clean-up left one copy of the guards ([ADR 0004](decisions/0004-guards-at-the-root-only.md)), parallel tests and no dead code.
-- **Next:** `/nonstop Run B`: one factory. It also removes the `src/app_…` template example.
+- **Done:** Run A and Run B ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)). One parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>`, approval content digest. The `src/app_…` template is gone.
+- **Next:** the owner runs `factory sync` on the real folders. Then Run C, or Run E when the owner chooses ([ROADMAP runs](#runs)).
 - **Open questions:** none.
-- **Gate:** passes in about 144 s (root 424 and 1 skipped, book 1274, video 1228).
+- **Gate:** `.\check.ps1` passed (book 1275, video 1239, root and contract checks).
+- **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
+- **Dynamic scenes:** planned inside Run E. Format 6 carries no room geometry.
 - **Old repositories:** keep them. They hold the history and the backup. Do not work in them.
-- **Not verified:** a voice line from the rebuilt Chatterbox environment (deferred), a full video render, `/security-review` and `/simplify`, the guards in the Kiro, Kilo and Antigravity tools.
+- **Not verified:** a full `release` run on a book with no link, `/simplify`, `/code-review`, `/security-review`, a full video render, the Chatterbox voice line, the guards in the Kiro, Kilo and Antigravity tools.
 - **Not built:** the ComfyUI Python environment. Build it before the next art work.
 
 ## Milestones
@@ -29,7 +31,7 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
 | A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Done 2026-12-15 |
-| B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Not started |
+| B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | KDP Manuscript Guide PDF, KDP cost pages, chart themes and a large print theme | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | Not started |
 | E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Not started |
@@ -39,7 +41,7 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 
 ## Run B: one factory
 
-Question for the start stop: does format 6 also carry the video project's factory requests (figure positions, floor line and scale for case rooms, a pointer from `case_art` to its video approval, likeness records for mixed head, body and colour)?
+Format 6 carries no room geometry (owner, 2026-12-15, [ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)). The video project's factory requests became the dynamic scenes item of Run E.
 
 ### One rulebook (Phase 2, [ADR 0002](decisions/0002-one-pack-contract-and-format-6.md))
 
@@ -110,6 +112,7 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Animate it with the existing HyperFrames engine.
    - [ ] Add a timeline puzzle through the book's plugin registry. Exit: one solution, in both outputs.
 5. **Video template feedback** (owner, 2026-12-09): the items in `video/docs/ROADMAP.md`.
+   - [ ] **Dynamic scenes** (owner, 2026-12-15): several viewpoints, angles and scales in HyperFrames, in place of templated rooms. YouTube's policy on repetitive content is the reason. It needs its own Decision. The rooms are flat single-view drawings today, so plan the art first.
 6. **Repetition guard and rollout** (Phase 10):
    - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
    - [ ] Make one new research-backed book and video from start to end.

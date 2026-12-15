@@ -7,20 +7,21 @@ import shutil
 from pathlib import Path
 
 import pytest
+from pack_contract.book_files import parse_book_files
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.adapters.filesystem_book import FilesystemBookStore, FilesystemPackSource
-from kdp_longform.application.book_files import parse_book_files
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.case_theme import BookTheme, theme_for_book
 from kdp_longform.application.case_variety import book_checks, book_only_count
 from kdp_longform.application.import_book import import_book
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.upload_text import UploadSettings
 from kdp_longform.domain.art import ArtImage, ArtSet
-from kdp_longform.domain.errors import PackError
 from kdp_longform.main import load_imported_book, main
 
-FOLDER = Path(__file__).parent / "fixtures" / "video_pack"
+FOLDER = PACKS
 SMALL = FOLDER / "small_v3.video_pack.json"
 STORY = FOLDER / "story_v3.video_pack.json"
 # Byte copies of the factory's fixtures `small.video_pack.json` and `story.video_pack.json`.
@@ -126,7 +127,7 @@ def broken(change):
 @pytest.mark.parametrize(
     ("change", "where"),
     [
-        (lambda d: d.update(format_version=6), "format_version"),
+        (lambda d: d.update(format_version=7), "format_version"),
         (lambda d: d.update(format_version=1), "format_version"),
         (lambda d: d.pop("case"), "case"),
         (lambda d: d.pop("export"), "export"),

@@ -4,13 +4,14 @@ open section of `fair-play.md` (ADR 0023). Both give the answer away. Pure text 
 
 from collections.abc import Sequence
 
+from pack_contract.story import says_name
+
 from kdp_longform.application.chapters import format_timestamp
 from kdp_longform.domain.case_episode import PovColdOpenChoice
 from kdp_longform.domain.cold_open_facts import CULPRIT
 from kdp_longform.domain.cold_open_plan import COLD_OPEN_TYPE, PovColdOpenPlan
 from kdp_longform.domain.cold_open_timeline import pov_beats, sting_start_s
 from kdp_longform.domain.settings import PovColdOpenSettings
-from kdp_longform.domain.story import says_name
 
 
 def planted_clue(planted: str, sentences: Sequence[str]) -> int | None:

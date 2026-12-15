@@ -2,13 +2,12 @@
 
 import hashlib
 import json
-from pathlib import Path
 
 import pytest
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.pack_parser import parse_pack
-
-FOLDER = Path(__file__).parent / "fixtures" / "video_pack"
+FOLDER = PACKS
 SMALL = FOLDER / "small.video_pack.json"
 STORY = FOLDER / "story.video_pack.json"
 # Byte copies of the factory's own fixtures. Update a value only with a new copy.

@@ -6,7 +6,8 @@ placement, and those cells must spell the word (domain rule: reveals are exact).
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.book import Grid, Placement
+from pack_contract.book import Grid, Placement
+
 from kdp_longform.domain.errors import PlanError
 
 

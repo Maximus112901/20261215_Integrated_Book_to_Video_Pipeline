@@ -5,8 +5,9 @@ least three timestamps in ascending order, each chapter at least 10 seconds. The
 state a timestamp format. We write MM:SS, and H:MM:SS from one hour on.
 """
 
+from pack_contract.errors import PackError
+
 from kdp_longform.domain.episode_plan import Chapter
-from kdp_longform.domain.errors import PackError
 from kdp_longform.domain.settings import ChapterSettings
 
 

@@ -8,12 +8,12 @@ record, is left out, and the text badge stands alone (owner decision, 2026-12-06
 from dataclasses import dataclass
 from pathlib import Path
 
+from pack_contract.book import AssetRef, Book
+from pack_contract.character import Character
 from PIL import Image
 
 from kdp_longform.application.art_raster import ArtRasteriser
 from kdp_longform.domain.art import ArtImage, ArtSet, CharacterRig
-from kdp_longform.domain.book import AssetRef, Book
-from kdp_longform.domain.character import Character
 from kdp_longform.domain.connector import Connector
 from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.settings import VideoSettings

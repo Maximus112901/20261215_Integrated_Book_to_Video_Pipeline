@@ -6,6 +6,7 @@ import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
+from pack_contract.book import Book
 from PIL import Image, ImageDraw, ImageFilter
 
 from kdp_longform.application import case_variety as variety
@@ -18,7 +19,6 @@ from kdp_longform.application.case_theme import (
 )
 from kdp_longform.application.release_qa import PASS, WARN, Check
 from kdp_longform.application.release_settings import ReviewSettings
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
 from kdp_longform.domain.layout import build_layout
 from kdp_longform.domain.settings import Rect, VideoSettings

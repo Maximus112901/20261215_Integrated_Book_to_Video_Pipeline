@@ -8,13 +8,14 @@ import json
 import random
 from dataclasses import dataclass
 
+from pack_contract.book import Book, Grid
+
 from kdp_longform.application.episode_spec import (
     PLACEHOLDER_PREFIX,
     count_placeholders,
     parse_episode_spec,
 )
 from kdp_longform.application.quiz_planner import plan_episode
-from kdp_longform.domain.book import Book, Grid
 from kdp_longform.domain.episode import EpisodeSpec
 from kdp_longform.domain.episode_plan import EpisodePlan
 from kdp_longform.domain.errors import PlanError

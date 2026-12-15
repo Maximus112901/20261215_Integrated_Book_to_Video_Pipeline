@@ -2,14 +2,17 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.book import attribution_badge
+from pack_contract.clue import clue_letters
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_round import plan_case_round
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.book import attribution_badge
 from kdp_longform.domain.case_round import case_state_at
-from kdp_longform.domain.clue import clue_letters, clue_prefix
+from kdp_longform.domain.clue import clue_prefix
 from kdp_longform.domain.episode_plan import round_parts
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.layout import build_layout, safe_zone_violations
 from kdp_longform.infrastructure.case_composer import CaseRoundComposer
 from kdp_longform.infrastructure.config import ConfigError, load_case_profile, load_theme
@@ -17,7 +20,7 @@ from kdp_longform.infrastructure.fonts import FontRegistry
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 
 
 @pytest.fixture(scope="module")

@@ -4,10 +4,9 @@ import re
 from pathlib import Path
 
 import pytest
-
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.book import attribution_badge
-from kdp_longform.domain.errors import PackError, PackErrors
+from pack_contract.book import attribution_badge
+from pack_contract.errors import PackError, PackErrors
+from pack_contract.pack_parser import parse_pack
 
 FIXTURE = Path(__file__).parent / "fixtures" / "pack" / "video_pack.json"
 SIZES = frozenset({12, 13, 15, 17})
@@ -123,7 +122,7 @@ def root(data):
 
 
 REJECTED = {
-    "wrong format version": (mutate(set_key(root, "format_version", 6)), "$.format_version"),
+    "wrong format version": (mutate(set_key(root, "format_version", 7)), "$.format_version"),
     "missing title": (mutate(drop_key(lambda data: data["book"], "title")), "$.book.title"),
     "bad slug": (mutate(set_key(lambda data: data["book"], "slug", "../evil")), "$.book.slug"),
     "bad puzzle type": (

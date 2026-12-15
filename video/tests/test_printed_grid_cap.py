@@ -1,21 +1,15 @@
 """The book cap on printed grids (ADR 0005, ADR 0012)."""
 
 import json
-from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.printed_grid_cap import check_printed_cap, printed_grids_used
-from kdp_longform.domain.errors import PackError
 
-PACK = (
-    Path(__file__).resolve().parents[1]
-    / "tests"
-    / "fixtures"
-    / "video_pack"
-    / "story_v2.video_pack.json"
-)
+PACK = PACKS / "story_v2.video_pack.json"
 
 
 @pytest.fixture(scope="module")

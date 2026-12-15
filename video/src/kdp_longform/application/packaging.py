@@ -10,6 +10,10 @@ import io
 import re
 from dataclasses import dataclass
 
+from pack_contract.errors import PackError
+from pack_contract.story import gives_away, says_name
+from pack_contract.strict_json import loads_strict
+
 from kdp_longform.application.release_qa import FAIL, PASS, WARN, Check
 from kdp_longform.application.release_settings import (
     LAYOUTS,
@@ -17,9 +21,6 @@ from kdp_longform.application.release_settings import (
     ThumbnailSettings,
     TitleSettings,
 )
-from kdp_longform.application.strict_json import loads_strict
-from kdp_longform.domain.errors import PackError
-from kdp_longform.domain.story import gives_away, says_name
 
 # 2: the thumbnail has a hue, a setting cue and an expression. 3: it names what it borrows from
 # the swipe file (ADR 0020). Files of format 2 still read.

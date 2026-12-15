@@ -4,8 +4,8 @@ import re
 import shutil
 from pathlib import Path
 
-from kdp_longform.application.book_files import CASE_FOLDER, PACK_FILE_NAME
-from kdp_longform.domain.book import is_valid_slug
+from pack_contract.book import is_valid_slug
+from pack_contract.book_files import CASE_FOLDER, INDEX_NAME, PACK_FILE_NAME
 
 CASE_PACK_NAME = re.compile(r"case-\d{3}\.json")
 COLD_OPEN_SHEET_NAME = re.compile(r"case-\d{3}-cold-open\.md")  # the factory's ADR 0043
@@ -18,7 +18,7 @@ def read_pack_files(pack_path: Path) -> dict[str, bytes]:
     return {
         f"{CASE_FOLDER}/{path.name}": path.read_bytes()
         for path in sorted(pack_path.iterdir())
-        if CASE_PACK_NAME.fullmatch(path.name)
+        if CASE_PACK_NAME.fullmatch(path.name) or path.name == INDEX_NAME
     }
 
 
@@ -76,6 +76,27 @@ class FilesystemBookStore:
 
     def exists(self, slug: str) -> bool:
         return self._folder(slug).exists()
+
+    def matches(self, slug: str, files: dict[str, bytes]) -> bool:
+        """True when the stored book holds exactly these files with these bytes."""
+        folder = self._folder(slug)
+        if not folder.is_dir():
+            return False
+        stored = {
+            path.relative_to(folder).as_posix(): path
+            for path in folder.rglob("*")
+            if path.is_file()
+        }
+        return stored.keys() == files.keys() and all(
+            stored[name].read_bytes() == data for name, data in files.items()
+        )
+
+    def read_stored(self, slug: str, relative_path: str) -> bytes | None:
+        """A file of the stored book, or None. Used to keep the copy of a held case."""
+        target = (self._folder(slug) / relative_path).resolve()
+        if not target.is_relative_to(self._root) or not target.is_file():
+            return None
+        return target.read_bytes()
 
     def commit(self, slug: str, files: dict[str, bytes], *, replace: bool) -> None:
         final = self._folder(slug)

@@ -8,6 +8,10 @@ from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
+from pack_contract.book import Book, attribution_badge, is_valid_slug, puzzles_of
+from pack_contract.book_files import CASE_FOLDER, PACK_FILE_NAME, parse_book_files
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import STALENESS_NOTICE
 from PIL import Image
 
 from kdp_longform import __version__
@@ -26,11 +30,7 @@ from kdp_longform.adapters.filesystem_episode import (
     write_new_spec,
 )
 from kdp_longform.application.approval import approval_record, require_approval
-from kdp_longform.application.book_files import (
-    CASE_FOLDER,
-    PACK_FILE_NAME,
-    parse_book_files,
-)
+from kdp_longform.application.approval_content import content_digest
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import (
     Voiceover,
@@ -50,7 +50,6 @@ from kdp_longform.application.episode_outputs import cold_open_scene, round_list
 from kdp_longform.application.episode_spec import AUDIENCES, parse_episode_spec
 from kdp_longform.application.fair_play_report import fair_play_checks, fair_play_text
 from kdp_longform.application.import_book import decode_packs, import_book
-from kdp_longform.application.pack_parser import STALENESS_NOTICE
 from kdp_longform.application.packaging import earlier_rows
 from kdp_longform.application.pov_cold_open_block import read_cold_open_only
 from kdp_longform.application.printed_grid_cap import check_printed_cap
@@ -64,7 +63,6 @@ from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.application.still_round import find_puzzle, plan_still_round
 from kdp_longform.application.upload_text import Listing
 from kdp_longform.domain.art import ArtSet
-from kdp_longform.domain.book import Book, attribution_badge, is_valid_slug, puzzles_of
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
 from kdp_longform.domain.case_look import CaseLook
 from kdp_longform.domain.case_round import CaseRoundPlan
@@ -79,7 +77,7 @@ from kdp_longform.domain.cold_open_timeline import (
     sound_cues,
 )
 from kdp_longform.domain.episode_plan import EpisodePlan, round_parts
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.layout import (
     Layout,
     ScreenLayout,
@@ -191,6 +189,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="factory project root (default: two folders above the pack, in out/<slug>/)",
     )
     imported.add_argument("--force", action="store_true", help="replace an imported book")
+    imported.add_argument(
+        "--sync",
+        action="store_true",
+        help="import the book, or replace it only when its files differ (used by `factory sync`)",
+    )
 
     still = commands.add_parser("still", help="write one PNG frame of a puzzle round")
     clip = commands.add_parser("clip", help="render one case file puzzle round to MP4")
@@ -363,7 +366,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.command == "theme":
             return _theme(args, grid_sizes)
         if args.command == "approve":
-            return _approve(args.spec)
+            return _approve(args.spec, args.root, grid_sizes)
         if args.command == "generate":
             return _generate(args, grid_sizes)
         if args.command == "still":
@@ -382,7 +385,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _import_audio(args.root)
         if args.command == "check-pack":
             return _check_pack(args.pack, grid_sizes)
-        return _import_book(args.pack, args.root, grid_sizes, args.factory_root, replace=args.force)
+        return _import_book(
+            args.pack,
+            args.root,
+            grid_sizes,
+            args.factory_root,
+            replace=args.force,
+            only_if_changed=args.sync,
+        )
     except (
         PackError,
         PlanError,
@@ -417,6 +427,8 @@ def _check_pack(pack_path: Path, grid_sizes: frozenset[int]) -> int:
             f"  {len(book.filmed)} mysteries in the packs, "
             f"{book.book_only_remaining} only in the book"
         )
+    if book.held_cases:
+        print(f"  held cases (no new pack): {', '.join(map(str, book.held_cases))}")
     # Only what is safe to see before watching: no solution, hint or clue.
     for mystery in book.story.mysteries if book.story else ():
         own = puzzles_of(book.puzzles, mystery.number)
@@ -435,14 +447,19 @@ def _import_book(
     factory_root: Path | None,
     *,
     replace: bool,
+    only_if_changed: bool = False,
 ) -> int:
     result = import_book(
         FilesystemPackSource(pack_path, factory_root),
         FilesystemBookStore(root / "input" / "books"),
         video_grid_sizes=grid_sizes,
         replace=replace,
+        only_if_changed=only_if_changed,
     )
-    _print_warnings(result.book.warnings)
+    _print_warnings((*result.book.warnings, *result.warnings))
+    if not result.changed:
+        print(f"unchanged {result.book.slug}: the stored book already has these files")
+        return 0
     print(f"imported {result.book.slug}: {len(result.files)} files into input/books/")
     return 0
 
@@ -1033,9 +1050,13 @@ def _case_profile(root: Path) -> tuple[CaseRoundSettings, CaseEpisodeSettings]:
     return load_case_profile(path), load_case_episode(path)
 
 
-def _approve(spec_path: Path) -> int:
-    # Approval records that the owner read these exact bytes. `generate` parses and validates.
-    record = approval_record(read_spec(spec_path), datetime.date.today().isoformat())
+def _approve(spec_path: Path, root: Path, grid_sizes: frozenset[int]) -> int:
+    # Approval records that the owner read these exact bytes, and the book content they use.
+    # `generate` parses and validates.
+    raw = read_spec(spec_path)
+    spec_text, _mode, slug = read_spec_header(raw)
+    digest = content_digest(spec_text, load_imported_book(root, slug, grid_sizes))
+    record = approval_record(raw, datetime.date.today().isoformat(), digest)
     print(f"approved {spec_path.name}: wrote {write_approval(spec_path, record).name}")
     return 0
 
@@ -1046,11 +1067,11 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     if until is not None and not args.draft:
         raise PackError("--until-puzzle", "a short video is only a draft: add --draft")
     raw = read_spec(args.spec)
-    if not args.draft:
-        require_approval(raw, read_approval(args.spec))
-    settings = load_video_settings(root / "config" / "video.toml")
     spec_text, mode, slug = read_spec_header(raw)
     book = load_imported_book(root, slug, grid_sizes)
+    if not args.draft:
+        require_approval(raw, read_approval(args.spec), content_digest(spec_text, book))
+    settings = load_video_settings(root / "config" / "video.toml")
     # Parse the spec first, so a spec fault shows before any art is read.
     if until is not None and mode != CASE_MODE:
         raise PackError("--until-puzzle", "only a case file video can stop after a puzzle")
@@ -1168,8 +1189,9 @@ def _release(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     book = load_imported_book(root, args.book, grid_sizes)
     spec_path = root / "input" / "episodes" / book.slug / f"{args.episode}.json"
     raw = read_spec(spec_path)
-    require_approval(raw, read_approval(spec_path))  # the release is of an approved spec
     spec_text, mode, _slug = read_spec_header(raw)
+    # The release is of an approved spec, and of the book content that it was approved with.
+    require_approval(raw, read_approval(spec_path), content_digest(spec_text, book))
     if mode != CASE_MODE:
         raise PlanError("release works on a case file episode")
     settings = load_video_settings(root / "config" / "video.toml")

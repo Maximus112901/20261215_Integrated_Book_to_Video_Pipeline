@@ -6,15 +6,16 @@ import re
 from pathlib import Path
 
 import pytest
+from pack_contract.clue import clue_cells
+from pack_contract.errors import PackError, PackErrors
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
-from kdp_longform.application.pack_parser import parse_pack
-from kdp_longform.domain.clue import clue_cells
-from kdp_longform.domain.errors import PackError, PackErrors
 from kdp_longform.main import main
 
 ROOT = Path(__file__).resolve().parents[1]
 # Invented story text. The grids come from the factory's own case file generator.
-FIXTURE = Path(__file__).parent / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+FIXTURE = PACKS / "story_v2.video_pack.json"
 SIZES = frozenset({12, 13, 15, 17})
 
 

@@ -2,6 +2,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from pack_fixtures import PACKS
 
 from kdp_longform import __version__
 from kdp_longform.main import main
@@ -27,9 +28,7 @@ def test_still_draws_a_case_round_and_the_quiz_round_on_request(tmp_path, font_f
     shutil.copytree(font_folder, tmp_path / "input" / "fonts")
     book = tmp_path / "input" / "books" / "synthetic-case"
     book.mkdir(parents=True)
-    shutil.copy(
-        ROOT / "tests/fixtures/video_pack/story_v2.video_pack.json", book / "video_pack.json"
-    )
+    shutil.copy(PACKS / "story_v2.video_pack.json", book / "video_pack.json")
     still = ["--root", str(tmp_path), "still", "--no-art", "--book", "synthetic-case"]
     still += ["--puzzle", "1"]
     assert main(still) == 0

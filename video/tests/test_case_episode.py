@@ -4,18 +4,20 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from pack_contract.book import attribution_badge
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_contract.story import FACT_SLOTS, ClueFact
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_drafter import draft_case_episode, pick_grid_id
 from kdp_longform.application.case_planner import plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.spec_header import read_spec_header
-from kdp_longform.domain.book import attribution_badge
 from kdp_longform.domain.case_board import BoardClue, board_clues
 from kdp_longform.domain.case_screen import screen_state_at
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.layout import build_screen_layout, safe_zone_violations
-from kdp_longform.domain.story import FACT_SLOTS, ClueFact
 from kdp_longform.infrastructure.config import ConfigError, load_case_episode, load_case_profile
 from kdp_longform.infrastructure.fonts import FontRegistry
 from kdp_longform.infrastructure.screen_composer import ScreenComposer
@@ -23,7 +25,7 @@ from kdp_longform.main import main
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 
 
 @pytest.fixture(scope="module")

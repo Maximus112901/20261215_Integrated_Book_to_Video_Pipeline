@@ -1,9 +1,11 @@
+import json
+
 import pytest
+from pack_contract.errors import PackError
 from spec_data import _text
 
-from kdp_longform.application.approval import approval_record, require_approval
+from kdp_longform.application.approval import approval_record, require_approval, spec_digest
 from kdp_longform.application.episode_spec import parse_episode_spec
-from kdp_longform.domain.errors import PackError
 
 
 def test_valid_spec_parses(book):
@@ -79,9 +81,19 @@ def test_levels_may_skip_but_not_reorder(book):
 
 def test_approval_binds_to_the_exact_bytes():
     raw = b'{"a": 1}'
-    record = approval_record(raw, "2026-12-02")
-    require_approval(raw, record)
+    record = approval_record(raw, "2026-12-02", "c" * 64)
+    require_approval(raw, record, "c" * 64)
     with pytest.raises(PackError, match="changed"):
-        require_approval(b'{"a": 2}', record)
+        require_approval(b'{"a": 2}', record, "c" * 64)
     with pytest.raises(PackError, match="not approved"):
-        require_approval(raw, None)
+        require_approval(raw, None, "c" * 64)
+
+
+def test_approval_binds_to_the_book_content_the_spec_uses():
+    raw = b'{"a": 1}'
+    record = approval_record(raw, "2026-12-15", "c" * 64)
+    with pytest.raises(PackError, match="words or grids"):
+        require_approval(raw, record, "d" * 64)
+    before_the_check = json.dumps({"spec_sha256": spec_digest(raw), "approved_on": "2026-12-02"})
+    with pytest.raises(PackError, match="before the content check"):
+        require_approval(raw, before_the_check, "c" * 64)

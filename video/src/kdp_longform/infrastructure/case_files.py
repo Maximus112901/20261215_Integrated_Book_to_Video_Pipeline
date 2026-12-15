@@ -11,6 +11,8 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from pack_contract.book import Book
+from pack_contract.story import Mystery
 from PIL import Image
 
 from kdp_longform.application import packaging as pack
@@ -33,12 +35,10 @@ from kdp_longform.application.release_settings import Expression
 from kdp_longform.domain import figure
 from kdp_longform.domain.acting import card_key, dog_key
 from kdp_longform.domain.art import CharacterRig
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_look import CaseLook, with_room
 from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.pose import motif_puzzles
 from kdp_longform.domain.settings import ThemeSkin
-from kdp_longform.domain.story import Mystery
 from kdp_longform.infrastructure import case_art, figure_composer, portraits, prop_shapes
 from kdp_longform.infrastructure.licensed_files import LicensedFolder
 from kdp_longform.infrastructure.thumbnail_detective import build_figure

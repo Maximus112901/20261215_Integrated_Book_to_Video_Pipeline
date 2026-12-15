@@ -6,10 +6,11 @@ before the render and `release` runs them again on `rounds.json`.
 
 from collections.abc import Sequence
 
+from pack_contract.story import Mystery
+
 from kdp_longform.application.release_qa import FAIL, PASS, Check
 from kdp_longform.application.release_settings import QaSettings
 from kdp_longform.domain.fair_play import needed_clues
-from kdp_longform.domain.story import Mystery
 
 
 def _result(name: str, ok: bool, detail: str) -> Check:

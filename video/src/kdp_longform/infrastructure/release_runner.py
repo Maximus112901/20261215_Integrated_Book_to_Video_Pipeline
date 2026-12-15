@@ -11,6 +11,8 @@ import shutil
 from dataclasses import dataclass, replace
 from pathlib import Path
 
+from pack_contract.book import Book
+from pack_contract.errors import PackError
 from PIL import Image
 
 from kdp_longform.application import outliers
@@ -46,10 +48,9 @@ from kdp_longform.application.upload_text import (
     with_book_link,
 )
 from kdp_longform.domain.art import ArtSet
-from kdp_longform.domain.book import Book
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
 from kdp_longform.domain.cold_open_plan import COLD_OPEN_TYPE
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.settings import ChapterSettings, PovColdOpenSettings
 from kdp_longform.infrastructure.case_files import release_rows
 from kdp_longform.infrastructure.case_release import (

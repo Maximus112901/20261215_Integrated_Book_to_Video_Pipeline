@@ -9,6 +9,9 @@ from pathlib import Path
 
 import numpy as np
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_fixtures import PACKS
 
 from kdp_longform.adapters.ffmpeg_commands import (
     ebur128_args,
@@ -24,11 +27,10 @@ from kdp_longform.application.case_planner import Voiceover, plan_case_episode, 
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.case_spec import parse_case_spec
 from kdp_longform.application.chapters import check_chapters
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.speech import estimated_speech_s, speech_cache_key
 from kdp_longform.domain.duck import duck_breakpoints, merge_windows
 from kdp_longform.domain.episode_plan import EpisodePlan
-from kdp_longform.domain.errors import PackError, PlanError
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.narration import FOLEY_SOUNDS, Cue, SoundEvent
 from kdp_longform.domain.settings import NarrationSettings
 from kdp_longform.infrastructure.audio_mixer import mix_stems
@@ -48,7 +50,7 @@ from kdp_longform.main import main
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
 AUDIO = ROOT / "config" / "audio.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 TIMING = NarrationSettings(lead_s=0.5, gap_s=0.5, tail_s=1.0, nudge_at=0.5)
 ONE_WORD_S = 0.5  # the fake synth says each word in half a second
 

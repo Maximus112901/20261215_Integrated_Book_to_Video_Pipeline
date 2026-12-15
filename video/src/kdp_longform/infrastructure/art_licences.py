@@ -9,8 +9,9 @@ import hashlib
 import tomllib
 from pathlib import Path, PurePosixPath
 
-from kdp_longform.domain.book import AssetRef
-from kdp_longform.domain.character import Character
+from pack_contract.book import AssetRef
+from pack_contract.character import Character
+
 from kdp_longform.infrastructure.licensed_files import AssetLicenceError
 
 

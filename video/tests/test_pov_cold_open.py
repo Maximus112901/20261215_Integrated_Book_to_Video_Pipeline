@@ -8,6 +8,10 @@ from itertools import pairwise
 from pathlib import Path
 
 import pytest
+from pack_contract.errors import PackError
+from pack_contract.pack_parser import parse_pack
+from pack_contract.story import Mystery, Solution
+from pack_fixtures import PACKS
 
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import plan_case_episode
@@ -15,7 +19,6 @@ from kdp_longform.application.case_spec import parse_case_spec
 from kdp_longform.application.cold_open_check import cold_open_checks
 from kdp_longform.application.cold_open_facts import parse_cold_open_facts
 from kdp_longform.application.episode_outputs import cold_open_scene, round_list
-from kdp_longform.application.pack_parser import parse_pack
 from kdp_longform.application.pov_cold_open_block import word_count
 from kdp_longform.application.release_qa import FAIL, PASS
 from kdp_longform.domain.cold_open_mask import MASKED_SHOWS, check_mask, unshared_traits
@@ -39,14 +42,13 @@ from kdp_longform.domain.cold_open_timeline import (
     reading_s,
     sound_cues,
 )
-from kdp_longform.domain.errors import PackError, PlanError
-from kdp_longform.domain.story import Mystery, Solution
+from kdp_longform.domain.errors import PlanError
 from kdp_longform.infrastructure.audio_mixer import pov_spans
 from kdp_longform.infrastructure.config import load_case_episode, load_case_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = ROOT / "config" / "profiles" / "case_file.toml"
-PACK = ROOT / "tests" / "fixtures" / "video_pack" / "story_v2.video_pack.json"
+PACK = PACKS / "story_v2.video_pack.json"
 # The ADR 0022 silhouette block, kept only to prove it is now refused (Run B).
 OLD_BLOCK = {
     "victim_caption": "Closing time at the old bakery.",
