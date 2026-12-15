@@ -128,7 +128,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 |---|---|---|---|
 | 1 | Item 3: story, pacing and reveal (built) | Slice | nothing |
 | 2 | Item 5a: video template feedback (built) | Slice | nothing |
-| 3 | Item 6a: repetition guard | Slice | nothing |
+| 3 | Item 6a: repetition guard (built) | Slice | nothing |
 | 4 | Item 4: shared scenes and the timeline puzzle | Decision | its plan (the run writes the plan and ADR draft first) |
 | 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Decision, plan written | the owner's look at the sample scene and notice pages, which blocks no later run |
 | 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Decision, plan written | nothing |
@@ -166,7 +166,7 @@ Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisio
    - **5b. Dynamic scenes.** Plan: [ADR 0011](decisions/0011-dynamic-scenes.md). The owner means animated, loopable moments like visual novel cutscenes. Runs 6 to 8 build it: D1 the moments and the engine, D2 the plates (owner gate), D3 the first real episode (owner look).
 6. **Repetition guard and rollout** (Phase 10).
    - **6a. Run 3 (Slice, no stop):**
-     - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
+     - [x] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only. Built in `generate` (`config/repetition.toml`). Clue wording is compared as part of the told lines.
      - Exit: a copied line is reported before a render.
    - **6b. One new research-backed book and video, start to end.** This is Run C item 3 (the first large print book). It waits for the owner's chart and large print themes. It ends at the owner gates.
 

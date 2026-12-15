@@ -2,6 +2,7 @@
 
 import argparse
 import datetime
+import json
 import re
 import sys
 from collections.abc import Sequence
@@ -57,6 +58,7 @@ from kdp_longform.application.quiz_drafter import draft_episode
 from kdp_longform.application.quiz_planner import act_title, plan_episode
 from kdp_longform.application.release_qa import FAIL
 from kdp_longform.application.render_scheduler import RenderError
+from kdp_longform.application.repetition_guard import repetition_findings
 from kdp_longform.application.retold_review import review_text
 from kdp_longform.application.spec_header import read_spec_header
 from kdp_longform.application.speech import estimated_speech_s
@@ -150,6 +152,7 @@ from kdp_longform.infrastructure.pillow_composer import RoundComposer
 from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser
 from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
+from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
 from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
@@ -586,6 +589,20 @@ def _case_dressing(
         breathe_px=settings.character.breathe_px,
         culprit_expression=settings.case_look.culprit_expression,
     )
+
+
+def _warn_repetition(
+    root: Path, book: Book, spec: CaseEpisodeSpec, plan: EpisodePlan, spec_text: str
+) -> None:
+    """Warn about lines, break order and still time that copy the last videos (Run E item 6a).
+    It never blocks: a draft and a final render both go on."""
+    rules = load_repetition_rules(root / "config" / "repetition.toml")
+    history = earlier_rows(release_rows(root), book.slug, spec.episode_id)
+    findings = repetition_findings(
+        json.loads(spec_text), round_list(plan), read_earlier(root, history), rules
+    )
+    for finding in findings:
+        print(f"warning: repetition: {finding}", file=sys.stderr)
 
 
 def _check_book_rules(
@@ -1123,6 +1140,8 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     if mode == CASE_MODE and until is None:
         folder = draft_folder if args.draft else ""
         _write_fair_play(root, book, spec, plan, folder, args.draft)
+    if mode == CASE_MODE:
+        _warn_repetition(root, book, spec, plan, spec_text)
     look, theme = dressing or (None, load_theme(root / "config" / "themes" / f"{theme_name}.toml"))
     pov_art, pov_still = None, None
     if facts is not None:

@@ -1,0 +1,10 @@
+# The repetition guard (Run E item 6a). `generate` compares a new episode with the last videos
+# in the release log and only warns. Start values: nobody has tested them on viewers.
+
+# Only a line of at least this many words counts as copied. A short line like "Case closed."
+# repeats by design.
+min_words = 4
+# How many earlier videos of the release log to compare with.
+lookback = 3
+# Two videos whose full-screen still time differs by less than this many seconds look alike.
+still_tolerance_s = 5.0
