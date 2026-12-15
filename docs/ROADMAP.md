@@ -11,7 +11,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Date:** 2026-12-15
 - **Roadmaps:** the book and video roadmaps are merged into this file. Past work is in [HISTORY.md](HISTORY.md). Open ideas of the book are in [BACKLOG.md](BACKLOG.md).
 - **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
-- **Next:** Run D owner gates, then Runs C, E and F. Run C has the KDP Manuscript Guide PDF ([inbox](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)). It still needs the chart and large print themes from the owner.
+- **Next:** Run D owner gates, then Runs E, F and C. Run C is last because the book uses stills and design assets that Runs D and E create. Run C has the KDP Manuscript Guide PDF ([inbox](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)). It still needs the chart and large print themes from the owner.
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
 - **Run D, owner gates:** the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Open for later: Gemini terms page, Gemini prompts, likeness signing.
 - **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve` (they join the batch review). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check).
@@ -31,16 +31,16 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 
 Each run is one `/nonstop Run <letter>` session, in order. A new run starts only where the run needs something from the owner. A large run can take more than one session: the status section records where to resume. Each part keeps its own gate. If one part stops, the run goes on with the parts that do not depend on it.
 
-Runs A and B are the integration. Runs C to F hold the open work of both old roadmaps. "Book Run 8" and "video Run 13" are the old run names.
+Runs A and B are the integration. Runs D, E, F and C hold the open work of both old roadmaps, in that order. Run C is last because the book uses stills and design assets that Runs D and E create. The letters did not change, because other documents refer to them. "Book Run 8" and "video Run 13" are the old run names.
 
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
 | A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Done 2026-12-15 |
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
-| C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | In progress (built in part 2026-12-15) |
 | E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Not started |
 | F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12 | Voice samples, written consent for another person's voice | Voice choice, watch the videos | A designed voice and a cloned voice each render a line on the 6 GB GPU | Not started |
+| C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Stills and design assets from Runs D and E (dynamic scenes, shared scenes, rigs, art). Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
 
@@ -82,26 +82,9 @@ Format 6 carries no room geometry (owner, 2026-12-15, [ADR 0005](decisions/0005-
 - [x] Freeze the packs of finished videos. A newer export does not block the import.
 - [x] Write a pack with no ASIN. Exit: the video renders, and `release` refuses it without a link.
 
-## Runs C to F
+## Runs D, E, F and C
 
-The parts of each run are in order. Each part keeps the detail of its old item, with the old run name in brackets.
-
-### Run C: print and publish
-
-1. **Print checks** (book Run 3). The owner supplied KDP's Manuscript Guide PDF on 2026-12-15 ([PDF](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)).
-   - [ ] **B5 pre-flight panel** (Slice), from KDP's Manuscript Guide checklist (accessed 2026-11-19, the owner's PDF; open the KDP page before any config value): even page count; blank-page runs; fonts embedded; 7 pt minimum; 0.75 pt line width; 10% grayscale fill; spine text rule; title and author the same on cover, title page and listing; subtitle not cut; bundle and claims wording (FR-52). Add an owner tick for "Previewer approved". Rule values go in `config.toml` with source and date.
-   - [ ] **Tweak:** check beats against the large print scale at save time.
-2. **Concept handoff** (Phase 5):
-   - [ ] Add `research prompt concept` and `research concept --file`, the same pattern as research briefs.
-   - [ ] Store one strict JSON file for each concept in `research/concepts/`: ID, title, niche, findings with URLs and access dates, audience, selling point, mystery direction, patterns, puzzle formats, visual direction, book and video format, risks, open questions.
-   - [ ] Track status: proposed, approved, in production, published, dropped. Refuse a duplicate ID or title.
-   - [ ] Add `research feedback`: production lessons and video results to paste into claude.ai.
-   - The only CSV today is `metadata/outlier-swipe.csv`. It stays, and no new master CSV is added.
-   - Exit: only an approved concept starts a book.
-3. **First large print book** (book Run 4, L1). Start only when the owner has a stored chart theme and a large print theme (the owner step of the idea engine) and the print checks are done. Real run: theme from the `research` skill, then content, preview and export. Ends at two owner gates: the look at the pages, then the KDP draft and Previewer.
-4. **Price and hardcover** (book Run 6). Waits for the owner's own cost estimate (2026-12-15, discussed in claude.ai). Parts 1 to 3 do not need it. Both steps need the same KDP cost pages. K1 comes first, because its figures inform K2.
-   - [ ] **K1. Price and royalty check** (FR-53, open question 6): open KDP's royalty and printing cost pages first. Large trim has its own cost table.
-   - [ ] **K2. Decision: hardcover edition** of proven themes. The weekly limit counts per format.
+The parts of each run are in order. Each part keeps the detail of its old item, with the old run name in brackets. Parts 1 and 2 of Run C need no art. The owner may ask for them earlier as a Slice, but the run as a whole starts last.
 
 ### Run D: art and approval
 
@@ -189,6 +172,23 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [ ] Narrate with `0.6B-Base` behind `SpeechSynth`: numbered WAVs, a merged track and `timestamps.json`.
    - [ ] Require a signed consent file before you clone another person's voice.
    - [ ] Keep voice profiles, audio output and model caches out of git.
+
+### Run C: print and publish
+
+1. **Print checks** (book Run 3). The owner supplied KDP's Manuscript Guide PDF on 2026-12-15 ([PDF](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)).
+   - [ ] **B5 pre-flight panel** (Slice), from KDP's Manuscript Guide checklist (accessed 2026-11-19, the owner's PDF; open the KDP page before any config value): even page count; blank-page runs; fonts embedded; 7 pt minimum; 0.75 pt line width; 10% grayscale fill; spine text rule; title and author the same on cover, title page and listing; subtitle not cut; bundle and claims wording (FR-52). Add an owner tick for "Previewer approved". Rule values go in `config.toml` with source and date.
+   - [ ] **Tweak:** check beats against the large print scale at save time.
+2. **Concept handoff** (Phase 5):
+   - [ ] Add `research prompt concept` and `research concept --file`, the same pattern as research briefs.
+   - [ ] Store one strict JSON file for each concept in `research/concepts/`: ID, title, niche, findings with URLs and access dates, audience, selling point, mystery direction, patterns, puzzle formats, visual direction, book and video format, risks, open questions.
+   - [ ] Track status: proposed, approved, in production, published, dropped. Refuse a duplicate ID or title.
+   - [ ] Add `research feedback`: production lessons and video results to paste into claude.ai.
+   - The only CSV today is `metadata/outlier-swipe.csv`. It stays, and no new master CSV is added.
+   - Exit: only an approved concept starts a book.
+3. **First large print book** (book Run 4, L1). Start only when the owner has a stored chart theme and a large print theme (the owner step of the idea engine), the print checks are done, and the stills and design assets exist: the dynamic scene stills (Run E item 5), the shared scenes (Run E item 4) and the Run D art. Real run: theme from the `research` skill, then content, preview and export. Ends at two owner gates: the look at the pages, then the KDP draft and Previewer.
+4. **Price and hardcover** (book Run 6). Waits for the owner's own cost estimate (2026-12-15, discussed in claude.ai). Parts 1 to 3 do not need it. Both steps need the same KDP cost pages. K1 comes first, because its figures inform K2.
+   - [ ] **K1. Price and royalty check** (FR-53, open question 6): open KDP's royalty and printing cost pages first. Large trim has its own cost table.
+   - [ ] **K2. Decision: hardcover edition** of proven themes. The weekly limit counts per format.
 
 ## Done
 

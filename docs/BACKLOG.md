@@ -23,7 +23,7 @@ Not ordered and not committed. A step moves to [ROADMAP.md](ROADMAP.md) when it 
 
 ## Moved from the book roadmap (2026-12-15)
 
-Open work of the book that has no place in the order of the [main roadmap](ROADMAP.md). Not ordered and not committed. Items and gaps are as the book roadmap listed them. The "Next: be found" runs of that roadmap are now in Runs C to E. Anchors that pointed into the old file are gone.
+Open work of the book that has no place in the order of the [main roadmap](ROADMAP.md). Not ordered and not committed. Items and gaps are as the book roadmap listed them. The "Next: be found" runs of that roadmap are now in Runs D, E and C. Anchors that pointed into the old file are gone.
 
 ### Open work
 
