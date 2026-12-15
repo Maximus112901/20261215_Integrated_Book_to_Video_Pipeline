@@ -33,3 +33,15 @@ The local image model gives rough edges and uneven fills. The owner wants Gemini
 
 - A thumbnail picture has no licence gate in code yet. Its source is written beside the file by hand.
 - A polish can change a likeness. The owner's likeness record is the control.
+
+## Amendment 1: the order for a thumbnail (owner, 2026-12-15)
+
+The owner asked for this order for thumbnail pictures: local generation, then programmatic tracing, then the Gemini polish. This changes decision 2 for thumbnails only. A cover keeps the order of decision 2: polish first, then trace.
+
+1. **Order for a thumbnail.** Local generation, then tracing, then the polish. A thumbnail is a PNG, so it is not traced again after the polish.
+2. **The polish never sees the series character.** The detective is not in the picture that goes to Gemini. The thumbnail composer places her on top of the polished layer, from the cleared rig and with the owner's likeness record. A new pose or angle of her comes from the rig, never from a model and never from a polish.
+3. **What may go to the polish.** A scene in a new setting and a layer of suspects. A scene that shows the pack's room is a case scene, and it is not polished. The rule of decision 4 on `scene`, `character` and `companion` parts still applies to covers.
+4. **Not decided.** Whether a Gemini suspect in a thumbnail needs a likeness record. No such picture ships before the owner decides.
+5. **Records.** The source, the prompt and the terms access date are written beside the file. The thumbnail licence gate is still not built. The polish record stays as in decision 3.
+
+The tool's terms page is still unopened. That limit has not changed.
