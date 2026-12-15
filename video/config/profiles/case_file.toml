@@ -57,18 +57,18 @@ roadmap_s = 7.0
 # "Who did it?" countdown before the solution, with the suspects named. 0 leaves it out.
 who_did_it_s = 15.0
 # The first board: the names appear within board_build_s.
-board_s = 12.0
-board_build_s = 8.0
+board_s = 9.0
+board_build_s = 6.0
 # The short board after each puzzle: the new clue and any new cross-out.
-update_s = 6.0
+update_s = 5.0
 update_build_s = 2.0
 # Time to draw one cross-out line on a board.
 cross_out_s = 0.6
 # Every clue and cross-out, before the hints.
-case_board_s = 20.0
-case_board_build_s = 10.0
+case_board_s = 16.0
+case_board_build_s = 8.0
 # Countdown to think, for each of the two hints. Longer if the hint needs more reading time.
-hint_s = 25.0
+hint_s = 20.0
 # Culprit, place, item and reveal text appear within solution_build_s. The screen lasts for that
 # plus the reading time of the reveal text, and at least solution_min_s.
 solution_min_s = 35.0

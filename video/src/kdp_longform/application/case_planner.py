@@ -22,6 +22,7 @@ from kdp_longform.domain.case_episode import (
     BreakChoice,
     CaseEpisodeSpec,
     CaseRoundChoice,
+    RevealChoice,
 )
 from kdp_longform.domain.case_round import (
     CaseRoundPlan,
@@ -87,6 +88,7 @@ MENTION_TITLE = "The book"
 END_TITLE = "More cases"
 COORDINATE_TITLE = "Coordinate round"
 WHO_TITLE = "Who did it?"
+REVEAL_TITLE = "The reveal"
 FIGURE_TITLE = "The figure"  # the unmasked replay after the vote (ADR 0023)
 ODD_TITLE = "Odd one out"
 ODD_SUBTITLE = "Which word is not in the puzzle you just solved?"
@@ -465,8 +467,30 @@ def plan_case_episode(
         """What the narrator says for a pack text. The screen keeps the pack's text."""
         return spec.retold.get(key, pack_text)
 
+    def story_opening(subtitle: str, texts: Sequence[str], sound: str = "") -> None:
+        """The story text over the suspect cards, with the hook as its headline."""
+        opening_s = reading(f"{spec.hook} {mystery.opening}", screens.opening_min_s)
+        screen(
+            CaseScreenPlan(
+                "opening",
+                port,
+                subtitle,
+                max(opening_s, screens.opening_cards_s) + screens.opening_extra_s,
+                build_s=screens.opening_cards_s,
+                appear_s=screens.opening_cards_s / max(1, len(mystery.suspects)),
+                lead=spec.hook,
+                text=mystery.opening,
+                names=(mystery.suspects,),
+            ),
+            texts,
+            sound,
+        )
+
     chapter("Opening")
     promise_line = spec.lines.get("cold_open", "")
+    # With a `discovery` line the video opens on the crime scene. The promise then joins the
+    # roadmap speech, as it does after a POV cold open. The parser refuses both together.
+    discovery = spec.lines.get("discovery", "")
 
     def pov_segment(plan: PovColdOpenPlan, duration_s: float, title: str) -> None:
         """One unbroken POV segment: HyperFrames renders it whole, and its pre-mixed audio
@@ -485,6 +509,8 @@ def plan_case_episode(
 
     if cold is not None:  # the crime as the killer lived it, then the welcome (ADR 0023)
         pov_segment(cold, cold.duration_s, "Cold open")
+    elif discovery:  # the crime scene comes first, with the detective's accident (Run E item 3)
+        story_opening("The crime scene", (told("opening", mystery.opening or ""), discovery), PAGE)
     elif promise_line:  # the question comes first, with every suspect on screen (ADR 0020)
         screen(
             CaseScreenPlan(
@@ -507,7 +533,7 @@ def plan_case_episode(
     )
     # With a POV cold open the detective's first line heads the roadmap speech, as the brief's
     # sting hands over to him. The promise follows the welcome and his line.
-    promise = promise_line if cold is not None else ""
+    promise = promise_line if cold is not None or discovery else ""
     detective_line = cold.detective_line if cold is not None else ""
     proof, roadmap = spec.lines.get("proof", ""), spec.lines.get("plan", "")
     if proof or roadmap:  # promise (the cold open), proof and plan come first (ADR 0021)
@@ -527,27 +553,16 @@ def plan_case_episode(
             PAGE,
         )
         intro_said, promise, detective_line = True, "", ""
-    if cold is None:
+    if cold is None and not discovery:
         # The hook is a headline over the story and in the description. It is not spoken: it
         # sums up the story that the narrator tells next (ADR 0021).
-        opening_s = reading(f"{spec.hook} {mystery.opening}", screens.opening_min_s)
-        screen(
-            CaseScreenPlan(
-                "opening",
-                port,
-                "The case",
-                max(opening_s, screens.opening_cards_s) + screens.opening_extra_s,
-                build_s=screens.opening_cards_s,
-                appear_s=screens.opening_cards_s / max(1, len(mystery.suspects)),
-                lead=spec.hook,
-                text=mystery.opening,
-                names=(mystery.suspects,),
-            ),
-            ("" if intro_said else intro, told("opening", mystery.opening or "")),
+        story_opening(
+            "The case", ("" if intro_said else intro, told("opening", mystery.opening or ""))
         )
         board(port, screens.board_s, screens.board_build_s, 0, 0)
     else:
-        # The cold open showed the case, so there is no story screen (ADR 0023). The empty board
+        # The cold open or the crime scene showed the case, so there is no second story screen
+        # (ADR 0023). The empty board
         # pins the beat-7 still as its first card: the case starts from what the viewer just saw.
         # `texts` carries whatever the roadmap did not take (a spec with no proof/plan lines).
         board(
@@ -609,6 +624,46 @@ def plan_case_episode(
         if number == until_puzzle:
             return _assemble(segments, chapters, fps, cues, sounds)
     backdrop = 0
+
+    def reveal_steps(choice: RevealChoice) -> None:
+        """Explain the found words, clear the herring suspects, then walk the pack's steps in
+        its order. A step shows its own clues on the board and nothing it did not use."""
+        chapter(REVEAL_TITLE)
+        found = " · ".join(mystery.missing_words)
+        screen(
+            CaseScreenPlan(
+                "hint",
+                REVEAL_TITLE,
+                f"{port} · the words you found",
+                reading(f"{found} {choice.words}", screens.update_s),
+                text=found,
+            ),
+            (choice.words,),
+            PAGE,
+        )
+        for line, herring in zip(choice.cleared, mystery.herrings, strict=True):
+            board(
+                f"{port} · a suspect is cleared",
+                screens.update_s,
+                screens.update_build_s,
+                herring + 1,
+                herring,
+                True,
+                texts=(line,),
+            )
+        clue_of_fact = [i for i, clue in enumerate(mystery.clues) for _ in clue.facts()]
+        for number, (line, step) in enumerate(zip(choice.steps, mystery.steps, strict=True), 1):
+            used = sorted({clue_of_fact[fact] for fact in step.clues})
+            board(
+                f"{port} · step {number} of {len(mystery.steps)}",
+                screens.update_s,
+                screens.update_build_s,
+                used[-1] + 1,
+                used[0],
+                True,
+                texts=(line,),
+            )
+
     chapter(BOARD_TITLE)
     every = f"{port} · all clues"
     board(
@@ -645,6 +700,8 @@ def plan_case_episode(
             CaseScreenPlan("hint", WHO_TITLE, port, duration_s, text=" · ".join(mystery.suspects)),
             sound=PAGE,
         )
+    if spec.reveal is not None:
+        reveal_steps(spec.reveal)
     chapter("Solution")
     if cold is not None:  # the same beats again, unmasked: now the viewer sees whose POV it was
         pov_segment(cold.as_mode(UNMASKED), cold.duration_s, FIGURE_TITLE)
@@ -683,6 +740,7 @@ def plan_case_episode(
         ),
         (
             "" if solution_said else solution_line,
+            spec.reveal.rebuild if spec.reveal is not None else "",
             told("answer", mystery.hints[-1]),
             told("reveal", mystery.reveal or ""),
         ),
@@ -879,12 +937,15 @@ def _voice_solve(
     solve_end = plan.reveal_start_s - timing.tail_s
     intro = lines.get("intro", "")
     nudge = lines.get("nudge", "")
+    hint = lines.get("hint", "")  # said during the timer, right after the nudge
     nudge_s = plan.establish_s + plan.solve_s * timing.nudge_at
     intro_end = speak((intro,), 0.0)
-    if intro and intro_end - timing.tail_s > (nudge_s - timing.gap_s if nudge else solve_end):
+    if intro and intro_end - timing.tail_s > (
+        nudge_s - timing.gap_s if nudge or hint else solve_end
+    ):
         raise PlanError(f"puzzle {number}: the intro line is too long to say before the solve ends")
-    if nudge:
-        nudge_end = nudge_s + speak((nudge,), nudge_s - timing.lead_s) - timing.lead_s
+    if nudge or hint:
+        nudge_end = nudge_s + speak((nudge, hint), nudge_s - timing.lead_s) - timing.lead_s
         if nudge_end - timing.tail_s > solve_end:
             raise PlanError(f"puzzle {number}: the nudge line does not fit in the solve window")
 
@@ -905,7 +966,8 @@ def _voice_spotlights(
     for position, (spotlight, chosen) in enumerate(
         zip(plan.spotlights, choice.spotlights, strict=True), start=1
     ):
-        prompt_end = speak((chosen.lines.get("prompt", ""),), at)
+        # A hint follows the prompt and is said while the clock runs.
+        prompt_end = speak((chosen.lines.get("prompt", ""), chosen.lines.get("hint", "")), at)
         found_at = at + spotlight.prompt_s + spotlight.countdown_s
         if prompt_end and at + prompt_end - timing.tail_s > found_at:
             raise PlanError(

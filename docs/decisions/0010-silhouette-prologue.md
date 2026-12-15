@@ -1,6 +1,6 @@
 # ADR 0010: Silhouette prologue in the case reply
 
-- **Status:** Proposed (2026-12-15). It becomes **Accepted** when the owner approves this plan. A `/nonstop` run for it may then build without a stop.
+- **Status:** Accepted (2026-12-15, owner, as written). A `/nonstop` run builds it without a stop.
 - **Size:** Decision. It adds fields to a stored reply and a new story pack version.
 - **Replaces:** P1 to P3 of Run 9, [silhouette-prologue](../../book/docs/briefs/silhouette-prologue.md), and the fake-out types in that brief.
 

@@ -126,7 +126,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 
 | Run | Item | Size | Stops only for |
 |---|---|---|---|
-| 1 | Item 3: story, pacing and reveal | Slice | nothing |
+| 1 | Item 3: story, pacing and reveal (built) | Slice | nothing |
 | 2 | Item 5a: video template feedback (list below) | Slice | nothing |
 | 3 | Item 6a: repetition guard | Slice | nothing |
 | 4 | Item 4: shared scenes and the timeline puzzle | Decision | its plan (the run writes the plan and ADR draft first) |
@@ -143,12 +143,13 @@ Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisio
    - [ ] **P3. Sheet link:** `cold-open` prefills from the prologue and refuses a disagreeing sheet.
    - **Page count:** 2 more pages a case. The build reports the new count. A print cost change is the owner's to judge.
    - **Owner gate:** the owner looks at the sample pages that the run makes from fixtures. The first real case is read for fairness when a real book starts (Run C, L1).
-3. **Story, pacing and reveal** (Phase 7). Run 1.
-   - [ ] Open on the crime scene, with the detective's accidental discovery as the hook for the first puzzle.
-   - [ ] Use shorter investigation phases and hints during timers.
-   - [ ] Reveal step by step: explain the found words, eliminate suspects, rebuild the crime.
-   - [ ] Extend `case_planner.py` and the episode spec. Keep the composers and mini games.
-   - Use the richer mystery: the reveal may use the pack's `steps` as its order, and the herrings as the suspects it clears.
+3. **Story, pacing and reveal** (Phase 7). Run 1. Built (2026-12-15).
+   - [x] Open on the crime scene, with the detective's accidental discovery as the hook: spec line `lines.discovery`.
+   - [x] Shorter investigation phases (board, update, case board and hint times cut in `case_file.toml`) and a `hint` line said during a timer.
+   - [x] Reveal step by step: spec block `reveal` (found words, one board per herring, one per step, the rebuild line).
+   - [x] Extend `case_planner.py` and the episode spec. Composers and mini games unchanged.
+   - Exit met: the reveal order and counts come from the pack's `herrings` and `steps`. Not built: a drafter that writes the new keys as placeholders, so the owner or the video-flow adds them by hand.
+
 4. **Shared scenes and puzzles** (Phase 8). Run 4. It is a Decision (a new stored scene record). The run writes the plan and the ADR draft, then asks once.
    - [ ] Give each word search one scene record that the book page and the video both use.
    - [ ] Animate it with the existing HyperFrames engine.

@@ -35,6 +35,7 @@ from kdp_longform.domain.case_episode import (
     CaseEpisodeSpec,
     CaseRoundChoice,
     Hunch,
+    RevealChoice,
     SceneChoice,
     SpotlightChoice,
 )
@@ -46,6 +47,8 @@ PROFILE = "case_file"
 MAX_SOUND_WORD_LENGTH = 20
 # A retelling replaces pack text, which is longer than a host line (the solution story).
 MAX_RETOLD_LENGTH = 600
+# A reveal line says one deduction. The retelling limit is too long for it.
+MAX_REVEAL_LINE_LENGTH = 300
 # A caption shows over the scene for a few seconds, so it must be short (ADR 0023).
 MAX_CAPTION_LENGTH = 70
 # A made_for_kids video has no comment prompt (CLAUDE.md, audience rule).
@@ -86,7 +89,11 @@ def parse_case_spec(text: str, book: Book, *, allow_placeholders: bool = False) 
             "write a pov_cold_open block and a case fact sheet instead",
         )
     pov_cold_open = read_pov_cold_open(reader, found)
+    reveal = _read_reveal(reader, found)
     reader.finish()
+    if pov_cold_open is not None and "discovery" in host_lines:
+        # The cold open is the opening. A discovery line would open a second time.
+        raise PackError("$.lines.discovery", "a spec with a pov_cold_open block has no discovery")
     if pov_cold_open is not None and "opening" in retold:
         # The POV cold open replaces the told story opening (ADR 0023).
         raise PackError("$.retold.opening", "a spec with a pov_cold_open block has no told opening")
@@ -108,6 +115,7 @@ def parse_case_spec(text: str, book: Book, *, allow_placeholders: bool = False) 
         retold=retold,
         hunch=hunch,
         pov_cold_open=pov_cold_open,
+        reveal=reveal,
     )
     if audience == "made_for_kids":
         for line in spec.all_lines():
@@ -169,6 +177,32 @@ def _read_scene(item: ObjectReader, detective: Character | None) -> SceneChoice 
     chosen = SceneChoice(scene.choice("expression", faces), scene.choice("pose", poses))
     scene.finish()
     return chosen
+
+
+def _read_reveal(reader: ObjectReader, mystery: Mystery) -> RevealChoice | None:
+    """The reveal block. Its counts follow the pack, so a line always has a clue or a step to
+    stand on, and a herring or a step never goes unexplained."""
+    item = reader.optional_reader("reveal")
+    if item is None:
+        return None
+    if not mystery.steps and not mystery.herrings:
+        raise PackError(item.path, "the pack's mystery has no steps and no herrings to reveal")
+    words = read_line(item, "words")
+    cleared = _read_counted(item, "cleared", len(mystery.herrings), "herring")
+    steps = _read_counted(item, "steps", len(mystery.steps), "step")
+    rebuild = read_line(item, "rebuild")
+    item.finish()
+    return RevealChoice(words, cleared, steps, rebuild)
+
+
+def _read_counted(item: ObjectReader, key: str, count: int, what: str) -> tuple[str, ...]:
+    lines = tuple(item.texts(key)) if count or item.has(key) else ()
+    if len(lines) != count:
+        raise PackError(f"{item.path}.{key}", f"needs {count} lines, one per {what}")
+    for line in lines:
+        if len(line) > MAX_REVEAL_LINE_LENGTH:
+            raise PackError(f"{item.path}.{key}", f"a line is over {MAX_REVEAL_LINE_LENGTH} chars")
+    return lines
 
 
 def _read_hunch(reader: ObjectReader, mystery: Mystery, puzzles: list[Puzzle]) -> Hunch | None:

@@ -1,6 +1,6 @@
 # ADR 0011: Dynamic scenes (moment scenes) in the video
 
-- **Status:** Proposed (2026-12-15). It becomes **Accepted** when the owner approves this plan. Build runs D1 and D3 need no stop after that. D2 is an owner gate.
+- **Status:** Accepted (2026-12-15, owner, as written). The owner decided to build D1 to D3 with synthetic placeholder plates. D2 prepares the prompts and the batch only.
 - **Size:** Decision. It adds a block to the episode spec and a new kind of art.
 
 ## Context

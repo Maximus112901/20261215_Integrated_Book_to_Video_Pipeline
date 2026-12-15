@@ -58,10 +58,14 @@ RETOLD_FIXED_KEYS = {
     "reveal": "the solution story",
 }
 BEAT_RETOLD_PREFIX = "beat_"
-ROUND_LINE_KEYS = tuple(ROUND_LINES)
-SPOTLIGHT_LINE_KEYS = tuple(SPOTLIGHT_LINES)
+# Lines that a spec may add but that `plan` does not draft as placeholders, so older drafts and
+# specs read as before (Run E item 3).
+HINT_LINE = "hint"  # said during a timer, after the prompt (spotlight) or the nudge (free solve)
+DISCOVERY_LINE = "discovery"  # the detective's accident at the crime scene: the opening hook
+ROUND_LINE_KEYS = (*ROUND_LINES, HINT_LINE)
+SPOTLIGHT_LINE_KEYS = (*SPOTLIGHT_LINES, HINT_LINE)
 BREAK_LINE_KEYS = tuple(BREAK_LINES)
-EPISODE_LINE_KEYS = tuple(EPISODE_LINES)
+EPISODE_LINE_KEYS = (*EPISODE_LINES, DISCOVERY_LINE)
 
 
 @dataclass(frozen=True)
@@ -114,6 +118,21 @@ class PovColdOpenChoice:
 
 
 @dataclass(frozen=True)
+class RevealChoice:
+    """The step-by-step reveal. The pack's `herrings` and `steps` give its order and its count:
+    one `cleared` line per herring clue, one `steps` line per deduction step. The lines are new
+    narration. The screens show only the pack's clues and names."""
+
+    words: str  # explains the words the viewer found
+    cleared: tuple[str, ...]  # one per pack herring: why that suspect is cleared
+    steps: tuple[str, ...]  # one per pack step: the deduction
+    rebuild: str  # the crime rebuilt, said just before the solution
+
+    def texts(self) -> tuple[str, ...]:
+        return (self.words, *self.cleared, *self.steps, self.rebuild)
+
+
+@dataclass(frozen=True)
 class CaseRoundChoice:
     puzzle: int
     grid_id: str
@@ -146,6 +165,7 @@ class CaseEpisodeSpec:
     retold: dict[str, str] = field(default_factory=dict)
     hunch: Hunch | None = None
     pov_cold_open: PovColdOpenChoice | None = None  # the killer's POV cold open (ADR 0023)
+    reveal: RevealChoice | None = None  # None: the solution screen follows the vote at once
 
     def all_lines(self) -> list[str]:
         """Every piece of new text, on screen or spoken."""
@@ -165,4 +185,5 @@ class CaseEpisodeSpec:
             *self.sound_words.values(),
             *self.retold.values(),
             *(self.pov_cold_open.texts() if self.pov_cold_open else ()),
+            *(self.reveal.texts() if self.reveal else ()),
         ]
