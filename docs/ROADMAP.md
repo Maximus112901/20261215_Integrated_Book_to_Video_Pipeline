@@ -9,8 +9,8 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Date:** 2026-12-15
 - **Done:** Runs A and B. Run D built in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), and the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)).
 - **Next:** Run D owner gates, then Runs C, E and F. Run C needs the KDP Manuscript Guide PDF, the KDP cost pages and the chart and large print themes from the owner.
-- **Run D, owner to do:** look at `book/previews/c4-scratch/` (rounded sheets, `cover-badges-*.png`, `cover-det-*.png`). Choose the thumbnail layouts. Open Gemini's terms page. Sign likeness records. Decide on a new Ghost Dog cover upload.
-- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve`. C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). Thumbnail layouts in the composer and the variety check.
+- **Run D, owner to do:** look at `book/previews/c4-scratch/` (rounded sheets, `cover-badges-*.png`, `cover-det-*.png`). Look at the three new thumbnail layouts. Open Gemini's terms page. Sign likeness records. Decide on a new Ghost Dog cover upload.
+- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve`. C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). Gemini pictures for angle, pose and mood (the owner runs them).
 - **Gate:** `.\check.ps1` passed after the Run D changes (root 487 tests, video 1239).
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
 - **Dynamic scenes:** planned inside Run E. Format 6 carries no room geometry.
@@ -85,11 +85,14 @@ The parts of each run are in order. The detail of an old item stays in its old r
 3. **Cover badges and the detective on the cover** (book Run 5: B3, A5).
 4. **Thumbnail variety with Gemini** (Phase 11):
    - [ ] Write the brand rules that each thumbnail keeps: fonts, colours, detective identity, grid card with one circled word, text limit.
-   - [ ] Plan new layouts, camera angles and detective poses. Today there are 2 layouts and 1 pose.
+   - [x] Plan new layouts, camera angles and detective poses. The owner chose layouts `grid-low`, `grid-close` and evidence close-up, plus the poses `point` and `lean-in` (2026-12-15).
+   - [x] Turn the owner's sample pictures into families and prompt blocks ([thumbnail-gemini-prompts.md §7](../video/docs/thumbnail-gemini-prompts.md)).
+   - [x] Add the banner options and four bright hues to the composer (text only, no new art). The release log has no banner column yet, so the variety check does not compare banners.
+   - [ ] The owner runs the §7 scene prompts in Gemini and decides on likeness records for Gemini suspects.
    - [ ] Write reusable Gemini design prompts: a fixed brand block, plus one block each for layout, angle, pose and mood.
    - [ ] The owner runs the prompts in Gemini. The app makes no call to Gemini.
    - [ ] Record the source and licence of each Gemini image that ships. The owner adds the likeness record.
-   - [ ] Add the chosen layouts to the composer and to the variety check.
+   - [x] Add the chosen layouts to the composer and to the variety check (code-drawn, `evidence-close` is the evidence close-up). A layout may not repeat the last video's.
    - [ ] Exit: the owner approves a sheet of samples, shown also at 168 x 94.
 
 ### Run E: story

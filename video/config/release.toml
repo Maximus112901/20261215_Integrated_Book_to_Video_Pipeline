@@ -58,20 +58,18 @@ phone_width = 168
 phone_height = 94
 font = "inter-display-black"   # letters, text and badge
 text_size_px = 98
+banner_height_px = 112         # the bar of a banner. The words are one size smaller, to fit it
+banner_text_size_px = 84
 grid_cols = 7                  # the crop is at most 7 x 6 letters
 grid_rows = 6
 cell_px = 86
 card_padding_px = 30
 letter_size_px = 62            # a capital is then about 45 px, a cell 86 px
 card_tilt_deg = 5.0
-card_left_px = -8
-card_top_px = 120
 lens_radius_cells = 1.55       # the rim then falls between letters, so the whole word reads
 lens_radius_cells_diagonal = 0.78
 lens_zoom = 1.12
 detective_figure_height_px = 1500
-detective_centre_x_px = 1022
-detective_top_px = 200
 timestamp_width_px = 230
 timestamp_height_px = 100
 shadow_opacity = 0.6
@@ -88,6 +86,67 @@ handle_colour = "#5c341e"
 glow_colour = "#ffdc96"
 brow_box = [430, 185, 590, 212]
 pupil_fill = "#14090B"
+
+# Where the parts sit in each layout. `card_edge_px` counts from the card's own side.
+[thumbnail.layouts.grid-left]
+mirrored = false
+card_scale = 1.0
+card_edge_px = -8
+card_top_px = 120
+card_in_front = false
+detective_scale = 1.0
+detective_centre_x_px = 1022
+detective_top_px = 200
+glow_y_px = 330
+text_left = false
+
+[thumbnail.layouts.grid-right]
+mirrored = true
+card_scale = 1.0
+card_edge_px = -8
+card_top_px = 120
+card_in_front = false
+detective_scale = 1.0
+detective_centre_x_px = 258
+detective_top_px = 200
+glow_y_px = 330
+text_left = true
+
+[thumbnail.layouts.grid-low]
+mirrored = false
+card_scale = 1.2
+card_edge_px = -40
+card_top_px = 430
+card_in_front = true
+detective_scale = 0.9
+detective_centre_x_px = 910
+detective_top_px = 70
+glow_y_px = 260
+text_left = true
+
+[thumbnail.layouts.grid-close]
+mirrored = false
+card_scale = 0.62
+card_edge_px = 20
+card_top_px = 420
+card_in_front = true
+detective_scale = 1.25
+detective_centre_x_px = 890
+detective_top_px = -40
+glow_y_px = 300
+text_left = true
+
+[thumbnail.layouts.evidence-close]
+mirrored = false
+card_scale = 1.5
+card_edge_px = -230
+card_top_px = 20
+card_in_front = false
+detective_scale = 0.75
+detective_centre_x_px = 1060
+detective_top_px = 440
+glow_y_px = 600
+text_left = false
 
 [thumbnail.hues.night_purple]
 base = "#160c30"
@@ -143,3 +202,86 @@ min_score = 1.5               # a swipe row under this score warns
 winner_ratio = 1.5            # our views_7d over the average of the videos before
 winner_window = 5
 remix_window = 3
+
+# Backdrops with a bright base, for pictures that carry a banner (from the owner's references).
+[thumbnail.hues.sky_blue]
+base = "#0f4f94"
+glow = "#6fd0ff"
+
+[thumbnail.hues.candy_pink]
+base = "#8c1050"
+glow = "#ff6fb5"
+
+[thumbnail.hues.mint_green]
+base = "#075c46"
+glow = "#6fe8b5"
+
+[thumbnail.hues.sunset_orange]
+base = "#8f2c00"
+glow = "#ffa95c"
+
+# Banners. The longest word of the text takes `keyword_colour`. `position` is top or bottom.
+# A bottom bar keeps its words left of YouTube's time stamp.
+[thumbnail.banners.red-yellow]
+position = "top"
+fill = "#e60012"
+edge = "#8f000b"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#3a0006"
+
+[thumbnail.banners.magenta-yellow]
+position = "top"
+fill = "#d4147d"
+edge = "#7e0a4a"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#3d0422"
+
+[thumbnail.banners.purple-yellow]
+position = "top"
+fill = "#7a2bd1"
+edge = "#43168a"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#1f0a45"
+
+[thumbnail.banners.teal-yellow]
+position = "top"
+fill = "#007f86"
+edge = "#004a4f"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#00262a"
+
+[thumbnail.banners.orange-white]
+position = "top"
+fill = "#d44a00"
+edge = "#8a2f00"
+text_colour = "#ffffff"
+keyword_colour = "#fff2a8"
+outline = "#4a2000"
+
+[thumbnail.banners.yellow-black]
+position = "top"
+fill = "#ffe11a"
+edge = "#b89c00"
+text_colour = "#120818"
+keyword_colour = "#e60012"
+outline = "#ffe11a"
+
+[thumbnail.banners.red-yellow-low]
+position = "bottom"
+fill = "#e60012"
+edge = "#8f000b"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#3a0006"
+
+[thumbnail.banners.purple-yellow-low]
+position = "bottom"
+fill = "#7a2bd1"
+edge = "#43168a"
+text_colour = "#ffffff"
+keyword_colour = "#ffd60a"
+outline = "#1f0a45"

@@ -60,7 +60,8 @@ def packaging_text(packaging: Packaging, facts: ReleaseFacts) -> str:
         "",
         f"All three show a crop of the grid of puzzle {thumb.puzzle} with the word {thumb.word} "
         f"circled under a magnifying glass, Detective Auburn Curls and one cue at the edge "
-        f"({thumb.setting}). Layout: {thumb.layout}. Expression: {thumb.expression}.",
+        f"({thumb.setting}). Layout: {thumb.layout}. Expression: {thumb.expression}. "
+        f"Banner: {thumb.banner or 'none'}.",
         "",
         "| File | What differs |",
         "|---|---|",

@@ -11,7 +11,7 @@ from PIL import Image
 from kdp_longform.application import packaging as pack
 from kdp_longform.application import release_qa as qa
 from kdp_longform.application.captions import srt_text, srt_timestamp
-from kdp_longform.application.release_settings import SETTING_CUES
+from kdp_longform.application.release_settings import LAYOUTS, SETTING_CUES
 from kdp_longform.application.release_text import ReleaseFacts, review_readme, upload_text
 from kdp_longform.application.thumbnail_grid import crop_around, find_placement, words_shown
 from kdp_longform.domain.errors import PlanError
@@ -24,6 +24,7 @@ from kdp_longform.infrastructure.release_runner import _screen_frames, _spread
 from kdp_longform.infrastructure.thumbnail_composer import (
     ThumbnailComposer,
     ThumbnailLook,
+    keyword_index,
     save_png,
 )
 from kdp_longform.infrastructure.thumbnail_detective import (
@@ -386,6 +387,13 @@ def test_thumbnail_plan_rules():
     assert _plan_status(expression="neutral") == qa.FAIL
     assert _plan_status(setting="candle") == qa.FAIL
     assert _plan_status(layout="middle") == qa.FAIL
+    assert _plan_status(banner="red-yellow") == qa.PASS
+    assert _plan_status(banner="plaid") == qa.FAIL
+    assert _plan_status(banner="red-yellow", overlay_text="") == qa.FAIL  # a bar needs words
+    assert _packaging().thumbnail.banner == ""  # older plan files have no banner key
+    assert _packaging(
+        thumbnail={**PACKAGING["thumbnail"], "banner": "teal-yellow"}
+    ).thumbnail.banner
 
 
 @pytest.mark.parametrize("word", ["GIDEON", "MARSH", "MALLET", "mallets", "ORCHESTRA", "PIT"])
@@ -452,7 +460,12 @@ def test_variants_and_thumbnail_looks_do_not_repeat():
     result = pack.variety_checks(packaging, [last], RULES.title)[0]
     assert result.status == qa.FAIL and "variant" in result.detail and "layout" in result.detail
     other = _packaging(
-        thumbnail={**PACKAGING["thumbnail"], "bg_hue": "deep_blue", "overlay_text": "1 CLUE LEFT"},
+        thumbnail={
+            **PACKAGING["thumbnail"],
+            "bg_hue": "deep_blue",
+            "overlay_text": "1 CLUE LEFT",
+            "layout": "grid-low",
+        },
         titles=[
             PACKAGING["titles"][0],
             {
@@ -479,6 +492,21 @@ def test_the_last_videos_face_and_hue_cannot_follow_itself():
     assert result.status == qa.FAIL and "last video" in result.detail
     later = _row(packaging, "c2", **base, expression="smug", layout="grid-right")
     assert pack.variety_checks(packaging, [same, later], RULES.title)[0].status == qa.PASS
+
+
+def test_the_last_videos_layout_cannot_follow_itself():
+    packaging = _packaging()
+    base = {"opener": "free", "variant_b": "", "variant_c": "", "overlay_text": "1 CLUE LEFT"}
+    base |= {"difficulty_word": "Tough", "bg_hue": "teal", "expression": "smug"}
+    same = _row(packaging, "c1", **base, layout=packaging.thumbnail.layout)
+    result = pack.variety_checks(packaging, [same], RULES.title)[0]
+    assert (
+        result.status == qa.FAIL
+        and "same layout" in result.detail
+        and "last video" in result.detail
+    )
+    other = _row(packaging, "c2", **base, layout="evidence-close")
+    assert pack.variety_checks(packaging, [other], RULES.title)[0].status == qa.PASS
 
 
 def test_the_log_row_names_the_word_hue_and_face():
@@ -557,6 +585,91 @@ def test_composer_draws_a_small_png_and_refuses_bad_looks(font_folder, tmp_path)
         assert mirrored.tobytes() != image.tobytes()
 
 
+def test_every_layout_draws_its_own_picture_for_across_and_diagonal_words(font_folder):
+    assert set(RULES.thumbnail.layouts) == set(LAYOUTS)
+    composer = ThumbnailComposer(RULES.thumbnail, FontRegistry(font_folder))
+    grid = _grid()
+    detective = Image.new("RGBA", (400, 1500), (120, 60, 140, 255))
+    seen = set()
+    for layout in LAYOUTS:
+        for word in ("fivel", "diag"):
+            crop = crop_around(grid, find_placement(grid, word), 7, 6)
+            look = ThumbnailLook("teal", "fog", "", True, layout)
+            image = composer.compose(crop, detective, look)
+            assert image.size == (1280, 720)
+        seen.add(image.tobytes())
+    assert len(seen) == len(LAYOUTS)
+
+
+def _luminance(colour: str) -> float:
+    def channel(index: int) -> float:
+        value = int(colour[index : index + 2], 16) / 255
+        return value / 12.92 if value <= 0.03928 else ((value + 0.055) / 1.055) ** 2.4
+
+    return 0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5)
+
+
+def _contrast(first: str, second: str) -> float:
+    high, low = sorted((_luminance(first), _luminance(second)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def test_every_banner_text_reads_on_its_bar():
+    assert RULES.thumbnail.banners
+    for name, style in RULES.thumbnail.banners.items():
+        # 3.0 is the WCAG floor for large text. The words are far larger than "large".
+        assert _contrast(style.text_colour, style.fill) >= 3.0, name
+        assert _contrast(style.keyword_colour, style.fill) >= 3.0, name
+
+
+def test_the_keyword_is_the_longest_word_and_a_tie_takes_the_later_one():
+    assert keyword_index(["WHO", "IS", "GUILTY?"]) == 2
+    assert keyword_index(["WHO", "DID", "IT?"]) == 1
+    assert keyword_index(["WHOSE", "FOOTPRINTS?"]) == 1
+    assert keyword_index(["SNOWED", "IN", "SUSPECTS?"]) == 2
+
+
+def test_composer_draws_each_banner_and_refuses_an_unknown_one(font_folder):
+    composer = ThumbnailComposer(RULES.thumbnail, FontRegistry(font_folder))
+    grid = _grid()
+    crop = crop_around(grid, find_placement(grid, "fivel"), 7, 6)
+    detective = Image.new("RGBA", (400, 1500), (120, 60, 140, 255))
+    plain = ThumbnailLook("teal", "fog", "WHO DID IT?", False, "grid-left")
+    base = composer.compose(crop, detective, plain)
+    height = RULES.thumbnail.banner_height_px
+    for name, style in RULES.thumbnail.banners.items():
+        image = composer.compose(crop, detective, replace(plain, banner=name))
+        assert image.size == (1280, 720) and image.tobytes() != base.tobytes()
+        middle_row = height // 2 if style.position == "top" else 720 - height // 2
+        inner = image.getpixel((8, middle_row))
+        assert inner == tuple(int(style.fill[i : i + 2], 16) for i in (1, 3, 5)), name
+    badge = composer.compose(
+        crop, detective, replace(plain, text="", badge=True, banner="red-yellow")
+    )
+    assert (
+        badge.tobytes()
+        == composer.compose(crop, detective, replace(plain, text="", badge=True)).tobytes()
+    )  # a banner with no text is not drawn
+    with pytest.raises(PlanError, match="banner"):
+        composer.compose(crop, detective, replace(plain, banner="plaid"))
+
+
+def test_the_circled_word_stays_clear_of_the_bar(font_folder):
+    composer = ThumbnailComposer(RULES.thumbnail, FontRegistry(font_folder))
+    grid = _grid()
+    detective = Image.new("RGBA", (400, 1500), (120, 60, 140, 255))
+    marker = (235, 30, 55)  # the loop's red, `marker_colour`
+    for layout in LAYOUTS:
+        crop = crop_around(grid, find_placement(grid, "fivel"), 7, 6)
+        look = ThumbnailLook("teal", "fog", "WHO DID IT?", False, layout, "red-yellow")
+        image = composer.compose(crop, detective, look)
+        height = RULES.thumbnail.banner_height_px
+        under_bar = image.crop((0, height, 1280, 720)).convert("RGB")
+        counts = {colour: count for count, colour in under_bar.getcolors(maxcolors=1_000_000)}
+        reds = counts.get(marker, 0)
+        assert reds > 200, layout  # the marker loop of the word is still on the picture
+
+
 def test_face_shapes_are_split_by_place_and_a_miss_is_an_error():
     svg = (
         b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">'
@@ -607,6 +720,19 @@ def test_release_config_rejects_unknown_and_missing_keys(tmp_path):
         load_release_settings(bad)
     bad.write_text(text.replace("max_silence_s = 4.0\n", ""), encoding="utf-8")
     with pytest.raises(ReleaseConfigError, match="missing"):
+        load_release_settings(bad)
+
+
+def test_release_config_needs_one_plan_for_each_layout(tmp_path):
+    text = (ROOT / "config" / "release.toml").read_text(encoding="utf-8")
+    bad = tmp_path / "release.toml"
+    bad.write_text(
+        text.replace("[thumbnail.layouts.grid-low]", "[thumbnail.layouts.grid-mid]"), "utf-8"
+    )
+    with pytest.raises(ReleaseConfigError, match="layouts"):
+        load_release_settings(bad)
+    bad.write_text(text.replace("card_in_front = true", 'card_in_front = "yes"', 1), "utf-8")
+    with pytest.raises(ReleaseConfigError, match="wrong type"):
         load_release_settings(bad)
 
 

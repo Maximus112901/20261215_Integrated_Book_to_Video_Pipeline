@@ -43,7 +43,8 @@ class TitleSettings:
     bare_openers: tuple[str, ...]
 
 
-LAYOUTS = ("grid-left", "grid-right")
+# `grid-*` put the grid card first. `evidence-close` fills the frame with the lens over the word.
+LAYOUTS = ("grid-left", "grid-right", "grid-low", "grid-close", "evidence-close")
 SETTING_CUES = ("curtain", "bookshelf", "fog", "ship_rail")  # drawn at the edge beside the card
 
 
@@ -51,6 +52,37 @@ SETTING_CUES = ("curtain", "bookshelf", "fog", "ship_rail")  # drawn at the edge
 class Hue:
     base: str  # the dark colour at the edges
     glow: str  # the light colour behind the detective
+
+
+@dataclass(frozen=True)
+class LayoutPlan:
+    """Where the parts of one layout sit. All values are pixels of the 1280 x 720 picture."""
+
+    mirrored: bool  # flips the card tilt and the setting cue, and anchors the card to the right
+    card_scale: float  # 1.0 is the size that `cell_px` and `letter_size_px` give
+    card_edge_px: int  # from the card's own side of the picture, may be negative: runs off
+    card_top_px: int
+    card_in_front: bool  # the card covers the detective, not the other way round
+    detective_scale: float  # 1.0 is `detective_figure_height_px`
+    detective_centre_x_px: int
+    detective_top_px: int
+    glow_y_px: int  # the glow and the spotlight sit behind the detective
+    text_left: bool  # the words and the "?" badge go to the top-left corner
+
+
+@dataclass(frozen=True)
+class BannerStyle:
+    """A bar with the question on it. The longest word takes `keyword_colour`."""
+
+    position: str  # "top" or "bottom"
+    fill: str
+    edge: str  # a thin line on the side that faces the picture
+    text_colour: str
+    keyword_colour: str
+    outline: str  # round each letter
+
+
+BANNER_POSITIONS = ("top", "bottom")
 
 
 @dataclass(frozen=True)
@@ -78,20 +110,18 @@ class ThumbnailSettings:
     phone_height: int
     font: str
     text_size_px: int
+    banner_height_px: int
+    banner_text_size_px: int
     grid_cols: int
     grid_rows: int
     cell_px: int
     card_padding_px: int
     letter_size_px: int
     card_tilt_deg: float
-    card_left_px: int  # may be negative: the card runs off the edge
-    card_top_px: int
     lens_radius_cells: float
     lens_radius_cells_diagonal: float
     lens_zoom: float
     detective_figure_height_px: int  # the whole figure, most of it below the picture
-    detective_centre_x_px: int
-    detective_top_px: int
     timestamp_width_px: int  # the bottom-right box that YouTube covers
     timestamp_height_px: int
     shadow_opacity: float
@@ -110,6 +140,8 @@ class ThumbnailSettings:
     pupil_fill: str  # the fill colour of the pupil shapes in the eyes part
     hues: dict[str, Hue]
     expressions: dict[str, Expression]
+    layouts: dict[str, LayoutPlan]  # exactly the names in LAYOUTS
+    banners: dict[str, BannerStyle]
 
 
 @dataclass(frozen=True)

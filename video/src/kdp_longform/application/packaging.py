@@ -109,6 +109,7 @@ class ThumbnailPlan:
     expression: str  # a key of the thumbnail expressions
     bg_hue: str  # a key of the thumbnail hues
     alt_bg_hue: str  # the hue of the first Test & Compare variant
+    banner: str = ""  # a key of the thumbnail banners, "" for none
 
 
 @dataclass(frozen=True)
@@ -141,10 +142,12 @@ class TitleFacts:
     item: str  # the murder weapon: a title never names the answer
 
 
-def _object(value: object, where: str, keys: set[str]) -> dict:
+def _object(
+    value: object, where: str, keys: set[str], optional: frozenset[str] = frozenset()
+) -> dict:
     if not isinstance(value, dict):
         raise PackError(where, "must be an object")
-    if unknown := sorted(set(value) - keys):
+    if unknown := sorted(set(value) - keys - optional):
         raise PackError(where, f"unknown keys {unknown}")
     if missing := sorted(keys - set(value)):
         raise PackError(where, f"missing keys {missing}")
@@ -205,6 +208,7 @@ def parse_packaging(text: str) -> Packaging:
             "bg_hue",
             "alt_bg_hue",
         },
+        frozenset({"banner"}),
     )
     puzzle = raw_thumb["puzzle"]
     if not isinstance(puzzle, int) or isinstance(puzzle, bool) or puzzle < 1:
@@ -218,6 +222,7 @@ def parse_packaging(text: str) -> Packaging:
         _text(raw_thumb["expression"], "thumbnail.expression"),
         _text(raw_thumb["bg_hue"], "thumbnail.bg_hue"),
         _text(raw_thumb["alt_bg_hue"], "thumbnail.alt_bg_hue"),
+        _text(raw_thumb["banner"], "thumbnail.banner", empty=True) if "banner" in raw_thumb else "",
     )
     return Packaging(
         tuple(titles),
@@ -578,6 +583,10 @@ def thumbnail_checks(
         problems.append(f"setting {thumb.setting!r} is not in {list(SETTING_CUES)}")
     if thumb.layout not in LAYOUTS:
         problems.append(f"layout {thumb.layout!r} is not in {list(LAYOUTS)}")
+    if thumb.banner and thumb.banner not in rules.banners:
+        problems.append(f"banner {thumb.banner!r} is not in {sorted(rules.banners)}")
+    if thumb.banner and not thumb.overlay_text:
+        problems.append("a banner needs the thumbnail text")
     if any(gives_away(thumb.word, answer) for answer in answers):
         problems.append(f"the circled word {thumb.word} is part of the answer")
     return [_ok("Thumbnail plan", problems, "text, hue, face and word follow the rules")]
@@ -612,6 +621,8 @@ def variety_checks(
     face_and_hue = (thumb.expression, thumb.bg_hue)
     if earlier and (earlier[-1]["expression"], earlier[-1]["bg_hue"]) == face_and_hue:
         problems.append("same expression and hue as the last video")
+    if earlier and earlier[-1]["layout"] == thumb.layout:
+        problems.append(f"same layout ({thumb.layout}) as the last video")
     for row in earlier[-rules.variety_lookback :]:
         if (row["layout"], row["bg_hue"], row["expression"]) == (
             thumb.layout,

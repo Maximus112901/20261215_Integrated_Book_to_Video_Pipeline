@@ -302,6 +302,7 @@ def _drawable(packaging: pack.Packaging, rules: ReleaseSettings) -> bool:
         and thumb.expression in settings.expressions
         and thumb.setting in SETTING_CUES
         and thumb.layout in LAYOUTS
+        and (not thumb.banner or thumb.banner in settings.banners)
     )
 
 
@@ -331,12 +332,17 @@ def _write_thumbnails(inputs, packaging, crop, release: Path, names) -> None:
     thumb = packaging.thumbnail
     detective = _detective(inputs, thumb.expression)
     default = ThumbnailLook(
-        thumb.bg_hue, thumb.setting, thumb.overlay_text, not thumb.overlay_text, thumb.layout
+        thumb.bg_hue,
+        thumb.setting,
+        thumb.overlay_text,
+        not thumb.overlay_text,
+        thumb.layout,
+        thumb.banner,
     )
     looks = (
         default,
         replace(default, hue=thumb.alt_bg_hue),
-        replace(default, text="", badge=True),
+        replace(default, text="", badge=True, banner=""),
     )
     for name, look in zip(names, looks, strict=True):
         image = composer.compose(crop, detective, look)
