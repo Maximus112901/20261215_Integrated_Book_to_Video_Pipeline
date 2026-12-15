@@ -18,6 +18,7 @@ from puzzlebook.puzzles.casefile import CASE_FILE, CaseFileParams, missing_word_
 from puzzlebook.puzzles.wordsearch import PlacementError
 from puzzlebook.story import (
     FACT_ARITY,
+    Answer,
     Mystery,
     StoryPack,
     assign_boxes,
@@ -344,8 +345,9 @@ def mystery_problems(reply: MysteryReply, ctx: MysteryContext) -> list[str]:
     board_ok = not problems
     mystery = Mystery(value["suspects"], value["places"], value["items"])
     solution = value["solution"]
-    answer = (solution["culprit"], solution["place"], solution["item"])
-    for name, names in zip(answer, (mystery.suspects, mystery.places, mystery.items), strict=True):
+    answer = Answer(solution["culprit"], solution["place"], solution["item"])
+    board_lists = (mystery.suspects, mystery.places, mystery.items)
+    for name, names in zip(answer[:3], board_lists, strict=True):
         if name not in names:
             problems.append(f"solution names {name!r}, which is not on the board in that slot")
             board_ok = False

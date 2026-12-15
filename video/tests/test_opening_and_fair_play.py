@@ -3,12 +3,13 @@
 from pathlib import Path
 
 import pytest
+from pack_contract.mystery_solver import Board, needed_clues
+from pack_contract.mystery_solver import culprits as possible_culprits
 from pack_contract.story import ClueFact, Mystery, Solution
 
-from kdp_longform.application.fair_play_report import fair_play_checks, fair_play_text
+from kdp_longform.application.fair_play_report import _needed, fair_play_checks, fair_play_text
 from kdp_longform.application.opening_check import opening_checks
 from kdp_longform.application.release_qa import FAIL, PASS
-from kdp_longform.domain.fair_play import needed_clues, possible_culprits
 from kdp_longform.infrastructure.release_config import load_release_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,8 +33,12 @@ FACTS = (
 )
 
 
+BOARD = Board(SUSPECTS, PLACES, ITEMS)
+FACT_TUPLES = [(item.kind, *item.names) for item in FACTS]
+
+
 def culprits(*facts):
-    return possible_culprits(SUSPECTS, PLACES, ITEMS, facts)
+    return possible_culprits(BOARD, [(item.kind, *item.names) for item in facts])
 
 
 def test_every_fact_kind_narrows_the_culprit():
@@ -52,9 +57,9 @@ def test_clues_that_contradict_leave_no_culprit():
 
 
 def test_the_needed_clues_are_a_smallest_set_that_keeps_the_early_ones():
-    assert needed_clues(SUSPECTS, PLACES, ITEMS, FACTS, "Porter") == (0, 1, 2, 3)
-    assert needed_clues(SUSPECTS, PLACES, ITEMS, FACTS[:2], "Porter") == ()
-    assert needed_clues(SUSPECTS, PLACES, ITEMS, FACTS, "Clerk") == ()
+    assert needed_clues(BOARD, FACT_TUPLES, "Porter") == (0, 1, 2, 3)
+    assert needed_clues(BOARD, FACT_TUPLES[:2], "Porter") == ()
+    assert needed_clues(BOARD, FACT_TUPLES, "Clerk") == ()
 
 
 def mystery(facts=FACTS):
@@ -174,3 +179,13 @@ def test_a_missing_late_or_untrue_opening_fails(lines, listed):
 )
 def test_no_line_may_give_a_guess_rate(text, status):
     assert opening(extra=[text])[1].status == status
+
+
+def test_a_clue_with_two_facts_counts_as_one_needed_puzzle():
+    """Facts 0 and 1 come from puzzle 0, so the puzzle counts once (ADR 0009 of the repository)."""
+    facts = (
+        ClueFact("not_scene", ("Attic",), also=ClueFact("not_scene", ("Garden",))),
+        ClueFact("not_at", ("Baker", "Cellar"), also=ClueFact("not_at", ("Clerk", "Cellar"))),
+        ClueFact("not_culprit", ("Baker",)),
+    )
+    assert _needed(mystery(facts)) == (0, 1)

@@ -12,6 +12,7 @@ from pathlib import Path
 from string import Formatter
 from typing import Literal
 
+from pack_contract.mystery_solver import BASE_FACT_SLOTS, Fact
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -22,7 +23,8 @@ from pydantic import (
 )
 
 from puzzlebook.core.story_shape import StoryWording
-from puzzlebook.story.solver import FACT_ARITY, Fact
+
+FACT_ARITY = {kind: len(slots) for kind, slots in BASE_FACT_SLOTS.items()}
 
 PACK_DIR = Path(__file__).resolve().parent.parent / "stories"
 _PACK_ID = re.compile(r"[a-z][a-z0-9_]*\.v[0-9]+")

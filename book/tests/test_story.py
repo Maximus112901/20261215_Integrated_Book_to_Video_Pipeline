@@ -5,6 +5,7 @@ from random import Random
 import pytest
 
 from puzzlebook.story import (
+    Answer,
     Mystery,
     assign_boxes,
     fact_problem,
@@ -87,7 +88,7 @@ def test_solver_needs_enough_facts_and_ignores_none():
         ("at", "Steward", "Bridge"),
         ("carried", "Steward", "Rope"),
     ]
-    assert solve(MYSTERY, facts) == {("Steward", "Bridge", "Rope")}
+    assert solve(MYSTERY, facts) == {Answer("Steward", "Bridge", "Rope")}
 
 
 def test_a_contradiction_leaves_no_answer():

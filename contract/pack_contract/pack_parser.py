@@ -23,7 +23,8 @@ from pack_contract.story import Story
 from pack_contract.story_parser import match_story, parse_story
 from pack_contract.strict_json import ObjectReader, loads_strict
 
-FORMAT_VERSIONS = (2, 3, 4, 5, 6)
+FORMAT_VERSIONS = (2, 3, 4, 5, 6, 7)
+# Format 7 lets a story case carry motives, windows, methods and a second fact per clue (ADR 0009).
 # Format 6 lets a book with no ASIN yet have a pack, and adds the held cases (ADR 0002, 0005).
 NO_LINK_FROM = 6
 # The factory records no hash of the export it describes, so currency cannot be proven here.
@@ -57,7 +58,7 @@ def parse_pack(text: str, *, video_grid_sizes: Collection[int]) -> Book:
     if version not in FORMAT_VERSIONS:
         raise PackError(
             "$.format_version",
-            f"unsupported version {version}, expected 2, 3, 4, 5 or 6. "
+            f"unsupported version {version}, expected 2, 3, 4, 5, 6 or 7. "
             "Export the book again with a factory that writes this version.",
         )
 
@@ -99,7 +100,9 @@ def parse_pack(text: str, *, video_grid_sizes: Collection[int]) -> Book:
     try:
         story_reader = root.optional_reader("story")
         case_pack = case_reader is not None
-        story = None if story_reader is None else parse_story(story_reader, case_pack=case_pack)
+        story = None
+        if story_reader is not None:
+            story = parse_story(story_reader, case_pack=case_pack, version=version)
         if every_puzzle_read:
             errors.extend(match_story(story, puzzles))
         if version >= 3 and not errors:

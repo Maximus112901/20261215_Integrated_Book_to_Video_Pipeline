@@ -8,10 +8,13 @@ from collections.abc import Sequence
 
 from pack_contract.book import Puzzle, puzzles_of
 from pack_contract.errors import PackError
+from pack_contract.mystery_solver import direct_clues, solve
 from pack_contract.story import (
     CROSS_OUT_SLOTS,
     FACT_SLOTS,
     HINT_COUNT,
+    RICH_FACT_SLOTS,
+    RICH_FORMAT,
     ClueFact,
     Mystery,
     Solution,
@@ -23,12 +26,12 @@ from pack_contract.strict_json import ObjectReader
 NARRATIVE_KEYS = ("opening", "beats", "reveal")
 
 
-def parse_story(reader: ObjectReader, *, case_pack: bool = False) -> Story:
+def parse_story(reader: ObjectReader, *, case_pack: bool = False, version: int = 6) -> Story:
     pack = reader.text("pack")
     cases = reader.objects("cases")
     if not cases:
         raise PackError(f"{reader.path}.cases", "must have at least one mystery")
-    mysteries = tuple(_parse_case(case) for case in cases)
+    mysteries = tuple(_parse_case(case, version >= RICH_FORMAT) for case in cases)
     numbers = [mystery.number for mystery in mysteries]
     if case_pack:
         if len(mysteries) != 1:
@@ -41,7 +44,7 @@ def parse_story(reader: ObjectReader, *, case_pack: bool = False) -> Story:
     return Story(pack, mysteries)
 
 
-def _parse_case(reader: ObjectReader) -> Mystery:
+def _parse_case(reader: ObjectReader, rich: bool = False) -> Mystery:
     number = reader.integer("position", minimum=1)
     subtheme = reader.text("subtheme", allow_empty=True)
     value = reader.object("value")
@@ -53,9 +56,14 @@ def _parse_case(reader: ObjectReader) -> Mystery:
         "place": tuple(value.texts("places")),
         "item": tuple(value.texts("items")),
     }
+    extras = {"motive": "motives", "window": "windows", "method": "methods"}
+    if rich:
+        for slot, key in extras.items():
+            if value.has(key):
+                board[slot] = tuple(value.texts(key))
     _check_board(board, value.path)
     solution = _parse_solution(value.object("solution"), board)
-    clues = tuple(_parse_clue(item, board, solution) for item in value.objects("clues"))
+    clues = tuple(_parse_clue(item, board, solution, rich) for item in value.objects("clues"))
     if not clues:
         raise PackError(f"{value.path}.clues", "must have at least one clue")
     missing_words = tuple(value.texts("missing_words"))
@@ -92,7 +100,7 @@ def _parse_case(reader: ObjectReader) -> Mystery:
             )
     value.finish()
 
-    return Mystery(
+    mystery = Mystery(
         number,
         subtheme,
         port,
@@ -107,7 +115,33 @@ def _parse_case(reader: ObjectReader) -> Mystery:
         beats,
         reveal,
         item_tags,
+        motives=board.get("motive", ()),
+        windows=board.get("window", ()),
+        methods=board.get("method", ()),
     )
+    if rich:
+        _check_one_answer(mystery, value.path)
+    return mystery
+
+
+def _check_one_answer(mystery: Mystery, path: str) -> None:
+    """The one rule of ADR 0009: the facts leave exactly the solution, and no clue gives the
+    culprit alone. A book writer has checked this too. The reader does not trust it."""
+    board, solution = mystery.board(), mystery.solution
+    expected = (
+        solution.culprit,
+        solution.place,
+        solution.item,
+        solution.motive,
+        solution.window,
+        solution.method,
+    )
+    found = solve(board, mystery.facts())
+    if found != {tuple(expected)}:
+        raise PackError(f"{path}.clues", f"the clues leave {len(found)} answers, not the solution")
+    direct = direct_clues(board, mystery.facts(), solution.culprit)
+    if direct:
+        raise PackError(f"{path}.clues", f"fact {direct[0] + 1} names the culprit alone")
 
 
 def _check_board(board: dict[str, tuple[str, ...]], path: str) -> None:
@@ -125,7 +159,9 @@ def _check_board(board: dict[str, tuple[str, ...]], path: str) -> None:
 
 def _parse_solution(reader: ObjectReader, board: dict[str, tuple[str, ...]]) -> Solution:
     names = {}
-    for key, slot in (("culprit", "suspect"), ("place", "place"), ("item", "item")):
+    keys = [("culprit", "suspect"), ("place", "place"), ("item", "item")]
+    keys += [(key, key) for key in ("motive", "window", "method") if board.get(key)]
+    for key, slot in keys:
         names[key] = reader.text(key)
         if names[key] not in board[slot]:
             raise PackError(
@@ -136,12 +172,20 @@ def _parse_solution(reader: ObjectReader, board: dict[str, tuple[str, ...]]) -> 
 
 
 def _parse_clue(
-    reader: ObjectReader, board: dict[str, tuple[str, ...]], solution: Solution
+    reader: ObjectReader,
+    board: dict[str, tuple[str, ...]],
+    solution: Solution,
+    rich: bool = False,
+    nested: bool = False,
 ) -> ClueFact:
-    kind = reader.choice("fact", tuple(FACT_SLOTS))
+    allowed = RICH_FACT_SLOTS if rich else FACT_SLOTS
+    kind = reader.choice("fact", tuple(allowed))
     names = tuple(reader.texts("names"))
+    also = None
+    if rich and not nested and reader.has("also"):
+        also = _parse_clue(reader.object("also"), board, solution, rich, nested=True)
     reader.finish()
-    slots = FACT_SLOTS[kind]
+    slots = allowed[kind]
     where = f"{reader.path}.names"
     if len(names) != len(slots):
         raise PackError(where, f"fact {kind!r} takes {len(slots)} name(s), got {len(names)}")
@@ -151,7 +195,7 @@ def _parse_clue(
     crossed = CROSS_OUT_SLOTS.get(kind)
     if crossed is not None and names[0] == solution.for_slot(crossed):
         raise PackError(where, f"fact {kind!r} crosses out {names[0]!r}, which is in the solution")
-    return ClueFact(kind, names)
+    return ClueFact(kind, names, also)
 
 
 def _check_missing_words(
@@ -207,7 +251,8 @@ def match_story(story: Story | None, puzzles: Sequence[Puzzle]) -> list[PackErro
                         f"the story says {missing_word!r}",
                     )
                 )
-            unsaid = [name for name in clue.names if not says_name(puzzle.case.clue, name)]
+            stated = [name for fact in clue.facts() for name in fact[1:]]
+            unsaid = [name for name in stated if not says_name(puzzle.case.clue, name)]
             if unsaid:
                 errors.append(
                     PackError(

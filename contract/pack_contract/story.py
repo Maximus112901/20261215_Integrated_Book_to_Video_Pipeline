@@ -6,18 +6,16 @@ There is no field for the finale: a case file video never shows it (ADR 0009), s
 import re
 from dataclasses import dataclass
 
-# Fact kind -> the board lists its names come from, in order. The factory's list is closed.
-FACT_SLOTS = {
-    "at": ("suspect", "place"),
-    "not_at": ("suspect", "place"),
-    "carried": ("suspect", "item"),
-    "not_carried": ("suspect", "item"),
-    "not_scene": ("place",),
-    "not_weapon": ("item",),
-    "not_culprit": ("suspect",),
-}
+from pack_contract.mystery_solver import BASE_FACT_SLOTS, Board, Fact
+from pack_contract.mystery_solver import FACT_SLOTS as RICH_FACT_SLOTS  # noqa: F401
+
+# Formats 2 to 6 read only the base kinds. The richer kinds of ADR 0009 wait for format 7.
+FACT_SLOTS = BASE_FACT_SLOTS
 # The only facts the case board shows as a crossed-out name (ADR 0009, item 8).
 CROSS_OUT_SLOTS = {"not_culprit": "suspect", "not_weapon": "item", "not_scene": "place"}
+# Format 7 adds the richer kinds of ADR 0009 of the repository. The board shows only the
+# crossed-out names above, so a richer kind reaches the viewer through its sentence alone.
+RICH_FORMAT = 7
 HINT_COUNT = 3  # a nudge, a strong hint, the answer
 
 
@@ -32,6 +30,13 @@ def says_name(text: str, name: str) -> bool:
 class ClueFact:
     kind: str  # a key of FACT_SLOTS
     names: tuple[str, ...]
+    # A second fact that the same puzzle's clue also states (format 7). The case board and the
+    # mini games read only the first fact. The solver reads both.
+    also: "ClueFact | None" = None
+
+    def facts(self) -> tuple[Fact, ...]:
+        first = (self.kind, *self.names)
+        return (first,) if self.also is None else (first, (self.also.kind, *self.also.names))
 
 
 @dataclass(frozen=True)
@@ -39,9 +44,20 @@ class Solution:
     culprit: str
     place: str
     item: str
+    # Present only on a format 7 board that lists motives, windows or methods.
+    motive: str = ""
+    window: str = ""
+    method: str = ""
 
     def for_slot(self, slot: str) -> str:
-        return {"suspect": self.culprit, "place": self.place, "item": self.item}[slot]
+        return {
+            "suspect": self.culprit,
+            "place": self.place,
+            "item": self.item,
+            "motive": self.motive,
+            "window": self.window,
+            "method": self.method,
+        }[slot]
 
 
 @dataclass(frozen=True)
@@ -85,6 +101,18 @@ class Mystery:
     reveal: str | None = None
     item_tags: tuple[str, ...] = ()  # one per item: they pick the icon of an item card
     notes: CaseNotes | None = None  # from a case pack
+    motives: tuple[str, ...] = ()  # format 7: the richer board lists, empty when absent
+    windows: tuple[str, ...] = ()
+    methods: tuple[str, ...] = ()
+
+    def board(self) -> Board:
+        return Board(
+            self.suspects, self.places, self.items, self.motives, self.windows, self.methods
+        )
+
+    def facts(self) -> list[Fact]:
+        """Every fact of every clue, in puzzle order."""
+        return [fact for clue in self.clues for fact in clue.facts()]
 
     def unlock_clue(self, item: str) -> int | None:
         """The index of the puzzle whose missing word is this item, or None. The item's card on

@@ -14,7 +14,7 @@ from puzzlebook.core.build import generate_puzzles
 from puzzlebook.core.models import BookSpec, PuzzleContent
 from puzzlebook.core.story_shape import StoryMystery, StoryShape
 from puzzlebook.design.rig import DOG_PARTS, DOG_SWAPS, LIMB_PARTS, POSABLE_SWAPS
-from puzzlebook.story import Mystery, solve
+from puzzlebook.story import Answer, Mystery, solve
 from puzzlebook.video_case import case_document
 from puzzlebook.video_pack import VIDEO_GRIDS, build_document, render_document
 from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
@@ -436,7 +436,8 @@ def test_each_case_of_the_shared_fixture_has_exactly_its_solution(document):
         board = Mystery(value["suspects"], value["places"], value["items"])
         facts = [(clue["fact"], *clue["names"]) for clue in value["clues"]]
         solution = value["solution"]
-        assert solve(board, facts) == {(solution["culprit"], solution["place"], solution["item"])}
+        answer = Answer(solution["culprit"], solution["place"], solution["item"])
+        assert solve(board, facts) == {answer}
 
 
 def test_double_spaces_do_not_hide_a_name_from_the_last_hint(document):

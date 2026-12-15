@@ -1,5 +1,9 @@
 """Story layer logic with no database: packs, the clue solver, final-puzzle boxes (ADR 0019)."""
 
+from pack_contract.mystery_solver import BASE_FACT_SLOTS as FACT_SLOTS
+from pack_contract.mystery_solver import Answer, Fact, fact_problem, solve
+from pack_contract.mystery_solver import Board as Mystery
+
 from puzzlebook.story.finale import assign_boxes, phrase_letters, stuck_letters
 from puzzlebook.story.pack import (
     NO_PROP,
@@ -9,9 +13,12 @@ from puzzlebook.story.pack import (
     load_pack,
     render_clue,
 )
-from puzzlebook.story.solver import FACT_ARITY, FACT_SLOTS, Fact, Mystery, fact_problem, solve
+
+# The book writes the base kinds until its packs carry the richer ones (ADR 0009).
+FACT_ARITY = {kind: len(slots) for kind, slots in FACT_SLOTS.items()}
 
 __all__ = [
+    "Answer",
     "FACT_ARITY",
     "FACT_SLOTS",
     "Fact",

@@ -128,7 +128,7 @@ def broken(change):
 @pytest.mark.parametrize(
     ("change", "where"),
     [
-        (lambda d: d.update(format_version=7), "format_version"),
+        (lambda d: d.update(format_version=8), "format_version"),
         (lambda d: d.update(format_version=1), "format_version"),
         (lambda d: d.pop("case"), "case"),
         (lambda d: d.pop("export"), "export"),

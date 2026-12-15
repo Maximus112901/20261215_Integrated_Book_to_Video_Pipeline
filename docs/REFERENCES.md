@@ -33,3 +33,7 @@ All entries were read through a fetch agent on the access date.
 [10] J. Cappos, T. K. Kuppusamy, J. Lock, M. Moore, and L. Pühringer, "The Update Framework Specification," version 1.0.37, 2026. [Online]. Available: https://theupdateframework.github.io/specification/latest/. Accessed: 2026-12-15. The last part of the page was not read word for word.
 
 [11] A. Rundgren, B. Jordan, and S. Erdtman, "JSON Canonicalization Scheme (JCS)," RFC 8785 (Informational, Independent Submission), June 2020. [Online]. Available: https://www.rfc-editor.org/rfc/rfc8785.html. Accessed: 2026-12-15.
+
+[12] S. S. Van Dine, "Twenty Rules for Writing Detective Stories," The American Magazine, Sept. 1928. [Online]. Available: https://www.umsl.edu/~gradyf/film/vandinerules.htm. Accessed: 2026-12-15. Read from a university course page, through a fetch agent that returned extracted text, not a scan of the magazine. Rule 1 says the reader must have equal opportunity with the detective, and that all clues must be plainly stated.
+
+[13] B. Y. Lin et al., "ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning," arXiv:2502.01100, submitted 2025-02-03, revised 2025-07-15, "Accepted to ICML 2025" per the arXiv page. [Online]. Available: https://arxiv.org/abs/2502.01100. Accessed: 2026-12-15. Only the abstract page was read. It says the puzzles are logic grid puzzles derived from constraint satisfaction problems, with controllable complexity. The generation and clue-removal procedure in the paper body was not read.

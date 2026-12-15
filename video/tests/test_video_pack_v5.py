@@ -94,8 +94,8 @@ def test_a_case_pack_may_have_no_background():
 
 def test_an_unknown_version_is_refused_with_the_versions_that_are_read():
     data = story_data()
-    data["format_version"] = 7
-    with pytest.raises(PackError, match="unsupported version 7, expected 2, 3, 4, 5 or 6"):
+    data["format_version"] = 8
+    with pytest.raises(PackError, match="unsupported version 8, expected 2, 3, 4, 5, 6 or 7"):
         parse(data)
 
 

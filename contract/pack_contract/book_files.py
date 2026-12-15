@@ -100,8 +100,8 @@ def _merge(books: list[Book], held: tuple[int, ...] | None) -> Book:
         # Formats 2 to 5, or a folder written before the index: every pack is new.
         if any(book.format_version >= INDEX_FORMAT for book in books):
             raise PackError(INDEX_PATH, "a format 6 folder needs its index.json")
-    elif any(book.format_version != INDEX_FORMAT for book in fresh):
-        raise PackError("$.format_version", "a new pack beside index.json must be format 6")
+    elif any(book.format_version not in (INDEX_FORMAT, 7) for book in fresh):
+        raise PackError("$.format_version", "a new pack beside index.json must be format 6 or 7")
     # Without a new pack, the highest case stands for the book.
     group = fresh or frozen[-1:]
     first = group[0]

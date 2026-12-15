@@ -122,7 +122,7 @@ def root(data):
 
 
 REJECTED = {
-    "wrong format version": (mutate(set_key(root, "format_version", 7)), "$.format_version"),
+    "wrong format version": (mutate(set_key(root, "format_version", 8)), "$.format_version"),
     "missing title": (mutate(drop_key(lambda data: data["book"], "title")), "$.book.title"),
     "bad slug": (mutate(set_key(lambda data: data["book"], "slug", "../evil")), "$.book.slug"),
     "bad puzzle type": (

@@ -6,11 +6,11 @@ before the render and `release` runs them again on `rounds.json`.
 
 from collections.abc import Sequence
 
+from pack_contract.mystery_solver import needed_clues
 from pack_contract.story import Mystery
 
 from kdp_longform.application.release_qa import FAIL, PASS, Check
 from kdp_longform.application.release_settings import QaSettings
-from kdp_longform.domain.fair_play import needed_clues
 
 
 def _result(name: str, ok: bool, detail: str) -> Check:
@@ -46,9 +46,11 @@ def _solution(rounds: list[dict], rules: QaSettings) -> Check:
 
 
 def _needed(mystery: Mystery) -> tuple[int, ...]:
-    return needed_clues(
-        mystery.suspects, mystery.places, mystery.items, mystery.clues, mystery.solution.culprit
-    )
+    """The puzzles whose clues the viewer needs. A clue may state two facts, so the solver's fact
+    numbers are mapped back to the puzzle that gave each fact."""
+    owner = [index for index, clue in enumerate(mystery.clues) for _ in clue.facts()]
+    needed = needed_clues(mystery.board(), mystery.facts(), mystery.solution.culprit)
+    return tuple(sorted({owner[fact_index] for fact_index in needed}))
 
 
 def fair_play_checks(mystery: Mystery, rounds: list[dict], rules: QaSettings) -> list[Check]:
