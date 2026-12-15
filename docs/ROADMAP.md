@@ -7,15 +7,15 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Run A and Run B ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)). One parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>`, approval content digest. The `src/app_…` template is gone.
-- **Next:** Run C, then the new book, then Runs E and F, because they depend on the new book (owner, 2026-12-15). Run D has no dependency and can go before or after. Run C needs the KDP Manuscript Guide PDF, the KDP cost pages and the chart and large print themes from the owner ([ROADMAP runs](#runs)). Ghost Dog needs no sync, because its last video is uploaded. Run `factory sync --book <slug>` for the new book once it has a pack.
-- **Open questions:** none.
-- **Gate:** `.\check.ps1` passed (book 1275, video 1239, root and contract checks).
+- **Done:** Runs A and B. Run D built in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), and the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)).
+- **Next:** Run D owner gates, then Runs C, E and F. Run C needs the KDP Manuscript Guide PDF, the KDP cost pages and the chart and large print themes from the owner.
+- **Run D, owner to do:** look at `book/previews/c4-scratch/` (rounded sheets, `cover-badges-*.png`, `cover-det-*.png`). Choose the thumbnail layouts. Open Gemini's terms page. Sign likeness records. Decide on a new Ghost Dog cover upload.
+- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve`. C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). Thumbnail layouts in the composer and the variety check.
+- **Gate:** `.\check.ps1` passed after the Run D changes (root 487 tests, video 1239).
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
 - **Dynamic scenes:** planned inside Run E. Format 6 carries no room geometry.
-- **Old repositories:** keep them. They hold the history and the backup. Do not work in them.
-- **Not verified:** a full `release` run on a book with no link, `/simplify`, `/code-review`, `/security-review`, a full video render, the Chatterbox voice line, the guards in the Kiro, Kilo and Antigravity tools.
-- **Not built:** the ComfyUI Python environment. Build it before the next art work.
+- **Not verified:** `/simplify`, `/code-review`, `/security-review` for Run D, a Ghost Dog `interior.pdf` hash before and after, a full `release` run, a full video render, the Kiro, Kilo and Antigravity guards, the question hook outside Claude Code.
+- **Not built:** the ComfyUI Python environment. Run D needed no new generation, so it was not built.
 
 ## Milestones
 
