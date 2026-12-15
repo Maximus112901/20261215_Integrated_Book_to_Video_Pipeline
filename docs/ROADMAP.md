@@ -8,7 +8,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 
 - **Date:** 2026-12-15
 - **Done:** Run A and Run B ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)). One parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>`, approval content digest. The `src/app_…` template is gone.
-- **Next:** the owner runs `factory sync` on the real folders. Then Run C, or Run E when the owner chooses ([ROADMAP runs](#runs)).
+- **Next:** Run C, then the new book, then Runs E and F, because they depend on the new book (owner, 2026-12-15). Run D has no dependency and can go before or after. Run C needs the KDP Manuscript Guide PDF, the KDP cost pages and the chart and large print themes from the owner ([ROADMAP runs](#runs)). Ghost Dog needs no sync, because its last video is uploaded. Run `factory sync --book <slug>` for the new book once it has a pack.
 - **Open questions:** none.
 - **Gate:** `.\check.ps1` passed (book 1275, video 1239, root and contract checks).
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
