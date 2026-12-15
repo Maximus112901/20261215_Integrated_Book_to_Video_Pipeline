@@ -13,20 +13,17 @@ Name it as [AGENTS.md](../../../AGENTS.md#workflow-three-sizes-of-change) define
 |---|---|---|
 | **Tweak** | None. Go to step 3 | Commit message only |
 | **Slice** | Step 2, then build | ROADMAP status; README if usage changes; ARCHITECTURE only if a component or stored format changes |
-| **Decision** | Stop: write a plan and an ADR draft from [docs/decisions/0000-template.md](../../../docs/decisions/0000-template.md), follow [research.md](../../rules/research.md), and wait for approval before any code | The ADR, plus the Slice documents |
+| **Decision** | Stop: write a plan and an ADR draft from [docs/decisions/0000-template.md](../../../docs/decisions/0000-template.md), follow [research.md](../../rules/research.md), and wait for approval before any code. Only a new dependency, an outside call or a stored-format migration is a Decision | The ADR, plus the Slice documents |
 
 If another Slice is built and not yet checked, check that one first.
 
 ## 2. Plan (Slice only)
 
-Post this in chat, ten lines at most, then build without waiting unless something in it is the owner's call:
+Post this in chat, then build without waiting unless something in it is the owner's call:
 
 ```text
-Slice: <name>
 Does: <what the owner will be able to do>
 Touches: <packages or pages>
-Not doing: <the nearest thing left out>
-Tests: <thorough where / light where>
 Accept: <one line the owner can check>
 ```
 
@@ -44,7 +41,7 @@ Accept: <one line the owner can check>
 
 1. Run the gate as [AGENTS.md](../../../AGENTS.md#done) says: quick while working, full at the end.
 2. If the change is user-visible: run the app and use the feature yourself, then write down what you saw. If you cannot run it, say so.
-3. Review the change for needless complexity. Review it for bugs before a merge, and for security if untrusted input, secrets, sign-in or permissions changed. Use your tool's review commands if it has them.
+3. Review only when code changed. Run `/simplify` once at the end. Run `/code-review` before a merge, and `/security-review` only if untrusted input, secrets, sign-in or permissions changed. A change to documents, content or art needs none.
 4. Documents: update those the table in step 1 lists for the size.
 5. Give the owner a checklist of five lines or fewer for their own pass: what they should look at that a scripted check cannot judge (wording, layout, feel), not a repeat of what you already ran.
 

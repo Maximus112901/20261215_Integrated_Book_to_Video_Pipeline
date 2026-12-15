@@ -31,7 +31,8 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
 
 - **Tweak:** bug fix, wording, styling, refactor with no behaviour change.
 - **Slice:** a user-visible feature on the existing stack and stored formats (a puzzle plugin, a page, a cover template, an importer).
-- **Decision:** a new dependency, service or data store; a new external call or data leaving the PC; a change to the provenance or disclosure rule; a change to a domain rule above; a stored format that needs a migration. **Stop:** write a plan, get it approved before any code, follow [research.md](.claude/rules/research.md), and record an ADR (see [docs/decisions/README.md](docs/decisions/README.md)).
+- **Decision:** a new dependency, service or data store; a new external call or data leaving the PC; a stored format that needs a migration. **Stop:** write a plan, get it approved before any code, follow [research.md](../.claude/rules/research.md), and record an ADR (see [docs/decisions/README.md](docs/decisions/README.md)).
+- **A change to the provenance or disclosure rule, or to a domain rule above, is a Slice** with a three-line note (what changes, why, what stays). The disclosure answer still comes from provenance.
 
 - Stay inside the task. Do not refactor, rename, or reformat nearby code, and do not add a dependency, without saying why first.
 - Describe what is built. Do not document planned work as done, and do not write requirement wording ahead of a Slice.

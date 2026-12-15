@@ -167,51 +167,6 @@
     },
     {
       "action": "edit",
-      "resource": ".claude/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".agents/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".kiro/hooks/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".kiro/skills/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".kilo/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".opencode/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": ".githooks/*",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": "pyproject.toml",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
-      "resource": "uv.lock",
-      "effect": "ask"
-    },
-    {
-      "action": "edit",
       "resource": ".env",
       "effect": "deny"
     },

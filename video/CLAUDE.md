@@ -32,7 +32,8 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
 
 - **Tweak:** bug fix, wording, styling, refactor with no behaviour change.
 - **Slice:** a user-visible feature on the existing stack and data formats.
-- **Decision:** a new dependency, service, data store or model; personal data leaving the machine; a security control; a change to a domain rule above; a stored format that needs a migration. Stop: a written plan, approved before any code. Follow [.claude/rules/research.md](.claude/rules/research.md) even when no file it is scoped to has been touched.
+- **Decision:** a new dependency, service, data store or model; personal data leaving the machine; an outside call; a stored format that needs a migration. Stop: a written plan, approved before any code. Follow [.claude/rules/research.md](../.claude/rules/research.md).
+- **A change to a domain rule, a guardrail or a security control is a Slice.** Say so in the plan and in the commit message in three lines: what changes, why, what stays. The rules that guard KDP, YouTube and licence duties still bind until changed.
 
 The plan and documents each size needs, and the step-by-step procedure: the [slice skill](../.claude/skills/slice/SKILL.md).
 

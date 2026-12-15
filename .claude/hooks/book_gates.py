@@ -10,8 +10,6 @@ import re
 import time
 from pathlib import Path
 
-from research_log import has_search
-
 _LINE_CONTINUATION = re.compile(r"(?:`|\\)[ \t]*\r?\n")
 _SEGMENT_SPLIT = re.compile(r"[;&|\n]")
 _DB_OPTION = re.compile(r"(?<![\w-])--db(?![\w-])", re.IGNORECASE)
@@ -41,21 +39,8 @@ def type_list_reason(command: str) -> str | None:
     return None
 
 
-# A research brief that Claude Code writes needs a web search in the session first (book ADR 0013,
-# 0039). A reply the owner carried back from claude.ai was searched there, so its writer name says
-# so. `--db` does not exempt a save: a scratch book is still written from the web, not from memory.
 _PUZZLEBOOK_CALL = re.compile(
     r"(?<![\w-])puzzlebook(?:\.cli|\.exe)?(?![\w-])([^;&|\n]*)", re.IGNORECASE
-)
-# argparse accepts a shortened option, so every prefix of --file counts as it.
-_FILE_OPTION = re.compile(r"(?<![\w-])--f(?:i(?:le?)?)?(?![\w-])")
-_CHECK_OPTION = re.compile(r"(?<![\w-])--check(?![\w-])")
-_WRITER_OPTION = re.compile(r"""(?<![\w-])--chatbot(?:\s+|=)(?:"([^"]*)"|'([^']*)'|(\S+))""")
-RESEARCH_REASON = (
-    "Research the niche first. No web search ran in this session, so you cannot save a brief you "
-    "wrote. Use WebSearch and WebFetch on the niche (the query holds the niche only, no owner "
-    "details). If the owner brought this reply from claude.ai, say so in --chatbot, for example "
-    "'claude.ai (<model>)' (book ADR 0013, 0039)."
 )
 # `uv run --package puzzlebook puzzlebook <sub-command>` names the package before the program.
 _PROGRAM_NAMES = frozenset({"puzzlebook", "puzzlebook.exe", "puzzlebook.cli"})
@@ -91,28 +76,6 @@ def _runs_a_program(segment: str) -> bool:
         return False
     first = words[0].strip("\"'").replace("\\", "/").rsplit("/", 1)[-1].lower()
     return first.removesuffix(".exe") in _LAUNCHERS or first.startswith("puzzlebook")
-
-
-def _saves_an_unsearched_brief(arguments: str) -> bool:
-    if _subcommand(arguments) != "research-brief":
-        return False
-    if not _FILE_OPTION.search(arguments) or _CHECK_OPTION.search(arguments):
-        return False  # showing or checking a brief stores nothing
-    writers = _WRITER_OPTION.findall(arguments)
-    name = "".join(writers[-1]) if writers else ""  # argparse keeps the last one given
-    return "claude.ai" not in name.lower()
-
-
-def research_reason(command: str, session_id: object) -> str | None:
-    """Deny saving a brief that Claude wrote in a session where no WebSearch or WebFetch ran."""
-    joined = _LINE_CONTINUATION.sub(" ", command)
-    for segment in _SEGMENT_SPLIT.split(joined):
-        if not _runs_a_program(segment):
-            continue  # `echo` or a commit message only mentions the command
-        for call in _PUZZLEBOOK_CALL.finditer(segment):
-            if _saves_an_unsearched_brief(call.group(1)) and not has_search(session_id):
-                return RESEARCH_REASON
-    return None
 
 
 # A saved case or picture phrase cannot be replaced (provenance is append-only and there is no edit

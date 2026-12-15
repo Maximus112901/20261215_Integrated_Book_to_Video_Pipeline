@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import importlib.util
-import json
 import sys
 from pathlib import Path
 
@@ -72,13 +71,3 @@ def test_the_type_list_denial_names_the_reply_door():
 
 def test_copying_the_database_asks():
     assert decision_for("cp book/puzzlebook.db elsewhere.db") == guard.ASK
-
-
-def test_the_session_id_of_the_payload_reaches_the_research_gate(monkeypatch, tmp_path):
-    monkeypatch.setenv("PUZZLEBOOK_RESEARCH_DIR", str(tmp_path))
-    command = "uv run puzzlebook research-brief --book b --file r.json --chatbot X"
-    payload = {"tool_name": "Bash", "session_id": "s1", "tool_input": {"command": command}}
-    assert guard.evaluate(payload).decision == guard.DENY
-    record = {"tool": "WebSearch", "detail": "garden words"}
-    (tmp_path / "s1.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
-    assert guard.evaluate(payload) is None

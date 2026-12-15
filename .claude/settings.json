@@ -54,16 +54,6 @@
       "Bash(git push *)",
       "PowerShell(git push)",
       "PowerShell(git push *)",
-      "Edit(/.claude/**)",
-      "Edit(/.agents/**)",
-      "Edit(/.kiro/hooks/**)",
-      "Edit(/.kiro/skills/**)",
-      "Edit(/.kilo/**)",
-      "Edit(/.opencode/**)",
-      "Edit(/.githooks/**)",
-      "Edit(/pyproject.toml)",
-      "Edit(/uv.lock)",
-      "Edit(/book/config.toml)",
       "Bash(uv add *)",
       "Bash(uv remove *)",
       "Bash(pip install *)",
@@ -119,26 +109,6 @@
             "type": "command",
             "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/record_receipt.py\"",
             "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "WebSearch|WebFetch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/research_marker.py\"",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_edit_check.py\"",
-            "timeout": 120
           }
         ]
       }

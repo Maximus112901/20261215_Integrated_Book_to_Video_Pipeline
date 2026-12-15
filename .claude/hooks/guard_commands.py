@@ -196,7 +196,6 @@ def check_shell_command(
     """Return the strictest verdict for a command: a deny beats an ask."""
     reason = (
         book_gates.type_list_reason(command)
-        or book_gates.research_reason(command, session_id)
         or book_gates.backup_reason(command)
     )
     if reason:

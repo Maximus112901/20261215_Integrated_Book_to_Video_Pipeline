@@ -50,7 +50,7 @@ Post these together, then ask:
 - for a Decision: links to the plan and the ADR draft
 - the questions, each with your recommended answer. Use AskUserQuestion.
 
-A Decision always stops here for approval, even with no questions. A Slice with no open questions does not stop: post the plan and criteria, then build.
+A Decision stops here for approval of its plan. A Slice, or a Decision whose plan the owner already approved, stops only if a question is open. With none, post the plan and criteria, then build.
 
 ## 3. Build to completion
 
@@ -79,7 +79,7 @@ Prepare each gate fully: candidates, previews, sheets and the exact command that
 
 ## 4. Finish
 
-1. Do all of slice skill §4. If a review command cannot run here, say so under Outstanding.
+1. Do slice skill §4. Run review commands only as it says. If one cannot run here, say so under Outstanding.
 2. Check each acceptance criterion in this session.
 3. Update the roadmap status once, in 15 lines or fewer.
 4. Give the final report from AGENTS.md. Add a table of the criteria: met, not met or owner to judge, with the evidence. List the defaults that you chose during the build, and the owner gates that are still open.

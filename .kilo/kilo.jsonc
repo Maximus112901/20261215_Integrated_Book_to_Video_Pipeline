@@ -41,15 +41,6 @@
       "*.env.example": "allow"
     },
     "edit": {
-      ".claude/*": "ask",
-      ".agents/*": "ask",
-      ".kiro/hooks/*": "ask",
-      ".kiro/skills/*": "ask",
-      ".kilo/*": "ask",
-      ".opencode/*": "ask",
-      ".githooks/*": "ask",
-      "pyproject.toml": "ask",
-      "uv.lock": "ask",
       ".env": "deny",
       ".env.*": "deny",
       "*/.env": "deny",

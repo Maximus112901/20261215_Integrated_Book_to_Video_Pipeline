@@ -60,7 +60,7 @@ ADR numbers in this part are the video's, in `video/docs/decisions/`.
 - **Reveals are exact.** A highlight covers exactly the cells of its placement, and those cells spell the word. A clue reveal lights exactly the cells that spell the pack's clue. The "spot the difference" game may show a copy of a grid crop with changed letters. Read in order, 4 or 5 new letters spell a placed word of that puzzle, never part of the answer ([ADR 0020](video/docs/decisions/0020-living-scenes-and-outlier-packaging.md)). A spec with no word for the game changes 3 letters. The unchanged crop comes from the pack.
 - **One mystery per case file video.** A `case_file` video shows one mystery and never the finale ([ADR 0009](video/docs/decisions/0009-case-file-mode.md), [ADR 0012](video/docs/decisions/0012-spotlight-cases-main-format.md)).
 - **Tunable values live in config** (`video/config/video.toml`, `video/config/themes/`), never as constants in code: stage size, safe zone, pacing, audio levels.
-- **Owner approvals come by question and answer** ([ADR 0003](docs/decisions/0003-approval-by-question-and-answer.md)). For an `art-approval` or a `video-approval`, run `factory approve propose`, ask one question that starts `[approve:<id>]` with the choices Approve, Reject and Needs change, then run `factory approve apply`. Never set `answers` in a question call, and never write `approvals/receipts/` or `video/config/art-approvals.toml` by hand. A changed file voids its receipt. Likeness records, licence flags and spec re-approval still follow their own rules above, until a Slice moves them here.
+- **Owner approvals come by question and answer** ([ADR 0003](docs/decisions/0003-approval-by-question-and-answer.md)). For an `art-approval` or a `video-approval`, run `factory approve propose` (or `propose-batch --id <batch> --item kind=file ...` for many items at once), ask one question that starts `[approve:<id>]` with the choices Approve, Reject and Needs change, then run `factory approve apply`. Never set `answers` in a question call, and never write `approvals/receipts/` or `video/config/art-approvals.toml` by hand. A changed file voids its receipt. Likeness records, licence flags and spec re-approval still follow their own rules above, until a Slice moves them here.
 - **The tool never uploads.** The owner uploads, reviews the episode spec or narration script before render, and answers YouTube's AI-use question.
 
 ## Workflow: three sizes of change
@@ -69,7 +69,8 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
 
 - **Tweak:** bug fix, wording, styling, refactor with no behaviour change.
 - **Slice:** a user-visible feature on the existing stack and data formats.
-- **Decision:** a new dependency, service, data store or model; personal data leaving the machine; a security control; a change to a domain rule above; a stored format that needs a migration. Stop: a written plan, approved before any code. Follow [.claude/rules/research.md](.claude/rules/research.md), whichever files you touch.
+- **Decision:** a new dependency, service, data store or model; personal data leaving the machine; an outside call; a stored format that needs a migration. Stop: a written plan, approved before any code. Follow [.claude/rules/research.md](.claude/rules/research.md).
+- **A change to a domain rule, a guardrail or a security control is a Slice.** Say so in the plan and in the commit message in three lines: what changes, why, what stays. The rules that guard KDP, YouTube and licence duties still bind until changed.
 
 The plan and documents each size needs, and the step-by-step procedure: the [slice skill](.claude/skills/slice/SKILL.md).
 
@@ -126,7 +127,7 @@ Guardrails differ by tool. Follow the rules above even where your tool does not 
 
 - Never read `.env` files, keys or `secrets/`.
 - Never force-push, discard work, delete recursively, use `git add -A` or `git add .`, or skip hooks with `--no-verify`.
-- Ask before a `git push`, a dependency change, or an edit to a guardrail file, `pyproject.toml` or `uv.lock`.
+- Ask before a `git push` or a dependency change. Never publish to a remote registry. An edit to a guardrail file, `pyproject.toml` or `uv.lock` needs no ask, but say it in the report.
 - Extra protected paths go in `.claude/hooks/protected_paths.json`, and in the deny rules of `.claude/settings.json` and `.opencode/opencode.jsonc`.
 - Hook tests: `uv run pytest .claude/hooks/tests -q`.
-- Do not edit the guardrails unless asked.
+- Edit the guardrails only for the task at hand, and keep the deny list and the push rule.
