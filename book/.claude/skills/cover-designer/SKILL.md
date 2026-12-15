@@ -120,7 +120,7 @@ Changing an existing book to flat or to traced art is the owner's choice. Show a
 
 ## Series character
 
-The series detective's art is in `puzzlebook/assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Putting her on a cover or in a case scene is not built.
+The series detective's art is in `puzzlebook/assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Case scenes are built. For a cover, set the character's master paths inside `art.svg`, add each fill to `art_palette`, and give the part `character = "auburn-curls"` in `LICENCES.toml`. A scratch candidate is in `previews/`. The owner signs the cover's likeness record.
 
 ## Badges beside the count (pop only)
 
