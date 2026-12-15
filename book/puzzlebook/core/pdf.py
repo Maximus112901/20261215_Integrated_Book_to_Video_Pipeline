@@ -49,6 +49,8 @@ from puzzlebook.core.story_pages import (
     draw_howto,
     draw_opening,
     draw_prologue,
+    draw_prologue_notice,
+    draw_prologue_scene,
     draw_reveals,
     draw_verdict,
     puzzle_note,
@@ -397,6 +399,18 @@ def render_interior(
                     (scene_art or {}).get(number + 1),
                 )
                 roomy = True
+            case "prologue_scene":
+                number = page.mysteries[0]
+                reserved = draw_prologue_scene(
+                    canvas, geometry, story.mysteries[number], number + 1, story.wording
+                )
+                roomy = False
+            case "prologue_notice":
+                number = page.mysteries[0]
+                reserved = draw_prologue_notice(
+                    canvas, geometry, story.mysteries[number], number + 1, story.wording
+                )
+                roomy = False
             case "reveals":
                 reserved, roomy = draw_reveals(canvas, geometry, story, page.mysteries), True
             case "case_board":

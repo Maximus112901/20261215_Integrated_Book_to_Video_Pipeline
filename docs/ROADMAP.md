@@ -130,7 +130,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 | 2 | Item 5a: video template feedback (built) | Slice | nothing |
 | 3 | Item 6a: repetition guard (built) | Slice | nothing |
 | 4 | Item 4: shared scenes and the timeline puzzle (timeline built, scene record not) | Decision | the owner's review at the end |
-| 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Decision, plan written | the owner's look at the sample scene and notice pages, which blocks no later run |
+| 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Built 2026-12-16 (P1 to P3, uncommitted gate passed) | the owner's look at the sample pages: run `uv run python scripts/prologue_sample.py` in `book/`, open `book/previews/prologue-sample/`. Print cost of +2 pages per case is the owner's call |
 | 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Decision, plan written | nothing |
 | 7 | Item 5b, D2: plate prompts and approval batch | Decision, plan written | the owner makes the plates and answers the batch question |
 | 8 | Item 5b, D3: first real episode with moments | Decision, plan written | the owner's look at the draft |

@@ -63,6 +63,15 @@ class StoryWording(BaseModel):
     # The lead-in of the listing's list of mystery settings; the era books say "Eras" because
     # nothing in them is a port.
     listing_settings: str = "Ports of call"
+    # Printed only for a case with a silhouette prologue (root ADR 0010).
+    prologue_scene_heading: str = "Case {number}: Prologue"
+    notice_heading: str = "Case {number}: What Did You Notice?"
+    notice_things: str = "Write down three things you saw."
+    notice_suspects: str = "Which suspects could the figure be?"
+    notice_keep: str = "Keep this page. You will need it at the end."
+    verdict_look_back: str = "Look back at the prologue before you choose."
+    ending_figure: str = "The figure in the prologue was {figure}. The {detail} fits {fits}."
+    ending_ruled_out: str = "The {detail} rules out {names}."
 
     @field_validator("*")
     @classmethod
@@ -81,6 +90,10 @@ class StoryWording(BaseModel):
             "board_heading": {"number", "port"},
             "verdict_heading": {"number"},
             "opening_heading": {"number", "port"},
+            "prologue_scene_heading": {"number", "port"},
+            "notice_heading": {"number"},
+            "ending_figure": {"figure", "detail", "fits"},
+            "ending_ruled_out": {"detail", "names"},
         }
         for name in type(self).model_fields:
             values = getattr(self, name)
@@ -89,6 +102,29 @@ class StoryWording(BaseModel):
                     fields = sorted(allowed.get(name, set())) or "none"
                     raise ValueError(f"{name}: only these braces are allowed: {fields}")
         return self
+
+
+class StoryPrologue(BaseModel):
+    """The silhouette prologue of one case, as plain data for the pages (root ADR 0010)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    victim: str
+    time: str
+    place: str
+    figure: str
+    detail: str  # a trait tag: the one the silhouette shows
+    traits: dict[str, list[str]]  # per suspect
+    planted: str
+    two_meaning: str
+    kind: str  # "culprit" or "fake_out"
+    text: str | None = None  # prose mode
+    panels: list[str] | None = None  # panels mode
+
+    @property
+    def fits(self) -> list[str]:
+        """The suspects who show the detail, in the board's order."""
+        return [name for name, tags in self.traits.items() if self.detail in tags]
 
 
 class StoryMystery(BaseModel):
@@ -108,6 +144,8 @@ class StoryMystery(BaseModel):
     # Per puzzle, the prop tags of the places and items its clue names (ADR 0021, item 9); None for
     # a mystery saved without narrative, which keeps the seeded props only.
     puzzle_tags: list[list[str]] | None = None
+    # The silhouette prologue (root ADR 0010); None for a mystery saved without one.
+    prologue: StoryPrologue | None = None
 
 
 class StoryShape(BaseModel):
@@ -144,6 +182,11 @@ def prop_tags(story: StoryShape) -> set[str]:
     }
 
 
+def prologue_numbers(story: StoryShape) -> list[int]:
+    """The 0-based mysteries that open with a silhouette prologue."""
+    return [index for index, mystery in enumerate(story.mysteries) if mystery.prologue]
+
+
 def revealed(story: StoryShape) -> list[int]:
     """The 0-based mysteries that have a reveal to print."""
     return [index for index, mystery in enumerate(story.mysteries) if mystery.reveal]
@@ -161,7 +204,8 @@ def story_page_count(story: StoryShape) -> int:
     base = 2 * len(story.mysteries) + 1 + hint_pages + 1
     reveal_pages = math.ceil(len(revealed(story)) / story.reveals_per_page)
     openings = len(opening_numbers(story))
-    return base + (1 if story.prologue else 0) + openings + reveal_pages
+    scenes = 2 * len(prologue_numbers(story))  # a scene page and a notice page per case
+    return base + (1 if story.prologue else 0) + openings + reveal_pages + scenes
 
 
 def printed_page_count(page_count: int, story: StoryShape | None) -> int:

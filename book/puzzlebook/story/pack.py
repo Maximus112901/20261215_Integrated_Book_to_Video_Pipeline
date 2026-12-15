@@ -23,6 +23,7 @@ from pydantic import (
 )
 
 from puzzlebook.core.story_shape import StoryWording
+from puzzlebook.story.prologue_traits import TRAITS
 
 FACT_ARITY = {kind: len(slots) for kind, slots in BASE_FACT_SLOTS.items()}
 RICH_FACT_ARITY = {kind: len(slots) for kind, slots in FACT_SLOTS.items()}
@@ -109,6 +110,30 @@ class RichRules(BaseModel):
     min_steps: int = Field(default=2, ge=1)
 
 
+class PrologueRules(BaseModel):
+    """The silhouette prologue of each case (root ADR 0010): one mode for the whole book, the
+    closed list of traits a figure may show, and the length caps. A pack with this section takes
+    the v6 prompt and needs [rich]. The caps are our own choice: no source gives them."""
+
+    model_config = ConfigDict(extra="forbid")
+    mode: Literal["prose", "panels"]
+    traits: list[str]
+    max_traits_per_suspect: int = Field(default=3, ge=1)
+    prose_chars: int = Field(default=1500, ge=1)
+    min_panels: int = Field(default=4, ge=1)
+    max_panels: int = Field(default=6, ge=1)
+    panel_chars: int = Field(default=110, ge=1)
+
+    @model_validator(mode="after")
+    def _traits_are_shapes_we_can_draw(self) -> "PrologueRules":
+        unknown = [tag for tag in self.traits if tag not in TRAITS]
+        if unknown or len(set(self.traits)) != len(self.traits) or len(self.traits) < 3:
+            raise ValueError(f"prologue traits must be 3 or more unique tags from {list(TRAITS)}")
+        if self.min_panels > self.max_panels:
+            raise ValueError("min_panels is above max_panels")
+        return self
+
+
 class StoryPack(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
@@ -138,6 +163,8 @@ class StoryPack(BaseModel):
     companion: CompanionRules | None = None
     # The richer board and the second fact of a clue (ADR 0009). None keeps the base grammar.
     rich: RichRules | None = None
+    # The silhouette prologue of each case (root ADR 0010). None means no prologue.
+    prologue: PrologueRules | None = None
 
     @property
     def fact_arity(self) -> dict[str, int]:
@@ -151,6 +178,12 @@ class StoryPack(BaseModel):
         if self.rich and (self.outline or self.character):
             # The v5 prompt has no outline or character part yet. Add them in a later Slice.
             raise ValueError("a pack with [rich] cannot yet have a character or an outline")
+        return self
+
+    @model_validator(mode="after")
+    def _a_prologue_needs_the_rich_board(self) -> "StoryPack":
+        if self.prologue and self.rich is None:
+            raise ValueError("a pack with [prologue] needs a [rich] section")
         return self
 
     @model_validator(mode="after")

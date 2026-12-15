@@ -20,6 +20,7 @@ from pack_contract.mystery_solver import (
 )
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 
+from puzzlebook.content.prologue import PrologueReply, prologue_problems, prologue_value
 from puzzlebook.content.wordlists import Screen, to_entry
 from puzzlebook.core.seeds import puzzle_seed
 from puzzlebook.puzzles.casefile import (
@@ -110,6 +111,8 @@ class MysteryReply(BaseModel):
     methods: list[StrictStr] | None = None
     herrings: list[StrictInt] | None = None  # clue numbers, from 1
     steps: list[StepReply] | None = None
+    # The silhouette prologue (root ADR 0010): present when the book's pack has [prologue].
+    prologue: PrologueReply | None = None
 
 
 class OutlineCaseReply(BaseModel):
@@ -248,6 +251,8 @@ def mystery_value(reply: MysteryReply) -> dict:
             {"deduction": [part.strip() for part in step.deduction], "clues": list(step.clues)}
             for step in reply.steps
         ]
+    if reply.prologue is not None:
+        value["prologue"] = prologue_value(reply.prologue)
     return value
 
 
@@ -579,6 +584,11 @@ def mystery_problems(reply: MysteryReply, ctx: MysteryContext) -> list[str]:
         elif rich and not shape:
             problems += _deduction_problems(value, board, clue_facts, answer, rich)
 
+    problems += _presence_problems(value, ("prologue",), ctx.pack.prologue, "prologue")
+    if ctx.pack.prologue and "prologue" in value and not shape:
+        problems += prologue_problems(
+            value, ctx.number, ctx.pack.prologue, board if facts_ok else None
+        )
     problems += _missing_word_problems(value, ctx)
     problems += _hint_problems(value, ctx)
     problems += _mystery_narrative_problems(value, ctx, board_ok)

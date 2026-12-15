@@ -28,6 +28,9 @@ PageKind = Literal[
     "prologue",
     "opening",
     "reveals",
+    # Only for a case with a silhouette prologue (root ADR 0010)
+    "prologue_scene",
+    "prologue_notice",
 ]
 
 FRONT_KINDS: tuple[PageKind, ...] = ("title", "copyright", "howto")
@@ -102,6 +105,9 @@ def plan_pages(
             first = mystery.first_puzzle
             if mystery.opening:
                 kinds.append(("opening", (), (number,)))
+            if mystery.prologue:
+                kinds.append(("prologue_scene", (), (number,)))
+                kinds.append(("prologue_notice", (), (number,)))
             kinds.append(("case_board", (), (number,)))
             kinds += [
                 ("puzzle", (index,), ()) for index in range(first, first + mystery.puzzle_count)

@@ -21,6 +21,7 @@ from puzzlebook.core.detective_style import (
 )
 from puzzlebook.core.layout import PageGeometry
 from puzzlebook.core.scene.svg_art import VectorArt
+from puzzlebook.core.silhouette import draw_silhouette
 from puzzlebook.core.story_shape import StoryMystery, StoryShape, StoryWording
 from puzzlebook.puzzles.base import BODY_FONT, BOLD_FONT, Rect
 
@@ -206,6 +207,28 @@ def draw_opening(
     return used
 
 
+def ending_lines(mystery: StoryMystery, wording: StoryWording) -> list[str]:
+    """What the solution page says about the prologue: who the figure was, and which suspects the
+    detail rules out. It comes from the stored traits, so it can never disagree with the scene."""
+    prologue = mystery.prologue
+    if prologue is None:
+        return []
+    fits = prologue.fits
+    lines = [
+        wording.ending_figure.format(
+            figure=prologue.figure, detail=prologue.detail.replace("_", " "), fits=", ".join(fits)
+        )
+    ]
+    ruled_out = [name for name in prologue.traits if name not in fits]
+    if ruled_out:
+        lines.append(
+            wording.ending_ruled_out.format(
+                detail=prologue.detail.replace("_", " "), names=", ".join(ruled_out)
+            )
+        )
+    return lines
+
+
 def draw_reveals(
     canvas, geometry: PageGeometry, story: StoryShape, mysteries: tuple[int, ...]
 ) -> list[Rect]:
@@ -222,6 +245,65 @@ def draw_reveals(
             font=BOLD_FONT,
         )
         y = _wrapped(canvas, geometry, mystery.reveal, y)
+        for line in ending_lines(mystery, story.wording):
+            y = _wrapped(canvas, geometry, line, y)
+    return [_body_used(geometry, y)]
+
+
+PANEL_MIN_PT = 14  # a panel caption is read at a glance, so it is never smaller (the brief)
+SILHOUETTE_HEIGHT_PT = 200
+
+
+def draw_prologue_scene(
+    canvas, geometry: PageGeometry, mystery: StoryMystery, number: int, wording: StoryWording
+) -> list[Rect]:
+    """The scene page: when and where, the printed scene, and the figure in the doorway."""
+    prologue = mystery.prologue
+    y = _heading(
+        canvas, geometry, wording.prologue_scene_heading.format(number=number, port=mystery.port)
+    )
+    y = _wrapped(canvas, geometry, f"{prologue.time}, {prologue.place}", y, font=BOLD_FONT)
+    if prologue.panels:
+        size = max(PANEL_MIN_PT, geometry.scale.body_pt)
+        for index, caption in enumerate(prologue.panels, start=1):
+            y = _wrapped(canvas, geometry, f"{index}. {caption}", y, size=size)
+    else:
+        for paragraph in (prologue.text or "").split("\n"):
+            y = _wrapped(canvas, geometry, paragraph, y)
+    y = _wrapped(canvas, geometry, f"{prologue.planted} {prologue.two_meaning}", y)
+    content = geometry.content
+    room = y - content.y
+    if room < SILHOUETTE_HEIGHT_PT * 0.6:
+        raise ValueError("The prologue scene page does not have room for the silhouette")
+    height = min(SILHOUETTE_HEIGHT_PT, room)
+    width = height * 0.8
+    box = Rect(geometry.center_x - width / 2, content.y, width, height)
+    draw_silhouette(canvas, box, (prologue.detail,))
+    return [_body_used(geometry, content.y)]
+
+
+def draw_prologue_notice(
+    canvas, geometry: PageGeometry, mystery: StoryMystery, number: int, wording: StoryWording
+) -> list[Rect]:
+    """The notice page: three lines to write on, and a tick box for each suspect."""
+    y = _heading(canvas, geometry, wording.notice_heading.format(number=number))
+    y = _wrapped(canvas, geometry, wording.notice_things, y)
+    left, right = geometry.content.x, geometry.content.x + geometry.content.width
+    body = geometry.scale.body_pt
+    for _ in range(3):
+        y -= body * 1.4
+        canvas.line(left, y, right, y)
+    y -= body
+    y = _wrapped(canvas, geometry, wording.notice_suspects, y)
+    box = body * 1.1
+    for name in mystery.suspects:
+        if y - box < geometry.content.y:
+            raise ValueError("The notice page does not have room for every suspect")
+        canvas.rect(left, y - box + body * 0.3, box, box)
+        canvas.setFont(BODY_FONT, body)
+        canvas.drawString(left + box + 8, y, name)
+        y -= box * 1.5
+    y = _wrapped(canvas, geometry, wording.notice_keep, y - body, font=BOLD_FONT)
     return [_body_used(geometry, y)]
 
 
@@ -289,6 +371,8 @@ def draw_verdict(
         f"Write the culprit, the place and the item. Stuck? The hints start on page {hints_page}.",
         y,
     )
+    if mystery.prologue:
+        y = _wrapped(canvas, geometry, wording.verdict_look_back, y, font=BOLD_FONT)
     left = geometry.content.x
     right = left + geometry.content.width
     body = geometry.scale.body_pt

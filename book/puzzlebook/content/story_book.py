@@ -9,13 +9,22 @@ from random import Random
 from puzzlebook.content.cases import clue_names, rendered_clues
 from puzzlebook.core.models import Book, ContentItem, PuzzleContent
 from puzzlebook.core.seeds import puzzle_seed
-from puzzlebook.core.story_shape import StoryMystery, StoryShape, StoryWording
+from puzzlebook.core.story_shape import StoryMystery, StoryPrologue, StoryShape, StoryWording
 from puzzlebook.puzzles.casefile import clue_letters
 from puzzlebook.story import assign_boxes, load_pack, phrase_letters, stuck_letters
 from puzzlebook.story.pack import NO_PROP
 
 # Section 1 of the seed space is the story layer; section 0 is the puzzles themselves.
 FINAL_PUZZLE_SECTION = 1
+
+
+def _prologue_of(value: dict) -> StoryPrologue | None:
+    """The stored prologue of a mystery, trimmed to what the pages draw."""
+    stored = value.get("prologue")
+    if not stored:
+        return None
+    keys = StoryPrologue.model_fields.keys()
+    return StoryPrologue(**{key: stored[key] for key in keys if key in stored})
 
 
 def _puzzle_tags(value: dict) -> list[list[str]] | None:
@@ -98,6 +107,7 @@ def story_content(
                 beats=value.get("beats"),
                 reveal=value.get("reveal"),
                 puzzle_tags=_puzzle_tags(value),
+                prologue=_prologue_of(value),
             )
         )
 

@@ -45,6 +45,7 @@ from puzzlebook.content.listing_reply import (
     ListingCopyReply,
     listing_copy_problems,
 )
+from puzzlebook.content.prologue import expected_kind
 from puzzlebook.content.real_names import RealName, real_name_problems
 from puzzlebook.content.research import date_problems, query_problems, source_problems
 from puzzlebook.content.store import (
@@ -894,7 +895,7 @@ def case_template_id(pack: StoryPack, part: int) -> str:
     v4 when it also has [outline] (ADR 0021, ADR 0029, ADR 0031). A mystery of a pack with [rich]
     takes v5 (ADR 0009). Any other pack keeps v1."""
     if pack.rich and part != FINALE:
-        version = "v5"
+        version = "v6" if pack.prologue else "v5"
     elif pack.outline:
         version = "v4"
     elif pack.character:
@@ -902,6 +903,19 @@ def case_template_id(pack: StoryPack, part: int) -> str:
     else:
         version = "v2" if pack.narrative else "v1"
     return f"cases-{'finale' if part == FINALE else 'mystery'}.{version}"
+
+
+def _prologue_form(rules) -> str:
+    """The printed form the prompt asks for: one block of prose, or a short list of panels."""
+    if rules.mode == "prose":
+        return (
+            f'"text": the scene in present tense, short paragraphs, at most {rules.prose_chars} '
+            "characters, on one line (use spaces between sentences)"
+        )
+    return (
+        f'"panels": {rules.min_panels} to {rules.max_panels} one-line captions of at most '
+        f"{rules.panel_chars} characters each"
+    )
 
 
 def case_label(part: int) -> str:
@@ -1085,6 +1099,13 @@ def render_case_prompt(
                 "method_label": pack.rich.method,
                 "max_clue_letters": pack.rich.max_clue_letters,
                 "min_steps": pack.rich.min_steps,
+            }
+        if pack.prologue:
+            values |= {
+                "prologue_traits": ", ".join(pack.prologue.traits),
+                "max_trait_tags": pack.prologue.max_traits_per_suspect,
+                "prologue_kind": expected_kind(part),
+                "prologue_form": _prologue_form(pack.prologue),
             }
         if narrative:
             values |= {

@@ -1,0 +1,56 @@
+# Cruise-ship mystery pack with the richer board (ADR 0009) and the silhouette prologue (root
+# ADR 0010). Drafted by Claude Code, so its wording counts as AI-written. Same as cruise.v4 plus a
+# [prologue] section. No book used this pack before its first mystery was saved; from now on never
+# edit this file: make cruise.v6.toml instead.
+id = "cruise.v5"
+authored_by = "llm"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a cruise ship and its ports of call"
+
+[labels]
+suspect = "passenger or crew member"
+place = "place on the ship"
+item = "item or weapon"
+port = "port of call"
+
+[rich]
+motive = "reason to do it, one or two words (Jealousy, Debt, Revenge)"
+window = "stretch of the day or night, one or two words (Midnight, Dawn Watch)"
+method = "way an item was used, one or two words (Poisoning, Strangling)"
+max_clue_letters = 48
+min_steps = 2
+
+# Short on purpose: a clue of two facts must fit the free cells of a grid.
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."
+motive = "The {0} had the motive {1}."
+not_motive = "The {0} lacked the motive {1}."
+in_window = "The {0} was free at {1}."
+not_in_window = "The {0} was busy at {1}."
+method = "The {0} was used for {1}."
+not_method = "The {0} was not used for {1}."
+not_crime_window = "Nothing happened at {0}."
+
+[prologue]
+mode = "panels"
+traits = ["tall", "short", "broad", "slim", "hat", "cane", "bag", "umbrella", "left_hand", "long_coat"]
+max_traits_per_suspect = 3
+prose_chars = 1500
+min_panels = 4
+max_panels = 6
+panel_chars = 110
+
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "helm", "water", "cabin", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Welcome Aboard"
+hints_heading = "Hints from the Deck"

@@ -170,6 +170,11 @@ def _solution_problems(sheet: Sheet, value: dict, number: int) -> list[str]:
             if kind_of == "at" and names[0] == who and names[1] != place:
                 problems.append(f"a clue puts the {who} in the {names[1]}, not the {place}")
     victim = sheet.values.get("VICTIM", "")
+    # The book already printed this prologue, so the video must tell the same facts (ADR 0010).
+    printed = value.get("prologue") or {}
+    for name, key in (("VICTIM", "victim"), ("TIME", "time")):
+        if printed.get(key) and sheet.values.get(name) and sheet.values[name] != printed[key]:
+            problems.append(f"{name} must match the printed prologue, {printed[key]}")
     told = " ".join(value.get(key) or "" for key in ("opening", "reveal"))
     if victim and not victim.endswith(ADDED) and not _mentions(told, _ARTICLE.sub("", victim)):
         problems.append("VICTIM is not in the case's opening or reveal; mark it (added)")
@@ -263,6 +268,9 @@ def render_sheet(number: int, value: dict) -> str:
         "CULPRIT": solution["culprit"],
         "POV_FIGURE": "" if fake_out else solution["culprit"],
     }
+    printed = value.get("prologue") or {}
+    if printed:
+        known.update(VICTIM=printed["victim"], TIME=printed["time"])
     lines = []
     for name in FIELDS:
         lines.append(f"{name}: {known.get(name, '')}".rstrip())
