@@ -56,6 +56,12 @@ NECK = (512, 395)
 WHITE = "#FFFFFF"
 
 
+# Parts whose traced art ends in a straight cut (Run D, C4). Arms and legs have round joints
+# already (ADR 0041). The radius is in viewbox units; larger ones erase fine detail.
+ROUNDED_PARTS = ("torso", "foot_right", "foot_left")
+ROUND_RADIUS = 2.5
+
+
 def _point(value) -> list[float]:
     return [round(float(value[0]), 1), round(float(value[1]), 1)]
 
@@ -494,6 +500,8 @@ def main() -> None:
         text += f"\n[parts.{name}]\n"
         if name in limbs:
             text += f"limb = {_toml(limbs[name])}\n"
+        if name in ROUNDED_PARTS:
+            text += f"round = {ROUND_RADIUS}\n"
         for kind, entry in cuts.get(name, []):
             text += f"\n[[parts.{name}.{kind}]]\n"
             text += "".join(f"{key} = {_toml(value)}\n" for key, value in entry.items())

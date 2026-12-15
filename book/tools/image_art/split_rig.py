@@ -26,6 +26,9 @@ cuts.toml, in the rig's viewbox (the trace is scaled to it with `scale`):
     line = [[470, 200], [500, 208], [530, 200]]
     width = 5                     # a line is a rounded shape of this width, not a stroke
     # other shapes: ellipse = [cx, cy, rx, ry]
+    [parts.head]
+    round = 6                 # round the corners of the part's traced art (silhouette opening),
+                              # so a head, torso, foot or tail has no sharp cut end
     # `as = "#6B2408"` on a cut gives every piece of it one colour.
 
 Joints are rounded (ADR 0041): a circle that is centred on a pivot looks the same at any turn, so a
@@ -266,6 +269,16 @@ def drawn_outline(pieces: list[BaseGeometry], shape: BaseGeometry) -> BaseGeomet
     return unary_union([max(found, key=lambda one: one.area), shape]).convex_hull
 
 
+def round_ends(
+    art: list[tuple[str, BaseGeometry]], radius: float
+) -> list[tuple[str, BaseGeometry]]:
+    """Clip a part's art to its silhouette opened by `radius`. A cut leaves straight edges and
+    sharp corners where a part meets its parent. Opening (shrink, then grow) rounds each convex
+    corner and drops spikes thinner than twice the radius, and touches nothing else."""
+    opened = unary_union([piece for _, piece in art]).buffer(-radius).buffer(radius, 16)
+    return [(fill, piece.intersection(opened)) for fill, piece in art]
+
+
 def part_paths(
     name: str, plan: dict, trace: list[tuple[str, BaseGeometry]], joints: dict | None = None
 ) -> list[tuple[str, str]]:
@@ -298,6 +311,8 @@ def part_paths(
                     piece = piece.difference(area)
             if piece.area >= MIN_AREA:
                 art.append((cut.get("as", fill).upper(), piece))
+    if plan.get("round") and art:
+        art = round_ends(art, float(plan["round"]))
     if limb and limb.get("drawn"):
         fill = limb["fill"].upper()
         outline = drawn_outline([piece for _, piece in art], rounded)
