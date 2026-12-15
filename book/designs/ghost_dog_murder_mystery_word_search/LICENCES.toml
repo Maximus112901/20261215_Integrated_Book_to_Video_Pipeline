@@ -1,0 +1,15 @@
+[[asset]]
+file = "art.svg"
+source = "Composed by Claude Code (claude-sonnet-5-5): the book companion dog (ADR 0032), traced from a local-model draft drawn with our own earlier candidate as reference, with hand-drawn flat shapes"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "ghost dog"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "ghost-dog.png"
+tracer = "tools/image_art/trace.py, vtracer 0.6.15"
+

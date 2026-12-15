@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" preserveAspectRatio="xMidYMid meet">
+  <!-- Three eras on one skyline: a castle tower, a steam train, a hotel with a lit sign; a magnifier and one red drop. Flat shapes, no outside files. -->
+  <rect x="0" y="0" width="420" height="300" fill="#FFE9B8"/>
+  <circle cx="338" cy="62" r="38" fill="#FFD23F"/>
+  <g fill="#FFFFFF" opacity=".9">
+    <ellipse cx="86" cy="52" rx="34" ry="11"/><ellipse cx="112" cy="46" rx="22" ry="10"/>
+    <ellipse cx="236" cy="34" rx="30" ry="9"/><ellipse cx="258" cy="29" rx="18" ry="8"/>
+  </g>
+  <!-- ground -->
+  <rect x="0" y="236" width="420" height="64" fill="#2F7F7A"/>
+  <rect x="0" y="236" width="420" height="6" fill="#1B1B1E"/>
+  <!-- castle tower -->
+  <g stroke="#1B1B1E" stroke-width="4" stroke-linejoin="round">
+    <rect x="20" y="92" width="86" height="144" fill="#9AA5B1"/>
+    <path d="M14 92v-26h16v12h12v-12h14v12h12v-12h16v26z" fill="#9AA5B1"/>
+    <path d="M44 236v-44a16 16 0 0 1 32 0v44z" fill="#5B2A86"/>
+    <rect x="52" y="116" width="16" height="30" rx="8" fill="#1B1B1E"/>
+  </g>
+  <path d="M62 66V30" stroke="#1B1B1E" stroke-width="4"/>
+  <path d="M62 30l30 9-30 9z" fill="#D7263D" stroke="#1B1B1E" stroke-width="3" stroke-linejoin="round"/>
+  <!-- hotel -->
+  <g stroke="#1B1B1E" stroke-width="4" stroke-linejoin="round">
+    <rect x="306" y="96" width="96" height="140" fill="#D7263D"/>
+    <rect x="320" y="76" width="68" height="20" fill="#D7263D"/>
+    <rect x="336" y="58" width="36" height="18" fill="#D7263D"/>
+    <path d="M354 58V40" fill="none"/>
+    <rect x="334" y="196" width="40" height="40" fill="#FFD23F"/>
+  </g>
+  <g fill="#FFD23F" stroke="#1B1B1E" stroke-width="2">
+    <rect x="316" y="108" width="16" height="18"/><rect x="340" y="108" width="16" height="18"/><rect x="364" y="108" width="16" height="18"/>
+    <rect x="316" y="140" width="16" height="18"/><rect x="340" y="140" width="16" height="18"/><rect x="364" y="140" width="16" height="18"/>
+    <rect x="316" y="172" width="16" height="18"/><rect x="364" y="172" width="16" height="18"/>
+  </g>
+  <circle cx="354" cy="36" r="7" fill="#FFD23F" stroke="#1B1B1E" stroke-width="3"/>
+  <!-- steam train, in the middle -->
+  <g stroke="#1B1B1E" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="118" y="168" width="140" height="52" rx="6" fill="#5B2A86"/>
+    <rect x="212" y="138" width="46" height="30" fill="#5B2A86"/>
+    <rect x="222" y="146" width="26" height="14" fill="#FFE9B8"/>
+    <rect x="130" y="126" width="26" height="42" fill="#1B1B1E"/>
+    <path d="M122 126h38" />
+    <rect x="258" y="190" width="30" height="30" fill="#FFD23F"/>
+    <path d="M258 220l30-12" fill="none"/>
+    <circle cx="146" cy="226" r="17" fill="#FFD23F"/>
+    <circle cx="196" cy="226" r="17" fill="#FFD23F"/>
+    <circle cx="240" cy="226" r="13" fill="#FFD23F"/>
+    <path d="M146 226h50" fill="none"/>
+  </g>
+  <g fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".95">
+    <path d="M143 112c-14-12 12-20-2-34"/><path d="M158 98c-12-10 10-16 0-28" />
+  </g>
+  <rect x="0" y="241" width="420" height="5" fill="#1B1B1E" opacity=".0"/>
+  <path d="M110 244h200" stroke="#1B1B1E" stroke-width="4"/>
+  <!-- magnifier with a red drop, over the scene -->
+  <g stroke-linecap="round">
+    <path d="M178 238l-26 44" stroke="#1B1B1E" stroke-width="18"/>
+    <path d="M178 238l-26 44" stroke="#FFD23F" stroke-width="10"/>
+    <circle cx="198" cy="196" r="40" fill="#FFFFFF" fill-opacity=".35" stroke="#1B1B1E" stroke-width="16"/>
+    <circle cx="198" cy="196" r="40" fill="none" stroke="#FFD23F" stroke-width="7"/>
+  </g>
+  <path d="M198 178c-9 14-11 21-4 27 4 3 10 3 14-1 5-5 3-13-10-26z" fill="#D7263D" stroke="#1B1B1E" stroke-width="3"/>
+</svg>

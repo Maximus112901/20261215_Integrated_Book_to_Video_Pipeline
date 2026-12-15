@@ -1,0 +1,36 @@
+:root { --ink: #1b1b1f; --muted: #5c5c66; --line: #d4d4dc; --accent: #1b2a49; --bad: #9b1c1c; --good: #16662f; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #f7f7f9; }
+header { background: var(--accent); padding: .6rem 1rem; }
+header a { color: #fff; text-decoration: none; font-weight: 600; }
+main { max-width: 52rem; margin: 0 auto; padding: 1rem; }
+section { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 0 1rem 1rem; margin: 1rem 0; }
+h1, h2, h3 { line-height: 1.25; }
+.stack { display: flex; flex-direction: column; gap: .75rem; }
+.row { display: flex; gap: .75rem; flex-wrap: wrap; align-items: end; }
+label { display: flex; flex-direction: column; gap: .25rem; font-weight: 600; }
+label.check { flex-direction: row; font-weight: 400; gap: .5rem; align-items: start; }
+input, textarea, select { font: inherit; padding: .4rem; border: 1px solid #8a8a96; border-radius: 4px; width: 100%; }
+input[type=checkbox] { width: auto; margin-top: .35rem; }
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+button { font: inherit; padding: .45rem .9rem; border: 0; border-radius: 4px; background: var(--accent); color: #fff; cursor: pointer; }
+button[disabled] { opacity: .6; cursor: wait; }
+.muted { color: var(--muted); }
+.notice { background: #fff6dc; border-left: 4px solid #d9a400; padding: .5rem .75rem; }
+.error { color: var(--bad); }
+.okmsg { color: var(--good); font-weight: 600; }
+.result { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .5rem; }
+.list { border: 1px solid var(--line); border-radius: 4px; padding: .5rem .75rem; margin: .5rem 0; }
+.list.bad { border-color: var(--bad); }
+.list.ok { border-color: var(--good); }
+.badge { font-size: .8rem; padding: .1rem .5rem; border-radius: 999px; background: #eee; margin-left: .5rem; }
+.badge.llm { background: #ffe3e3; }
+.badge.human { background: #dff5e3; }
+.words { font-family: ui-monospace, Consolas, monospace; font-size: .9rem; }
+ul.books { padding-left: 1.2rem; }
+small.help, p.help { display: block; font-weight: 400; color: var(--muted); font-size: .85rem; margin: 0; }
+details { margin: .5rem 0; }
+details.howto { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: .5rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; }
+@media (max-width: 48rem) { .pair { grid-template-columns: 1fr; } }

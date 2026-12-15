@@ -1,0 +1,28 @@
+# Secrets (NFR-5). Only the example file is tracked.
+.env
+.env.*
+!.env.example
+
+# Generated books, local database, owner notes
+out/
+*.db
+*.sqlite
+*.sqlite3
+session_log/
+
+# Review copies from `preview` (ADR 0025); emptied by hand
+previews/
+
+# Owner-taken market screenshots (ADR 0014); never committed
+research/inbox/
+
+# Tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.playwright-cli/
+
+# Local ComfyUI install and model files
+tools/comfy/

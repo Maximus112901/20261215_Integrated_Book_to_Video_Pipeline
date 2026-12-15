@@ -1,0 +1,22 @@
+{
+ "puzzles": [
+  {
+   "subtheme": "Fruit",
+   "words": [
+    "APPLE",
+    "PEAR",
+    "PLUM",
+    "CHERRY",
+    "GRAPE",
+    "LEMON",
+    "MANGO",
+    "PEACH",
+    "MELON",
+    "BERRY",
+    "LIME",
+    "GUAVA",
+    "PAPAYA",
+    "APRICOT",
+    "BLOOD ORANGE"
+   ]
+  },

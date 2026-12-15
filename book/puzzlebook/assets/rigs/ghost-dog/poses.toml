@@ -1,0 +1,21 @@
+# The ghost dog's poses (ADR 0042). Turns are degrees about a part's pivot, clockwise on the page.
+# The dog faces left, so a negative head turn lowers the nose.
+
+[stand]
+
+[sniff]
+turns = { head = -40, tail = -12 }
+
+[look_up]
+turns = { head = 20 }
+
+[head_tilt]
+turns = { head = -13 }
+
+[tail_wag]
+turns = { tail = 26, head = 4 }
+
+[sit]
+turns = { body = 17, collar = -12, head = -17, leg_front_far = -17, leg_front_near = -17, haunch_far = -17, haunch_near = -17 }
+hind_far = "haunch_far"
+hind_near = "haunch_near"

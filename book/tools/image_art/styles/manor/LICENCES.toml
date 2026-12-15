@@ -1,0 +1,24 @@
+[[asset]]
+file = "art.svg"
+source = "A local-model draft traced to vector with colour anchors (ADR 0028), lifted 60; Claude Code added a ground strip by hand"
+licence = "model-traced"
+commercial_use = true
+
+# A starter holds no likeness record, so the build refuses it. Copy the folder to
+# designs/<slug>/ and let the owner fill in that book's record.
+# After your own search, remove the leading "# " and fill in the record:
+# [asset.likeness]
+# checked_on = YYYY-MM-DD
+# checked_by = "owner"
+# compared_with = "<saved pages and your own search words>"
+# result = "unlike"
+
+[[asset.part]]
+name = "draft 703"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 703
+prompt = "Minimal flat vector illustration poster, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no gradients, no shading, no text, no letters, no numbers. Limited palette: deep teal, warm cream, golden yellow, very dark blue-green and one vermilion red accent. The upper 45 percent of the picture is completely empty plain solid deep teal. All artwork sits in the lower 55 percent, large, simple and centred. A cozy old manor house seen from the front, very dark blue-green with golden-yellow lit windows and exactly one vermilion red window. A big cream full moon behind the roof."
+reference = "draft-703.png"
+tracer = "tools/image_art/trace_scene.py, vtracer 0.6.15"
+scope = "composition"

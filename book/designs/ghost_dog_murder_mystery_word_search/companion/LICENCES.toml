@@ -1,0 +1,42 @@
+# This book's ghost dog (ADR 0032). master.svg needs an [asset.likeness] record that only
+# the owner adds. Its form is below the master's [[asset.part]] table.
+
+[[asset]]
+file = "master.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, with our own earlier candidate (m_flat_spitz3, seed 5113, drawn from text only, reference/ghost_spitz_pick.png) as the reference, traced to vector (ADR 0032)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "master.png"
+tracer = "tools/image_art/trace_character.py colour, vtracer 0.6.15"
+companion = "ghost-dog"
+
+# The owner adds the likeness record here, directly after this part table.
+# After your own search, remove the leading "# " and fill in the record:
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "owner"
+compared_with = "Google Reverse Image Search; ChatGPT Check; Gemini Check"
+result = "unlike"
+
+[[asset]]
+file = "grey.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, with our own earlier candidate (m_flat_spitz3, seed 5113, drawn from text only, reference/ghost_spitz_pick.png) as the reference, traced to vector (ADR 0032)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "grey"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 5201
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same dog as in the reference image, with the same pointed ears, pale lavender grey fluffy fur and thick ruff, curled plume tail, dark red collar with one round brass tag, two dark eyes and a black nose. It is a ghost: its four legs thin out at the bottom into soft curling wisps of mist instead of solid paws, and the tail tip breaks into two small wisps. Standing, three quarter view, full body."
+reference = "master.png"
+tracer = "tools/image_art/trace_character.py grey, vtracer 0.6.15"
+companion = "ghost-dog"

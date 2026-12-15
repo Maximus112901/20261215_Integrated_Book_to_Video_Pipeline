@@ -1,0 +1,89 @@
+# ADR 0014: Market research from owner-taken screenshots
+
+Status: accepted (owner chose the options and the narrow snapshot on 2026-11-21, after reading Amazon's terms [29]; the residual terms risk is stated under Sources and gaps). Date: 2026-11-21.
+
+## Context
+Book 1 was published without niche research beyond manual guesses. The owner wants a streamlined step that finds the niche and market for the next books (ROADMAP Phase 5, FR-1, FR-3, FR-4). ADR 0008 and `CLAUDE.md` forbid scraping Amazon results, scripted driving of any page, and any network call by the app. Claude Code can read images. So the owner takes screenshots by hand and Claude reads them.
+
+Two things are new: screenshots of public Amazon pages are sent to Anthropic through Claude Code (data leaves the PC), and a score is computed from signals that no source links to sales.
+
+## Decision
+- **Manual capture, never automated.** The owner opens Amazon in an ordinary signed-in or signed-out browser and saves screenshots to `research/inbox/<keyword>/` (gitignored). Claude does not browse Amazon, with Claude in Chrome or the built-in browser or by any script. Claude only reads the saved files.
+- **Screenshots per candidate niche** (owner choice): (1) search results page 1 with the result count; (2) the autocomplete dropdown for the keyword; (3) the product-detail block (BSR, pages, publication date, review count) of the top 3 to 5 books. A Best Sellers category page is not asked for.
+- **Privacy rule** (owner choice): public pages only. Crop account details. No KDP dashboard, no signed-in header, no addresses. The ADR records that these images go to Anthropic.
+- **Narrow snapshot** (owner choice, 2026-11-21, because of Amazon's terms [29]). Claude turns the images into one JSON file with a strict Pydantic schema (`research/snapshot.py`) that holds counts and bands, never listing data: keyword, captured date, result count, autocomplete phrases, and per book its rank position on the page, `bsr_band` (for example under 10k, 10k to 50k, 50k to 200k, over 200k), `review_band`, `page_count`, `age_band` (months since publication, in bands), `cover_style` (`type-led`, `illustrated`, `ai-looking`, `photo`) and `low_effort`. **The schema has no field for a title, price, description, author, ASIN or image**, and `extra="forbid"` rejects any file that adds one, so the rule is enforced at import and not by memory. A value Claude cannot read is `null`; it is never guessed.
+- **Import at the boundary.** `puzzlebook research import --file` validates the file strictly (extra keys, wrong types, oversize all rejected, nothing repaired) and stores it in `niche.signals`, the JSON column ADR 0011 made for this with its own `schema` number. **No migration.** The snapshot is kept so a score can be recomputed.
+- **Score** (`research/scoring.py`): deterministic, from demand (BSR of the top books), competition (result count, review depth of the top 10), recency (new books ranking well) and cover gap (share of `ai-looking` or low-effort covers). **The weights have no source.** They live in `config.toml` under `[research]`, marked "owner heuristic, not a KDP rule". The report never shows a sales estimate (owner choice): the Sales Ranking page gives no conversion from rank to sales [27].
+- **Report:** `puzzlebook research report` prints a ranked table with the signals behind each score and writes `out/research/report.md`. `out/<slug>/` stays for books only.
+- **Niche ideas** come through `content/llm.py` as `NameEvent(kind="niches")` (ADR 0011, 0012), with the web-research gate of ADR 0013. They are chatbot-made names and follow ADR 0012's disclosure rule.
+- **Not in this ADR:** the categories to pick for a book. KDP lets you choose 3 and says to pick accurate ones [26], and gives no puzzle path; that stays an open question (ROADMAP).
+
+## Amendment, 2026-11-21 (the slice that built this; owner choices)
+A dry run on two real keywords showed three things the first text left open:
+- **Two fields added to each book:** `sponsored` (a sponsored slot is an advert, not an organic rank, so such a book is left out of every score signal) and `independent_publisher` (a yes or no, never the publisher's name). Neither is listing data in the sense above.
+- **Band names** (our own proposals, as the ADR gave only examples): `bsr_band` as above; `review_band` `under_10`, `10_to_100`, `100_to_1k`, `over_1k`; `age_band` `under_6m`, `6_to_12m`, `12_to_36m`, `over_36m`. `result_count` is an integer ("over 60,000" is written 60000). Every field is required and `null` means unreadable. The file carries `schema_version: 1`.
+- **Score:** four signals from 0 to 1, higher meaning a better niche to enter. *Demand* is the mean of the bsr bands of the organic books. *Competition* is the mean of a result-count score (edges in `config.toml`) and a review-depth score. *Recency* is the share of books 12 months old or younger that also rank under 50k. *Cover gap* is the share of books with an `ai-looking` cover or `low_effort`. The total is the weighted mean of the signals that could be read; the four weights start equal, as the owner chose. Re-importing a keyword replaces its snapshot.
+- **Capture:** the owner sorts by Best Sellers only. A "last 30 days" filter shows only new books and makes the recency signal meaningless.
+- The dry run read 3 books per keyword. That is a sample, not a market study, and no source ties any of it to sales.
+
+## Amendment, 2026-11-24 (niche combinations; a Slice, no new data, no migration; owner choices)
+The owner wants new books to have a unique angle, and one way is to join two topics that each sell (the "murder mystery word search" pattern in a secondary source, a video transcript [49]). Three additions, none of which touches the snapshot schema:
+- **Combinations are read off the keywords** (`research/combinations.py`). C is a combination of A and B when every word of A and every word of B is in C, and neither of A and B holds the other. Nothing is stored for the link. A parent may be any book topic, so a parent's results need not be puzzle books; only C has to be one. Plurals and reworded phrases do not match, so each parent is captured as the exact sub-phrase of C.
+- **A combination score**, with the same status as the main one: an owner heuristic, no source ties it to sales. Three signals from 0 to 1: *parent proof* (the weaker parent's demand), *combo gap* (C's competition score) and *combo traction* (C's demand; low means untested, not bad). The total is the weighted mean of the signals that could be read, as in the main score. The weights are `weight_parent_proof`, `weight_combo_gap` and `weight_combo_traction` in `config.toml` `[research]`, all 1.0. The report also shows a *crowding* ratio (C's result count over the smaller parent's), which is not scored. The report gains a "Combinations" section.
+- **A book records its niche.** `new-book --niche` and `set-book --niche` set the existing `Book.niche_id` (ADR 0011) from a stored keyword; an unknown keyword is refused. `status` prints the niche and, for a combination, its parents. `set-book --niche` is refused once the book is submitted and does not mark an export stale, because the niche is never printed.
+- **Step 0, Discover** is a skill-only addition: the owner saves a Best Sellers or Hot New Releases page, and Claude reads it into topic and format tags with list positions, in chat only, with no titles, authors or prices. Nothing is stored; storing scans over time would be a Decision (a new stored format and the terms question above).
+- **Not supported by a source:** that a combination scores better or sells better. The video's sales figures are not used anywhere. The first combination books will be the only evidence.
+
+## Alternatives rejected
+- **Scraping or browser automation of Amazon:** forbidden by `CLAUDE.md`; the terms were not read (see gaps).
+- **Search-suggestion lookups:** dropped in ADR 0008.
+- **Paid tool CSV import only (Book Bolt):** still supported by FR-1; it costs a subscription and was not the owner's wish for this step.
+- **A BSR-to-sales estimate:** no source supports a conversion, so it would be an invented claim.
+- **A full snapshot with titles, prices and details:** more useful for re-scoring, and the most exposed to the "listings, descriptions, or prices" wording [29]. Dropped by the owner.
+- **Vision on a live browser session** (Claude looks at the screen while the owner browses): closer to automation and harder to audit than files in a folder.
+
+## Trade-off accepted
+- The owner does the capture, about 3 screenshots per niche. It is slow but the cost is small, and the trail is files you can inspect.
+- The narrow snapshot cannot be re-scored with a new price rule or a list of competing titles later, because that data was never kept. That is on purpose.
+- A terms risk remains: Amazon's license is personal and non-commercial and the terms do not mention screenshots [29]. The owner accepts it knowing that.
+- Claude's reading of an image can be wrong, especially for small BSR digits and cover style. `cover_style` is a judgement, not a measurement. The owner reviews the snapshot before import.
+- The score ranks niches against each other only. It does not predict sales, and the first books will show whether it is any use.
+- Public Amazon screenshots leave the PC to Anthropic.
+
+## Sources and gaps
+[26] KDP Categories, [27] Sales Ranking, [28] Low-Content Books (puzzle books are "not generally" low-content), all opened 2026-11-21 through a fetch agent. ADR 0011 for storage.
+
+Amazon's Conditions of Use [29], supplied by the owner on 2026-11-21 (the agent's own fetches failed). What they support and do not support:
+- **Automation is excluded.** The license excludes "data mining, robots, or similar data gathering and extraction tools", and the Agents section sets rules for software that accesses Amazon Services on a person's behalf. Our design has no software access to Amazon: the owner browses and saves the images, and Claude reads local files only.
+- **The license is "personal and non-commercial".** It also excludes "any collection and use of any product listings, descriptions, or prices" and use "for any commercial purpose". A snapshot that records prices, titles and listing details of other books, kept in a database to choose what to sell, may fall under those words even when a person collected it by hand. **This record does not claim it is permitted.** The text does not mention screenshots or manual viewing, so the question is open, and only Amazon or a lawyer can answer it.
+- **No training on Amazon AI content.** The terms bar using "AI-generated content from the Amazon Services" to improve models. Our use is reading, not training, but this record did not check Anthropic's own data-use terms for images sent through Claude Code.
+- **Design consequence (owner chose on 2026-11-21):** the snapshot keeps the owner's own judgements and counts, with no prices, descriptions or copied titles. This lowers the exposure under the "listings, descriptions, or prices" wording; it does not remove it, and it does not answer the "commercial purpose" wording. The owner reasoned that checking Amazon by hand is common practice among sellers. That is true as an observation and is not a source: no document opened supports that Amazon tolerates it, and none shows how the terms are enforced against sellers.
+- Autocomplete phrases are search suggestions, not product listings; whether they count as "collection" is not settled by the text.
+- No source supports a threshold or weight for any signal, nor a link from these signals to puzzle-book sales (see also ADR 0011's gaps).
+- The pages show no revision date.
+
+## Amendment, 2026-11-24 (an "opening" signal; owner chose the values the same day; a Decision because it changes what the score means)
+Prompted by the owner's question whether to target less crowded niches, not only the top ones. A secondary source, a video transcript [49], says a book's real competition is the 10 to 20 books on page 1 (not the total result count), that a unique angle needs far fewer reviews, and shows its own tool filter as "30,000 BSR or below" with "less than 10 reviews". It never says "less popular niche", and it contradicts itself on whether the result count matters (3:25 against 12:30). Its sales figures are the presenter's claims and are used nowhere. What follows is our own reading of it.
+- **New signal `opening`** (0 to 1, higher is a more open page 1). Among the organic books with both `bsr_band` and `review_band` read, the share ranked under 50k (`under_10k`, `10k_to_50k`) **and** with `review_band` `under_10` or `10_to_100` (owner choice). It is `None` if no book has both, and is then left out of the total like any unreadable signal. Weight `weight_opening = 1.0`. It reads proven demand with a weak page 1; it does not say the niche will sell.
+- **The result count's share of competition becomes a config value**, `result_count_share` (competition = share × result-count score + (1 − share) × review depth). Owner choice: **0.25, not today's implicit 0.5**, to lean on page 1 over the raw count, as the transcript argues. **This changes every existing score.** Nothing is stored for scores, so no migration or re-import; the report simply recomputes them from the stored snapshots. If one of the two parts is unreadable, the other stands alone, as today.
+- **Combinations** gain a shown column `combo_opening` (C's opening), not scored in this amendment; no combination weight changes. Whether an untested C should score higher has no source.
+- **Report:** an Opening column, and an Indie share (share of readable books with `independent_publisher` true) shown and not scored: nothing ties it to anything. The report still says it ranks niches and predicts no sales.
+- **Capture (skill text):** page 1 is read as up to `max_books` organic cards. `review_band`, `sponsored`, `cover_style` and `low_effort` come from the card; `bsr_band`, `age_band` and `independent_publisher` only for the top 3 whose Product details were saved, else `null`. More books per keyword moves the competition and cover-gap values, which is why this ships with the score change. Reading review text for complaints (the transcript's 13:10 step) is **not adopted**: it would store review content, against the narrow snapshot.
+- **Discover (skill text, chat only, nothing stored):** a saved list is read in two bands, positions 1 to 10 and 11 to 50 (owner chose the top page only, no page 2). A tag with no position in 1 to 10 is shown as a **lead**, which is our inference ("moving, with room") and not a finding. Each shortlisted idea names its angle (audience, combination, new method) and the proven topic under it. Seasonal tags still go through the BACKLOG build-by check first. Storing scans over time stays a separate Decision.
+- **No schema change, no new stored format, no migration, no new dependency, no external call.**
+
+**Sources** (opened 2026-11-24; see REFERENCES [49], [50] to [52]):
+- [50] KDP Sales Ranking: rank is relative, recent activity weighs more, and the page itself says rank is not an accurate way to compare books; it gives no conversion to sales. This argues against reading any rank band as sales.
+- [51] Goolsbee and Chevalier (2002): sales ranks of about 20,000 books were used as quantity proxies. A loose analogue for using rank as a stand-in at all. Only the abstract page was read, so the method and its limits are not recorded here.
+- [52] Brynjolfsson, Smith and Hu (2003): not cited for any rank claim (the abstract page does not mention rank).
+
+**What no source supports:** that "well ranked with few reviews" marks an open niche, the 50k and 100-review cut-offs, any weight, or any link from `opening` to puzzle-book sales. The cut-offs are our own coarse bands. A well-ranked book with few reviews may be new, promoted off Amazon, or helped by a seasonal peak. The first books built from this will be the only evidence. Not verified: a real run on real keywords.
+
+## Amendment, 2026-11-27 (recency counts ranked books only; owner approved the plan; a Decision because it changes what the score means)
+Page 1 is now read as up to `max_books` cards, but a rank is saved only for the few whose Product details were captured. Recency divided by every book with a known age, so an unread rank counted as a miss: on one keyword it fell from 0.67 (3 books read) to 0.19 (16 read, 3 ranked, all 3 hits).
+- **Recency** is the share of organic books with **both** `age_band` and `bsr_band` read that are 12 months old or younger and ranked under 50k. With no such book it is `None` and is left out of the total, as demand and opening already are.
+- **Scores are recomputed** from the stored snapshots. No schema change, migration, config value, new dependency or app network call.
+- **Rejected:** keeping the formula and capturing the same number of ranks for every keyword. Captures would compare better, but an unread rank would still count as a miss.
+- **Trade-off:** saved ranks usually come from the top positions of a Best Sellers sort, so missing ranks are unlikely to be random and the figure may read high. Recency and opening now rest on the same ranked books.
+
+**Sources** (opened 2026-11-27; see REFERENCES [57]): [57] says an analysis of the available data alone is often unbiased when data are missing at random and typically biased when they are not. It is about meta-analysis of health studies, so it is a loose analogue, and it argues that this change can bias the figure. Only one source: two others (a European Commission page on composite indicators and a repository record of a missing-data paper) did not load. **What no source supports:** the recency signal, its age and rank cut-offs, its weight, or any link to sales.

@@ -1,0 +1,11 @@
+# Colours seen in a1b_lantern_703 = colours on the cover (Teal palette); "field" is dropped.
+[anchors]
+"#004C4F" = "field"
+"#1B1E21" = "#1B1B1E"
+"#31373B" = "#1B1B1E"
+"#8A8D80" = "#1B1B1E"
+"#7E5A0C" = "#1B1B1E"
+"#FFF8DA" = "#FFF6E0"
+"#F4E04E" = "#FFC93C"
+"#CFA137" = "#FFC93C"
+"#B52036" = "#E4572E"

@@ -1,0 +1,17 @@
+template = "pop"
+style = "flat"
+title_font = "bebas-neue"
+art = "art.svg"
+layout = "card-top"
+title_accent = true
+title_tilt = -2
+type_tracking = "tight"
+title_emphasis = "Murder Mystery"
+art_palette = ["#CEC6E8", "#1C0F27", "#9F93B2", "#BAB3D4", "#E3EBF4", "#EF3E5B", "#F2A541", "#FFE7C2"]
+art_clue = "#EF3E5B"
+
+[colours]
+background = "#3B2150"
+accent = "#F2A541"
+text = "#FFFFFF"
+on_accent = "#1B1B1E"

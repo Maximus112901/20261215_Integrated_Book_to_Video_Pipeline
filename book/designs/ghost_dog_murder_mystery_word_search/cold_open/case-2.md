@@ -1,0 +1,20 @@
+TYPE: fake_out
+VICTIM:
+LOCATION: Boat Shed
+TIME:
+WEAPON_OR_OBJECT: Gutting Knife
+CULPRIT: Weather Watcher
+POV_FIGURE:
+FRAME_TARGET:
+MOTIVE_MOMENT:
+REACTION_SHOCK:
+REACTION_CURSE:
+REACTION_PLAN:
+SUSPECT_SILHOUETTES:
+- Lamp Trimmer:
+- Ferry Pilot:
+- Young Apprentice:
+- Weather Watcher:
+- Supply Clerk:
+SHARED_TRAITS:
+PLANTED_CLUE:

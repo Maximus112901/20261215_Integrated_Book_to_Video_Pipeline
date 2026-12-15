@@ -1,0 +1,48 @@
+# The facial expressions every posable rig has (ADR 0040). Each names one eye, brow and mouth part.
+# Anger, fear, enjoyment, sadness, disgust and surprise follow REFERENCES [134]. "thinking" and
+# "suspicious" are our own choice.
+
+[neutral]
+eyes = "eyes_open"
+brows = "brows_neutral"
+mouth = "mouth_closed"
+
+[happy]
+eyes = "eyes_open"
+brows = "brows_raised"
+mouth = "mouth_smile"
+
+[sad]
+eyes = "eyes_open"
+brows = "brows_sad"
+mouth = "mouth_frown"
+
+[angry]
+eyes = "eyes_narrow"
+brows = "brows_angry"
+mouth = "mouth_frown"
+
+[surprised]
+eyes = "eyes_wide"
+brows = "brows_raised"
+mouth = "mouth_open"
+
+[scared]
+eyes = "eyes_wide"
+brows = "brows_sad"
+mouth = "mouth_open"
+
+[disgusted]
+eyes = "eyes_narrow"
+brows = "brows_angry"
+mouth = "mouth_sneer"
+
+[thinking]
+eyes = "eyes_open"
+brows = "brows_skew"
+mouth = "mouth_side"
+
+[suspicious]
+eyes = "eyes_narrow"
+brows = "brows_neutral"
+mouth = "mouth_side"

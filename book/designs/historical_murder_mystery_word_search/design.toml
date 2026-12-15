@@ -1,0 +1,19 @@
+# Cover design for one book (ADR 0020). Fonts must be ids from puzzlebook/assets/fonts/fonts.toml.
+template = "pop"
+style = "flat"
+title_font = "bebas-neue"
+subtitle = "Cozy Cases Through the Ages"
+art = "art.svg"
+layout = "card-top"
+title_accent = true
+title_tilt = -2
+type_tracking = "tight"
+title_emphasis = "Murder Mystery"
+art_palette = ["#FFF6E0", "#FFC93C", "#0B2E33", "#E4572E"]
+art_clue = "#E4572E"
+
+[colours]
+background = "#11656B"
+accent = "#FFC93C"
+text = "#FFFFFF"
+on_accent = "#1B1B1E"

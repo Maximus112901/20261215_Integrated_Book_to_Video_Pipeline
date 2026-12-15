@@ -1,0 +1,38 @@
+# Fonts a book's cover design may use. A design names a font by id; the build refuses any id not
+# listed here, so a font with no recorded licence never reaches a cover. Add a font only after
+# opening its own licence file and source page, and write the access date (docs/decisions/0020).
+# weight is the weight of the real file: the template turns font synthesis off, because KDP
+# lists faux bold as a cause of rejected files.
+
+[[font]]
+id = "atkinson-bold"
+file = "AtkinsonHyperlegible-Bold.ttf"
+weight = 700
+licence = "OFL-1.1"
+licence_file = "OFL.txt"
+commercial_use = true
+copyright = "Copyright 2020 Braille Institute of America, Inc."
+source = "https://github.com/googlefonts/atkinson-hyperlegible"
+accessed = "2026-11-18"
+
+[[font]]
+id = "bebas-neue"
+file = "BebasNeue-Regular.ttf"
+weight = 400
+licence = "OFL-1.1"
+licence_file = "OFL-BebasNeue.txt"
+commercial_use = true
+copyright = "Copyright 2010 by Dharma Type."
+source = "https://github.com/dharmatype/Bebas-Neue"
+accessed = "2026-11-22"
+
+[[font]]
+id = "oswald-bold"
+file = "Oswald-Bold.ttf"
+weight = 700
+licence = "OFL-1.1"
+licence_file = "OFL-Oswald.txt"
+commercial_use = true
+copyright = "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)"
+source = "https://github.com/googlefonts/OswaldFont"
+accessed = "2026-11-22"

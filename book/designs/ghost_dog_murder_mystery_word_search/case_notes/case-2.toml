@@ -1,0 +1,55 @@
+# Notes for the video of case 2. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "made"  # "video", "book_only" or "made" (the video exists)
+setting = "Greyfinch Lighthouse"
+rooms = ["Lamp Room", "Oil Store", "Boat Shed", "Winding Stair", "Signal Gallery"]  # 3 to 5
+mood = "Storm-bound and tense, with the great light dark"
+era = "Present day"
+motif = "The pale dog trotting ahead and stopping at doors, as if it knows the way"  # anything that returns from scene to scene
+
+[[suspect]]
+name = "Lamp Trimmer"
+age = "Older adult"
+clothing = "Brown jacket, cream shirt and dark green trousers"
+feature = "Grey hair and a grey moustache"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-a"
+head = "kit-a"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Ferry Pilot"
+age = "Elderly"
+clothing = "Blue cardigan, white collar and grey trousers"
+feature = "White hair in a bun"  # one distinctive feature
+body = "kit-d"
+head = "kit-d"
+colour = "blue"
+
+[[suspect]]
+name = "Young Apprentice"
+age = "Young adult"
+clothing = "Orange jumper, navy trousers and brown boots"
+feature = "Curly black hair"  # one distinctive feature
+body = "kit-c"
+head = "kit-c"
+colour = ""
+
+[[suspect]]
+name = "Weather Watcher"
+age = "Young adult"
+clothing = "Green dress and grey tights"
+feature = "Sleek black bob"  # one distinctive feature
+body = "kit-b"
+head = "kit-b"
+colour = "green"
+
+[[suspect]]
+name = "Supply Clerk"
+age = "Young adult"
+clothing = "Plum jacket, cream shirt and dark green trousers"
+feature = "Curly black hair"  # one distinctive feature
+body = "kit-a"
+head = "kit-c"
+colour = "plum"

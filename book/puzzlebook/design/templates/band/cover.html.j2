@@ -1,0 +1,100 @@
+{#- "band": a colour band across the front with the title on it. Local files only: this file must
+    hold no outside web address (a test checks). Every position comes from cover_geometry, in inches, measured
+    from the bottom left of the exact-size cover box. -#}
+{%- macro place(box) -%}
+left:{{ box.left }}in;bottom:{{ box.bottom }}in;width:{{ box.width }}in;height:{{ box.height }}in
+{%- endmacro -%}
+{%- macro art(piece) -%}
+<div class="art" style="left:{{ piece.left }}in;width:{{ piece.width }}in;bottom:{{ piece.bottom }}in;">
+{%- for row in piece.rows %}<div class="art-row">{% for char in row %}<span>{{ char }}</span>{% endfor %}</div>{% endfor -%}
+</div>
+{%- endmacro -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+@font-face {
+  font-family: "Cover";
+  font-weight: 400;
+  src: url("{{ regular_font_url }}");
+}
+@font-face {
+  font-family: "Cover";
+  font-weight: 700;
+  src: url("{{ bold_font_url }}");
+}
+/* The page is a little larger than the cover; the renderer crops the extra away. */
+@page { size: {{ page_width_pt }}pt {{ page_height_pt }}pt; margin: 0; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: {{ page_width_pt }}pt;
+  height: {{ page_height_pt }}pt;
+  background: {{ palette.background }};
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-family: "Cover", sans-serif;
+  color: {{ palette.text }};
+}
+.cover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: {{ width_in }}in;
+  height: {{ height_in }}in;
+  background: {{ palette.background }};
+}
+.cover > * { position: absolute; box-sizing: border-box; }
+.band { background: {{ palette.accent }}; }
+.title, .subtitle, .author, .blurb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.line { white-space: nowrap; }
+.title { justify-content: center; color: {{ palette.on_accent }}; font-weight: 700; }
+.title .line { font-size: {{ title_pt }}pt; line-height: 1.2; }
+.subtitle .line { font-size: {{ subtitle_pt }}pt; line-height: 1.2; }
+.author { justify-content: flex-end; font-weight: 700; font-size: {{ author_pt }}pt; line-height: 1; }
+.blurb .line { font-size: {{ blurb_pt }}pt; line-height: 1.2; }
+.art { color: {{ palette.accent }}; font-size: {{ ornament_pt }}pt; line-height: {{ art_row_ratio }}; }
+.art-row { display: flex; justify-content: center; height: {{ art_row_ratio }}em; }
+.art-row span { display: block; width: {{ art_cell_ratio }}em; text-align: center; }
+.spine { display: flex; align-items: center; justify-content: center; }
+.spine span {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: {{ spine.size_pt if spine else 0 }}pt;
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <div class="band" style="{{ place(band) }}"></div>
+  <div class="title" style="{{ place(title_box) }}">
+    {%- for line in title_lines %}<div class="line">{{ line }}</div>{% endfor -%}
+  </div>
+  {% if subtitle_lines -%}
+  <div class="subtitle" style="left:{{ subtitle_box.left }}in;top:{{ subtitle_box.top }}in;width:{{ subtitle_box.width }}in;">
+    {%- for line in subtitle_lines %}<div class="line">{{ line }}</div>{% endfor -%}
+  </div>
+  {%- endif %}
+  {{ art(front_art) }}
+  <div class="author" style="{{ place(author_box) }}"><div class="line">{{ author }}</div></div>
+
+  <div class="blurb" style="left:{{ blurb_box.left }}in;top:{{ blurb_box.top }}in;width:{{ blurb_box.width }}in;">
+    {%- for line in blurb_lines %}<div class="line">{{ line }}</div>{% endfor -%}
+  </div>
+  {% if back_art %}{{ art(back_art) }}{% endif %}
+
+  {% if spine -%}
+  <div class="spine" style="{{ place(spine.box) }}"><span>{{ spine.text }}</span></div>
+  {%- endif %}
+</div>
+</body>
+</html>

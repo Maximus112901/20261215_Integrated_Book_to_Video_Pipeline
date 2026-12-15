@@ -1,0 +1,11 @@
+# Colours seen in a1b_manor_703 = colours on the cover (Teal palette); "field" is dropped.
+[anchors]
+"#00575C" = "field"
+"#15625C" = "field"
+"#023B3E" = "#0B2E33"
+"#05363C" = "#0B2E33"
+"#101C24" = "#1B1B1E"
+"#FFEDB3" = "#FFF6E0"
+"#FCDB48" = "#FFC93C"
+"#C01034" = "#E4572E"
+"#281B26" = "#1B1B1E"

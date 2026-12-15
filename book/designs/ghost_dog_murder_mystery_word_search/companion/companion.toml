@@ -1,0 +1,46 @@
+id = "ghost-dog"
+description = "A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps."
+features = [
+  "pointed upright ears with darker insides",
+  "pale fluffy fur with a thick chest ruff",
+  "a curled plume tail",
+  "a dark collar with one round tag",
+  "paws that fade into pale curling wisps",
+]
+master_reference = "master.png"
+master_sha256 = "b7fffb99e959554488231f26c9432077f58c0159f63ea3a43c8bc3c3fe122192"
+
+[grey_anchors]
+"#E4DCFC" = "#C7C7C7"
+"#E4D4FC" = "#C7C7C7"
+"#DCD4FC" = "#C7C7C7"
+"#DCCCFC" = "#C7C7C7"
+"#BCACFC" = "#949494"
+"#640414" = "#595959"
+"#8C1C2C" = "#595959"
+"#D2C6EA" = "#C7C7C7"
+"#C6C6EA" = "#C7C7C7"
+"#C6C6DE" = "#C7C7C7"
+"#BABAD2" = "#949494"
+"#BAAED2" = "#949494"
+"#A296AE" = "#949494"
+"#DEEAF6" = "#E5E5E5"
+"#EAF6F6" = "#E5E5E5"
+"#4E0606" = "#595959"
+"#060606" = "#000000"
+"#967E1E" = "#E5E5E5"
+"#6D5152" = "#595959"
+
+[colour_anchors]
+"#D2C6EA" = "#CEC6E8"
+"#C6C6EA" = "#CEC6E8"
+"#C6C6DE" = "#CEC6E8"
+"#BABAD2" = "#BAB3D4"
+"#BAAED2" = "#BAB3D4"
+"#A296AE" = "#9F93B2"
+"#DEEAF6" = "#E3EBF4"
+"#EAF6F6" = "#E3EBF4"
+"#4E0606" = "#4E0610"
+"#060606" = "#0A0508"
+"#967E1E" = "#9A7C22"
+"#6D5152" = "#6D4048"

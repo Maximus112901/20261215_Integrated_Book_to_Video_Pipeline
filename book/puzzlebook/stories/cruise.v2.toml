@@ -1,0 +1,23 @@
+# Cruise-ship mystery pack (ADR 0019). Drafted by Claude Code, so its wording counts as AI-written.
+# Same as cruise.v1 plus `setting`, which the sub-theme prompt carries so puzzle titles fit the ship.
+# Never edit this file once a book uses it: make cruise.v3.toml instead.
+id = "cruise.v2"
+authored_by = "llm"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a cruise ship and its ports of call"
+
+[labels]
+suspect = "passenger or crew member"
+place = "place on the ship"
+item = "item or weapon"
+port = "port of call"
+
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."

@@ -1,0 +1,16 @@
+You are helping make a cozy mystery puzzle book. Theme: $theme
+
+Each mystery of the book opens with a short paragraph, printed on its own page with one picture under it. The picture shows a single object, drawn in black ink greys. Choose that object for each mystery below.
+
+The openings:
+$openings
+
+Rules:
+- Give exactly one entry for each mystery listed above, with its case number.
+- "object" names one physical object suggested by that opening, in at most $max_object characters, on one line. For example: "a brass ship's lantern".
+- Choose an object that is easy to recognise as a small picture. No people, faces or animals, no writing, numbers or signs, and no scene of several things.
+- It must not give the answer away: do not choose the likely weapon or the place of the crime, and do not name a suspect. A program refuses any phrase that names part of the case's solution.
+- Do not use brand names, trademarks, logos, names of real people, known characters or artworks, or offensive words.
+
+Reply with JSON only, in exactly this shape, and nothing else:
+{"illustrations": [{"case": <number>, "object": "<short phrase>"}]}

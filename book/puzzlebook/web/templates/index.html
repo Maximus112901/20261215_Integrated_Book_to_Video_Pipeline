@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Books</h1>
+{% set open_howto = not books %}
+{% include "_howto.html" %}
+{% if books %}
+<ul class="books">
+  {% for item in books %}
+  <li><a href="/books/{{ item.slug }}">{{ item.title }}</a> <span class="muted">{{ item.theme }}, {{ item.page_count }} pages{% if item.human_only %}, human-only{% endif %}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="muted">No books yet. Create the first one below.</p>
+{% endif %}
+
+<h2>New book</h2>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/books" class="stack">
+  <label>Title
+    <input name="title" id="title" value="{{ form.get('title', '') }}" required data-slug-url="/slug">
+    <small class="help">The book's name on the cover and the listing.</small></label>
+  <label>Folder name (slug)
+    <input name="slug" id="slug" value="{{ form.get('slug', '') }}" pattern="[a-z0-9][a-z0-9_\-]*" maxlength="60">
+    <small class="help">Filled in from the title: lowercase, underscores. It names the folder <code>out/&lt;slug&gt;/</code>. You can change it; leave it empty to use the suggestion.</small></label>
+  <label>Author <input name="author" value="{{ form.get('author', '') }}" required>
+    <small class="help">The name printed on the cover. It also goes in the KDP Author field.</small></label>
+  <label>Theme <input name="theme" value="{{ form.get('theme', '') }}" required>
+    <small class="help">The niche, in a few words, for example "Camping". The prompts use it.</small></label>
+  <label>Number of puzzles <input name="puzzles" value="{{ form.get('puzzles', '60') }}" required inputmode="numeric">
+    <small class="help">Sets the page count: the smallest even number of pages that holds them. 60 puzzles give 80 pages.</small></label>
+  <label class="check"><input type="checkbox" name="human_only" value="1" {% if form.get('human_only') %}checked{% endif %}>
+    <span>Human-only: no prompt and no pasted model reply, so the book can stay outside "AI-generated".
+    <small class="help">You type every word list yourself. There is no way to switch it later.</small></span></label>
+  <details>
+    <summary>Advanced</summary>
+    <div class="row">
+      <label>Seed <input name="seed" value="{{ form.get('seed', seed) }}" required inputmode="numeric">
+        <small class="help">Same seed and same lists give the same puzzles every time. A random one is fine.</small></label>
+      <label>Grid size <input name="size" value="{{ form.get('size', '15') }}" required inputmode="numeric">
+        <small class="help">Cells per side. The default is fine for most books.</small></label>
+    </div>
+  </details>
+  <button type="submit">Create book</button>
+</form>
+{% endblock %}

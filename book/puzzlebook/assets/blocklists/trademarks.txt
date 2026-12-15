@@ -1,0 +1,10 @@
+# One brand per line; matched against the grid form (letters only, uppercase). Owner-maintained:
+# add any brand you do not want in a title, keyword or word list. Starter entries only.
+LEGO
+DISNEY
+NETFLIX
+STARBUCKS
+COCACOLA
+BARBIE
+POKEMON
+NINTENDO

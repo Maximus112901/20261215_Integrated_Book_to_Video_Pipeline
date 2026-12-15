@@ -1,0 +1,34 @@
+# The poses every posable rig can take (ADR 0040). Data, not art: joint angles in degrees about
+# each part's pivot, clockwise on the page, and a state for each hand. "left" and "right" are the
+# figure's own sides, as the part names are: arm_right is on the left of the page. A part in `front`
+# is drawn over everything else, with its children.
+
+[stand]
+# the rigs are drawn in an A-pose, so standing lowers the arms
+turns = { arm_right = -14, arm_left = 14 }
+
+[wave]
+turns = { arm_right = 70, forearm_right = 75, head = -6 }
+
+[point]
+turns = { arm_left = -28, forearm_left = -6, head = 5 }
+hand_left = "hand_left_point"
+
+[think]
+turns = { arm_left = 36, forearm_left = 154, head = 6 }
+hand_left = "hand_left_point"
+front = ["forearm_left"]  # a finger at the chin, so it is drawn over the hair
+
+[shrug]
+turns = { arm_right = 8, forearm_right = 70, arm_left = -8, forearm_left = -70, head = 8 }
+
+[present]
+turns = { arm_right = 28, forearm_right = 42, head = -4 }
+
+[hands_on_hips]
+turns = { arm_right = 30, forearm_right = -100, arm_left = -30, forearm_left = 100 }
+hand_left = "hand_left_fist"
+hand_right = "hand_right_fist"
+
+[startled]
+turns = { arm_right = 30, forearm_right = 115, arm_left = -30, forearm_left = -115, head = -5 }

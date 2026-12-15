@@ -1,0 +1,34 @@
+# Cruise-ship mystery pack (ADR 0019, ADR 0021). Drafted by Claude Code, so its wording counts as AI-written.
+# Same as cruise.v2 plus a [pages] section (the printed wording of the story pages; a field left out
+# keeps the built-in text) and a [narrative] section (prop tags and length caps for the v2 case
+# prompts, ADR 0021). No book used this pack before step 9c added [narrative]; from now on never
+# edit this file: make cruise.v4.toml instead.
+id = "cruise.v3"
+authored_by = "llm"
+board_size = 5
+puzzles_per_mystery = 10
+setting = "a cruise ship and its ports of call"
+
+[labels]
+suspect = "passenger or crew member"
+place = "place on the ship"
+item = "item or weapon"
+port = "port of call"
+
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not the weapon."
+not_culprit = "The {0} is innocent."
+
+# Each place and item on a board gets one tag; step 9e draws a grey prop for every tag but "plain".
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "helm", "water", "cabin", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Welcome Aboard"
+hints_heading = "Hints from the Deck"

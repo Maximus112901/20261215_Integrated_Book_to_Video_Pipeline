@@ -1,0 +1,34 @@
+# One entry per art file the design uses. The build refuses art with no entry, or one whose
+# licence is not on the allowed list in puzzlebook/design/design_folder.py (ADR 0020).
+[[asset]]
+file = "art.svg"
+source = "Composed by Claude Code from traced local-model objects (ADR 0023); colours set by hand, the hourglass sand recoloured to the clue colour; evidence marker drawn by hand by Claude Code (planned with Opus 5.5, drawn by Sonnet 5.5)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "hourglass"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 2101
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, a single object: an antique hourglass with a golden yellow wooden frame with two turned pillars, cream glass bulbs and deep red sand running from the top bulb to the bottom, centred on a plain solid bright green background"
+reference = "hourglass.png"
+tracer = "tools/image_art/trace.py, vtracer 0.6.15"
+
+[[asset.part]]
+name = "dagger"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 2122
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, a single object: an antique ornate dagger pointing straight down, a cream blade, a golden yellow curved crossguard, a dark grip and a deep red jewel on the round pommel, centred on a plain solid bright green background"
+reference = "dagger.png"
+tracer = "tools/image_art/trace.py, vtracer 0.6.15"
+
+[[asset.part]]
+name = "magnifying glass"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 2111
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, a single object: an antique magnifying glass lying diagonally, a thick golden yellow round rim, a large plain cream lens and a turned dark brown wooden handle, centred on a plain solid bright green background"
+reference = "magnifier.png"
+tracer = "tools/image_art/trace.py, vtracer 0.6.15"

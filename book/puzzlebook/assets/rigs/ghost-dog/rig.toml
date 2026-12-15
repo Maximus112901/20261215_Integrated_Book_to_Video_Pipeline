@@ -1,0 +1,75 @@
+id = "ghost-dog"
+name = "Ghost Dog"
+name_source = "pack"
+kind = "dog"
+viewbox = [0, 0, 1024, 1024]
+master_sha256 = "984c4052fddbd6713ee463bad8f576e6373d63907659d5bccab681aaef99771e"
+palette = ["#0A0508", "#4E0610", "#6D4048", "#9A7C22", "#9F93B2", "#BAB3D4", "#CEC6E8", "#E3EBF4"]
+
+[parts.leg_front_far]
+pivot = [370, 690]
+parent = "body"
+z = 10
+
+[parts.leg_back_far]
+pivot = [575, 705]
+parent = "body"
+z = 11
+swap = "hind_far"
+
+[parts.haunch_far]
+pivot = [575, 705]
+parent = "body"
+z = 12
+swap = "hind_far"
+rest = false
+
+[parts.tail]
+pivot = [712, 585]
+parent = "body"
+z = 15
+
+[parts.body]
+pivot = [425, 690]
+z = 20
+
+[parts.leg_front_near]
+pivot = [475, 690]
+parent = "body"
+z = 22
+
+[parts.leg_back_near]
+pivot = [675, 665]
+parent = "body"
+z = 23
+swap = "hind_near"
+
+[parts.haunch_near]
+pivot = [675, 665]
+parent = "body"
+z = 24
+swap = "hind_near"
+rest = false
+
+[parts.head]
+pivot = [465, 505]
+parent = "body"
+z = 30
+
+[parts.eyes_open]
+pivot = [420, 340]
+parent = "head"
+z = 31
+swap = "eyes"
+
+[parts.eyes_closed]
+pivot = [420, 340]
+parent = "head"
+z = 31
+swap = "eyes"
+rest = false
+
+[parts.collar]
+pivot = [465, 515]
+parent = "body"
+z = 40

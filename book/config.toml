@@ -1,0 +1,192 @@
+# KDP rule values live here, never in code (NFR-3). Before changing one, open KDP's own help
+# page, then record the page and access date in docs/REQUIREMENTS.md section 6.
+# Lengths are inches unless the key ends in _pt.
+
+[kdp]
+# Source: KDP "Set Trim Size, Bleed, and Margins", accessed 2026-11-18.
+bleed_in = 0.125
+min_outside_margin_with_bleed_in = 0.375
+
+# Inside (gutter) minimum by page count, same page. First row whose max_pages >= page count wins.
+[[kdp.gutter_min_in]]
+max_pages = 150
+margin_in = 0.375
+[[kdp.gutter_min_in]]
+max_pages = 300
+margin_in = 0.5
+
+# Source: KDP "Paperback Fonts", accessed 2026-11-18.
+[kdp.fonts]
+min_pt = 7
+
+# Source: KDP "Create a Paperback Cover", accessed 2026-11-18.
+[kdp.spine_factor_in_per_page]
+white = 0.002252
+cream = 0.0025
+
+# Same page and date. barcode_margin_in comes from KDP's cover calculator, not the help page
+# (which states no barcode size); the owner's screenshot of it is dated 2026-11-18.
+[kdp.cover]
+text_inside_trim_in = 0.125
+spine_text_clearance_in = 0.0625
+spine_text_min_pages = 79
+barcode_margin_in = 0.25
+
+# Source: KDP "Metadata Guidelines for Books", "Make Your Book More Discoverable with Keywords"
+# and "Write a Book Description", accessed 2026-11-18. KDP states no per-keyword length.
+[kdp.listing]
+title_subtitle_max_chars = 199  # "fewer than 200 characters" together
+keyword_count = 7
+description_max_chars = 4000  # HTML tags count
+# Source: KDP "Write a Book Description", accessed 2026-12-06: the supported HTML tags, and the
+# items it says it cannot accept (emojis, prices, web addresses, time-sensitive words, reviews,
+# ads). The banned word list is a cautious reading of those items, not a list KDP prints.
+description_allowed_tags = ["br", "p", "b", "em", "i", "u", "h4", "h5", "h6", "ol", "ul", "li"]
+description_banned_words = ["new", "best", "bestseller", "bestselling", "free", "sale", "discount", "guaranteed", "review", "reviews", "amazon", "kindle"]
+# Source: KDP "KDP Categories", accessed 2026-11-22: "you can select 3 categories".
+category_count = 3
+
+# Source: KDP "Create a Book", section "New title creation and submission limits", accessed
+# 2026-11-21 (ADR 0017). Up to 2 new titles per book format each week, counted the first time a
+# title is submitted for publication (a saved draft counts then, not when saved); the counter
+# resets every Sunday at 12:00 AM UTC. KDP also states a separate creation limit; it is not tracked.
+[kdp.quota]
+per_format_per_week = 2
+reset_weekday = 6  # Sunday, counting Monday as 0
+reset_hour_utc = 0
+formats = ["paperback"]  # this tool makes print books only
+
+# Our own heuristic, not a KDP rule (ADR 0018): KDP's Content Guidelines give no similarity
+# threshold. A submitted book is flagged when the Jaccard resemblance, or the share of this
+# book's words found in it, reaches this value (0 < value <= 1). Broder's 50% clustering of web
+# documents is the only precedent and is a different material.
+[similarity]
+word_overlap = 0.5
+
+# Owner heuristic, not a KDP rule (ADR 0014). No source links a rank, a result count or a weight to
+# sales, so the score only orders niches against each other. The four weights start equal; a
+# signal the snapshot could not read is left out and the rest are re-weighted. A result count
+# below the first edge scores 1.0, below the second 2/3, below the third 1/3, and above it 0.
+[research]
+# Saved pages (ADR 0022): chart positions printed, and the size limit for chart and search pages.
+chart_top = 10
+max_chart_page_bytes = 5000000
+max_snapshot_chars = 20000
+max_books = 20
+max_autocomplete = 20
+# Chart themes and pairs (ADR 0039): themes taken from one reply, and pairs added by one draw.
+max_theme_entries = 200
+pair_draw_count = 8
+result_count_edges = [1000, 10000, 50000]
+weight_demand = 1.0
+weight_competition = 1.0
+weight_recency = 1.0
+weight_cover_gap = 1.0
+# Opening: share of books ranked under 50k with under 100 reviews (owner heuristic, no source).
+weight_opening = 1.0
+# How much of competition is the result count; the rest is review depth. 0.25 leans on page 1
+# over the raw count (owner choice 2026-11-24, ADR 0014 amendment). Was an implicit 0.5.
+result_count_share = 0.25
+# Combination score (same status: owner heuristic, no source). Parent proof is the weaker parent's
+# demand, combo gap the combination's competition score, combo traction its demand.
+weight_parent_proof = 1.0
+weight_combo_gap = 1.0
+weight_combo_traction = 1.0
+
+# Our own design choices. Each must stay at or above the KDP minimum above (checked on load).
+[layout]
+trim_width_in = 6.0
+trim_height_in = 9.0
+outside_margin_in = 0.5
+top_margin_in = 0.5
+bottom_margin_in = 0.6
+gutter_margin_in = 0.5
+font_regular = "AtkinsonHyperlegible-Regular"
+font_bold = "AtkinsonHyperlegible-Bold"
+# Must be a key of kdp.spine_factor_in_per_page.
+paper = "white"
+
+# A second trim a book can choose (ADR 0035). Source: KDP help "Set Trim Size, Bleed, and
+# Margins" (topic GVBQ3CMEQW3W2VL6), read 2026-12-06: 8.5 x 11 in, bleed page 8.625 x 11.25 in,
+# gutter 0.375 in up to 150 pages and 0.5 in up to 300, other margins 0.375 in with bleed. The
+# margins below are our own and match the default trim. The loader checks the outside, top and
+# bottom margins against the minimums. The gutter is checked for the page count at build time.
+[layout.trims."8.5x11"]
+trim_width_in = 8.5
+trim_height_in = 11.0
+outside_margin_in = 0.5
+top_margin_in = 0.5
+bottom_margin_in = 0.6
+gutter_margin_in = 0.5
+
+# Large print (ADR 0035). OUR OWN choice, not a KDP rule: KDP's pages define no large print and
+# no large print font size (read 2026-12-06). The floor applies to every reading text run; the
+# build refuses a page that would print text under it and never shrinks text to fit.
+[layout.large_print]
+trim = "8.5x11"
+floor_pt = 16
+small_floor_pt = 12  # page number and copyright line
+solutions_per_page = 1  # four per page would give about 11 pt letters
+
+[layout.large_print.scale]
+heading_pt = 24
+subheading_pt = 18
+body_pt = 16
+hint_pt = 16
+label_pt = 16
+note_pt = 16
+small_pt = 12
+ornament_pt = 16
+stamp_pt = 16
+list_pt = 16
+caption_pt = 16
+solution_label_pt = 16
+title_pt = 34
+author_pt = 20
+beat_sizes_pt = [16]
+beat_lines = 4
+hints_per_page = 1
+reveals_per_page = 1
+
+# Our own list-quality choices, not KDP rules.
+[content]
+# A word may appear in at most this many puzzles of one book (FR-31).
+max_word_repeats = 2
+# A words prompt asks for this many spare entries per list, so a few skipped ones (bad, or a word
+# already at the repeat limit) do not reject the whole list. Our own choice, not a KDP rule.
+spare_words = 3
+# A names prompt asks for this many names at most. Names are short (about 25 characters), so
+# one prompt can cover a whole book.
+max_names_per_prompt = 100
+# A words prompt asks for this many lists at most. A list is about 230 characters of reply, so
+# 20 lists stay near 5,000 characters and a free chatbot's reply is not cut off (owner, 2026-11-19).
+max_lists_per_prompt = 20
+# A sub-theme name is printed as a puzzle heading, so it must stay short (our own choice).
+max_subtheme_chars = 40
+# Export refuses a book with more blank Notes pages than this (owner's choice, 2026-11-18).
+# A full book has 0 or 1 (page totals are even); each missing list adds about one.
+max_notes_pages = 2
+# A pasted reply longer than this is rejected before parsing. About 10 times a full 20-list
+# reply, so it stops abuse and does not limit normal use.
+max_reply_chars = 50000
+# The research brief a book needs before any prompt (ADR 0013, 0016). Our own limits, not KDP rules.
+research_min_sources = 3
+research_max_queries = 10
+research_max_query_chars = 120
+research_min_vocabulary = 10
+research_max_vocabulary = 150
+# A search query is refused if it holds any of these (owner email, account names). The book's
+# author and any "@" are always refused. Keep owner details out of this tracked file if you can:
+# leave it empty and rely on those two checks, or add only a short account name.
+research_forbidden_terms = []
+trademark_file = "puzzlebook/assets/blocklists/trademarks.txt"
+profanity_file = "puzzlebook/assets/blocklists/profanity.txt"
+
+# Cover templates are printed to PDF by Microsoft Edge's command line (ADR 0015). Our own choice.
+[design]
+# Full path to msedge.exe; leave empty to look in Edge's usual install folders.
+browser_path = ""
+
+[storage]
+# Our own choice, not a KDP rule. *.db is git-ignored.
+database = "puzzlebook.db"

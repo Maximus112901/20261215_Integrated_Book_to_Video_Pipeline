@@ -1,0 +1,55 @@
+# Notes for the video of case 3. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "video"  # "video" or "book_only"
+setting = "The Larchmoor Mountain Inn"
+rooms = ["Fireside Lounge", "Linen Closet", "Wine Cellar", "Kitchen", "Drying Room"]  # 3 to 5
+mood = "Snowbound and hushed, with firelight against the cold"
+era = "Present day"
+motif = "The pale dog settling by doors, ears turned to every creak on the stairs"  # anything that returns from scene to scene
+
+[[suspect]]
+name = "Innkeeper"
+age = "Older adult"
+clothing = "Brown jacket, cream shirt and dark green trousers"
+feature = "Grey hair and a grey moustache"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-a"
+head = "kit-a"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Night Porter"
+age = "Older adult"
+clothing = "Blue jumper, navy trousers and brown boots"
+feature = "Grey hair and a grey moustache"  # one distinctive feature
+body = "kit-c"
+head = "kit-a"
+colour = "blue"
+
+[[suspect]]
+name = "Ski Instructor"
+age = "Young adult"
+clothing = "Green jumper, navy trousers and brown boots"
+feature = "Curly black hair"  # one distinctive feature
+body = "kit-c"
+head = "kit-c"
+colour = "green"
+
+[[suspect]]
+name = "Travelling Violinist"
+age = "Young adult"
+clothing = "Plum dress and grey tights"
+feature = "Sleek black bob"  # one distinctive feature
+body = "kit-b"
+head = "kit-b"
+colour = "plum"
+
+[[suspect]]
+name = "Retired Judge"
+age = "Elderly"
+clothing = "Mustard cardigan, white collar and grey trousers"
+feature = "White hair in a bun"  # one distinctive feature
+body = "kit-d"
+head = "kit-d"
+colour = ""

@@ -1,0 +1,4 @@
+# Owner-maintained, on top of the better-profanity list (ADR 0009). Whole words only.
+#   word    block this word as well
+#   -word   allow a word the library flags (for example "-hell" if it suits your book)
+# Empty to start; add lines as you meet words you want to change.

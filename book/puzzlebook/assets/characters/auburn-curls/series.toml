@@ -1,0 +1,3 @@
+# The line that names the series in the video pack (ADR 0038). It is outside character.toml on
+# purpose: that file is part of the art hash, so a change there would make an export out of date.
+series_line = "A Detective Auburn Curls Mystery"

@@ -1,0 +1,6 @@
+# Metadata for the cover disclosure (ADR 0015). origin = "claude" means Claude Code wrote this
+# template and its illustration, so a cover built from it counts as images = YES.
+id = "story"
+version = 3
+origin = "claude"
+licence = "Written by Claude Code for this project. Vector art drawn by Claude Code, no outside art. Fonts: Atkinson Hyperlegible, SIL OFL, from puzzlebook/assets/fonts."

@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+{% macro copybox(id, text) %}
+<textarea id="{{ id }}" readonly rows="12">{{ text }}</textarea>
+<button type="button" data-copy="#{{ id }}">Copy to clipboard</button>
+{% endmacro %}
+{% macro fieldbox(id, text, rows) %}
+<textarea id="{{ id }}" readonly rows="{{ rows }}">{{ text }}</textarea>
+<button type="button" data-copy="#{{ id }}">Copy to clipboard</button>
+{% endmacro %}
+{% block body %}
+<div id="book-main" hx-target="#book-main" hx-select="#book-main" hx-swap="outerHTML">
+  <h1>{{ book.title }}</h1>
+  <p class="muted">{{ book.theme }} &middot; {{ book.page_count }} pages &middot; grid {{ book.grid_size }} &middot; seed {{ book.seed }}{% if book.human_only %} &middot; <strong>human-only</strong>{% endif %}</p>
+  {% include "_howto.html" %}
+
+  <section id="size">
+    <h2>Book size</h2>
+    <p class="help">Each puzzle takes one page plus a share of the solutions pages. Raise the count to make room for more lists; it cannot go below the lists already saved.</p>
+    <p><strong>{{ fill.saved }} of {{ fill.capacity }} lists saved{% if fill.missing %}, {{ fill.missing }} missing{% endif %}.</strong>
+      The book has {{ book.page_count }} pages; {{ fill.notes_pages }} would be blank Notes pages now.</p>
+    {% if not fill.spine_text %}<p class="notice">Under {{ fill.spine_text_min_pages }} pages: KDP allows no spine text, so the spine stays blank.</p>{% endif %}
+    <form method="post" action="/books/{{ book.slug }}/size" hx-post="/books/{{ book.slug }}/size" hx-swap="outerHTML show:#size-result:top" class="row">
+      <label>Puzzle count <input name="puzzles" value="{{ fill.capacity }}" inputmode="numeric" required></label>
+      <button type="submit">Change puzzle count</button>
+    </form>
+    <div id="size-result">
+      {% if size_error %}<p class="error" role="alert">{{ size_error }}</p>{% endif %}
+      {% if size_ok %}<p class="okmsg">Size changed to {{ book.page_count }} pages.</p>{% endif %}
+    </div>
+  </section>
+
+  {% if not book.human_only %}
+  <section id="names-door">
+    <h2>0. Sub-theme ideas from a model (optional, fallback paste)</h2>
+    <p class="muted">Not sure what each puzzle should be about? Ask a model for sub-theme names for "{{ book.theme }}", keep the ones you like, then use them in box 1. A name you keep from here makes the "text" AI-disclosure answer YES, even if you type the words yourself. If you reword a name before using it as a sub-theme, the app no longer recognises it: answer YES yourself when a printed heading came from a model.</p>
+    <form method="post" class="stack" id="names-form">
+      <label>How many names
+        <input name="count" type="number" min="1" max="{{ max_names }}" value="{{ form.get('names_count', names_default) }}">
+        <small class="help">At most {{ max_names }} per prompt. Names already used or stored are left out of the prompt.</small></label>
+      <div class="row">
+        <button type="submit" formaction="/books/{{ book.slug }}/subthemes/prompt" hx-post="/books/{{ book.slug }}/subthemes/prompt" hx-swap="outerHTML show:#names-result:top">Make names prompt</button>
+      </div>
+      {% if names_prompt %}
+      <div class="result" id="names-result">
+        <p><strong>Prompt</strong> ({{ names_prompt.template_id }}). Copy it into a chatbot (fallback; Claude Code uses the command line):</p>
+        {{ fieldbox("names-prompt-text", names_prompt.text, 10) }}
+      </div>
+      {% endif %}
+      <label>Model's JSON reply
+        <textarea name="reply" rows="5" placeholder="Paste the reply here">{{ form.get('names_reply', '') }}</textarea></label>
+      <label>Names to keep (one per line; edit freely)
+        <textarea name="names" rows="5">{{ form.get('names_text', '') }}</textarea>
+        <small class="help">"Check" fills this box with the names that passed. You may edit, remove or add names; each is checked again when you save.</small></label>
+      <label>Who wrote the reply
+        <input name="chatbot" value="{{ form.get('chatbot', last_chatbot) }}" maxlength="40"></label>
+      <div class="row">
+        <button type="submit" formaction="/books/{{ book.slug }}/subthemes/check" hx-post="/books/{{ book.slug }}/subthemes/check" hx-swap="outerHTML show:#names-result:top">Check reply (saves nothing)</button>
+        <button type="submit" formaction="/books/{{ book.slug }}/subthemes/save" hx-post="/books/{{ book.slug }}/subthemes/save" hx-swap="outerHTML show:#names-result:top">Save these names</button>
+      </div>
+    </form>
+    {% if names_error %}<p class="error" id="names-result" role="alert">{{ names_error }}</p>{% endif %}
+    {% if names_check %}
+    <div class="result" id="names-result">
+      <h3>Check result (nothing saved)</h3>
+      {% for message in names_check.parsed.reply_errors %}<p class="error">{{ message }}</p>{% endfor %}
+      {% for name in names_check.parsed.accepted %}<div class="list ok"><strong>{{ name }}</strong> would be kept</div>{% endfor %}
+      {% for name, problems in names_check.parsed.name_errors.items() %}
+      <div class="list bad"><strong>{{ name }}</strong> would not be kept
+        <ul>{% for problem in problems %}<li class="error">{{ problem }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if names_saved %}<p class="okmsg" id="names-result">Stored {{ names_saved.names | length }} names: {{ names_saved.names | join(', ') }}.</p>{% endif %}
+    {% if suggested %}
+    <h3>Stored names with no list yet ({{ suggested | length }})</h3>
+    <p>{{ suggested | join(', ') }}</p>
+    <form method="post" action="/books/{{ book.slug }}/subthemes/use" hx-post="/books/{{ book.slug }}/subthemes/use" hx-swap="outerHTML show:#paste-door:top">
+      <input type="hidden" name="chatbot" value="{{ form.get('chatbot', last_chatbot) }}">
+      <button type="submit">Put the next {{ [suggested | length, max_lists] | min }} in box 1</button>
+    </form>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  <section id="paste-door">
+    <h2>1. Paste a model's reply (fallback; Claude Code saves through the command line)</h2>
+    {% if book.human_only %}
+    <p class="notice">This book is human-only: no prompt is made and no model reply is taken. Type your lists in box 2.</p>
+    {% else %}
+    <p class="muted">Write the sub-themes, one per line. Claude Code normally does this step with the <code>prompt</code> and <code>save-reply</code> commands. To use a chatbot instead, make the prompt, paste it into the chatbot, then paste its JSON reply below. Anything saved here is recorded as AI-generated.</p>
+    <form method="post" class="stack" id="content-form">
+      <label>Sub-themes (one per line, in this order)
+        <textarea name="subthemes" rows="4" required>{{ form.get('subthemes', '') }}</textarea>
+        <small class="help">One name per line, for example "Campfire foods". Each becomes one puzzle and its heading. Order here is the order in the book. At most {{ max_lists }} per words prompt.</small></label>
+      <div class="row">
+        <button type="submit" formaction="/books/{{ book.slug }}/content/prompt" hx-post="/books/{{ book.slug }}/content/prompt" hx-swap="outerHTML show:#prompt-result:top">Make prompt</button>
+      </div>
+      {% if prompt %}
+      <div class="result" id="prompt-result">
+        <p><strong>Prompt</strong> ({{ prompt.template_id }}). Copy it into a chatbot (fallback):</p>
+        {{ copybox("prompt-text", prompt.text) }}
+      </div>
+      {% endif %}
+      <label>Model's JSON reply
+        <textarea name="reply" rows="8" placeholder="Paste the reply here">{{ form.get('reply', '') }}</textarea>
+        <small class="help">Paste the whole reply. The app finds the JSON block and refuses anything that does not fit; it never repairs a reply. A list may carry spare entries: they are read in order, a bad, repeated or over-used entry is skipped and named, and the first usable ones are kept. "Check only" saves nothing.</small></label>
+      <label>Who wrote the reply
+        <input name="chatbot" value="{{ form.get('chatbot', last_chatbot) }}" maxlength="40">
+        <small class="help">For example "Claude Code (claude-sonnet-5-5)" or "ChatGPT free". It is written to the provenance record; the app cannot check it. Filled in from your last paste.</small></label>
+      <div class="row">
+        <button type="submit" formaction="/books/{{ book.slug }}/content/check" hx-post="/books/{{ book.slug }}/content/check" hx-swap="outerHTML show:#content-result:top">Check only (saves nothing)</button>
+        <button type="submit" formaction="/books/{{ book.slug }}/content/save" hx-post="/books/{{ book.slug }}/content/save" hx-swap="outerHTML show:#content-result:top">Check and save</button>
+      </div>
+    </form>
+    {% if content_error %}<p class="error" id="content-result" role="alert">{{ content_error }}</p>{% endif %}
+
+    {% if check %}
+    <div class="result" id="content-result">
+      <h3>Check result (nothing saved)</h3>
+      {% for message in check.reply_errors %}<p class="error">{{ message }}</p>{% endfor %}
+      {% for name, words in check.accepted %}
+      <div class="list ok"><strong>{{ name }}</strong> would be saved<br><span class="words">{{ words | map(attribute='display') | join(', ') }}</span>
+        {% if check.skipped.get(name) %}<ul>{% for note in check.skipped[name] %}<li class="help">Skipped: {{ note }}</li>{% endfor %}</ul>{% endif %}</div>
+      {% endfor %}
+      {% for name, problems in check.subtheme_errors.items() %}
+      <div class="list bad"><strong>{{ name }}</strong> would not be saved
+        <ul>{% for problem in problems %}<li class="error">{{ problem }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if saved %}
+    <div class="result" id="content-result">
+      <h3>Save result</h3>
+      {% if saved.saved %}<p class="okmsg">Saved: {{ saved.saved | join(', ') }}</p>{% endif %}
+      {% for name, notes in saved.skipped.items() %}
+      <div class="list"><strong>{{ name }}</strong>: entries left out, nothing else changed
+        <ul>{% for note in notes %}<li class="help">{{ note }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+      {% for message in saved.reply_errors %}<p class="error">{{ message }}</p>{% endfor %}
+      {% for name, problems in saved.subtheme_errors.items() %}
+      <div class="list bad"><strong>{{ name }}</strong> was not saved
+        <ul>{% for problem in problems %}<li class="error">{{ problem }}</li>{% endfor %}</ul></div>
+      {% endfor %}
+      {% if saved.follow_up %}
+      <p><strong>Ask again for the rest.</strong> The sub-themes box above now holds only the ones that did not save. Copy this prompt, then paste the new reply above:</p>
+      {{ copybox("follow-up-text", saved.follow_up.text) }}
+      {% endif %}
+    </div>
+    {% endif %}
+    {% endif %}
+  </section>
+
+  <section id="typed-door">
+    <h2>2. Lists you write yourself (typed door)</h2>
+    <p class="help">Use this for words you came up with. It is recorded as human work.</p>
+    <p class="notice">Only words you wrote. Do not paste text written by Claude Code or a chatbot here: this door records "human", and pasting AI text through it would make the KDP AI disclosure wrong.</p>
+    <form method="post" action="/books/{{ book.slug }}/typed" hx-post="/books/{{ book.slug }}/typed" hx-swap="outerHTML show:#typed-result:top" class="stack">
+      <label>Sub-theme <input name="subtheme" value="{{ form.get('typed_subtheme', '') }}" required>
+        <small class="help">The puzzle's heading, for example "Campfire foods".</small></label>
+      <label>Words (separated by commas or new lines)
+        <textarea name="words" rows="4" required>{{ form.get('typed_words', '') }}</textarea>
+        <small class="help">Separate words with commas or new lines. If a word is refused, the message says why.</small></label>
+      <button type="submit">Save typed list</button>
+    </form>
+    <div id="typed-result">
+      {% if typed_error %}<p class="error" role="alert">{{ typed_error }}</p>{% endif %}
+      {% if typed_ok %}<p class="okmsg">Saved list: {{ typed_ok }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="lists">
+    <h2>Saved lists ({{ items | length }})</h2>
+    <p class="help">Edit the words of a saved list here. An edit is kept as a human edit; it never changes where the first draft came from.</p>
+    {% if not items %}<p class="muted">Nothing saved yet.</p>{% endif %}
+    {% for item in items %}
+    {% set origin = origins.get(item.position) %}
+    <div class="list" id="list-{{ item.position }}">
+      <strong>{{ item.position }}. {{ item.subtheme }}</strong>
+      <span class="badge {{ origin[0] or 'none' }}">
+        {% if origin[0] == 'llm' %}model reply{% if origin[1] %}: {{ origin[1] }}{% endif %}
+        {% elif origin[0] == 'human' %}typed by hand
+        {% else %}no record{% endif %}</span>
+      {% set name_origin = name_origins.get(item.position) %}
+      {% if name_origin %}<span class="badge llm">name from a model reply{% if name_origin[1] %}: {{ name_origin[1] }}{% endif %}</span>{% endif %}
+      <form method="post" action="/books/{{ book.slug }}/lists/{{ item.position }}" hx-post="/books/{{ book.slug }}/lists/{{ item.position }}" hx-swap="outerHTML show:#list-{{ item.position }}:top" class="stack">
+        <textarea name="words" rows="3" aria-label="Words of list {{ item.position }}">{% if edit_error and edit_error[0] == item.position %}{{ edit_text }}{% else %}{{ item.value | join(', ') }}{% endif %}</textarea>
+        <button type="submit">Save edit (kept as a human edit; the first draft still decides the disclosure)</button>
+      </form>
+      {% if edit_error and edit_error[0] == item.position %}<p class="error" role="alert">{{ edit_error[1] }}</p>{% endif %}
+      {% if edit_ok == item.position %}<p class="okmsg">Updated.</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+
+    <section id="build">
+    <h2>3. Build the interior</h2>
+    <p class="help">Makes <code>interior.pdf</code> from the saved lists so you can look at it before exporting.</p>
+    <form method="post" action="/books/{{ book.slug }}/build" hx-post="/books/{{ book.slug }}/build" hx-swap="outerHTML show:#build-result:top" hx-disabled-elt="find button">
+      <button type="submit">Build interior.pdf</button>
+    </form>
+    <div id="build-result">
+      {% if build_ok %}<p class="okmsg">{{ build_ok }}</p>{% endif %}
+      {% if built %}<p><a href="/books/{{ book.slug }}/files/interior.pdf" target="_blank" rel="noopener">Open interior.pdf</a></p>{% endif %}
+      {% if build_error %}<p class="error" role="alert">{{ build_error }}</p>{% endif %}
+    </div>
+  </section>
+
+<div class="pair">
+  <section id="export">
+    <h2>4. Export the six files</h2>
+    <p class="muted">Cover and listing choices are used for this export and recorded in book.json. {% if similar %}Similarity warning: close to submitted {{ 'book' if similar|length == 1 else 'books' }} {% for match in similar %}{{ match.slug }}{{ ', ' if not loop.last }}{% endfor %}; change the words or the theme before submitting. {% else %}No submitted book is close in theme or words. {% endif %}{% if publish.event %}Submitted to KDP on {{ publish.event.published_on }}.{% else %}{{ publish.format|capitalize }} slots this week: {{ publish.used }} of {{ publish.limit }} used (resets {{ publish.reset.strftime('%Y-%m-%d %H:%M') }} UTC).{% if publish.blocked %} None is left, so wait before submitting; export still works.{% endif %} Record a submission with <code>puzzlebook mark-published --book {{ book.slug }}</code>.{% endif %}</p>
+    <form method="post" action="/books/{{ book.slug }}/export" hx-post="/books/{{ book.slug }}/export" hx-swap="outerHTML show:#export-result:top" hx-disabled-elt="find button" class="stack">
+      <div class="row">
+        <label>Cover
+          <select name="cover">{% for value, label in cover_choices %}<option value="{{ value }}" {% if form.get('cover') == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+        <label>Palette
+          <select name="palette">{% for name in palettes %}<option value="{{ name }}" {% if form.get('palette') == name %}selected{% endif %}>{{ name }}</option>{% endfor %}</select>
+          <small class="help">Ignored for an illustrated design; it has its own colours.</small></label>
+      </div>
+      <label>Cover drawn by
+        <input name="chatbot" value="{{ form.get('chatbot', last_chatbot) }}" maxlength="40">
+        <small class="help">Needed for the HTML covers. A cover template Claude Code wrote counts as AI images on KDP's disclosure. Not used by the type-only fallback.</small></label>
+      <label>Main keyword (also in the title)
+        <input name="keyword" value="{{ form.get('keyword', '') }}" required>
+        <small class="help">The phrase buyers search for, for example "camping word search". It must appear in the title.</small></label>
+      <label>Two related terms (one per line)
+        <textarea name="related" rows="2" required>{{ form.get('related', '') }}</textarea>
+        <small class="help">Two phrases close to the main keyword, one per line. The listing uses them.</small></label>
+      <label>Backend keywords, up to 7 (one per line, optional)
+        <textarea name="backend" rows="3">{{ form.get('backend', '') }}</textarea>
+        <small class="help">Extra search phrases for KDP's keyword boxes. Leave empty if you have none.</small></label>
+      <button type="submit">Export to out/{{ book.slug }}/</button>
+    </form>
+    <div id="export-result">
+      {% if export_error %}<p class="error" role="alert">{{ export_error }}</p>{% endif %}
+      {% if export_ok %}<p class="okmsg">Exported. The AI-disclosure answers are beside this form; use them at upload. Upload to KDP is manual.</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="disclosure">
+    <h2>KDP AI-disclosure (from the provenance log)</h2>
+    <p class="help">Worked out from the record of where each list came from, never from memory. Use these answers when KDP asks about AI-generated content.</p>
+    <ul>
+      {% for category, answer in disclosure.items() %}
+      <li><strong>{{ category }}</strong>: {% if answer.ai_generated %}YES, AI-generated{% else %}No{% endif %}
+        {% if answer.evidence %}<ul>{% for line in answer.evidence %}<li>{{ line }}</li>{% endfor %}</ul>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+
+  {% if files %}
+  <section id="upload">
+    <h2>5. Upload to KDP (by hand)</h2>
+    <p class="muted">This app cannot upload for you. Of the six exported files, only two go to KDP as files; the rest are typed into KDP's forms or kept for your records. Files are in out/{{ book.slug }}/.</p>
+
+    <h3>A. Upload these two files</h3>
+    <ul>
+      {% for name in upload_files %}{% if name in files %}
+      <li><a href="/books/{{ book.slug }}/files/{{ name }}">{{ name }}</a>{% if name == 'interior.pdf' %}: under <em>Manuscript</em>, press <em>Upload paperback manuscript</em>.{% else %}: in the <em>Cover</em> section, press <em>Upload your cover file</em>.{% endif %}</li>
+      {% endif %}{% endfor %}
+    </ul>
+    <p>Set the print options to match these files: trim {{ print_setup.trim }}, bleed ({{ print_setup.bleed }} added by the build), {{ print_setup.paper }} paper, black-and-white interior. Then press <em>Launch Previewer</em> and fix anything it flags before you submit.</p>
+
+    <h3>B. Fill KDP's Details page, top to bottom</h3>
+    {% if steps %}
+    <ol>
+      {% for step in steps %}
+      <li><strong>{{ step.name }}</strong>: {{ step.note }}
+        {# The label stays outside so the button text is not part of the textbox's accessible name. #}
+        {% if step.value is not none %}<label for="kdp-step-{{ loop.index }}" class="muted">{{ step.name }} text</label>{{ fieldbox("kdp-step-" ~ loop.index, step.value, 6 if step.name == "Description" else 1) }}{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="muted">The same text is in <a href="/books/{{ book.slug }}/files/listing.md">listing.md</a>.</p>
+    {% elif 'listing.md' in files %}
+    <p>Open <a href="/books/{{ book.slug }}/files/listing.md">listing.md</a> and follow "KDP Details page, in order". Export again to get copy buttons here.</p>
+    {% endif %}
+
+    <h3>C. Answer KDP's AI-generated content question like this</h3>
+    <ul>
+      {% for category, answer in disclosure.items() %}
+      <li><strong>{{ category }}</strong>: {% if answer.ai_generated %}Yes{% else %}No{% endif %}</li>
+      {% endfor %}
+    </ul>
+    <p class="muted">Evidence is in the disclosure panel above and in <a href="/books/{{ book.slug }}/files/disclosure.md">disclosure.md</a>.</p>
+
+    <h3>D. Keep for your records, do not upload</h3>
+    <ul>
+      {% for name in keep_files %}{% if name in files %}
+      <li><a href="/books/{{ book.slug }}/files/{{ name }}">{{ name }}</a>: {% if name == 'provenance.json' %}where each list came from, the evidence behind the answers in C.{% else %}everything needed to rebuild this exact book.{% endif %}</li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}

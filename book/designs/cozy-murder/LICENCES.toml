@@ -1,0 +1,7 @@
+# One entry per art file the design uses. The build refuses art with no entry, or one whose
+# licence is not on the allowed list in puzzlebook/design/design_folder.py (ADR 0020).
+[[asset]]
+file = "art.svg"
+source = "Drawn by Claude Code for this book; no outside art or traced images"
+licence = "claude-drawn"
+commercial_use = true
