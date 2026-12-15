@@ -1,0 +1,79 @@
+# Qwen3-TTS weights, Apache-2.0 on the model card (docs/REFERENCES.md [84]).
+# Downloaded 2026-12-16 with `hf download`. The SHA-256 of each file is in config/voice_qwen.toml.
+
+[[file]]
+path = "config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "generation_config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "merges.txt"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "model.safetensors"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "preprocessor_config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "speech_tokenizer/config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "speech_tokenizer/configuration.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "speech_tokenizer/model.safetensors"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "speech_tokenizer/preprocessor_config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "tokenizer_config.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"
+
+[[file]]
+path = "vocab.json"
+licence = "Apache-2.0"
+source = "https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base"
+commercial_use = true
+accessed = "2026-12-16"

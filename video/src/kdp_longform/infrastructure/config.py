@@ -34,10 +34,13 @@ from kdp_longform.domain.settings import (
     PhoneSettings,
     PovColdOpenSettings,
     ProfileSettings,
+    QwenDesignSettings,
+    QwenVoiceSettings,
     RenderSettings,
     SafeZone,
     ScoreSettings,
     StageSettings,
+    StemSettings,
     ThemeSkin,
     TimerSettings,
     VideoSettings,
@@ -437,6 +440,66 @@ def load_custom_voice(path: Path) -> CustomVoiceSettings:
     return voice
 
 
+def _inside(path: Path, section: str, key: str, value: str) -> None:
+    parts = Path(value).parts
+    if not value or ".." in parts or Path(value).is_absolute():
+        raise ConfigError(f"{path}: [{section}] {key} must stay inside its folder")
+
+
+def load_stem_settings(path: Path) -> StemSettings:
+    stems = _section(_read_toml(path), "stems", StemSettings, path)
+    _inside(path, "stems", "folder", stems.folder)
+    if not stems.suffixes or not all(
+        isinstance(item, str) and re.fullmatch(r"\.[a-z0-9]{2,5}", item) for item in stems.suffixes
+    ):
+        raise ConfigError(f'{path}: [stems] suffixes needs file types such as ".wav"')
+    if type(stems.max_bytes) is not int or stems.max_bytes <= 0:
+        raise ConfigError(f"{path}: [stems] max_bytes must be a positive whole number")
+    if not isinstance(stems.max_seconds, int | float) or stems.max_seconds <= 0:
+        raise ConfigError(f"{path}: [stems] max_seconds must be above 0")
+    if type(stems.sample_rate) is not int or stems.sample_rate <= 0:
+        raise ConfigError(f"{path}: [stems] sample_rate must be a positive whole number")
+    return stems
+
+
+def _model_hashes(path: Path, key: str, hashes: object) -> None:
+    if not isinstance(hashes, dict) or not hashes:
+        raise ConfigError(f"{path}: [voice] {key} needs one hash per model file")
+    for name, digest in hashes.items():
+        # A name may sit in a sub-folder, such as speech_tokenizer/model.safetensors.
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", name) or ".." in name.split("/"):
+            raise ConfigError(f"{path}: [voice] {key} {name!r} needs a plain file name")
+        if not SHA256_PATTERN.fullmatch(str(digest)):
+            raise ConfigError(f"{path}: [voice] {key} {name!r} needs a SHA-256 hash")
+
+
+def load_qwen_settings(path: Path) -> tuple[QwenVoiceSettings, QwenDesignSettings]:
+    data = _read_toml(path)
+    voice = _section(data, "voice", QwenVoiceSettings, path)
+    design = _section(data, "design", QwenDesignSettings, path)
+    for key in ("design_model_folder", "narrate_model_folder", "python", "worker"):
+        _inside(path, "voice", key, getattr(voice, key))
+    _model_hashes(path, "design_model_sha256", voice.design_model_sha256)
+    _model_hashes(path, "narrate_model_sha256", voice.narrate_model_sha256)
+    # The limits of ADR 0025 for the 6 GB GPU: no bfloat16 on Turing, and no flash-attn. The owner
+    # approved float32 for narration only on 2026-12-16, after float16 gave NaN there.
+    if voice.design_dtype != "float16" or voice.narrate_dtype not in ("float16", "float32"):
+        raise ConfigError(
+            f"{path}: [voice] design_dtype must be float16 and narrate_dtype float16 or float32"
+        )
+    if voice.attention not in ("sdpa", "eager"):
+        raise ConfigError(f"{path}: [voice] attention must be sdpa or eager (ADR 0025)")
+    if type(voice.seed) is not int or type(design.seed) is not int:
+        raise ConfigError(f"{path}: seed must be a whole number")
+    if type(voice.max_new_tokens) is not int or not 0 < voice.max_new_tokens <= 8192:
+        raise ConfigError(f"{path}: [voice] max_new_tokens must be from 1 to 8192")
+    if voice.profile and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", voice.profile):
+        raise ConfigError(f"{path}: [voice] profile must be a profile id")
+    if not design.prompt.strip() or not design.sample_line.strip():
+        raise ConfigError(f"{path}: [design] prompt and sample_line must not be empty")
+    return voice, design
+
+
 def load_audio_settings(path: Path) -> AudioSettings:
     data = _read_toml(path)
     settings = AudioSettings(
@@ -464,8 +527,8 @@ def load_audio_settings(path: Path) -> AudioSettings:
     # File names become paths, so nothing may climb out of its folder.
     if not isinstance(mix.bed_files, tuple) or not mix.bed_files:
         raise ConfigError(f"{path}: [mix] bed_files needs a list of at least one file")
-    if voice.engine not in ("kokoro", "custom"):
-        raise ConfigError(f"{path}: [voice] engine must be kokoro or custom")
+    if voice.engine not in ("kokoro", "custom", "qwen"):
+        raise ConfigError(f"{path}: [voice] engine must be kokoro, custom or qwen")
     if not isinstance(mix.breath_files, tuple):
         raise ConfigError(f"{path}: [mix] breath_files must be a list")
     shaping = (mix.breath_pad_s, mix.breath_fade_s, mix.breath_lowpass_hz)

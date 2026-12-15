@@ -10,10 +10,10 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 
 - **Date:** 2026-12-16
 - **Run E built (2026-12-16, six local commits, none pushed):** items 3, 5a, 6a, 4 (timeline plugin only), 2 (silhouette prologue, P1 to P3) and 5b (D1, D2 prepared, D3 draft on placeholder plates). Item 1 is [ADR 0009](decisions/0009-mystery-model.md). Run table below.
-- **Next:** the owner reviews the Run E checklist. Then Runs F and C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
+- **Run F items 2 and 3 built (2026-12-16, uncommitted, [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)):** voice stems by line ID (`voice-stems list`, WAV or MP3), a designed Qwen3-TTS voice (`voice-design`, `voice-narrate`), engine `qwen`. Narration needs `float32` (owner approved), 5.1 GB peak VRAM. **Owner gates:** listen to profile `warm-storyteller-1` and pick a voice (O2), set `[voice] profile` in `config/voice_qwen.toml`, check a real stem beside generated lines (O3), YouTube's AI-use answer. Cloning left Run F, see [BACKLOG](BACKLOG.md). **Next:** the owner reviews the Run E checklist. Then Run F item 1 and Run C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
 - **Owner gates, Run E:** the prologue sample pages (`book/scripts/prologue_sample.py`) and the print cost of +2 pages per case. The draft moment clip (`video/scripts/moment_draft.py`). The Gemini plate prompts ([video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md)), their licence entries and the batch `plates-001`. Nothing is signed or approved.
 - **Run E, not built:** the item 4 scene record, its animation and the timeline in the video pack. The planner hook that puts a moment into an episode, and rig actors in a moment. Drafter placeholders for the item 3 keys. A real-names list (skipped until the first real book).
-- **Not verified:** a full video render, a real `release` or `generate` run, a real chatbot reply on the v6 prompt, a full book build with prologues, `/code-review` and `/security-review` for Run E (new reply fields, the real-names reader, the web fetch of YouTube's page), and `/simplify` for items 5a to 5b beyond a self-review. Also still open from Run D: `/simplify`, `/code-review`, `/security-review`.
+- **Not verified:** a full video render, a real `release` or `generate` run, a real chatbot reply on the v6 prompt, a full book build with prologues, `/code-review` and `/security-review` for Run E (new reply fields, the real-names reader, the web fetch of YouTube's page), and `/simplify` for items 5a to 5b beyond a self-review. Also still open from Run D: `/simplify`, `/code-review`, `/security-review`. Run F: a full render with a real stem of the owner and the designed voice, `/code-review`, and `/security-review` (the skill does not run here, so a manual review was done).
 - **Roadmaps:** the book and video roadmaps are merged into this file. Past work is in [HISTORY.md](HISTORY.md). Open ideas of the book are in [BACKLOG.md](BACKLOG.md).
 - **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
@@ -62,7 +62,7 @@ Moved from the video roadmap (state of 2026-12-12). Live items only. The rest is
 - **Filmed cases:** Ghost Dog 1 (`case-003`, uploaded), 2 (`case-004`, uploaded) and 3 (`case-005`, rendered and released 2026-12-12, watch pending). Cases 4 to 6 are book-only. `release` warns on two videos from one book until another book is ready. **The uploaded video shows `ROTUNDA`**, a word of book-only case 6, in an odd-one-out game. This breaks the book cap rule. The owner decides.
 - **Historical book:** six blank `cases/historical-*/case-notes.md` files wait for the owner. The cover has no licence, so there is no mention or end screen. Its spec `case-001` still has `TODO:` lines.
 - **Phone check:** on a 844 px wide screen a 12-cell grid gives 11.6 px letters (passes the 10 px minimum), a 15-cell grid 8.6 to 9.1 px (fails), a 17-cell grid about 8 px (estimated). Printed grids are 15 cells, so `case-003` fails this check. The owner accepts that for now (2026-12-07). The camera-zoom fallback is not built. The owner decides: lower `min_letter_px`, zoom the camera, or ask the factory for smaller grids (a Decision).
-- **Not verified:** the −14 LUFS loudness target (no primary source for YouTube's level), the owner's watch of the `case-005` full render, `generate` for the old `case-002` and `case-003` specs, a 17-cell round at its full 90 s, the made_for_kids check (it catches only the word "comment"). For Run E item 1: `/code-review`, `/security-review`, a real chatbot reply on the v5 prompt, and the owner's fairness read of the first v4 mysteries.
+- **Not verified:** the −14 LUFS loudness target (no primary source for YouTube's level), the owner's watch of the `case-005` full render, `generate` for the old `case-002` and `case-003` specs, a 17-cell round at its full 90 s, the made_for_kids check (it catches only the word "comment"). For Run E item 1: `/code-review`, `/security-review`, a real chatbot reply on the v5 prompt, and the owner's fairness read of the first v4 mysteries. Run F: a full render with a real stem of the owner and the designed voice, `/code-review`, and `/security-review` (the skill does not run here, so a manual review was done).
 - **Owner, before the first real `release` of a book:** set `amazon_link` in `config/upload.toml`. Confirm that `output/<slug>/<episode>/release/` and the two logs `output/packaging-log.csv` and `output/release-log.csv` are the right places.
 
 ## Run B: one factory
@@ -180,20 +180,9 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 ### Run F: video formats and voice
 
 1. **Other mysteries** (video Run 13). Cases 4 to 6 are now book-only, so ask the owner at the start stop what is still wanted.
-2. **Human voice stems** (Phase 9):
-   - [ ] Add a speech source that reads the owner's WAV or MP3 file for each line ID. Keep measured-duration timing.
-   - Exit: one recorded line renders with generated lines.
-3. **Qwen3-TTS voices** (Phase 12):
-   - The owner decided on 2026-12-15 that the narrator voice comes from Qwen3-TTS from now on. Do not extend the Chatterbox voice.
-   - [ ] Write its ADR. Check `qwen-tts` for package conflicts. Start from the Chatterbox pattern (isolated environment, child process), not the main dependency file.
-   - [ ] Limits for the GTX 1660 Ti (6 GB): `float16`, `sdpa` or `eager` attention, no `flash-attn`, batch size 1, one model loaded at a time, CUDA cache cleared between models.
-   - [ ] Add a smoke test: CUDA, `float16` and one short WAV.
-   - [ ] Clone a voice (`0.6B-Base` or `1.7B-Base`) from a 3 to 15 second WAV and its transcript. Make it 24 kHz mono, trim silence and normalize the peak. Reuse the existing audio helpers.
-   - [ ] Design a voice (`1.7B-VoiceDesign`) from a style prompt and a sample line, then unload the model.
-   - [ ] Save both as one profile format in `input/voices/`: `reference.wav`, `transcript.txt`, metadata.
-   - [ ] Narrate with `0.6B-Base` behind `SpeechSynth`: numbered WAVs, a merged track and `timestamps.json`.
-   - [ ] Require a signed consent file before you clone another person's voice.
-   - [ ] Keep voice profiles, audio output and model caches out of git.
+2. **Human voice stems** (Phase 9): built 2026-12-16 ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). A line ID is 12 hex characters of the text's SHA-256. The exit was met with a stand-in MP3, not a real recording.
+3. **Qwen3-TTS voices** (Phase 12): built 2026-12-16 (ADR 0025). Design with `1.7B-VoiceDesign` (float16), narrate with `0.6B-Base` (float32), one profile format in `input/voices/profiles/`. Open: the owner's choice of voice and listening check.
+   - Cloning a person's voice moved to the [BACKLOG](BACKLOG.md), with the old text and a signed consent file first.
 
 ### Run C: print and publish
 

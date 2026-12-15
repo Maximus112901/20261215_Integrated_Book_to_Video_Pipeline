@@ -10,7 +10,10 @@ Not ordered and not committed. A step moves to [ROADMAP.md](ROADMAP.md) when it 
 
 ## Later phases
 
-- None yet.
+- **Clone a person's voice (Run F item 3), with a signed consent file first.** Moved out of Run F on 2026-12-16. The owner decided that Run F builds no cloning of a person. The old roadmap text, kept as written:
+  - Clone a voice (`0.6B-Base` or `1.7B-Base`) from a 3 to 15 second WAV and its transcript. Make it 24 kHz mono, trim silence and normalize the peak. Reuse the existing audio helpers.
+  - Require a signed consent file before you clone another person's voice.
+  - The voice profile format of [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md) has a `kind` key, so a clone profile can come later without a format change.
 
 ## Not planned
 

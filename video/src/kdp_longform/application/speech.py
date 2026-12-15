@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Protocol
 
 from kdp_longform.domain.narration import speed_of
-from kdp_longform.domain.settings import CustomVoiceSettings, VoiceSettings
+from kdp_longform.domain.settings import CustomVoiceSettings, QwenVoiceSettings, VoiceSettings
 
 
 @dataclass(frozen=True)
@@ -62,3 +62,25 @@ def estimated_speech_s(text: str, words_per_minute: float, voice_speed: float = 
     `voice_speed`, so a line with its own speed scales from there."""
     speed = speed_of(text) or voice_speed
     return len(text.split()) * 60 / words_per_minute * voice_speed / speed
+
+
+def qwen_cache_key(
+    text: str, voice: QwenVoiceSettings, reference_sha256: str, engine_version: str
+) -> str:
+    """The recipe of the designed voice is part of the key: the narration model's file hashes, the
+    hash of the profile's reference WAV, the language, the seed, the token limit and the package
+    version. A new recipe never reuses an old clip. The profile id is not part of it, because the
+    reference hash already names the voice. A line's own speed is not part of it, because the
+    voice does not change speed."""
+    parts = [
+        str(text),
+        engine_version,
+        sorted(voice.narrate_model_sha256.items()),
+        reference_sha256,
+        voice.narrate_dtype,
+        voice.attention,
+        voice.language,
+        voice.seed,
+        voice.max_new_tokens,
+    ]
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode("utf-8")).hexdigest()

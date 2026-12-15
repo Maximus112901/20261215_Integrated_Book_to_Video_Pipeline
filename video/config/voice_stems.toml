@@ -1,0 +1,10 @@
+# Recorded voice stems (ADR 0025, Run F item 2). The owner records a line and names the file
+# with its line ID: `voice-stems list <spec>` prints the IDs. A stem is untrusted input.
+[stems]
+# In input/voices/, one sub-folder per book slug.
+folder = "stems"
+suffixes = [".wav", ".mp3"]
+max_bytes = 20000000
+max_seconds = 60.0
+# The decoded clip, as the speech cache holds it.
+sample_rate = 24000

@@ -550,3 +550,44 @@ class AudioSettings:
     loudness: LoudnessSettings
     output: AudioOutputSettings
     cold_open_mix: ColdOpenMixSettings | None = None  # None only where a test builds settings
+
+
+@dataclass(frozen=True)
+class StemSettings:
+    """Recorded voice stems (ADR 0025). A stem is untrusted input, so each limit is a refusal."""
+
+    folder: str  # in input/voices/, one sub-folder per book slug
+    suffixes: tuple[str, ...]  # file types that are read, such as ".wav" and ".mp3"
+    max_bytes: int
+    max_seconds: float
+    sample_rate: int  # the decoded WAV, the same as the speech cache
+
+
+@dataclass(frozen=True)
+class QwenVoiceSettings:
+    """The designed narrator voice (ADR 0025). It runs in an isolated environment, so the main
+    project gains no package. One model is loaded at a time."""
+
+    design_model_folder: str  # in input/models/, the 1.7B VoiceDesign model
+    narrate_model_folder: str  # in input/models/, the 0.6B Base model
+    design_model_sha256: dict[str, str]  # file -> hash, every file the model loads
+    narrate_model_sha256: dict[str, str]
+    python: str  # the isolated environment's interpreter, relative to the project root
+    worker: str  # the script that python runs, relative to the project root
+    profile: str  # the profile id in input/voices/profiles/ that narration uses
+    design_dtype: str  # "float16": the GTX 1660 Ti has no native bfloat16
+    narrate_dtype: str  # "float32": the 0.6B Base model gives NaN in float16 (ADR 0025, measured)
+    attention: str  # "sdpa" or "eager". Never flash-attn
+    language: str
+    seed: int
+    max_new_tokens: int
+
+
+@dataclass(frozen=True)
+class QwenDesignSettings:
+    """The style prompt and the sample line. The owner picks both. They are not personal data."""
+
+    profile_id: str
+    prompt: str
+    sample_line: str
+    seed: int

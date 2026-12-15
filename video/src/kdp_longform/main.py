@@ -64,6 +64,7 @@ from kdp_longform.application.spec_header import read_spec_header
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.application.still_round import find_puzzle, plan_still_round
 from kdp_longform.application.upload_text import Listing
+from kdp_longform.application.voice_stems import StemSpeechSynth, stem_report, unused_stems
 from kdp_longform.domain.art import ArtSet
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
 from kdp_longform.domain.case_look import CaseLook
@@ -91,6 +92,7 @@ from kdp_longform.domain.settings import (
     AudioSettings,
     CaseEpisodeSettings,
     CaseRoundSettings,
+    StemSettings,
     ThemeSkin,
     VideoSettings,
 )
@@ -132,6 +134,8 @@ from kdp_longform.infrastructure.config import (
     load_custom_voice,
     load_max_printed_grids,
     load_profile,
+    load_qwen_settings,
+    load_stem_settings,
     load_theme,
     load_video_grid_sizes,
     load_video_settings,
@@ -140,7 +144,7 @@ from kdp_longform.infrastructure.coordinate_composer import CoordinateRoundCompo
 from kdp_longform.infrastructure.episode_runner import render_episode, render_video
 from kdp_longform.infrastructure.fonts import FontLicenceError, FontRegistry
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
-from kdp_longform.infrastructure.kokoro_synth import KokoroSpeechSynth
+from kdp_longform.infrastructure.kokoro_synth import KokoroSpeechSynth, file_sha256
 from kdp_longform.infrastructure.licensed_files import AssetLicenceError, LicensedFolder
 from kdp_longform.infrastructure.moment_files import load_moment_rules
 from kdp_longform.infrastructure.motion_check import (
@@ -151,6 +155,7 @@ from kdp_longform.infrastructure.motion_check import (
 )
 from kdp_longform.infrastructure.pillow_composer import RoundComposer
 from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser
+from kdp_longform.infrastructure.qwen_synth import QwenSpeechSynth
 from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
 from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
@@ -158,9 +163,12 @@ from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
 from kdp_longform.infrastructure.sound_maker import make_sounds
+from kdp_longform.infrastructure.stem_decoder import decode_stem
 from kdp_longform.infrastructure.upload_config import load_upload_settings
 from kdp_longform.infrastructure.voice_audition import audition, humanized, read_lines
-from kdp_longform.infrastructure.wav_files import AudioFileError, read_wav, write_wav
+from kdp_longform.infrastructure.voice_design import design_voice
+from kdp_longform.infrastructure.voice_narrate import narrate
+from kdp_longform.infrastructure.wav_files import AudioFileError, read_wav, wav_seconds, write_wav
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_THEME = "cozy_mystery"
@@ -350,6 +358,26 @@ def build_parser() -> argparse.ArgumentParser:
         help="render the audition lines in af_heart and in the custom voice blends, into "
         "work/voice_audition/",
     )
+    stems = commands.add_parser(
+        "voice-stems", help="list the lines of a case episode with their line IDs and stems"
+    )
+    stems.add_argument("action", choices=["list"])
+    stems.add_argument("spec", type=Path, help="path to the episode spec JSON")
+    stems.add_argument("--promote", action="store_true", help="count the book mention lines")
+    commands.add_parser(
+        "voice-design",
+        help="design the narrator voice from the style prompt in config/voice_qwen.toml and "
+        "write a profile into input/voices/profiles/",
+    )
+    narrate_parser = commands.add_parser(
+        "voice-narrate",
+        help="speak lines in the designed voice: numbered WAVs, a merged track and "
+        "timestamps.json in work/voice_narrate/<profile>/",
+    )
+    narrate_parser.add_argument("--profile", help="profile id (default: [voice] profile)")
+    narrate_parser.add_argument(
+        "--lines", type=Path, help="text file, one line each (default: config/voice_audition.txt)"
+    )
     commands.add_parser(
         "import-audio",
         help="convert the library files listed in input/audio/*/sources.toml and write their "
@@ -386,6 +414,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _make_sounds(args.root)
         if args.command == "voice-audition":
             return _voice_audition(args.root)
+        if args.command == "voice-stems":
+            return _voice_stems_list(args, grid_sizes)
+        if args.command == "voice-design":
+            return _voice_design(args.root)
+        if args.command == "voice-narrate":
+            return _voice_narrate(args)
         if args.command == "import-audio":
             return _import_audio(args.root)
         if args.command == "check-pack":
@@ -671,7 +705,7 @@ def _sound_job(
     """Check the sound files, then synthesize every line, so the plan can use real lengths."""
     audio = _audio_settings(root)
     files = sound_files(audio, audio_dir(root))
-    synth = _speech_synth(root, audio)
+    synth = _speech_synth(root, audio, book.slug)
     profile = _case_profile(root)
     try:
         clips, voiceover = voice_lines(
@@ -690,6 +724,7 @@ def _sound_job(
     finally:
         getattr(synth, "close", lambda: None)()  # the custom voice runs a child process
     print(f"narration: {len(clips)} lines, {synth.new_clips} new clips")
+    _report_stems(root, audio, book.slug, list(clips))
     job = SoundJob(
         audio,
         {text: clip.path for text, clip in clips.items()},
@@ -975,16 +1010,127 @@ def _make_sounds(root: Path) -> int:
     return 0
 
 
-def _speech_synth(root: Path, audio: AudioSettings):
+def _generated_voice(root: Path, audio: AudioSettings):
     """The narrator voice that `config/audio.toml` names. Kokoro `af_heart` is the fallback."""
     if audio.voice.engine == "custom":
         custom = load_custom_voice(root / "config" / "voice_custom.toml")
         return ChatterboxSpeechSynth(
             root, root / "cache" / "tts_custom", custom, root / "work" / "voice"
         )
+    if audio.voice.engine == "qwen":
+        qwen, _design = load_qwen_settings(root / "config" / "voice_qwen.toml")
+        return QwenSpeechSynth(root, root / "cache" / "tts_qwen", qwen, root / "work" / "voice")
     return KokoroSpeechSynth(
         root / "input" / "models" / "kokoro", root / "cache" / "tts", audio.voice
     )
+
+
+def _stem_folder(root: Path, stems: StemSettings, slug: str) -> Path:
+    return root / "input" / "voices" / stems.folder / slug
+
+
+def _speech_synth(root: Path, audio: AudioSettings, slug: str | None = None):
+    """The generated voice, wrapped to read the owner's recorded stems when the book has a stem
+    folder (ADR 0025). A line with no stem is still generated."""
+    generated = _generated_voice(root, audio)
+    if slug is None:
+        return generated
+    stems = load_stem_settings(root / "config" / "voice_stems.toml")
+    folder = _stem_folder(root, stems, slug)
+    if not folder.is_dir():
+        return generated
+    return StemSpeechSynth(
+        folder,
+        root / "cache" / "tts_stems",
+        stems,
+        generated,
+        lambda source, out: decode_stem(source, out, stems),
+        file_sha256,
+        wav_seconds,
+    )
+
+
+def _report_stems(root: Path, audio: AudioSettings, slug: str, texts: list[str]) -> None:
+    stems = load_stem_settings(root / "config" / "voice_stems.toml")
+    folder = _stem_folder(root, stems, slug)
+    if not folder.is_dir():
+        return
+    report = stem_report(folder, texts, stems.suffixes)
+    used = sum(status.file is not None for status in report)
+    print(f"stems: {used} of {len(texts)} lines use a recorded stem")
+    for path in unused_stems(folder, texts, stems.suffixes):
+        print(
+            f"warning: stem {path.name} matches no line (the line may have changed)",
+            file=sys.stderr,
+        )
+
+
+def _voice_stems_list(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
+    """Print each line of a case episode with its line ID and its stem. The owner records a line
+    and names the file `<line ID>.wav` or `.mp3` in input/voices/stems/<book slug>/."""
+    root: Path = args.root
+    raw = read_spec(args.spec)
+    spec_text, mode, slug = read_spec_header(raw)
+    if mode != CASE_MODE:
+        raise PackError("spec", "only a case file video has narration lines")
+    book = load_imported_book(root, slug, grid_sizes)
+    settings = load_video_settings(root / "config" / "video.toml")
+    spec = parse_case_spec(
+        spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
+    )
+    texts = spoken_texts(
+        spec,
+        book,
+        *_case_profile(root),
+        settings,
+        _audio_settings(root).narration,
+        promote=args.promote,
+        themed=True,
+        pov_facts=_pov_facts(root, book, spec),
+    )
+    stems = load_stem_settings(root / "config" / "voice_stems.toml")
+    folder = _stem_folder(root, stems, slug)
+    print(f"stem folder: {folder} (not in git)")
+    for status in stem_report(folder, texts, stems.suffixes):
+        mark = status.file.name if status.file else "-"
+        print(f"{status.line}  {mark:<20}  {status.text}")
+    return 0
+
+
+def _voice_design(root: Path) -> int:
+    audio = _audio_settings(root)
+    qwen, design = load_qwen_settings(root / "config" / "voice_qwen.toml")
+    folder = design_voice(root, qwen, design, audio.audio_import, root / "work" / "voice")
+    print(
+        f"wrote {folder}: listen to reference.wav, then set [voice] profile "
+        "in config/voice_qwen.toml"
+    )
+    return 0
+
+
+def _voice_narrate(args: argparse.Namespace) -> int:
+    root: Path = args.root
+    audio = _audio_settings(root)
+    qwen, _design = load_qwen_settings(root / "config" / "voice_qwen.toml")
+    if args.profile:
+        qwen = replace(qwen, profile=args.profile)
+    lines = read_lines(
+        (args.lines or root / "config" / "voice_audition.txt").read_text(encoding="utf-8")
+    )
+    synth = QwenSpeechSynth(root, root / "cache" / "tts_qwen", qwen, root / "work" / "voice")
+    try:
+        files = narrate(
+            synth,
+            lines,
+            root / "work" / "voice_narrate" / qwen.profile,
+            audio.mix.sample_rate,
+            audio.narration,
+        )
+    finally:
+        synth.close()
+    for path in files:
+        print(f"wrote {path}")
+    return 0
 
 
 def _voice_audition(root: Path) -> int:
