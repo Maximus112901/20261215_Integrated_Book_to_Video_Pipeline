@@ -149,3 +149,7 @@ The page loads `gsap.min.js` from the copy in its own folder, never from a CDN. 
 - Untrusted: the pack files and the files they name. `parse_pack` validates at the boundary and rejects, with no repair.
 - Asset paths must be relative with no `..`. The adapter also resolves each path and refuses any that leave the pack folder.
 - No network call exists. Nothing leaves the machine.
+
+## Moments (ADR 0011, D1)
+
+`domain/moment.py` holds the closed lists, the camera path math and keyframe actors. `application/moment_block.py` reads the spec's `moments` block strictly. `infrastructure/moment_render.py` draws a frame at time `t` with Pillow and checks a loop. `LicensedPlates` refuses a plate with no licence entry or approval. A moment is not yet planned into an episode.

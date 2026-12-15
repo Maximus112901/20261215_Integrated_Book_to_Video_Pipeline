@@ -59,3 +59,12 @@ The rules that bind this design:
 - Painted character cutscene art. It needs a rule change and its own Decision.
 - Lip sync. The narrator is a TTS voice.
 - No source says how much variation avoids a repetitive content flag. The owner's reading of YouTube's policy is the basis, and the agent has not checked it.
+
+## As built (2026-12-16)
+
+- Config is in `video/config/moments.toml`, not `video.toml`: a new section of `video.toml` would change every settings fixture. The rules and their loader are in `moment_files.py`.
+- A loop moment has exactly one shot, and every effect repeats a whole number of times, so the last frame is the first.
+- Plates are `assets/plates/<room>-<angle>.png`. A plate needs a licence entry with `video_use = true` and an approval of its exact bytes in the art approvals (`factory approve`, kind `art-approval`).
+- Synthetic placeholder plates are drawn by code and name themselves in every frame.
+- The shot-pattern check in the repetition guard compares angle and camera path, not the room.
+- Not built: the planner hook that turns a moment into a segment of an episode, and a rig actor in the draft (the draft uses silhouette actors). A missing plate file is refused at render, not at parse.

@@ -1,0 +1,32 @@
+# Dynamic scenes (ADR 0011). Start values: nobody has tested them on viewers.
+
+# A clip of one moment lasts this many seconds in total. A moment has this many shots.
+min_moment_s = 3.0
+max_moment_s = 12.0
+max_shots = 4
+min_shot_s = 1.0
+
+# A camera never zooms past this. A push or pull changes the zoom by `zoom_travel`.
+max_zoom = 1.6
+zoom_travel = 0.25
+# A pan or a tilt moves the view by this share of the plate.
+pan_travel = 0.12
+# Drift and shake: a slow sine, and a fast one, in plate shares.
+drift_amplitude = 0.01
+shake_amplitude = 0.006
+shake_hz = 9.0
+
+# A dissolve and a flash last this long, inside the end of a shot.
+dissolve_s = 0.5
+flash_s = 0.15
+
+# Effect intensity range. Each effect scales between 0 and its own maximum at 1.0.
+min_intensity = 0.1
+max_intensity = 1.0
+
+# A loop passes when the mean difference of the first and last frame stays under this
+# (0 to 255 per channel).
+loop_limit = 2.0
+
+# An actor stands this tall on the plate, as a share of the frame height at scale 1.0.
+actor_height = 0.55

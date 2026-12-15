@@ -22,6 +22,7 @@ from kdp_longform.application.episode_spec import (
     read_line,
 )
 from kdp_longform.application.mini_games import CLUE_GAMES, WORD_GAMES, build_game, check_placed
+from kdp_longform.application.moment_block import read_moments
 from kdp_longform.application.pov_cold_open_block import read_pov_cold_open
 from kdp_longform.domain.case_episode import (
     BEAT_RETOLD_PREFIX,
@@ -39,6 +40,7 @@ from kdp_longform.domain.case_episode import (
     SceneChoice,
     SpotlightChoice,
 )
+from kdp_longform.domain.moment import Moment, MomentRules
 from kdp_longform.domain.narration import FOLEY_SOUNDS
 
 MODE = "case_file"
@@ -55,7 +57,13 @@ MAX_CAPTION_LENGTH = 70
 COMMENT_PROMPT = re.compile(r"\bcomment", re.IGNORECASE)
 
 
-def parse_case_spec(text: str, book: Book, *, allow_placeholders: bool = False) -> CaseEpisodeSpec:
+def parse_case_spec(
+    text: str,
+    book: Book,
+    *,
+    allow_placeholders: bool = False,
+    moment_rules: MomentRules | None = None,
+) -> CaseEpisodeSpec:
     reader = ObjectReader(loads_strict(text), "$")
     if reader.integer("format_version") != 1:
         raise PackError("$.format_version", "only format_version 1 is supported")
@@ -90,6 +98,7 @@ def parse_case_spec(text: str, book: Book, *, allow_placeholders: bool = False) 
         )
     pov_cold_open = read_pov_cold_open(reader, found)
     reveal = _read_reveal(reader, found)
+    moments = _read_moments(reader, book, found, host_lines, moment_rules)
     reader.finish()
     if pov_cold_open is not None and "discovery" in host_lines:
         # The cold open is the opening. A discovery line would open a second time.
@@ -116,6 +125,7 @@ def parse_case_spec(text: str, book: Book, *, allow_placeholders: bool = False) 
         hunch=hunch,
         pov_cold_open=pov_cold_open,
         reveal=reveal,
+        moments=moments,
     )
     if audience == "made_for_kids":
         for line in spec.all_lines():
@@ -361,3 +371,22 @@ def _read_retold(reader: ObjectReader, mystery: Mystery, puzzles: list[Puzzle]) 
 
 def _read_lines(reader: ObjectReader, keys: tuple[str, ...]) -> dict[str, str]:
     return {key: read_line(reader, key, styled=True) for key in keys if reader.has(key)}
+
+
+def _read_moments(
+    reader: ObjectReader,
+    book: Book,
+    found: Mystery,
+    host_lines: dict[str, str],
+    rules: MomentRules | None,
+) -> tuple[Moment, ...]:
+    if not reader.has("moments"):
+        return ()
+    if rules is None:
+        raise PackError("$.moments", "the moment rules (config/moments.toml) were not given")
+    moments = read_moments(reader, book, found, rules)
+    for moment in moments:
+        for key in moment.lines:
+            if key not in host_lines:
+                raise PackError("$.moments", f"{moment.moment_id}: line {key!r} is not in $.lines")
+    return moments

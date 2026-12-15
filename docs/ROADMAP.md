@@ -131,9 +131,9 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 | 3 | Item 6a: repetition guard (built) | Slice | nothing |
 | 4 | Item 4: shared scenes and the timeline puzzle (timeline built, scene record not) | Decision | the owner's review at the end |
 | 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Built 2026-12-16 (P1 to P3, uncommitted gate passed) | the owner's look at the sample pages: run `uv run python scripts/prologue_sample.py` in `book/`, open `book/previews/prologue-sample/`. Print cost of +2 pages per case is the owner's call |
-| 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Decision, plan written | nothing |
-| 7 | Item 5b, D2: plate prompts and approval batch | Decision, plan written | the owner makes the plates and answers the batch question |
-| 8 | Item 5b, D3: first real episode with moments | Decision, plan written | the owner's look at the draft |
+| 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Built 2026-12-16 (spec block, camera, effects, loop check, plate gate, guard). Not built: the planner hook that puts a moment into an episode, and rig actors in the draft | nothing |
+| 7 | Item 5b, D2: plate prompts and approval batch | Prepared 2026-12-16: [video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md) | the owner makes the plates and answers the batch question |
+| 8 | Item 5b, D3: first real episode with moments | Draft on placeholder plates: `uv run python scripts/moment_draft.py` in `video/`, output `video/output/draft-moments/`. A real episode waits for plates | the owner's look at the draft |
 
 Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisions/0011-dynamic-scenes.md) by reading them. Tell the agent to set both to Accepted, or name what to change. Run 4 writes its own plan first, so it stops once for that approval.
 

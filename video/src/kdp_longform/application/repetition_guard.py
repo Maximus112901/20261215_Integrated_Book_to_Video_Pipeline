@@ -71,6 +71,17 @@ def break_order(spec: dict) -> tuple[tuple[int, str], ...]:
     )
 
 
+def moment_pattern(spec: dict) -> tuple[str, ...]:
+    """The shots of every moment of a raw spec, as `angle:camera`, in order (ADR 0011).
+    The plate's room is left out: the same angles and moves in another room still look alike."""
+    pattern = []
+    for moment in spec.get("moments", []):
+        for shot in moment.get("shots", []):
+            plate, camera = str(shot.get("plate", "")), shot.get("camera", "")
+            pattern.append(f"{plate.rsplit('-', 1)[-1]}:{camera}")
+    return tuple(pattern)
+
+
 def still_seconds(rounds: Iterable[dict]) -> float:
     return sum(entry.get("duration_s", 0.0) for entry in rounds if entry.get("type") in STILL_TYPES)
 
@@ -85,6 +96,7 @@ def repetition_findings(
     recent = list(earlier)[-rules.lookback :]
     ours = {normalize(text): text for text in spec_lines(spec)}
     our_order, our_still = break_order(spec), still_seconds(rounds)
+    our_moments = moment_pattern(spec)
     findings = []
     for old in recent:
         theirs = {normalize(text) for text in spec_lines(old.spec)}
@@ -93,6 +105,8 @@ def repetition_findings(
                 findings.append(f"the line {text!r} is also in {old.label}")
         if our_order and our_order == break_order(old.spec):
             findings.append(f"the break games follow the same order as in {old.label}")
+        if our_moments and our_moments == moment_pattern(old.spec):
+            findings.append(f"the moment shots repeat the pattern of {old.label}")
         old_still = still_seconds(old.rounds)
         if old.rounds and abs(old_still - our_still) < rules.still_tolerance_s:
             findings.append(

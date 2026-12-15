@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass, field
 
+from kdp_longform.domain.moment import Moment
+
 # Narration lines (Q5 plan) and what each is for. Each key is optional: a missing key means
 # nothing is said there. The drafter writes the purpose into its TODO: line.
 ROUND_LINES = {
@@ -166,6 +168,7 @@ class CaseEpisodeSpec:
     hunch: Hunch | None = None
     pov_cold_open: PovColdOpenChoice | None = None  # the killer's POV cold open (ADR 0023)
     reveal: RevealChoice | None = None  # None: the solution screen follows the vote at once
+    moments: tuple[Moment, ...] = ()  # dynamic scenes (ADR 0011)
 
     def all_lines(self) -> list[str]:
         """Every piece of new text, on screen or spoken."""

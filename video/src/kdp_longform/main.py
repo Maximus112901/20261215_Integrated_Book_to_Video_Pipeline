@@ -142,6 +142,7 @@ from kdp_longform.infrastructure.fonts import FontLicenceError, FontRegistry
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
 from kdp_longform.infrastructure.kokoro_synth import KokoroSpeechSynth
 from kdp_longform.infrastructure.licensed_files import AssetLicenceError, LicensedFolder
+from kdp_longform.infrastructure.moment_files import load_moment_rules
 from kdp_longform.infrastructure.motion_check import (
     changed_shares,
     motion_pairs,
@@ -1094,7 +1095,9 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     if until is not None and mode != CASE_MODE:
         raise PackError("--until-puzzle", "only a case file video can stop after a puzzle")
     if mode == CASE_MODE:
-        spec = parse_case_spec(spec_text, book)
+        spec = parse_case_spec(
+            spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
+        )
     else:
         spec = parse_episode_spec(spec_text, book)
     check_printed_cap(
@@ -1215,7 +1218,9 @@ def _release(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     if mode != CASE_MODE:
         raise PlanError("release works on a case file episode")
     settings = load_video_settings(root / "config" / "video.toml")
-    spec = parse_case_spec(spec_text, book)
+    spec = parse_case_spec(
+        spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
+    )
     result = release_episode(
         ReleaseInputs(
             root,
@@ -1604,7 +1609,9 @@ def _screen_plan(
     spec_text, mode, _slug = read_spec_header(read_spec(args.spec))
     if mode != CASE_MODE:
         raise PlanError("--screen works on a case file spec")
-    spec = parse_case_spec(spec_text, book)
+    spec = parse_case_spec(
+        spec_text, book, moment_rules=load_moment_rules(args.root / "config" / "moments.toml")
+    )
     dressing = _case_dressing(args.root, book, spec, settings, art)
     facts = _pov_facts(args.root, book, spec)
     plan = plan_case_episode(
