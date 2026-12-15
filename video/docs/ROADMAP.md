@@ -1,5 +1,7 @@
 # Word Search Faceless YouTube Channel: Roadmap
 
+The root [ROADMAP](../../docs/ROADMAP.md) sets the order of work. This file keeps the detail of its items.
+
 Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not planned are in [BACKLOG.md](BACKLOG.md). The approved target design is [PLAN.md](PLAN.md).
 
 ## Status and resume point

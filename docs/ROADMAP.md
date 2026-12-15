@@ -7,11 +7,13 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Phase 0: ADR 0001 to 0003, references, this roadmap, the `/nonstop` skill (4 commits). The owner approved the six-run queue.
-- **Next:** `/nonstop Run A`: move both projects in. It starts by committing the queue edits, because the move needs a clean tree.
+- **Done:** Run A is built. `book/` and `video/` are in, as squashed commits, with one lockfile, one gate and the guards at the root.
+- **Next:** the owner confirms the data folders ([ARCHITECTURE §3](ARCHITECTURE.md#3-data-and-stored-formats)). Then `/nonstop Run B`.
 - **Open questions:** none.
-- **Gate:** tests pass (317, 1 skipped). `check.ps1` fails at ruff on long imports in the template `src/` and `tests/`.
-- **Not verified:** `/nonstop` started by the owner. Both old test suites today. A full video render.
+- **Gate:** passes (root 412 and 1 skipped, book 1274 and 215 hook tests, video 1432).
+- **Old repositories:** keep them. They hold the history and the backup. Do not work in them.
+- **Not verified:** a voice line from the rebuilt Chatterbox environment (deferred), a full video render, `/security-review` and `/simplify`, the guards in the Kiro, Kilo and Antigravity tools.
+- **Not built:** the ComfyUI Python environment. Build it before the next art work.
 
 ## Milestones
 
@@ -26,7 +28,7 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
-| A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Not started |
+| A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Built. Data folders to confirm |
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Not started |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | KDP Manuscript Guide PDF, KDP cost pages, chart themes and a large print theme | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | Not started |
@@ -39,18 +41,18 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 
 The sources are `..\20261117_Amazon_KDP` (book) and `..\20261128_Word_Search_Faceless_YouTube_Channel` (video).
 
-- [ ] Run the gate in each old repository and record the test counts.
-- [ ] Confirm that all three working trees are clean. Report the branches not merged into `master`: they stay in the old repositories.
-- [ ] `git subtree add --prefix=book` and `--prefix=video`, without `--squash`.
-- [ ] Copy untracked data and compare SHA-256: `puzzlebook.db`, `out/`, `designs/`, `input/`, `output/`, models. Do not copy virtual environments or `node_modules`. Rebuild `work/voice_env` and `work/hf_cold`.
-- [ ] Move the book guards to the root: research gate, backup gate, `type-list` denial, database and `session_log` deny rules, research marker hook. Test that each still denies.
-- [ ] Merge both sets of domain rules into the root `AGENTS.md`.
-- [ ] Remove the copies of the `slice`, `commit` and `nonstop` skills under `book/` and `video/`.
-- [ ] Make `check.ps1` run the tests of each member from its own folder. Fix the ruff failure in the template `src/` and `tests/`.
-- [ ] Add one line to `book/docs/ROADMAP.md` and `video/docs/ROADMAP.md`: this roadmap sets the order of work.
+- [x] Run the gate in each old repository and record the test counts.
+- [x] Confirm that all three working trees are clean. Report the branches not merged into `master`: they stay in the old repositories.
+- [x] `git subtree add --prefix=book` and `--prefix=video`, with `--squash`. The history stays in the old repositories.
+- [x] Copy untracked data and compare SHA-256: `puzzlebook.db`, `out/`, `designs/`, `input/`, `output/`, models. Do not copy virtual environments or `node_modules`. Rebuild `work/voice_env` and `work/hf_cold`.
+- [x] Move the book guards to the root: research gate, backup gate, `type-list` denial, database and `session_log` deny rules, research marker hook. Test that each still denies.
+- [x] Merge both sets of domain rules into the root `AGENTS.md`.
+- [x] Remove the copies of the `slice`, `commit` and `nonstop` skills under `book/` and `video/`.
+- [x] Make `check.ps1` run the tests of each member from its own folder. Fix the ruff failure in the template `src/` and `tests/`.
+- [x] Add one line to `book/docs/ROADMAP.md` and `video/docs/ROADMAP.md`: this roadmap sets the order of work.
 - [ ] Exit: test counts match. `status`, `still` and `cold-open` run on an existing book. A re-export to a scratch folder gives the same `book.json`. The owner confirms the data folders.
 
-After the move, a commit made in an old repository comes over with `git subtree pull`.
+After the move, a commit made in an old repository comes over with `git subtree pull --squash`.
 
 ## Run B: one factory
 
@@ -137,6 +139,7 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Add a speech source that reads the owner's WAV or MP3 file for each line ID. Keep measured-duration timing.
    - Exit: one recorded line renders with generated lines.
 3. **Qwen3-TTS voices** (Phase 12):
+   - The owner decided on 2026-12-15 that the narrator voice comes from Qwen3-TTS from now on. Do not extend the Chatterbox voice.
    - [ ] Write its ADR. Check `qwen-tts` for package conflicts. Start from the Chatterbox pattern (isolated environment, child process), not the main dependency file.
    - [ ] Limits for the GTX 1660 Ti (6 GB): `float16`, `sdpa` or `eager` attention, no `flash-attn`, batch size 1, one model loaded at a time, CUDA cache cleared between models.
    - [ ] Add a smoke test: CUDA, `float16` and one short WAV.

@@ -17,7 +17,7 @@ This skill adds an order of work to the [slice skill](../slice/SKILL.md). The ru
 ## 1. Prepare (no code)
 
 1. Read the roadmap, then the decisions that cover the task. Read the code that the task touches.
-2. Load the project skill for each kind of work in the task. These skills live under `book/.claude/skills/` once the book project is here (roadmap Run A):
+2. Load the project skill for each kind of work in the task. These skills live under `book/.claude/skills/`:
 
 | Work | Skill |
 |---|---|

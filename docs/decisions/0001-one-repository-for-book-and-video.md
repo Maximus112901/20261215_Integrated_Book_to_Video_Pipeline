@@ -19,7 +19,7 @@ src/factory/  the orchestrator, in the layers of ARCHITECTURE §2
 ```
 
 - A uv workspace joins the members. It has one lockfile and one Python floor, so the floor becomes 3.13 [1].
-- `git subtree add` without `--squash` imports each project with its history [2].
+- `git subtree add --squash` imports each project as one squashed commit [2]. The owner chose this on 2026-12-15, in place of an import with full history. The history stays in the old repositories.
 - Each tree keeps its relative paths, so licence paths and pack paths stay valid.
 - The old repositories stay unchanged as the backup.
 - Git does not track databases, exports, renders and models. We copy them and compare SHA-256.
@@ -28,7 +28,7 @@ src/factory/  the orchestrator, in the layers of ARCHITECTURE §2
 
 | Option | For | Against |
 |---|---|---|
-| Chosen: move both in | One change for one feature. History stays | A careful move of untracked data and guards |
+| Chosen: move both in | One change for one feature | A careful move of untracked data and guards |
 | Two repositories and an orchestrator | Less to move | A pack change still touches two repositories |
 | Rewrite in one package | One clean set of layers | No books or videos for a long time |
 
@@ -41,7 +41,8 @@ src/factory/  the orchestrator, in the layers of ARCHITECTURE §2
 
 - Nested guard settings under `book/` and `video/` may not load from the root. Move each guard to the root and test that it still denies.
 - Virtual environments and `node_modules` hold absolute paths. Rebuild them.
-- A commit made in an old repository after the move needs `git subtree pull`.
+- A commit made in an old repository after the move needs `git subtree pull --squash`.
+- `git log` and `git blame` here start at the move. Keep the old repositories to read the earlier history.
 - The member code does not follow one layer rule. `book/` keeps its own module rule.
 
 ## References

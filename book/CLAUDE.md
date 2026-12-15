@@ -7,7 +7,7 @@
 - **Flow:** niche → book → content → validation → puzzle plugins → PDF; cover and listing from the same book; compliance gate → export → manual KDP upload. Diagram: [ARCHITECTURE §1](docs/ARCHITECTURE.md). `web/` and `cli.py` call the pipeline; Claude Code drives the CLI, and the web page is for review and the fallback paste.
 - **Phase:** work follows `docs/ROADMAP.md`. Do not describe unbuilt parts as present.
 
-The Git root is the workspace folder and the package is `puzzlebook/` at that root. Run commands from the root in PowerShell. Where things are:
+This is the `book/` member of the repository. The package is `puzzlebook/` in this folder. Run commands from `book/` in PowerShell. Where things are:
 
 | Need | File |
 |---|---|
@@ -23,25 +23,11 @@ The Git root is the workspace folder and the package is `puzzlebook/` at that ro
 
 ## Domain rules (non-negotiable)
 
-Reasons and mechanics live in [ARCHITECTURE §7](docs/ARCHITECTURE.md); this list is only the rules.
-
-- **Model-written content (Claude Code or an outside chatbot) enters through one door: `content/llm.py`.** It renders prompts and ingests replies (pasted, or from a reply file), and writes the provenance event in the same transaction as the content it saves. Puzzle plugins never touch prompts or replies. `core/` never imports a plugin, only the registry.
-- **A reply is untrusted input, whoever wrote it.** Parse it as strict JSON, validate it against the plugin's content spec, and reject or show the error; never repair it silently. Model output is still AI-generated for disclosure, whether Claude Code or another chatbot, and whichever tier made it.
-- **Prompts hold no personal data:** the niche, the content spec and the rules only. No owner name, email, account or KDP details.
-- **Disclosure comes from provenance, never from memory.** Apply the draft-one rule per category (text, images, translations): if the first draft of any item is `llm`, the answer is "yes". A later human edit never turns "yes" into "no". When unsure, answer "yes". The reply door (paste or reply file) always records `llm`; the hand-typed door records `human`. Do not add a way to relabel a replied item as human. An agent never saves content it wrote through the hand-typed door (`type-list`, the typed form); it saves through the reply door as `Claude Code (<model id>)` (ADR 0013).
-- **Human-only mode makes no prompt and takes no reply, pasted or from a file** (FR-33).
-- **No invented claims.** Counts and page numbers in a listing come from the built book. No other brands' trademarks in titles, keywords or word lists.
-- **KDP rules live in `config.toml`**, never as constants in code (NFR-3). Changing a value follows [research.md](.claude/rules/research.md) (KDP's own help page opened, access date in REQUIREMENTS §6).
-- **The quota and similarity checks are never bypassed.** The weekly limit is per format; a published book uses a slot.
-- **No external calls in v1** (ADR 0008). No network request or model call by the app, no automated access to Amazon and no scripted fetching of its pages (pages the owner saved by hand may be read locally, ADR 0022), no scripted driving of a chatbot's web page. Nothing automates KDP. Any outbound call, including a direct API client, is a Decision.
-- **Fonts and art are cleared for commercial print before use.** A cover font must be bundled with its OFL (or other allowed) licence and listed in `puzzlebook/assets/fonts/fonts.toml`; cover art needs a `LICENCES.toml` entry in the book's `designs/<slug>/` folder, and interior art one beside it, in `designs/<slug>/interior/` (one book) or `puzzlebook/assets/interior_art/<pack id>/` (a story pack) (ADR 0024). The build refuses an asset with no recorded licence (ADR 0020). Add a font only after opening its own licence file and source page. Art holding objects from a local image model is `model-traced`, never `claude-drawn`, with a record per object and its reference image; the model stays an outside tool the app never calls (ADR 0023). A cover composition traced or redrawn over a model draft is `model-traced` too, with a composition record and a likeness record the owner signs; no other book's cover is traced or given to the model (ADR 0028). A series character's folder in `puzzlebook/assets/characters/<id>/` needs a `LICENCES.toml` entry for each art file and a likeness record on its master that the owner signs. A whole case scene (`scene` scope) goes in interior art only, shows the pack's character and needs its own signed likeness record. A book's companion in `designs/<slug>/companion/` needs a `LICENCES.toml` entry for each art file and a likeness record on its master that the owner signs; a scene of a companion pack also shows the companion (ADR 0032). The owner may sign a scene record. Claude may sign it as `claude`, only after the fixed check and only through `sign_scene.py` (ADR 0030). An agent never writes or edits an owner's record, and never signs a character master, a companion master or a cover composition (ADR 0028, 0029, 0032). A character rig in `puzzlebook/assets/rigs/<id>/` is art for the video pack and the case scenes of a book that is not yet published or submitted: its full figure needs the owner's likeness record, every file needs `commercial_use` and `video_use` true, and an agent never signs that record (ADR 0036, 0040). The suspect kit in `puzzlebook/assets/rigs/kit/` needs the owner's likeness record on its sheet of every allowed head and body, and an agent never signs it. A suspect takes head and body from one kit group, `male` or `female` (ADR 0041). A posed scene is a case scene, and all its suspects take one pose and one expression (ADR 0040). A companion's dog rig in `puzzlebook/assets/rigs/<companion id>/` is art for the video pack only: it is cut from the book's signed companion master, its full figure needs the owner's likeness record, and every file needs `commercial_use` and `video_use` true. A book's `designs/<slug>/video/` holds the video approvals of its case pictures and its case backgrounds. An agent writes an approval only to record one that the owner stated. A background needs the owner's likeness record, and an agent never signs it (ADR 0042).
-- **Print-correct and reproducible.** Page size = trim + bleed, fonts embedded, margins within KDP limits. Every puzzle comes from a stored seed.
-- **Secrets stay in `.env`** if any exist (none are needed for v1). Never log or export a key or the `.env` file.
-- **Per-book artifacts** go to `out/<slug>/` and nowhere else; the six files are listed in [ARCHITECTURE §8](docs/ARCHITECTURE.md), plus the optional video pack files (`video_pack.json`, or `video_pack/` for a case book) that only `video-pack` writes (ADR 0027, ADR 0038). The only exception is `preview`'s review copies, which go to the git-ignored `previews/<slug>/` (ADR 0025) and are never uploaded.
+The only copy is in the root [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). Read it before you change `book/`.
 
 ## Workflow: three sizes of change
 
-Name the size in your first reply. Between two sizes, pick the smaller and say so. The `slice` skill holds the procedure (plan format, tests, finishing, documents).
+Name the size in your first reply. Between two sizes, pick the smaller and say so. The [slice skill](../.claude/skills/slice/SKILL.md) holds the procedure (plan format, finishing, documents).
 
 - **Tweak:** bug fix, wording, styling, refactor with no behaviour change.
 - **Slice:** a user-visible feature on the existing stack and stored formats (a puzzle plugin, a page, a cover template, an importer).
@@ -53,10 +39,16 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
 
 ## Tests and done
 
-- Test policy (what is tested thoroughly, lightly, or not at all) is in the `slice` skill, §3. Per-layer assertions are in [ARCHITECTURE §10](docs/ARCHITECTURE.md).
+- Test policy by risk. Per-layer assertions are in [ARCHITECTURE §10](docs/ARCHITECTURE.md).
+  - Thorough (expected, invalid, edge): pasted-reply parsing and prompt rendering, disclosure derivation and provenance, quota rollover, spine and cover math, the word-list validator, puzzle generation and determinism, the similarity check, CSV importers.
+  - Light: one success and one failure per public behaviour. One smoke test per web route.
+  - PDF: pypdf checks on a built book for page count, page size and fonts.
+  - None: text constants, layout styling, private helpers, library behaviour.
+- While building, run only the test files you touch (`uv run pytest tests/test_<name>.py -q`).
 - Tests use `tmp_path` and fixtures only: no real `out/`, database or `.env`; no network; model replies are recorded fixtures. Fix or delete a flaky test in the session that sees it. Never weaken or remove a test to make the gate pass.
 - The gate passes: `uv run python scripts/check.py`. A change to documents or agent configuration needs no gate. The hook tests run with `uv run --with pytest pytest .claude/hooks/tests -q -p no:cacheprovider`.
-- Browser and PDF checks for a Slice: see the `slice` skill §4 and the `run-app` skill. Only one Slice may be built and unchecked at a time.
+- Browser and PDF checks for a Slice: if a page changed, drive it in a real browser with the `run-app` skill and write down what you saw. If PDF output changed, build a book, check it with pypdf, render one page and look at it. Only one Slice may be built and unchecked at a time.
+- Run `/security-review` if `content/llm.py`, an importer, `.env` handling or any external call changed.
 - Milestone 1 ends with the owner uploading the interior and cover to KDP as a **draft** and passing the Print Previewer. An agent never uploads or publishes.
 - Never say a test or check passed unless it ran in this session. List what was not verified.
 
@@ -76,4 +68,4 @@ Final report, short: **Implemented**, **Verification**, **Documentation**, **Out
 - Work on `master`, one session at a time, and commit straight to it; do not make a branch or worktree unless the owner asks.
 - Never change the book database with SQL or a script that opens it. Use a CLI command; if none fits, report the gap (`set-book` covers title and author).
 - Do not overstate what the system does or claim a KDP outcome (acceptance, sales, income) it has not shown.
-- Before staging or committing, confirm the root with `git rev-parse --show-toplevel`. Commit messages follow `.claude/skills/commit-message/SKILL.md`.
+- Before staging or committing, confirm the root with `git rev-parse --show-toplevel`. Commit messages follow [the root commit skill](../.claude/skills/commit/SKILL.md).

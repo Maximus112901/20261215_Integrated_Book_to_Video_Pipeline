@@ -4,12 +4,19 @@ This file describes the system **as built** ([AGENTS.md](../AGENTS.md#workflow-t
 
 ## 1. Overview
 
-TODO: what the system does in a paragraph, and a diagram of the main components if it helps.
+The repository holds two working projects and the start of an orchestrator ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md)).
 
-- **Flow:** TODO: one line on how data or control moves through the system.
-- **Modes:** TODO: local, hosted, parked features. Delete this line if there is only one mode.
+| Folder | Holds | Its own guide |
+|---|---|---|
+| `book/` | `puzzlebook`: a niche to a print-ready Amazon KDP book, and the video pack | [book architecture](../book/docs/ARCHITECTURE.md) |
+| `video/` | `kdp_longform`: a video pack to a YouTube video | [video architecture](../video/docs/ARCHITECTURE.md) |
+| `src/` | The template package. The orchestrator `src/factory/` is planned, not built | This file |
+
+- **Flow:** `book/` writes a video pack under `book/out/<slug>/`. `video/` copies it in with `import-book`. The owner runs both steps.
 
 ## 2. Components
+
+This table covers `src/` only. Each member keeps its own layer or module rule.
 
 Layered after Clean Architecture (Robert C. Martin). **The Dependency Rule:** source code dependencies point only inward. Nothing in an inner layer may name anything in an outer layer: not a class, function, variable or data format. Data crosses a boundary in a simple structure the inner layer defines, and the inner layer declares an interface (a port) that the outer layer implements.
 
@@ -40,8 +47,19 @@ TODO: database, web framework, file system, external services. Keep it thin glue
 
 ## 3. Data and stored formats
 
-TODO: where data lives, in what format, and how it is migrated.
+One uv workspace joins `book/` and `video/`, with one lockfile (`uv.lock`), one `.venv` and Python 3.13 or later. `.\check.ps1` runs the root checks, then each member's gate from its own folder.
+
+Git does not track these folders. Back them up separately.
+
+| Folder | Data |
+|---|---|
+| `book/puzzlebook.db`, `book/backups/` | The book database and its copies |
+| `book/out/`, `book/previews/`, `book/research/inbox/` | Exports, review copies, saved pages and screenshots |
+| `book/tools/comfy/` | The local image model. Its Python environment is not built here yet |
+| `video/input/`, `video/output/`, `video/cache/` | Books, fonts, audio, models, renders and caches |
+| `video/cases/*/art/` | Generated case art |
+| `video/work/` | Temporary files, the HyperFrames install (`hf_cold`) and the voice environment (`voice_env`) |
 
 ## 4. Security and privacy
 
-TODO: what is untrusted, where it is validated, which data leaves the machine and when.
+Each member validates its own untrusted input (model replies, video packs, scripts). The domain rules are in [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). The command guard for both members is in `.claude/hooks/`. Its copies under `book/.claude/` and `video/.claude/` apply only to a session opened in that folder.

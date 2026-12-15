@@ -11,29 +11,22 @@ Read [CLAUDE.md](CLAUDE.md) for the complete project specification; this file ca
 
 ## Non-Negotiable Domain Rules
 
-All domain rules in [CLAUDE.md § Domain rules](CLAUDE.md#domain-rules-non-negotiable) apply unconditionally:
-
-- **No invented book facts:** Titles, words, grids, answers, clues, and story text come only from imported `video_pack` exports (or `case-<nnn>-cold-open.md` for POV cold opens). Follow the strict `cold_open` / `pov_cold_open` masking and no-harm rules.
-- **Book cap & rotation:** Enforce `max_printed_per_book` and `max_video_cases`; never leak book-only mystery words or culprits; rotate books across consecutive videos.
-- **Read-only boundary:** Never write into `..\20261117_Amazon_KDP`. Finished outputs go only under `output/<slug>/<episode>/`; caches under `cache/`; temp files under `work/`.
-- **Licence gate:** Refuse any font, art, audio, rig, or model asset without a valid `LICENCES.toml` / `fonts.toml` / `video_use` / `config/art-approvals.toml` clearance. Only the owner approves.
-- **Untrusted input:** Parse video packs, episode specs, narration scripts, packaging JSON, and `metadata/outlier-swipe.csv` strictly (`application/strict_json.py`); reject errors without silent repair.
-- **No network calls by the app**; **no dead frames**; **exact reveals**; **tunable values in `config/`** (never hardcoded); **the tool never uploads**.
+The only copy is in the root [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). Read it before you change `video/`.
 
 ## Architecture & Code Conventions
 
 - **Clean Architecture (`tests/test_architecture.py`):** Dependencies point only inward (`domain` -> `application` -> `adapters` -> `infrastructure`). Only `src/kdp_longform/main.py` wires concrete classes. Put business rules in `domain/` or `application/`.
 - **Naming & style:** Descriptive names everywhere (never single-letter variables, including in comprehensions/lambdas; only `i`, `j`, and `_` are exempt). One concept per cohesive module. Comments explain *why*, not *what*. Ruff: `line-length = 100`.
-- **Commands:** Give and run commands for **Windows PowerShell** from the repository root using `uv`.
+- **Commands:** Give and run commands for **Windows PowerShell** from `video/` using `uv`.
 
 ## Workflow: Three Sizes of Change
 
-Name the size (`Tweak`, `Slice`, or `Decision`) in your first reply (choose the smaller if between two) and use the `.agents/skills/` procedures:
+Name the size (`Tweak`, `Slice`, or `Decision`) in your first reply (choose the smaller if between two) and use the root `.agents/skills/` procedures (`../.agents/skills/`):
 
 - **Tweak:** Bug fix, wording, styling, or behavior-preserving refactor. No plan needed; commit message only.
-- **Slice:** User-visible feature on the existing stack and data formats. Use `.agents/skills/slice/SKILL.md`.
+- **Slice:** User-visible feature on the existing stack and data formats. Use `../.agents/skills/slice/SKILL.md`.
 - **Decision:** New dependency, service, data store, or model; data leaving the machine; security control; domain rule or layer-rule change; stored format migration. **Stop before writing any code:** follow [.claude/rules/research.md](.claude/rules/research.md) (primary sources + `docs/REFERENCES.md`), draft a plan and ADR (`docs/decisions/0000-template.md`), and ask the owner for approval via `ask_question`.
-- For autonomous multi-step runs, follow `.agents/skills/nonstop/SKILL.md` (single stop for owner decisions via `ask_question`).
+- For autonomous multi-step runs, follow `../.agents/skills/nonstop/SKILL.md` (single stop for owner decisions via `ask_question`).
 
 ## Verification & Done Gate
 
@@ -48,4 +41,4 @@ Name the size (`Tweak`, `Slice`, or `Decision`) in your first reply (choose the 
 - Do **not** read or commit secrets (`.env*`, `secrets/**`, `*.pem`, `*.key`) and do **not** edit `.git/**`.
 - Do **not** edit `.claude/**`, `pyproject.toml`, or `uv.lock`, or run `uv add`/`uv remove`/`pip install`, without asking the user first.
 - Never run destructive commands (`rm -rf`, `git reset --hard`, `git clean -f`, `git push --force`, `git branch -D`), `git add -A`, `git add .`, or `--no-verify`.
-- Never push to a remote unless explicitly asked. Commits must follow `.agents/skills/commit/SKILL.md` and pass `.githooks/commit-msg`.
+- Never push to a remote unless explicitly asked. Commits must follow `../.agents/skills/commit/SKILL.md` and pass `.githooks/commit-msg`.

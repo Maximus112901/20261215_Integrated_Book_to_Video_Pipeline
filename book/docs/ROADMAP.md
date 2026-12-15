@@ -1,5 +1,7 @@
 # Roadmap: Puzzle Book Factory
 
+The root [ROADMAP](../../docs/ROADMAP.md) sets the order of work. This file keeps the detail of its items.
+
 Order of work. Requirement IDs refer to [REQUIREMENTS.md](REQUIREMENTS.md); design details are in [ARCHITECTURE.md](ARCHITECTURE.md). Risks: [RISKS.md](RISKS.md). Unordered ideas and later phases: [BACKLOG.md](BACKLOG.md). Build history is in git and the ADRs (`docs/decisions/`).
 
 ---
