@@ -1,6 +1,7 @@
 """Story layer logic with no database: packs, the clue solver, final-puzzle boxes (ADR 0019)."""
 
 from pack_contract.mystery_solver import BASE_FACT_SLOTS as FACT_SLOTS
+from pack_contract.mystery_solver import FACT_SLOTS as RICH_FACT_SLOTS
 from pack_contract.mystery_solver import Answer, Fact, fact_problem, solve
 from pack_contract.mystery_solver import Board as Mystery
 
@@ -21,6 +22,7 @@ __all__ = [
     "Answer",
     "FACT_ARITY",
     "FACT_SLOTS",
+    "RICH_FACT_SLOTS",
     "Fact",
     "NO_PROP",
     "LoadedPack",

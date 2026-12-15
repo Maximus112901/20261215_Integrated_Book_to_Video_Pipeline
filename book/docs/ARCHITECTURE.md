@@ -91,7 +91,7 @@ puzzlebook/
     finale.py          # seeded matching that gives each puzzle its own box of the final puzzle
   content/
     llm.py             # the ONLY door for model-written content (Claude Code or a chatbot): renders prompt templates, ingests replies (pasted or from a file); writes provenance
-    prompts/           # versioned prompt templates (one per ContentSpec kind, plus `cases-finale.v1` to `v4` and `cases-mystery.v1` to `v4`; v2 for a story pack with `[narrative]`, v3 with a `character` (ADR 0029), v4 with `[outline]` (`eras.v3`, ADR 0031); `illustrations.v1` for the case picture objects, ADR 0024; `scenes.v1` and `scene-image.v1` for case scenes, v2 of both for a pack with `[companion]`, ADR 0032), with an id and a hash
+    prompts/           # versioned prompt templates (one per ContentSpec kind, plus `cases-finale.v1` to `v4` and `cases-mystery.v1` to `v5`; v2 for a story pack with `[narrative]`, v3 with a `character` (ADR 0029), v4 with `[outline]` (`eras.v3`, ADR 0031), v5 for a mystery of a pack with `[rich]` (`cruise.v4`, repository ADR 0009: motive, window and method lists, a second fact per clue, herrings and deduction steps, a cap on clue letters); `illustrations.v1` for the case picture objects, ADR 0024; `scenes.v1` and `scene-image.v1` for case scenes, v2 of both for a pack with `[companion]`, ADR 0032), with an id and a hash
     research.py        # research brief checks that need no database: queries, source URLs, access date (ADR 0016)
     wordlists.py       # validation rules (FR-31)
     store.py           # reads saved lists (`saved_items`: kind wordlist only) cases (`saved_cases`) and picture phrases (`saved_illustrations`); book-wide repeat and duplicate sub-theme checks (writes nothing)
@@ -123,6 +123,7 @@ puzzlebook/
     quota.py           # built: weekly slot accounting, pure (ADR 0017)
     publishing.py      # built: records a submission, counts slots, refuses a full week (ADR 0017)
   stories/             # story packs (TOML)
+  content/real_names.py # reads the owner's `assets/books/<slug>/real-names.txt`; `check-cases` and `save-cases` refuse a story that matches it (repository ADR 0009)
   assets/blocklists/   # trademark and profanity files
   assets/interior_art/ # traced tag art per story pack (ADR 0024)
   assets/characters/   # a series character: colour master, grey poses, licence and reference files (ADR 0029)

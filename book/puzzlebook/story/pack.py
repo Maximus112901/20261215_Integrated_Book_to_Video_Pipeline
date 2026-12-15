@@ -12,7 +12,7 @@ from pathlib import Path
 from string import Formatter
 from typing import Literal
 
-from pack_contract.mystery_solver import BASE_FACT_SLOTS, Fact
+from pack_contract.mystery_solver import BASE_FACT_SLOTS, FACT_SLOTS, Fact
 from pydantic import (
     BaseModel,
     ConfigDict,
@@ -25,6 +25,7 @@ from pydantic import (
 from puzzlebook.core.story_shape import StoryWording
 
 FACT_ARITY = {kind: len(slots) for kind, slots in BASE_FACT_SLOTS.items()}
+RICH_FACT_ARITY = {kind: len(slots) for kind, slots in FACT_SLOTS.items()}
 
 PACK_DIR = Path(__file__).resolve().parent.parent / "stories"
 _PACK_ID = re.compile(r"[a-z][a-z0-9_]*\.v[0-9]+")
@@ -93,6 +94,21 @@ class CompanionRules(BaseModel):
         return value
 
 
+class RichRules(BaseModel):
+    """A pack with the richer board of ADR 0009: a motive, a time window and a method for every
+    mystery, and a clue that may state two facts. A pack with this section takes the v5 prompt."""
+
+    model_config = ConfigDict(extra="forbid")
+    motive: str
+    window: str
+    method: str
+    # A clue sits in the cells of a grid that no word uses. The measurement of 2026-12-15 (ADR
+    # 0009) found that 48 letters fit a 13 by 13 grid with 15 words in 99% of trials.
+    max_clue_letters: int = Field(default=48, ge=1)
+    # Fewest deductions a reader must make, and the last one must name the culprit.
+    min_steps: int = Field(default=2, ge=1)
+
+
 class StoryPack(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str
@@ -120,6 +136,22 @@ class StoryPack(BaseModel):
     # A companion that appears with the series character in case scenes (ADR 0032). None means
     # scenes show the character alone, as every pack written before it does.
     companion: CompanionRules | None = None
+    # The richer board and the second fact of a clue (ADR 0009). None keeps the base grammar.
+    rich: RichRules | None = None
+
+    @property
+    def fact_arity(self) -> dict[str, int]:
+        """The fact kinds this pack's clues may use, with how many names each takes."""
+        return RICH_FACT_ARITY if self.rich else FACT_ARITY
+
+    @model_validator(mode="after")
+    def _rich_needs_narrative(self) -> "StoryPack":
+        if self.rich and self.narrative is None:
+            raise ValueError("a pack with [rich] needs a [narrative] section")
+        if self.rich and (self.outline or self.character):
+            # The v5 prompt has no outline or character part yet. Add them in a later Slice.
+            raise ValueError("a pack with [rich] cannot yet have a character or an outline")
+        return self
 
     @model_validator(mode="after")
     def _a_character_has_openings(self) -> "StoryPack":
@@ -143,11 +175,12 @@ class StoryPack(BaseModel):
 
     @model_validator(mode="after")
     def _templates_match_the_grammar(self) -> "StoryPack":
-        if set(self.clues) != set(FACT_ARITY):
-            raise ValueError(f"clues must have exactly these kinds: {sorted(FACT_ARITY)}")
+        arity = self.fact_arity
+        if set(self.clues) != set(arity):
+            raise ValueError(f"clues must have exactly these kinds: {sorted(arity)}")
         for kind, template in self.clues.items():
             fields = {name for _, name, _, _ in Formatter().parse(template) if name is not None}
-            if fields != {str(index) for index in range(FACT_ARITY[kind])}:
+            if fields != {str(index) for index in range(arity[kind])}:
                 raise ValueError(f"clue template {kind!r} must use exactly {{0}}..{{n}} slots")
         return self
 

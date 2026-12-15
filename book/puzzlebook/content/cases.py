@@ -10,16 +10,26 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from random import Random
 
+from pack_contract.mystery_solver import (
+    Answer,
+    Board,
+    Step,
+    direct_clues,
+    herring_problem,
+    step_problem,
+)
 from pydantic import BaseModel, ConfigDict, StrictInt, StrictStr
 
 from puzzlebook.content.wordlists import Screen, to_entry
 from puzzlebook.core.seeds import puzzle_seed
-from puzzlebook.puzzles.casefile import CASE_FILE, CaseFileParams, missing_word_problem
+from puzzlebook.puzzles.casefile import (
+    CASE_FILE,
+    CaseFileParams,
+    clue_letters,
+    missing_word_problem,
+)
 from puzzlebook.puzzles.wordsearch import PlacementError
 from puzzlebook.story import (
-    FACT_ARITY,
-    Answer,
-    Mystery,
     StoryPack,
     assign_boxes,
     fact_problem,
@@ -42,10 +52,19 @@ _NAME_CHARS = re.compile(r"[A-Za-z][A-Za-z '\-]*")
 _WORDS = re.compile(r"[A-Za-z]+")
 
 
+class AlsoReply(BaseModel):
+    """The second fact of a clue (ADR 0009). It cannot hold a third."""
+
+    model_config = ConfigDict(extra="forbid")
+    fact: StrictStr
+    names: list[StrictStr]
+
+
 class FactReply(BaseModel):
     model_config = ConfigDict(extra="forbid")
     fact: StrictStr
     names: list[StrictStr]
+    also: AlsoReply | None = None
 
 
 class SolutionReply(BaseModel):
@@ -53,6 +72,19 @@ class SolutionReply(BaseModel):
     culprit: StrictStr
     place: StrictStr
     item: StrictStr
+    # The richer board only. Optional here so one model parses both reply versions.
+    motive: StrictStr | None = None
+    window: StrictStr | None = None
+    method: StrictStr | None = None
+
+
+class StepReply(BaseModel):
+    """One deduction the reader must make: ["is" or "not", a board slot, a name], and the clue
+    numbers (from 1) that give it."""
+
+    model_config = ConfigDict(extra="forbid")
+    deduction: list[StrictStr]
+    clues: list[StrictInt]
 
 
 class MysteryReply(BaseModel):
@@ -72,6 +104,12 @@ class MysteryReply(BaseModel):
     reveal: StrictStr | None = None
     place_tags: list[StrictStr] | None = None
     item_tags: list[StrictStr] | None = None
+    # The richer board (ADR 0009): all or none, by whether the book's pack has [rich].
+    motives: list[StrictStr] | None = None
+    windows: list[StrictStr] | None = None
+    methods: list[StrictStr] | None = None
+    herrings: list[StrictInt] | None = None  # clue numbers, from 1
+    steps: list[StepReply] | None = None
 
 
 class OutlineCaseReply(BaseModel):
@@ -118,6 +156,11 @@ class CaseScenesReply(BaseModel):
 
 
 MYSTERY_NARRATIVE = ("opening", "beats", "reveal", "place_tags", "item_tags")
+RICH_KEYS = ("motives", "windows", "methods", "herrings", "steps")
+# The extra lists of the richer board: the slot of a name, and the key that holds its list.
+RICH_LISTS = {"motive": "motives", "window": "windows", "method": "methods"}
+RICH_SOLUTION = tuple(RICH_LISTS)
+_SLOTS = ("suspect", "place", "item", *RICH_LISTS)
 FINALE_NARRATIVE = ("detective", "prologue", "epilogue")
 FINALE_OUTLINE = ("thread", "payoff", "outline")
 
@@ -183,14 +226,11 @@ def mystery_value(reply: MysteryReply) -> dict:
         "places": [name.strip() for name in reply.places],
         "items": [name.strip() for name in reply.items],
         "solution": {
-            "culprit": reply.solution.culprit.strip(),
-            "place": reply.solution.place.strip(),
-            "item": reply.solution.item.strip(),
+            key: getattr(reply.solution, key).strip()
+            for key in ("culprit", "place", "item", *RICH_SOLUTION)
+            if getattr(reply.solution, key) is not None
         },
-        "clues": [
-            {"fact": clue.fact.strip(), "names": [name.strip() for name in clue.names]}
-            for clue in reply.clues
-        ],
+        "clues": [_clue_value(clue) for clue in reply.clues],
         "missing_words": [to_entry(word).display for word in reply.missing_words],
         "hints": [hint.strip() for hint in reply.hints],
     }
@@ -198,6 +238,27 @@ def mystery_value(reply: MysteryReply) -> dict:
         sent = getattr(reply, key)
         if sent is not None:
             value[key] = sent.strip() if isinstance(sent, str) else [text.strip() for text in sent]
+    for key in ("motives", "windows", "methods"):
+        if getattr(reply, key) is not None:
+            value[key] = [name.strip() for name in getattr(reply, key)]
+    if reply.herrings is not None:
+        value["herrings"] = list(reply.herrings)
+    if reply.steps is not None:
+        value["steps"] = [
+            {"deduction": [part.strip() for part in step.deduction], "clues": list(step.clues)}
+            for step in reply.steps
+        ]
+    return value
+
+
+def _clue_value(clue: FactReply) -> dict:
+    """A clue as stored: the second fact only when sent, so an older reply stores as it did."""
+    value = {"fact": clue.fact.strip(), "names": [name.strip() for name in clue.names]}
+    if clue.also is not None:
+        value["also"] = {
+            "fact": clue.also.fact.strip(),
+            "names": [name.strip() for name in clue.also.names],
+        }
     return value
 
 
@@ -283,14 +344,14 @@ def _spoiler_problems(value: dict) -> list[str]:
     for number, (beat, clue) in enumerate(
         zip(value["beats"], value["clues"], strict=False), start=1
     ):
-        allowed = {_fold(name) for name in clue["names"]}
+        allowed = {_fold(name) for name in clue_names(clue)}
         extra = [name for name in _names_in(beat, board) if _fold(name) not in allowed]
         if extra:
             problems.append(
                 f"beat {number} names {', '.join(extra)}, which clue {number} does not name; "
                 "a beat may only use the names its own clue uses"
             )
-    given = _names_in(value["opening"], list(value["solution"].values()))
+    given = _names_in(value["opening"], answer_names(value))
     if given:
         problems.append(f"opening names {', '.join(given)}, which is part of the solution")
     return problems
@@ -300,23 +361,51 @@ def fact_of(clue: dict) -> tuple[str, ...]:
     return (clue["fact"], *clue["names"])
 
 
+def facts_of(clue: dict) -> list[tuple[str, ...]]:
+    """Every fact a stored clue states: the first, then the second when it has one."""
+    facts = [fact_of(clue)]
+    if "also" in clue:
+        facts.append(fact_of(clue["also"]))
+    return facts
+
+
+def answer_names(value: dict) -> list[str]:
+    """The culprit, the place and the item: what the hints and the reveal give away. The motive,
+    the window and the method of a richer mystery are not printed as the answer."""
+    solution = value["solution"]
+    return [solution["culprit"], solution["place"], solution["item"]]
+
+
+def clue_names(clue: dict) -> list[str]:
+    return [name for fact in facts_of(clue) for name in fact[1:]]
+
+
+def rendered_clue(pack: StoryPack, clue: dict) -> str:
+    """The printed sentence of a stored clue. A second fact adds its own sentence."""
+    return " ".join(render_clue(pack, fact) for fact in facts_of(clue))
+
+
 def rendered_clues(pack: StoryPack, value: dict) -> list[str]:
     """The printed sentences of a stored mystery, in puzzle order."""
-    return [render_clue(pack, fact_of(clue)) for clue in value["clues"]]
+    return [rendered_clue(pack, clue) for clue in value["clues"]]
+
+
+def _board_lists(value: dict, pack: StoryPack) -> list[tuple[str, list[str]]]:
+    """The name lists of a stored mystery. The extra lists count only for a rich pack."""
+    lists = [(label, value[label]) for label in ("suspects", "places", "items")]
+    if pack.rich:
+        lists += [(key, value[key]) for key in RICH_LISTS.values() if key in value]
+    return lists
 
 
 def _board_problems(value: dict, ctx: MysteryContext) -> list[str]:
     size = ctx.pack.board_size
     problems = []
-    for label, names in (
-        ("suspects", value["suspects"]),
-        ("places", value["places"]),
-        ("items", value["items"]),
-    ):
+    for label, names in _board_lists(value, ctx.pack):
         if len(names) != size:
             problems.append(f"{label}: expected {size}, got {len(names)}")
     for field_name, name in [("port", value["port"])] + [
-        (label, name) for label in ("suspects", "places", "items") for name in value[label]
+        (label, name) for label, names in _board_lists(value, ctx.pack) for name in names
     ]:
         problems += [
             f"{field_name} {name!r}: {found}" for found in _name_problems(name, ctx.screens)
@@ -328,7 +417,7 @@ def _board_problems(value: dict, ctx: MysteryContext) -> list[str]:
             f"port {value['port']!r} is not the setting the outline planned for mystery "
             f"{ctx.number}: {ctx.planned_port!r}"
         )
-    board = [*value["suspects"], *value["places"], *value["items"]]
+    board = [name for _, names in _board_lists(value, ctx.pack) for name in names]
     folded = [_fold(name) for name in board]
     problems += [
         f"{name!r} appears more than once on the board"
@@ -338,16 +427,128 @@ def _board_problems(value: dict, ctx: MysteryContext) -> list[str]:
     return problems
 
 
+def _board_of(value: dict) -> Board:
+    return Board(
+        value["suspects"],
+        value["places"],
+        value["items"],
+        value.get("motives", ()),
+        value.get("windows", ()),
+        value.get("methods", ()),
+    )
+
+
+def _answer_of(value: dict) -> Answer:
+    solution = value["solution"]
+    return Answer(
+        solution["culprit"],
+        solution["place"],
+        solution["item"],
+        *(solution.get(key, "") for key in RICH_SOLUTION),
+    )
+
+
+def _rich_shape_problems(value: dict, ctx: MysteryContext) -> list[str]:
+    """The richer board needs all of its parts, or none of them (ADR 0009). A pack without [rich]
+    refuses every part, and nothing is repaired."""
+    rich = ctx.pack.rich
+    solution_keys = [key for key in RICH_SOLUTION if key in value["solution"]]
+    also = [number for number, clue in enumerate(value["clues"], 1) if "also" in clue]
+    if rich is None:
+        problems = _presence_problems(value, RICH_KEYS, None, "rich")
+        if solution_keys:
+            problems.append(
+                "this book's story pack has no [rich] section; remove from solution: "
+                + ", ".join(solution_keys)
+            )
+        if also:
+            problems.append(
+                "this book's story pack has no [rich] section; remove 'also' from clue "
+                + ", ".join(str(number) for number in also)
+            )
+        return problems
+    problems = _presence_problems(value, RICH_KEYS, rich, "rich")
+    absent = [key for key in RICH_SOLUTION if key not in value["solution"]]
+    if absent:
+        problems.append(
+            f"this book's story pack has a [rich] section, so solution also needs: "
+            f"{', '.join(absent)}"
+        )
+    return problems
+
+
+def _deduction_problems(
+    value: dict, board: Board, clue_facts: list[list[tuple[str, ...]]], answer: Answer, rich
+) -> list[str]:
+    """The herrings and the required deductions (ADR 0009, items 3 and 4). Clue numbers count from
+    1, as the author sees them; the solver counts facts from 0."""
+    flat = [fact for facts in clue_facts for fact in facts]
+    first = {}
+    position = 0
+    for number, facts in enumerate(clue_facts, start=1):
+        first[number] = list(range(position, position + len(facts)))
+        position += len(facts)
+    problems: list[str] = []
+    direct = direct_clues(board, flat, answer.suspect)
+    if direct:
+        numbers = sorted({n for n, indexes in first.items() if set(indexes) & set(direct)})
+        problems.append(
+            f"clue {numbers[0]} names the culprit alone; no clue may give the culprit away"
+        )
+    herrings = value["herrings"]
+    bad = [n for n in herrings if n not in first]
+    if bad:
+        problems.append(f"herrings {bad} are not clue numbers (1 to {len(first)})")
+    else:
+        # The first fact of a herring clue points at an innocent suspect.
+        pointers = [first[number][0] for number in herrings]
+        problem = herring_problem(board, flat, pointers, answer.suspect)
+        if problem:
+            problems.append(problem)
+    steps = value["steps"]
+    if len(steps) < rich.min_steps:
+        problems.append(f"expected at least {rich.min_steps} steps, got {len(steps)}")
+    for number, step in enumerate(steps, start=1):
+        problems += _step_problems(number, step, board, first, flat)
+    if steps and steps[-1]["deduction"] != ["is", "suspect", answer.suspect]:
+        problems.append(f'the last step must be ["is", "suspect", {answer.suspect!r}], the culprit')
+    return problems
+
+
+def _step_problems(number: int, step: dict, board: Board, first: dict, flat: list) -> list[str]:
+    deduction, clues = step["deduction"], step["clues"]
+    label = f"step {number}"
+    if len(deduction) != 3 or deduction[0] not in ("is", "not"):
+        return [f'{label}: deduction must be ["is" or "not", a board slot, a name]']
+    mode, slot, name = deduction
+    try:
+        names = board.names(slot)
+    except KeyError:
+        return [f"{label}: {slot!r} is not a board slot ({', '.join(_SLOTS)})"]
+    if name not in names:
+        return [f"{label}: {name!r} is not on the board's {slot} list"]
+    if not clues or any(clue not in first for clue in clues):
+        return [f"{label}: clues must be clue numbers from 1 to {len(first)}"]
+    used = tuple(index for clue in clues for index in first[clue])
+    problem = step_problem(board, flat, Step((mode, slot, name), used))
+    return [f"{label} does not follow from clues {clues}"] if problem else []
+
+
 def mystery_problems(reply: MysteryReply, ctx: MysteryContext) -> list[str]:
     """Every reason this mystery cannot be saved. Empty means it can."""
     value = mystery_value(reply)
-    problems = _board_problems(value, ctx)
+    rich = ctx.pack.rich
+    shape = _rich_shape_problems(value, ctx)
+    problems = _board_problems(value, ctx) + shape
     board_ok = not problems
-    mystery = Mystery(value["suspects"], value["places"], value["items"])
-    solution = value["solution"]
-    answer = Answer(solution["culprit"], solution["place"], solution["item"])
-    board_lists = (mystery.suspects, mystery.places, mystery.items)
-    for name, names in zip(answer[:3], board_lists, strict=True):
+    board = _board_of(value) if board_ok else None
+    answer = _answer_of(value)
+    board_lists = (value["suspects"], value["places"], value["items"])
+    slots = [answer.suspect, answer.place, answer.item]
+    if rich:
+        slots += [answer.motive, answer.window, answer.method]
+        board_lists += tuple(value.get(key, []) for key in RICH_LISTS.values())
+    for name, names in zip(slots, board_lists, strict=True):
         if name not in names:
             problems.append(f"solution names {name!r}, which is not on the board in that slot")
             board_ok = False
@@ -355,30 +556,42 @@ def mystery_problems(reply: MysteryReply, ctx: MysteryContext) -> list[str]:
     per_mystery = ctx.pack.puzzles_per_mystery
     if len(value["clues"]) != per_mystery:
         problems.append(f"expected {per_mystery} clues, got {len(value['clues'])}")
-    facts, facts_ok = [], True
+    arity = ctx.pack.fact_arity
+    clue_facts, facts_ok = [], True
     for number, clue in enumerate(value["clues"], start=1):
-        fact = fact_of(clue)
-        problem = fact_problem(mystery, fact) if board_ok else None
-        if clue["fact"] not in FACT_ARITY:
-            problem = f"unknown fact kind {clue['fact']!r}; use one of {sorted(FACT_ARITY)}"
-        if problem:
-            problems.append(f"clue {number}: {problem}")
-            facts_ok = False
-        facts.append(fact)
-    if board_ok and facts_ok and len(facts) == per_mystery:
-        found = solve(mystery, facts)
+        facts = facts_of(clue)
+        clue_facts.append(facts)
+        for fact in facts:
+            problem = fact_problem(board, fact) if board_ok else None
+            if fact[0] not in arity:
+                problem = f"unknown fact kind {fact[0]!r}; use one of {sorted(arity)}"
+            if problem:
+                problems.append(f"clue {number}: {problem}")
+                facts_ok = False
+    flat = [fact for facts in clue_facts for fact in facts]
+    if board_ok and facts_ok and len(clue_facts) == per_mystery:
+        found = solve(board, flat)
         if found != {answer}:
             problems.append(
                 f"the clues leave {len(found)} possible answers; they must leave exactly the one "
                 f"in 'solution'"
             )
+        elif rich and not shape:
+            problems += _deduction_problems(value, board, clue_facts, answer, rich)
 
     problems += _missing_word_problems(value, ctx)
     problems += _hint_problems(value, ctx)
     problems += _mystery_narrative_problems(value, ctx, board_ok)
     # Everything printed or stored is now checked, so the grid and the final puzzle can be tried.
-    if board_ok and facts_ok and len(facts) == per_mystery:
-        sentences = [render_clue(ctx.pack, fact) for fact in facts]
+    if board_ok and facts_ok and len(clue_facts) == per_mystery:
+        sentences = rendered_clues(ctx.pack, value)
+        if rich:
+            problems += [
+                f"clue {number} has {len(clue_letters(sentence))} letters; at most "
+                f"{rich.max_clue_letters} fit the free cells of a grid"
+                for number, sentence in enumerate(sentences, start=1)
+                if len(clue_letters(sentence)) > rich.max_clue_letters
+            ]
         problems += _grid_problems(value, sentences, ctx)
         problems += _final_box_problems(ctx.phrase, [*ctx.other_clues, *sentences])
     return problems
@@ -416,9 +629,8 @@ def _hint_problems(value: dict, ctx: MysteryContext) -> list[str]:
             f"hint {number}: {found}"
             for found in _prose_problems(hint, MAX_HINT_CHARS, ctx.screens)
         ]
-    solution = value["solution"]
     given = _fold(hints[2])
-    left_out = [name for name in solution.values() if _fold(name) not in given]
+    left_out = [name for name in answer_names(value) if _fold(name) not in given]
     if left_out:
         problems.append(f"hint 3 is the answer, so it must name {', '.join(left_out)}")
     return problems

@@ -54,6 +54,11 @@ _FIELD_LINE = re.compile(r"([A-Z][A-Z_]*):(?: (.*))?")
 _ARTICLE = re.compile(r"^(?:the|a|an) ", re.IGNORECASE)
 
 
+def _clue_facts(clues: list[dict]) -> list[dict]:
+    """Every fact the clues state, the second fact of a richer clue (ADR 0009) included."""
+    return [fact for clue in clues for fact in (clue, *([clue["also"]] if "also" in clue else []))]
+
+
 def is_fake_out(number: int) -> bool:
     """Cases 2, 5, 8 and so on: about 1 in 3, never case 1, never two in a row (owner,
     2026-12-10). It counts every printed case, so changing a `video` mark changes no pick."""
@@ -158,8 +163,8 @@ def _solution_problems(sheet: Sheet, value: dict, number: int) -> list[str]:
         problems.append("FRAME_TARGET must be an innocent suspect other than POV_FIGURE")
     place = solution["place"]
     for who in {pov, target} - {""}:
-        for clue in value.get("clues", []):
-            kind_of, names = clue["fact"], clue["names"]
+        for fact in _clue_facts(value.get("clues", [])):
+            kind_of, names = fact["fact"], fact["names"]
             if kind_of == "not_at" and names == [who, place]:
                 problems.append(f"a clue says the {who} was not in the {place}")
             if kind_of == "at" and names[0] == who and names[1] != place:

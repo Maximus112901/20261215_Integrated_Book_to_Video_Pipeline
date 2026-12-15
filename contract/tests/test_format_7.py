@@ -152,3 +152,57 @@ def test_a_puzzle_clue_must_say_the_names_of_its_second_fact():
     data["case"]["clues"][2] = "The Gardener was in the Orchard."
     with pytest.raises(PackError, match="does not say"):
         read(data)
+
+
+def with_deductions(data: dict, **keys) -> dict:
+    data["story"]["cases"][0]["value"].update(keys)
+    say_all(data)
+    return data
+
+
+def herring_pack(**keys) -> dict:
+    """Clue 1 now points at the Baker, who is innocent, and still rules the Baker out."""
+    data = rich_pack()
+    data["story"]["cases"][0]["value"]["clues"][0] = clue(
+        "carried", "Baker", "Rope", also=("not_culprit", "Baker")
+    )
+    data["story"]["cases"][0]["value"].update(keys)
+    say_all(data)
+    sentence = "The Baker held the Rope, and the Baker is innocent."
+    retell(data["puzzles"][0], sentence)
+    data["case"]["clues"][0] = sentence
+    return data
+
+
+def test_herrings_and_steps_are_read_and_checked():
+    data = herring_pack(
+        herrings=[1],
+        steps=[
+            {"deduction": ["not", "suspect", "Baker"], "clues": [1]},
+            {"deduction": ["is", "suspect", "Gardener"], "clues": [1, 2, 3, 4]},
+        ],
+    )
+    mystery = read(data).story.mysteries[0]
+    assert mystery.herrings == (0,)
+    assert mystery.steps[1].clues == (0, 1, 2, 3, 4, 5, 6, 7)
+
+
+def test_a_herring_on_a_clue_that_is_not_a_suspect_pointer_is_refused():
+    with pytest.raises(PackError, match="herring"):
+        read(with_deductions(rich_pack(), herrings=[1]))
+
+
+def test_a_step_that_does_not_follow_is_refused():
+    data = with_deductions(
+        rich_pack(), steps=[{"deduction": ["is", "suspect", "Gardener"], "clues": [1]}]
+    )
+    with pytest.raises(PackError, match="does not follow"):
+        read(data)
+
+
+def test_a_step_with_a_bad_shape_is_refused():
+    data = with_deductions(
+        rich_pack(), steps=[{"deduction": ["maybe", "suspect", "Gardener"], "clues": [1]}]
+    )
+    with pytest.raises(PackError, match="expected"):
+        read(data)

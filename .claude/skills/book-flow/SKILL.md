@@ -26,7 +26,7 @@ Run commands from the repository root. Give the owner PowerShell commands only w
 | video-art | Case pictures and backgrounds for the video | `interior-art` |
 | pack | `uv run factory sync --book <slug>` | none |
 
-- Before the first save of cases for a book, the real-names list must exist. The owner makes it with the [real-names prompt](real-names-prompt.md) and an outside chatbot. Fill the placeholders from the brief, give the owner the prompt, and stop (see section 3). The check that reads the list is not built yet (Run E, item 1). Until then the list is an owner record and nothing refuses a story that breaks it.
+- Before the first save of cases for a book, the real-names list must exist. The owner makes it with the [real-names prompt](real-names-prompt.md) and an outside chatbot. Fill the placeholders from the brief, give the owner the prompt, and stop (see section 3). `check-cases` and `save-cases` read the list at `assets/books/<slug>/real-names.txt` and refuse a story that matches an entry. A book with no list gets a note only.
 - Run `book/scripts/backup-db.ps1` once before any save of cases or picture phrases. The command guard blocks those saves without a backup from the last 30 minutes.
 - Save Claude's own content only through the reply door, as `Claude Code (<model id>)`. Never use `type-list` for it.
 - Choose defaults for small choices. List them in the report. Do not ask.

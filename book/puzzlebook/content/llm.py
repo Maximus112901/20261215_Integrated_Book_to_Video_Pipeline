@@ -30,6 +30,7 @@ from puzzlebook.content.cases import (
     IllustrationsReply,
     MysteryContext,
     MysteryReply,
+    answer_names,
     case_scene_problems,
     finale_problems,
     finale_value,
@@ -44,6 +45,7 @@ from puzzlebook.content.listing_reply import (
     ListingCopyReply,
     listing_copy_problems,
 )
+from puzzlebook.content.real_names import RealName, real_name_problems
 from puzzlebook.content.research import date_problems, query_problems, source_problems
 from puzzlebook.content.store import (
     ALREADY_SAVED,
@@ -90,7 +92,7 @@ from puzzlebook.research.themes import (
     ThemesReply,
     write_theme_file,
 )
-from puzzlebook.story import FACT_SLOTS, StoryPack, load_pack
+from puzzlebook.story import FACT_SLOTS, RICH_FACT_SLOTS, StoryPack, load_pack
 
 PROMPT_DIR = Path(__file__).resolve().parent / "prompts"
 # A template is never edited once used: a change becomes words.v2.txt, so old hashes stay true.
@@ -889,8 +891,11 @@ FINALE = 0  # the position of the finale item; the mysteries are 1, 2, ...
 
 def case_template_id(pack: StoryPack, part: int) -> str:
     """v2 prompts only for a pack with [narrative], v3 when it also names a series character,
-    v4 when it also has [outline] (ADR 0021, ADR 0029, ADR 0031); any other pack keeps v1."""
-    if pack.outline:
+    v4 when it also has [outline] (ADR 0021, ADR 0029, ADR 0031). A mystery of a pack with [rich]
+    takes v5 (ADR 0009). Any other pack keeps v1."""
+    if pack.rich and part != FINALE:
+        version = "v5"
+    elif pack.outline:
         version = "v4"
     elif pack.character:
         version = "v3"
@@ -979,7 +984,7 @@ def _check_saved_finale(pack: StoryPack, finale: dict) -> None:
 
 def _grammar_lines(pack: StoryPack) -> str:
     lines = []
-    for kind, slots in FACT_SLOTS.items():
+    for kind, slots in (RICH_FACT_SLOTS if pack.rich else FACT_SLOTS).items():
         names = ", ".join(f'"<{slot}>"' for slot in slots)
         sentence = pack.clues[kind].format(*(f"<{slot}>" for slot in slots))
         lines.append(f'- {{"fact": "{kind}", "names": [{names}]}}  prints: {sentence}')
@@ -1072,6 +1077,15 @@ def render_case_prompt(
             "max_hint": MAX_HINT_CHARS,
             "max_name": MAX_NAME_CHARS,
         }
+        if pack.rich:
+            values |= {
+                "board_names": pack.board_size * 6,
+                "motive_label": pack.rich.motive,
+                "window_label": pack.rich.window,
+                "method_label": pack.rich.method,
+                "max_clue_letters": pack.rich.max_clue_letters,
+                "min_steps": pack.rich.min_steps,
+            }
         if narrative:
             values |= {
                 "detective": finale.value["detective"],
@@ -1103,6 +1117,7 @@ def check_case_reply(
     rules: ContentRules,
     screens: list[Screen] | None = None,
     revise: bool = False,
+    real_names: list[RealName] | None = None,
 ) -> CaseCheck:
     """Everything save_case_reply does except writing. Also what the dry-run command shows.
     `revise` must be set on purpose: it is the only way to save a part a second time (ADR 0037)."""
@@ -1144,6 +1159,8 @@ def check_case_reply(
         )
         problems = mystery_problems(reply, context)
         value = mystery_value(reply)
+    # The owner's list is the last word, so a reply is checked against it whatever else passed.
+    problems += real_name_problems(value, real_names or [])
     return CaseCheck(prompt, None if problems else value, problems)
 
 
@@ -1173,12 +1190,13 @@ def save_case_reply(
     rules: ContentRules,
     screens: list[Screen] | None = None,
     revise: bool = False,
+    real_names: list[RealName] | None = None,
 ) -> CaseSaveResult:
     """The case and its source="llm" event are written in one transaction, like a word list.
     A revision is a new item with a new event; the earlier item and its event stay in the log."""
     writer = _chatbot_name(writer_name)
     check = check_case_reply(
-        session, book, part, raw, total_puzzles, min_font_pt, rules, screens, revise
+        session, book, part, raw, total_puzzles, min_font_pt, rules, screens, revise, real_names
     )
     if check.value is None:
         return CaseSaveResult(None, check.errors)
@@ -1244,7 +1262,7 @@ def _illustration_work(session: Session, book: Book, total_puzzles: int) -> _Ill
     mysteries = _opening_mysteries(_story_work(session, book, total_puzzles), "picture phrase")
     if saved_illustrations(session, book.id):
         raise ValueError("The picture phrases are already saved; they cannot be replaced")
-    solutions = {item.position: list(item.value["solution"].values()) for item in mysteries}
+    solutions = {item.position: answer_names(item.value) for item in mysteries}
     return _IllustrationWork(solutions, _render_illustration_prompt(book, mysteries))
 
 
@@ -1364,7 +1382,7 @@ def _case_scene_work(
         values = {"companion": companion.spec.description, "companion_role": rules.role}
         template_id = COMPANION_SCENES_TEMPLATE
     mysteries = _opening_mysteries(work, "scene")
-    solutions = {item.position: list(item.value["solution"].values()) for item in mysteries}
+    solutions = {item.position: answer_names(item.value) for item in mysteries}
     saved = {
         item.position: item.value["description"] for item in saved_case_scenes(session, book.id)
     }

@@ -65,6 +65,7 @@ from puzzlebook.video_case import case_document, render_picture, screenshot_html
 from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
 
 FORMAT_VERSION = 6
+RICH_FORMAT_VERSION = 7  # a book whose mysteries have a motive, a window and a method
 INDEX_FORMAT = 6
 FILE_NAME = "video_pack.json"
 CASE_FOLDER = "video_pack"
@@ -178,6 +179,14 @@ def _expected_words(puzzle: Puzzle) -> set[str]:
     return words - {_grid_form(missing)} if missing else words
 
 
+def format_version_of(story: dict | None) -> int:
+    """7 for a story with the richer board (ADR 0009), else the format every other book keeps."""
+    cases = story["cases"] if story else []
+    return (
+        RICH_FORMAT_VERSION if any("motives" in case["value"] for case in cases) else FORMAT_VERSION
+    )
+
+
 def build_document(
     data: BookSpec,
     config: Config,
@@ -248,7 +257,7 @@ def build_document(
             }
         puzzles.append(entry)
     document = {
-        "format_version": FORMAT_VERSION,
+        "format_version": format_version_of(story),
         "book": book_info,
         "puzzles": puzzles,
         "skipped": skipped,

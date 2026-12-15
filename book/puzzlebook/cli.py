@@ -71,6 +71,7 @@ from puzzlebook.content import (
     used_names,
     words_at_limit,
 )
+from puzzlebook.content.real_names import load_real_names, real_names_path
 from puzzlebook.core.books import book_config, create_book, link_niche, update_book_details
 from puzzlebook.core.cover import cover_geometry
 from puzzlebook.core.cover_pdf import PALETTES, TEMPLATES, render_cover
@@ -809,7 +810,13 @@ def _story_puzzles(book: Book, config: Config) -> int:
 
 
 def _case_command(
-    args, config: Config, session: Session, book: Book, rules: ContentRules, screens: list[Screen]
+    args,
+    config: Config,
+    session: Session,
+    book: Book,
+    rules: ContentRules,
+    screens: list[Screen],
+    root: Path,
 ) -> int:
     """The story layer's content door (ADR 0019): one command per step, like the word lists."""
     total = _story_puzzles(book, config)
@@ -833,16 +840,33 @@ def _case_command(
     raw = _read_reply(args.file)
     min_pt = config.kdp.fonts.min_pt
     label = case_label(args.part)
+    real_names = load_real_names(root, book.slug)
+    if real_names is None:
+        print(
+            f"Note: no real-names list at {real_names_path(root, book.slug)}; "
+            "no story text is checked against real names.",
+            file=sys.stderr,
+        )
     if args.command == "check-cases":
         check = check_case_reply(
-            session, book, args.part, raw, total, min_pt, rules, screens, args.revise
+            session, book, args.part, raw, total, min_pt, rules, screens, args.revise, real_names
         )
         for problem in check.errors:
             print(f"Problem: {problem}")
         print(f"Checked: {label} passes" if not check.errors else f"Checked: {label} has problems")
         return 0 if not check.errors else 1
     result = save_case_reply(
-        session, book, args.part, raw, args.chatbot, total, min_pt, rules, screens, args.revise
+        session,
+        book,
+        args.part,
+        raw,
+        args.chatbot,
+        total,
+        min_pt,
+        rules,
+        screens,
+        args.revise,
+        real_names,
     )
     for problem in result.errors:
         print(f"Problem: {problem}")
@@ -1329,7 +1353,7 @@ def _book_command(args, config: Config, session: Session) -> int:
     elif args.command in {"subthemes-prompt", "check-subthemes", "save-subthemes"}:
         return _subthemes_command(args, session, book, rules, screens)
     elif args.command in {"set-story", "case-prompt", "check-cases", "save-cases"}:
-        return _case_command(args, config, session, book, rules, screens)
+        return _case_command(args, config, session, book, rules, screens, root)
     elif args.command in {
         "illustration-prompt",
         "check-illustrations",

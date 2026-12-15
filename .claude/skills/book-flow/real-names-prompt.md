@@ -56,5 +56,5 @@ group where you found no sources.
 ## After the answer
 
 1. Open each source. Delete every entry you cannot confirm.
-2. Save the file as the book's real-names list.
+2. Save the file as `assets/books/<slug>/real-names.txt`.
 3. Read the mysteries yourself. A list catches only the names on it.

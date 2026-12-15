@@ -1,6 +1,6 @@
 # ADR 0009: One mystery model for the book and the video
 
-- **Status:** Proposed (2026-12-15). Becomes **Accepted** when the owner approves the plan, before any code is merged.
+- **Status:** Accepted (2026-12-15). The owner approved the plan and these choices: the real-names list is `assets/books/<slug>/real-names.txt`, a second fact shows in the grid clue only, and only `cruise.v4` is built now.
 - **Size:** Decision (see `AGENTS.md`). It adds a stored format (a story pack version) and merges two solvers.
 
 ## Context
@@ -23,9 +23,10 @@ If nothing changes, every new mystery keeps the same shape. The video and the bo
 4. **Required deductions are listed.** Each mystery lists the steps a reader must take, in order. The solver checks that each step follows from the clues and that no clue names the culprit directly.
 5. **Exit rule.** A mystery is accepted only when its facts leave exactly one culprit, place, item, motive and method. This extends the rule of ADR 0019.
 6. **New story pack versions.** The new grammar is a new pack version (for example `cruise.v2`). A pack that a book already uses is never edited. Old packs still load and still solve.
-7. **Domain rule: no real names, events or identifiable case combinations.** Notes about a real source case stay in a separate notes file. They never enter story text. `check-cases` refuses a text that matches an entry of the book's real-names list. The list is a per-book text file that only the owner writes (owner, 2026-12-15). The owner makes it with an outside chatbot and the [prompt](../../.claude/skills/book-flow/real-names-prompt.md). The path and the loader are not built.
+7. **Domain rule: no real names, events or identifiable case combinations.** Notes about a real source case stay in a separate notes file. They never enter story text. `check-cases` refuses a text that matches an entry of the book's real-names list. The list is a per-book text file that only the owner writes (owner, 2026-12-15). The owner makes it with an outside chatbot and the [prompt](../../.claude/skills/book-flow/real-names-prompt.md). The path is `assets/books/<slug>/real-names.txt`, one entry a line (`NAME | KIND | STATUS | SOURCE URL`, a `combination` joins its parts with `+`). `check-cases` and `save-cases` read it. A book with no list gets a note, and nothing is checked.
 8. **Format 7** (the owner chose it, 2026-12-15). A story case may list `motives`, `windows` and `methods`. The solution then names one of each. A clue may carry one `also` fact. The reader refuses a mystery that leaves more than one answer, and a clue that names the culprit alone. Formats 2 to 6 read none of this: an unknown key is a warning, as before. A witness fact is in the solver but not in the pack yet.
-9. **Built so far:** items 1, 2 (except the witness kind in the pack), 5 and 8 on the reading side, with tests. **Not built:** the book writer, story pack `v2` with templates for the new kinds, the domain rule on real names, herrings and deduction steps in the pack, and the `check-cases` merge.
+9. **Built (2026-12-15):** the one solver, format 7 (with `herrings` and `steps`, checked again by the reader), pack `cruise.v4` (a `[rich]` section, templates for every kind, a cap of 48 clue letters), the v5 mystery prompt, the writer checks in `cases.py`, the real-names loader and the format 7 export. A herring is a clue number. Its first fact points at an innocent suspect, and without it the other clues still give the culprit alone. A step is `{"deduction": ["is"|"not", slot, name], "clues": [numbers]}` and must follow from its clues alone. The last step names the culprit. A pack with `[rich]` takes no character and no outline yet. The witness fact is in the solver, not in the pack. `eras.v4` and the later pack versions are not built.
+10. **Grid fit.** A clue sits in the free cells of a 13 by 13 grid. A trial of 300 grids with 15 words found at least 48 free cells in 99.3% and at least 56 in 86%. A two-fact cruise clue has about 50 letters. The pack caps a clue at 48 letters, and the writer also builds each grid with its real seed, so a clue that does not fit is refused when the reply is checked.
 
 ## Alternatives considered
 
@@ -58,7 +59,6 @@ A rich board needs more than the 10 puzzles of one mystery, so one fact per puzz
 
 - Both outputs read one mystery. Run E items 2 to 4 build on it.
 - The grammar change needs new templates in each story pack version.
-- The 5 by 5 by 5 board may need more clues. The spike must measure this before the ADR is accepted.
 - Revisit the decision if a reader test shows the new clues are unfair.
 
 ## References

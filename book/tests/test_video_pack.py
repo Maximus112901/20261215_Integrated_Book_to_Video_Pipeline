@@ -8,12 +8,14 @@ from pathlib import Path
 import pytest
 from briefs import add_brief_to_file
 from pack_contract.book_files import parse_book_files
+from rich_fixtures import rich_mystery_reply
 from story_fixtures import (
     PHRASE,
     cold_open_sheet,
     finale_reply,
     make_book,
     mystery_reply,
+    narrative_finale_reply,
     write_reply,
 )
 
@@ -393,6 +395,51 @@ def test_a_story_book_writes_a_pack_for_each_video_case_only(tmp_path, monkeypat
     _mark(notes[1], "book_only")
     assert main(command) == 1
     assert [path.name for path in (folder / "video_pack").iterdir()] == ["index.json"]
+
+
+def test_a_rich_book_writes_format_7_that_the_video_reader_solves(tmp_path, monkeypatch, capsys):
+    """Round trip (ADR 0009): the book writes the richer board, and the shared reader checks that
+    the clues still leave one answer."""
+    root = _project(tmp_path, monkeypatch)
+    db = ["--db", str(make_book(tmp_path))]
+    assert main([*db, "set-story", "--book", "cruise", "--pack", "cruise.v4"]) == 0
+    replies = [
+        ("finale", narrative_finale_reply()),
+        ("1", rich_mystery_reply()),
+        ("2", rich_mystery_reply("Rome")),
+    ]
+    for part, reply in replies:
+        path = write_reply(tmp_path, f"{part}.json", reply)
+        save = ["save-cases", "--book", "cruise", "--chatbot", "Claude Code (test)"]
+        assert main([*db, *save, "--part", part, "--file", str(path)]) == 0
+    folder = root / "out"
+    export = ["export", "--book", "cruise", *REPORTLAB, "--keyword", "Cruise"]
+    assert main([*db, *export, "--related", "A", "--related", "B", "--out", str(folder)]) == 0
+    _record_asin(db, "cruise")
+    assert main([*db, "case-notes", "--book", "cruise"]) == 0
+    notes = [root / "designs" / "cruise" / "case_notes" / f"case-{n}.toml" for n in (1, 2)]
+    _mark(notes[0], "video")
+    _mark(notes[1], "book_only")
+    cold_open = [*db, "cold-open", "--book", "cruise"]
+    assert main(cold_open) == 1
+    sheet = root / "designs" / "cruise" / "cold_open" / "case-1.md"
+    sheet.write_bytes(cold_open_sheet(1, replies[1][1]).encode("utf-8"))
+    assert main(cold_open) == 0
+    capsys.readouterr()
+    command = [*db, "video-pack", "--book", "cruise", "--out", str(folder)]
+    assert main(command) == 0, capsys.readouterr().err
+
+    pack_folder = folder / "video_pack"
+    pack = json.loads((pack_folder / "case-001.json").read_bytes())
+    assert pack["format_version"] == 7
+    assert any("also" in clue for clue in pack["story"]["cases"][0]["value"]["clues"])
+    book = parse_book_files(_read_folder(pack_folder), video_grid_sizes=VIDEO_SIZES)
+    mystery = book.story.mysteries[0]
+    assert mystery.herrings == (0,) and len(mystery.steps) == 2
+    assert len(mystery.facts()) > len(mystery.clues)
+    capsys.readouterr()
+    assert main([*db, "status", "--book", "cruise", "--out", str(folder)]) == 0
+    assert "Video pack: current" in capsys.readouterr().out
 
 
 def test_a_made_case_keeps_its_pack_and_needs_no_sheet(tmp_path, monkeypatch, capsys):

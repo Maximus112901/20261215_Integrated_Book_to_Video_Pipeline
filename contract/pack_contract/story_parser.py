@@ -5,10 +5,17 @@ otherwise appear in a finished video (ADR 0009).
 """
 
 from collections.abc import Sequence
+from dataclasses import replace
 
 from pack_contract.book import Puzzle, puzzles_of
 from pack_contract.errors import PackError
-from pack_contract.mystery_solver import direct_clues, solve
+from pack_contract.mystery_solver import (
+    Step,
+    direct_clues,
+    herring_problem,
+    solve,
+    step_problem,
+)
 from pack_contract.story import (
     CROSS_OUT_SLOTS,
     FACT_SLOTS,
@@ -98,6 +105,13 @@ def _parse_case(reader: ObjectReader, rich: bool = False) -> Mystery:
                 f"{value.path}.item_tags",
                 f"{len(item_tags)} tags but {len(board['item'])} items",
             )
+    herrings: tuple[int, ...] = ()
+    step_specs: list[tuple[tuple[str, str, str], list[int]]] = []
+    if rich:
+        if value.has("herrings"):
+            herrings = tuple(number - 1 for number in value.integers("herrings", minimum=1))
+        if value.has("steps"):
+            step_specs = [_parse_step(item, board) for item in value.objects("steps")]
     value.finish()
 
     mystery = Mystery(
@@ -121,7 +135,49 @@ def _parse_case(reader: ObjectReader, rich: bool = False) -> Mystery:
     )
     if rich:
         _check_one_answer(mystery, value.path)
+        mystery = _with_deductions(mystery, herrings, step_specs, value.path)
     return mystery
+
+
+def _parse_step(reader: ObjectReader, board: dict[str, tuple[str, ...]]):
+    parts = reader.texts("deduction")
+    where = f"{reader.path}.deduction"
+    if len(parts) != 3 or parts[0] not in ("is", "not") or parts[1] not in board:
+        raise PackError(where, 'expected ["is" or "not", a board slot, a name on that list]')
+    mode, slot, name = parts
+    if name not in board[slot]:
+        raise PackError(where, f"{name!r} is not on the board's {slot} list")
+    clues = reader.integers("clues", minimum=1)
+    reader.finish()
+    if not clues:
+        raise PackError(f"{reader.path}.clues", "a step needs at least one clue")
+    return (mode, slot, name), clues
+
+
+def _with_deductions(mystery: Mystery, herrings, step_specs, path: str) -> Mystery:
+    """Check the herrings and steps with the solver and return the mystery that holds them. The
+    reader does not trust the writer, so it checks again (ADR 0009)."""
+    count = len(mystery.clues)
+    if any(index >= count for index in herrings):
+        raise PackError(f"{path}.herrings", f"a clue number is above {count}")
+    # The first fact of a herring clue points at the innocent. Its second may say anything true.
+    fact_indexes = [mystery.fact_indexes(index)[0] for index in herrings]
+    problem = herring_problem(
+        mystery.board(), mystery.facts(), fact_indexes, mystery.solution.culprit
+    )
+    if problem:
+        raise PackError(f"{path}.herrings", problem)
+    steps = []
+    for deduction, clue_numbers in step_specs:
+        if any(number > count for number in clue_numbers):
+            raise PackError(f"{path}.steps", f"a clue number is above {count}")
+        used = tuple(i for number in clue_numbers for i in mystery.fact_indexes(number - 1))
+        step = Step(deduction, used)
+        problem = step_problem(mystery.board(), mystery.facts(), step)
+        if problem:
+            raise PackError(f"{path}.steps", problem)
+        steps.append(step)
+    return replace(mystery, herrings=tuple(herrings), steps=tuple(steps))
 
 
 def _check_one_answer(mystery: Mystery, path: str) -> None:

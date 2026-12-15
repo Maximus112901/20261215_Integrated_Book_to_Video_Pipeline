@@ -6,7 +6,7 @@ the letter positions are chosen here, from the book's seed, and handed to `core/
 
 from random import Random
 
-from puzzlebook.content.cases import rendered_clues
+from puzzlebook.content.cases import clue_names, rendered_clues
 from puzzlebook.core.models import Book, ContentItem, PuzzleContent
 from puzzlebook.core.seeds import puzzle_seed
 from puzzlebook.core.story_shape import StoryMystery, StoryShape, StoryWording
@@ -35,7 +35,7 @@ def _puzzle_tags(value: dict) -> list[list[str]] | None:
         list(
             dict.fromkeys(
                 tag
-                for name in clue["names"]
+                for name in clue_names(clue)
                 if (tag := tag_of.get(name.casefold())) and tag != NO_PROP
             )
         )

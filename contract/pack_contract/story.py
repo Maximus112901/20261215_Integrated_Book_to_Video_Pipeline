@@ -6,7 +6,7 @@ There is no field for the finale: a case file video never shows it (ADR 0009), s
 import re
 from dataclasses import dataclass
 
-from pack_contract.mystery_solver import BASE_FACT_SLOTS, Board, Fact
+from pack_contract.mystery_solver import BASE_FACT_SLOTS, Board, Fact, Step
 from pack_contract.mystery_solver import FACT_SLOTS as RICH_FACT_SLOTS  # noqa: F401
 
 # Formats 2 to 6 read only the base kinds. The richer kinds of ADR 0009 wait for format 7.
@@ -104,6 +104,10 @@ class Mystery:
     motives: tuple[str, ...] = ()  # format 7: the richer board lists, empty when absent
     windows: tuple[str, ...] = ()
     methods: tuple[str, ...] = ()
+    # Format 7 only. A herring is a clue index (from 0) that points at an innocent suspect. A step
+    # is a deduction the reader must make, with the facts it uses (fact indexes, see `facts`).
+    herrings: tuple[int, ...] = ()
+    steps: tuple[Step, ...] = ()
 
     def board(self) -> Board:
         return Board(
@@ -113,6 +117,11 @@ class Mystery:
     def facts(self) -> list[Fact]:
         """Every fact of every clue, in puzzle order."""
         return [fact for clue in self.clues for fact in clue.facts()]
+
+    def fact_indexes(self, clue_index: int) -> tuple[int, ...]:
+        """The positions in `facts()` of the facts that one clue states."""
+        start = sum(len(clue.facts()) for clue in self.clues[:clue_index])
+        return tuple(range(start, start + len(self.clues[clue_index].facts())))
 
     def unlock_clue(self, item: str) -> int | None:
         """The index of the puzzle whose missing word is this item, or None. The item's card on

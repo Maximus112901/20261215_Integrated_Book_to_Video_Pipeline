@@ -23,10 +23,10 @@ from puzzlebook.video_pack import (
     CASE_FILE_NAME,
     CASE_FOLDER,
     FILE_NAME,
-    FORMAT_VERSION,
     character_assets,
     companion_problem,
     export_hashes,
+    format_version_of,
     sha256_of,
 )
 
@@ -62,7 +62,7 @@ def _is_current(
         recorded = dict(document["export"])
         recorded.pop("notes_sha256", None)
         return (
-            document["format_version"] == FORMAT_VERSION
+            document["format_version"] == format_version_of(document.get("story"))
             and recorded == export_hashes(folder)
             and document["assets"]["cover_pdf"]["sha256"] == sha256_of(folder / "cover.pdf")
             and document["book"]["amazon_url"] == link

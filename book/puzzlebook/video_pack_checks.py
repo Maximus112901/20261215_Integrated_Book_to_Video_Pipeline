@@ -20,14 +20,31 @@ from puzzlebook.design.rig import (
 )
 from puzzlebook.puzzles.casefile import CASE_FILE, clue_letters, reads_anywhere
 from puzzlebook.puzzles.wordsearch import _grid_form
-from puzzlebook.story import FACT_SLOTS
+from puzzlebook.story import FACT_SLOTS, RICH_FACT_SLOTS
 
 VIDEO_SIZES = frozenset({12, 13, 15, 17})
 NARRATIVE_KEYS = ("opening", "beats", "reveal")
-_BOARD_LISTS = {"suspect": "suspects", "place": "places", "item": "items"}
+_BOARD_LISTS = {
+    "suspect": "suspects",
+    "place": "places",
+    "item": "items",
+    "motive": "motives",
+    "window": "windows",
+    "method": "methods",
+}
 _SOLUTION_SLOTS = {"culprit": "suspects", "place": "places", "item": "items"}
+# The richer board of ADR 0009 (format 7): its answer keys and the lists they come from.
+_RICH_SOLUTION_SLOTS = {"motive": "motives", "window": "windows", "method": "methods"}
 # Facts that rule a name out, so they can never name part of the answer.
-_RULING_OUT = ("not_culprit", "not_weapon", "not_scene")
+_RULING_OUT = (
+    "not_culprit",
+    "not_weapon",
+    "not_scene",
+    "not_motive",
+    "not_in_window",
+    "not_method",
+    "not_crime_window",
+)
 
 
 def _fold(name: str) -> str:
@@ -40,6 +57,11 @@ def _repeats(values: list) -> list:
 
 def _board_names(value: dict) -> list[str]:
     return [name for key in _BOARD_LISTS.values() for name in value.get(key, [])]
+
+
+def _is_rich(value: dict) -> bool:
+    """A mystery with the richer board, which goes into a format 7 pack."""
+    return "motives" in value
 
 
 def _asset_problems(assets: dict) -> list[str]:
@@ -293,15 +315,27 @@ def _board_problems(label: str, value: dict) -> list[str]:
     problems = [f"{label}: a board name is blank"] if "" in folded else []
     problems += [f"{label}: board name {name!r} appears twice" for name in _repeats(folded)]
     solution = value.get("solution", {})
-    for slot, key in _SOLUTION_SLOTS.items():
+    slots = _SOLUTION_SLOTS | (_RICH_SOLUTION_SLOTS if _is_rich(value) else {})
+    for slot, key in slots.items():
         if solution.get(slot) not in value.get(key, []):
             problems.append(f"{label}: the solution's {slot} is not a name on the board")
     return problems
 
 
-def _clue_problems(label: str, value: dict, fact: dict, sentence: str) -> list[str]:
+def _clue_problems(label: str, value: dict, clue: dict, sentence: str) -> list[str]:
+    """Every fact of a clue is checked. A second fact (`also`) is allowed only on a rich board."""
+    problems = _fact_problems(label, value, clue, sentence)
+    if "also" in clue:
+        if _is_rich(value) and isinstance(clue["also"], dict):
+            problems += _fact_problems(label, value, clue["also"], sentence)
+        else:
+            problems.append(f"{label}: a second fact needs the richer board")
+    return problems
+
+
+def _fact_problems(label: str, value: dict, fact: dict, sentence: str) -> list[str]:
     kind, names = fact.get("fact"), fact.get("names", [])
-    slots = FACT_SLOTS.get(kind)
+    slots = (RICH_FACT_SLOTS if _is_rich(value) else FACT_SLOTS).get(kind)
     if slots is None or len(names) != len(slots):
         return [f"{label}: fact {kind!r} with {len(names)} name(s) is not a known fact"]
     problems = []
@@ -348,7 +382,8 @@ def _mystery_problems(number: int, value: dict, puzzles: list[dict], narrative: 
     if len(hints) != 3:
         problems.append(f"{label}: needs 3 hints")
     else:
-        answer = value.get("solution", {}).values()
+        solution = value.get("solution", {})
+        answer = [solution.get(key, "") for key in ("culprit", "place", "item")]
         if any(_fold(str(name)) not in _fold(str(hints[2])) for name in answer):
             problems.append(f"{label}: hint 3 does not name the culprit, place and item")
     return problems

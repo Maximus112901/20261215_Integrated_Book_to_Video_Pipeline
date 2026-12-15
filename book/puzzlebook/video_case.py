@@ -58,7 +58,10 @@ def case_document(book: dict, number: int, notes: dict, book_only_remaining: int
             "book_only_remaining": book_only_remaining,
             "notes": notes,
             "clues": [puzzle["clue"] for puzzle in puzzles],
-            "solution": case["value"]["solution"],
+            # The case block holds the printed answer. The richer parts stay in the story block.
+            "solution": {
+                key: case["value"]["solution"][key] for key in ("culprit", "place", "item")
+            },
             "chapters": chapters(case["value"], puzzles),
         },
     }
