@@ -1,3 +1,5 @@
+Settled 2026-12-15 by [ADR 0010](../../../docs/decisions/0010-silhouette-prologue.md): new books only, ADR 0043's fake-out only, and the prologue lives in the case reply. Where this copy differs, the ADR rules.
+
 Owner's spec (`cold-open-prologue-update.md`), added 2026-12-09. Not built. On 2026-12-10 the owner replaced the `cold-open.md` of section 5 with a fact sheet for the video only: see [cold-open-facts](cold-open-facts.md) and [ADR 0043](../decisions/0043-cold-open-fact-sheet.md). That sheet's fake-out (the POV figure is innocent) differs from the fake-out types below; Run 9 must settle this. The text below is a copy of the spec, not a description of the system.
 
 ---

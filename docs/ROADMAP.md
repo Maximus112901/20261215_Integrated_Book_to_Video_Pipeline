@@ -11,7 +11,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Date:** 2026-12-15
 - **Roadmaps:** the book and video roadmaps are merged into this file. Past work is in [HISTORY.md](HISTORY.md). Open ideas of the book are in [BACKLOG.md](BACKLOG.md).
 - **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
-- **Next:** Run E item 3 (story, pacing, reveal), a Slice that needs no owner input. Item 2 (silhouette prologue) first needs a Decision and the owner's answers (see its open list). Item 5 dynamic scenes needs its own Decision and art planning. Then item 4, item 6, Runs F and C. Likeness records wait for Run C. Run C still needs the chart and large print themes from the owner and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
+- **Next:** the Run E queue in the Run E section. Run 1 is item 3 (a Slice, no stop). First read [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisions/0011-dynamic-scenes.md) and approve or change them, so Runs 5 to 8 need no later stop. Run 4 (shared scenes) writes its own plan and stops once. Then Runs F and C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
 - **Run D, owner gates:** the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Gemini terms: the owner accepted them on 2026-12-15 (re-check at the 2027-01-05 policy update). Gemini prompts are reference-based and background only ([§8](../video/docs/thumbnail-gemini-prompts.md)). Likeness signing waits for Run C.
 - **Run D, not built:** licence-flag and spec re-approval kinds in `factory approve`. The likeness kind is built, but no owner record is signed yet (the owner answers the question). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check).
@@ -122,39 +122,52 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [x] Add story pack `cruise.v4` (the new kinds, a cap of 48 clue letters), the v5 mystery prompt and the book writer for format 7. Measured: 48 letters fit a 13 by 13 grid with 15 words in 99.3% of trials. Not built: `eras.v4`, a pack with `[rich]` and a character or an outline.
    - [x] Case board and mini games read the first fact of a clue only. Decided (owner, 2026-12-15): the second fact shows in the grid clue only.
    - Exit: exactly one culprit follows from the evidence.
-2. **Silhouette prologue per case** (book Run 9: P1 to P3, owner 2026-12-09). Not built. Spec: [silhouette-prologue.md](../book/docs/briefs/silhouette-prologue.md). It covers the Cozy Cruise and Historical reworks and every new book, including L1. The ghost dog book does not change, but its videos still get a cold open.
-   - [ ] **P1. Prologue pages:** a scene page before each case's suspect list, then a "What did you notice?" page. A book uses prose (large print) or 4 to 6 panels (standard print).
-   - [ ] **P2. Fair play and endings:** one silhouette detail that fits 2 or 3 suspects, and a later clue that narrows it to the culprit. About 1 case in 3 has a fake-out, never case 1. The choice page and endings point back to the prologue. The spec's QA fails become checks.
-   - [ ] **P3. Shared scene file:** replaced on 2026-12-10 by the video's cold open fact sheet ([ADR 0043](../book/docs/decisions/0043-cold-open-fact-sheet.md), built). Its fake-out (an innocent POV figure) differs from this spec's fake-out types; settle that when Run 9 is planned.
-   - **Page count:** 2 more pages a case. Report the new count and any print cost change (ADR 0021 notes the cost step at 110 pages).
-   - **Open before the build (likely a Decision):** new prompts and pack fields through the reply door; where `cold-open.md` lives (per-book files go only to `out/<slug>/`); the video pack format; silhouette art under the licence and likeness rules; the story pages have no wrong-suspect endings today, which the spec assumes; the Cruise book is submitted and the Historical book is published, so what a "rework" is stays the owner's call.
-   - **Owner gate:** approve the first reworked case's two pages before the other cases are written.
-3. **Story, pacing and reveal** (Phase 7):
+**Run queue for `/nonstop` (items 2 to 6, owner decisions of 2026-12-15 already recorded).** Run them in this order. Each run needs no stop except the gate it names. Run 1 to Run 4 are Slices. Runs 5 to 8 build Decisions whose plans are the ADRs below, so the owner's approval of those two ADRs is the only stop before them.
+
+| Run | Item | Size | Stops only for |
+|---|---|---|---|
+| 1 | Item 3: story, pacing and reveal | Slice | nothing |
+| 2 | Item 5a: video template feedback (list below) | Slice | nothing |
+| 3 | Item 6a: repetition guard | Slice | nothing |
+| 4 | Item 4: shared scenes and the timeline puzzle | Decision | its plan (the run writes the plan and ADR draft first) |
+| 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Decision, plan written | the owner's look at the sample scene and notice pages, which blocks no later run |
+| 6 | Item 5b, D1: moments in the spec and the engine ([ADR 0011](decisions/0011-dynamic-scenes.md)) | Decision, plan written | nothing |
+| 7 | Item 5b, D2: plate prompts and approval batch | Decision, plan written | the owner makes the plates and answers the batch question |
+| 8 | Item 5b, D3: first real episode with moments | Decision, plan written | the owner's look at the draft |
+
+Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisions/0011-dynamic-scenes.md) by reading them. Tell the agent to set both to Accepted, or name what to change. Run 4 writes its own plan first, so it stops once for that approval.
+
+2. **Silhouette prologue per case** (book Run 9: P1 to P3). Plan: [ADR 0010](decisions/0010-silhouette-prologue.md). Owner answers (2026-12-15): new books only (Cruise, Historical and Ghost Dog stay as printed), ADR 0043's fake-out only, and the prologue lives in the case reply. Built by Run 5 as `cruise.v5`, prompt `cases-mystery.v6`, two pages a case, code-drawn silhouettes, checks in the reply door, and a `cold-open` prefill from the saved prologue.
+   - [ ] **P1. Pages and art:** the scene page, the notice page, the endings text and the silhouette drawing.
+   - [ ] **P2. Fair play:** the reply checks and the fake-out schedule (cases 2, 5, 8 and so on).
+   - [ ] **P3. Sheet link:** `cold-open` prefills from the prologue and refuses a disagreeing sheet.
+   - **Page count:** 2 more pages a case. The build reports the new count. A print cost change is the owner's to judge.
+   - **Owner gate:** the owner looks at the sample pages that the run makes from fixtures. The first real case is read for fairness when a real book starts (Run C, L1).
+3. **Story, pacing and reveal** (Phase 7). Run 1.
    - [ ] Open on the crime scene, with the detective's accidental discovery as the hook for the first puzzle.
    - [ ] Use shorter investigation phases and hints during timers.
    - [ ] Reveal step by step: explain the found words, eliminate suspects, rebuild the crime.
    - [ ] Extend `case_planner.py` and the episode spec. Keep the composers and mini games.
-4. **Shared scenes and puzzles** (Phase 8):
+   - Use the richer mystery: the reveal may use the pack's `steps` as its order, and the herrings as the suspects it clears.
+4. **Shared scenes and puzzles** (Phase 8). Run 4. It is a Decision (a new stored scene record). The run writes the plan and the ADR draft, then asks once.
    - [ ] Give each word search one scene record that the book page and the video both use.
    - [ ] Animate it with the existing HyperFrames engine.
    - [ ] Add a timeline puzzle through the book's plugin registry. Exit: one solution, in both outputs.
-5. **Video template feedback** (owner, 2026-12-09). It does not block the current upload. None is designed or built.
-   - [ ] **Item is given, not deduced.** Clue 3 hands over the culprit's weapon by name at 06:47, and no other item is ever cleared. It also points a finger at the culprit very early. Better: 2 to 3 clues that clear items, and one item clue that doesn't name the culprit.
-     - Note: clues are book facts from the pack. A change to them probably goes to the KDP factory.
-   - [ ] **Clue 8 leap.** The script says a witness saw the Supply Clerk "counting crates" (no place), but the board turns it into "The Supply Clerk is innocent". Board text should match what was said, or the spoken clue should place him.
-   - [ ] **Backdrop hidden.** Story, case board, solution and book screens are a dark panel covering about 90% of the frame, so the lighthouse art barely shows. Let story beats show the backdrop scene.
-   - [ ] **Setting demand.** Lighthouse wasn't in the measured settings (train, Victorian, manor, cruise score best). Fine for a book case. When the Historical and Cruise books are reworked, lean toward those settings.
-   - [ ] **Book rotation (QA WARN).** Back-to-back Ghost Dog videos. Video 3 should come from another book (reworked Historical or Cruise) or be a video-only case.
-     - Note: a video-only case has no pack. It conflicts with the domain rule "No invented book facts", so it is a Decision.
-   - [ ] **Upload sheet template.** Fix the "first video" end-screen text, drop the link-card suggestion until YPP, and pre-fill altered content = No.
-     - Note: both texts are fixed strings in `application/release_text.py`. A pre-filled answer conflicts with the domain rule that the owner answers YouTube's AI-use question, so that part is a Decision. The agent has not checked YouTube's rule for this question.
-   - [ ] **Missing pieces from the funnel update.** No `fair-play.md`, `feed-mock.png` or printable in the pack. Fine for now.
-     - Note: `release` writes `fair-play.md` to `release/`, and `case-004` has one there. It is not in `release/review/`. `feed-mock.png` is run B of [promise-proof-funnel](../video/docs/plans/promise-proof-funnel.md), not built. The printable is skipped.
-   - [ ] **Dynamic scenes** (owner, 2026-12-15): several viewpoints, angles and scales in HyperFrames, in place of templated rooms. YouTube's policy on repetitive content is the reason. It needs its own Decision. The rooms are flat single-view drawings today, so plan the art first.
-6. **Repetition guard and rollout** (Phase 10):
-   - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
-   - [ ] Make one new research-backed book and video from start to end.
-   - Exit: a copied line is reported before a render.
+5. **Video template feedback** (owner, 2026-12-09, and the dynamic scenes of 2026-12-15).
+   - **5a. Run 2 (Slice, no stop):**
+     - [ ] **Clue 8 leap.** Board text must match what was said, or the spoken clue must place the person.
+     - [ ] **Backdrop hidden.** Story beats show the backdrop scene and not a dark panel over 90% of the frame.
+     - [ ] **Upload sheet template.** Fix the "first video" end-screen text and drop the link-card suggestion until YPP. Show the AI-use answer as a draft: "AI use: No (draft)" with YouTube's four items as a checklist (a real person made to say or do something they did not, altered footage of a real event or place, a realistic scene that did not occur, AI music as the main focus). The sheet flips to "Yes: check" when an episode uses a cloned voice or art flagged realistic. The owner still gives the final answer in YouTube. This changes a domain rule, so it is a Slice. Open YouTube's help page before the run ([source](https://support.google.com/youtube/answer/14328491)); the agent has read only a search summary of it.
+     - [ ] **Book rotation (QA WARN).** `release` already warns. Nothing to build.
+     - [ ] **Setting demand.** Lean toward train, Victorian, manor and cruise settings when a book is planned. A note in the `research` skill, not code.
+   - **Done by Run E item 1:** "item is given, not deduced". The v5 prompt now asks for clues that clear items, no clue that names the culprit alone, and herrings.
+   - **Not planned:** a video-only case with no pack. It breaks the "No invented book facts" rule.
+   - **5b. Dynamic scenes.** Plan: [ADR 0011](decisions/0011-dynamic-scenes.md). The owner means animated, loopable moments like visual novel cutscenes. Runs 6 to 8 build it: D1 the moments and the engine, D2 the plates (owner gate), D3 the first real episode (owner look).
+6. **Repetition guard and rollout** (Phase 10).
+   - **6a. Run 3 (Slice, no stop):**
+     - [ ] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only.
+     - Exit: a copied line is reported before a render.
+   - **6b. One new research-backed book and video, start to end.** This is Run C item 3 (the first large print book). It waits for the owner's chart and large print themes. It ends at the owner gates.
 
 ### Run F: video formats and voice
 
@@ -201,4 +214,4 @@ What was built before the merge of the roadmaps is in [HISTORY.md](HISTORY.md).
 
 ## Open decisions
 
-- The mystery model (Run E) needs an ADR.
+- Approve ADR 0010 (silhouette prologue) and ADR 0011 (dynamic scenes). Both are proposed. Run 4 (shared scenes) needs its own ADR.
