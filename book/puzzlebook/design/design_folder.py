@@ -180,6 +180,29 @@ class FontEntry(BaseModel):
     accessed: str
 
 
+class Polish(BaseModel):
+    """A polish of the local model's draft in an outside tool, which the owner ran by hand (Run D).
+    The app never calls the tool. The polished picture is then traced to vectors, so the cover
+    stays vector art. A cover or a thumbnail may carry one. A case scene, the series character
+    and a companion may not, because their likeness records name the traced art itself."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    tool: str = Field(min_length=1)  # for example "Gemini (Nano Banana)"
+    run_by: Literal["owner"]  # the owner runs the tool and returns the image
+    image: str  # the polished picture, a file inside reference/
+    prompt: str = Field(min_length=1)
+    terms_url: str = Field(min_length=1)  # the tool's own terms page, opened before use
+    terms_accessed: date
+
+    @field_validator("terms_url")
+    @classmethod
+    def _https(cls, value: str) -> str:
+        if not value.startswith("https://"):
+            raise ValueError("terms_url must be an https address")
+        return value
+
+
 class ArtPart(BaseModel):
     """One thing in the art that a local image model drew: an object, or a whole composition."""
 
@@ -197,9 +220,12 @@ class ArtPart(BaseModel):
     method: Literal["trace", "redraw"] = "trace"
     character: str | None = None  # the series character the part shows (ADR 0029)
     companion: str | None = None  # the book's companion the part shows (ADR 0032)
+    polish: Polish | None = None
 
     def made_by(self) -> str:
         how = [self.name + ":", f"{self.model},", f"{self.model_licence},", f"seed {self.seed}"]
+        if self.polish:
+            how[-1] += f", polished in {self.polish.tool}"
         if self.scope != "object":
             how[-1] += f", {self.scope}"
         if self.method != "trace":
@@ -379,6 +405,8 @@ def check_parts(folder: Path, entry: AssetEntry, require_likeness: bool = True) 
                 f"{folder / REFERENCE_FOLDER}: {part.reference!r}"
             )
         references.append(path.read_bytes())
+        if part.polish is not None:
+            references.append(_polished_image(folder, part))
     whole = {part.scope for part in entry.part} & {COMPOSITION, SCENE}
     if require_likeness and entry.likeness is None and whole:
         record = "ADR 0028" if COMPOSITION in whole else "ADR 0029, ADR 0030"
@@ -392,6 +420,23 @@ def check_parts(folder: Path, entry: AssetEntry, require_likeness: bool = True) 
             "[asset.likeness] record (ADR 0028)"
         )
     return references
+
+
+def _polished_image(folder: Path, part: ArtPart) -> bytes:
+    """The polished picture of a part, kept with its reference so the design hash covers it."""
+    assert part.polish is not None
+    if part.scope == SCENE or part.character or part.companion:
+        raise DesignError(
+            f"Part {part.name!r}: a polish is allowed on a cover or a thumbnail only, not on a "
+            "case scene, the series character or a companion"
+        )
+    path = folder / REFERENCE_FOLDER / part.polish.image
+    if Path(part.polish.image).name != part.polish.image or not path.is_file():
+        raise DesignError(
+            f"Part {part.name!r}: polish image must be the name of a file inside "
+            f"{folder / REFERENCE_FOLDER}: {part.polish.image!r}"
+        )
+    return path.read_bytes()
 
 
 def has_cover_design(folder: Path) -> bool:

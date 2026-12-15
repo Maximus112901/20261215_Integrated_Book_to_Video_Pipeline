@@ -321,3 +321,53 @@ def test_a_changed_likeness_record_changes_the_design_hash(tmp_path):
     before = load_design(_composition(tmp_path)).design_hash
     after = load_design(_composition(tmp_path / "other", compared_with="more pages")).design_hash
     assert before != after
+
+
+POLISH = (
+    '[asset.part.polish]\ntool = "Gemini (Nano Banana)"\nrun_by = "owner"\n'
+    'image = "{image}"\nprompt = "polish the edges"\n'
+    'terms_url = "{url}"\nterms_accessed = 2026-12-15\n'
+)
+
+
+def _polished(
+    tmp_path: Path, *, image="liner-polished.png", url="https://example.com/terms", extra=""
+) -> Path:
+    folder = _flat(tmp_path)
+    (folder / "reference").mkdir()
+    (folder / "reference" / "liner.png").write_bytes(b"reference image")
+    (folder / "reference" / "liner-polished.png").write_bytes(b"polished image")
+    part = PART.format(model_licence="Apache-2.0", reference="liner.png") + extra
+    _licence(folder, "model-traced", part + POLISH.format(image=image, url=url))
+    return folder
+
+
+def test_a_polish_record_loads_and_is_named_in_the_licence_line(tmp_path):
+    design = load_design(_polished(tmp_path))
+    assert "polished in Gemini (Nano Banana)" in design.licences[-1]
+
+
+def test_the_polished_picture_is_part_of_the_design_hash(tmp_path):
+    folder = _polished(tmp_path)
+    before = load_design(folder).design_hash
+    (folder / "reference" / "liner-polished.png").write_bytes(b"another polish")
+    assert load_design(folder).design_hash != before
+
+
+@pytest.mark.parametrize(
+    ("image", "url", "message"),
+    [
+        ("missing.png", "https://example.com/terms", "polish image"),
+        ("../liner.png", "https://example.com/terms", "polish image"),
+        ("liner-polished.png", "http://example.com/terms", "https"),
+    ],
+)
+def test_a_bad_polish_record_is_refused(tmp_path, image, url, message):
+    with pytest.raises(DesignError, match=message):
+        load_design(_polished(tmp_path, image=image, url=url))
+
+
+def test_a_polish_on_the_series_character_is_refused(tmp_path):
+    folder = _polished(tmp_path, extra='character = "auburn-curls"\n')
+    with pytest.raises(DesignError, match="cover or a thumbnail only"):
+        load_design(folder)

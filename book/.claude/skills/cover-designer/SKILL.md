@@ -122,6 +122,16 @@ Changing an existing book to flat or to traced art is the owner's choice. Show a
 
 The series detective's art is in `puzzlebook/assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Putting her on a cover or in a case scene is not built.
 
+## Polish in Gemini (cover and thumbnail only)
+
+After a local draft, the owner may polish it in Gemini (Nano Banana) by hand. The app never calls it. The prompt is in [video/docs/thumbnail-gemini-prompts.md](../../../../video/docs/thumbnail-gemini-prompts.md). Never polish a rig part, a case scene, the series character master or a companion master. Steps:
+
+1. Open the tool's terms page. Record its address and the access date.
+2. The owner runs the polish prompt and returns the picture. Save it in `reference/`.
+3. Trace the polished picture to vectors, so the cover stays vector art.
+4. Add `[asset.part.polish]` under the part: `tool`, `run_by = "owner"`, `image`, `prompt`, `terms_url`, `terms_accessed`. The build refuses a missing image, a non-https address, and a polish on a scene, character or companion part.
+5. Compare the polished picture with the local one. Check that the likeness, the shapes and the words held. At most 2 polish rounds for each picture. The owner signs the likeness record.
+
 ## Reusing a design
 
 A book may use a folder not named after it (`--design`; `book.json`'s `cover.design` names it). **Before reusing or exporting an existing design, report its style to the owner:** run `uv run python .claude/skills/cover-designer/scripts/design_report.py designs/<folder>`, which prints the folder, `template`, `style` (no key means `outlined`), `layout`, each art licence and whether the build gate passes. An `outlined` design is reused only after the owner says so.
