@@ -40,7 +40,7 @@ Runs A and B are the integration. Runs D, E, F and C hold the open work of both 
 | A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Done 2026-12-15 |
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | In progress (built in part 2026-12-15) |
-| E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Not started |
+| E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Built in part 2026-12-16: items 1, 2, 3, 5a, 6a. Item 4 and 5b in part. Owner gates open |
 | F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12 | Voice samples, written consent for another person's voice | Voice choice, watch the videos | A designed voice and a cloned voice each render a line on the 6 GB GPU | Not started |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Stills and design assets from Runs D and E (dynamic scenes, shared scenes, rigs, art). Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 
@@ -140,10 +140,10 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisions/0011-dynamic-scenes.md) by reading them. Tell the agent to set both to Accepted, or name what to change. Run 4 writes its own plan first, so it stops once for that approval.
 
 2. **Silhouette prologue per case** (book Run 9: P1 to P3). Plan: [ADR 0010](decisions/0010-silhouette-prologue.md). Owner answers (2026-12-15): new books only (Cruise, Historical and Ghost Dog stay as printed), ADR 0043's fake-out only, and the prologue lives in the case reply. Built by Run 5 as `cruise.v5`, prompt `cases-mystery.v6`, two pages a case, code-drawn silhouettes, checks in the reply door, and a `cold-open` prefill from the saved prologue.
-   - [ ] **P1. Pages and art:** the scene page, the notice page, the endings text and the silhouette drawing.
-   - [ ] **P2. Fair play:** the reply checks and the fake-out schedule (cases 2, 5, 8 and so on).
-   - [ ] **P3. Sheet link:** `cold-open` prefills from the prologue and refuses a disagreeing sheet.
-   - **Page count:** 2 more pages a case. The build reports the new count. A print cost change is the owner's to judge.
+   - [x] **P1. Pages and art:** the scene page, the notice page, the endings text and the silhouette drawing.
+   - [x] **P2. Fair play:** the reply checks and the fake-out schedule (cases 2, 5, 8 and so on).
+   - [x] **P3. Sheet link:** `cold-open` prefills from the prologue and refuses a disagreeing sheet.
+   - **Page count:** 2 more pages a case. The build reports the new count. Sample pages: `uv run python scripts/prologue_sample.py` in `book/`. Not verified: a full book build with prologues, a real chatbot reply on the v6 prompt. A print cost change is the owner's to judge.
    - **Owner gate:** the owner looks at the sample pages that the run makes from fixtures. The first real case is read for fairness when a real book starts (Run C, L1).
 3. **Story, pacing and reveal** (Phase 7). Run 1. Built (2026-12-15).
    - [x] Open on the crime scene, with the detective's accidental discovery as the hook: spec line `lines.discovery`.
@@ -167,7 +167,10 @@ Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisio
      - [x] **Setting demand.** Added to the `research` skill. Lean toward train, Victorian, manor and cruise settings when a book is planned. A note in the `research` skill, not code.
    - **Done by Run E item 1:** "item is given, not deduced". The v5 prompt now asks for clues that clear items, no clue that names the culprit alone, and herrings.
    - **Not planned:** a video-only case with no pack. It breaks the "No invented book facts" rule.
-   - **5b. Dynamic scenes.** Plan: [ADR 0011](decisions/0011-dynamic-scenes.md). The owner means animated, loopable moments like visual novel cutscenes. Runs 6 to 8 build it: D1 the moments and the engine, D2 the plates (owner gate), D3 the first real episode (owner look).
+   - **5b. Dynamic scenes.** Plan: [ADR 0011](decisions/0011-dynamic-scenes.md). The owner means animated, loopable moments like visual novel cutscenes. Runs 6 to 8 build it:
+     - [x] **D1.** The moments and the engine. Not built: the planner hook that puts a moment into an episode, and rig actors.
+     - [ ] **D2.** The plates (owner gate). Prompts and batch are prepared. The owner makes the plates.
+     - [ ] **D3.** The first real episode (owner look). A draft on placeholder plates exists. A real episode waits for plates and the planner hook.
 6. **Repetition guard and rollout** (Phase 10).
    - **6a. Run 3 (Slice, no stop):**
      - [x] Compare narration, clue wording, puzzle order and still time with recent episodes. Warn only. Built in `generate` (`config/repetition.toml`). Clue wording is compared as part of the told lines.
