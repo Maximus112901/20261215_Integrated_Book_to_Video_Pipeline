@@ -7,8 +7,8 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Run A is built. `book/` and `video/` are in, as squashed commits, with one lockfile, one gate and the guards at the root.
-- **Next:** the owner confirms the data folders ([ARCHITECTURE §3](ARCHITECTURE.md#3-data-and-stored-formats)). Then `/nonstop Run B`.
+- **Done:** Run A. The owner confirmed the data folders.
+- **Next:** `/nonstop Run B`: one factory.
 - **Open questions:** none.
 - **Gate:** passes (root 412 and 1 skipped, book 1274 and 215 hook tests, video 1432).
 - **Old repositories:** keep them. They hold the history and the backup. Do not work in them.
@@ -28,7 +28,7 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
-| A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Built. Data folders to confirm |
+| A. Move | Phase 1 | Approval for commits, guard edits, `pyproject.toml` and `uv.lock` | Confirm the data folders | Test counts equal the old ones | Done 2026-12-15 |
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Not started |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | KDP Manuscript Guide PDF, KDP cost pages, chart themes and a large print theme | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | Not started |
@@ -36,23 +36,6 @@ Runs A and B are the integration. Runs C to F hold the open work of both old roa
 | F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12 | Voice samples, written consent for another person's voice | Voice choice, watch the videos | A designed voice and a cloned voice each render a line on the 6 GB GPU | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
-
-## Run A: move both projects in ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md))
-
-The sources are `..\20261117_Amazon_KDP` (book) and `..\20261128_Word_Search_Faceless_YouTube_Channel` (video).
-
-- [x] Run the gate in each old repository and record the test counts.
-- [x] Confirm that all three working trees are clean. Report the branches not merged into `master`: they stay in the old repositories.
-- [x] `git subtree add --prefix=book` and `--prefix=video`, with `--squash`. The history stays in the old repositories.
-- [x] Copy untracked data and compare SHA-256: `puzzlebook.db`, `out/`, `designs/`, `input/`, `output/`, models. Do not copy virtual environments or `node_modules`. Rebuild `work/voice_env` and `work/hf_cold`.
-- [x] Move the book guards to the root: research gate, backup gate, `type-list` denial, database and `session_log` deny rules, research marker hook. Test that each still denies.
-- [x] Merge both sets of domain rules into the root `AGENTS.md`.
-- [x] Remove the copies of the `slice`, `commit` and `nonstop` skills under `book/` and `video/`.
-- [x] Make `check.ps1` run the tests of each member from its own folder. Fix the ruff failure in the template `src/` and `tests/`.
-- [x] Add one line to `book/docs/ROADMAP.md` and `video/docs/ROADMAP.md`: this roadmap sets the order of work.
-- [ ] Exit: test counts match. `status`, `still` and `cold-open` run on an existing book. A re-export to a scratch folder gives the same `book.json`. The owner confirms the data folders.
-
-After the move, a commit made in an old repository comes over with `git subtree pull --squash`.
 
 ## Run B: one factory
 
@@ -154,7 +137,7 @@ The parts of each run are in order. The detail of an old item stays in its old r
 
 ## Done
 
-- Nothing yet. Finished steps collapse into this one line; the history is in git.
+- Run A (2026-12-15): both projects moved in ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md)). A commit made in an old repository comes over with `git subtree pull --squash`.
 
 ## Open decisions
 
