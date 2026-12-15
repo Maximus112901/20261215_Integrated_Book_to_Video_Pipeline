@@ -118,7 +118,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [x] Write its ADR ([ADR 0009](decisions/0009-mystery-model.md), still proposed until the writer is built).
    - [~] Add motive, method, opportunity, witness statements, red herrings and required deductions. Keep the closed fact grammar. Built in the solver and in the format 7 reader (motive, window, method, a second fact per clue). Not in the pack yet: witness facts, herrings, deduction steps.
    - [x] Merge the two solvers into `contract/pack_contract/mystery_solver.py`.
-   - [ ] Add the domain rule: no real names, events or identifiable case combinations. Keep source-case notes apart from story text. Open: the owner says where the name list lives (recommended: a per-book text file that only the owner writes).
+   - [ ] Add the domain rule: no real names, events or identifiable case combinations. Keep source-case notes apart from story text. The name list is a per-book text file that only the owner writes (decided 2026-12-15). The owner makes it with [the prompt](../.claude/skills/book-flow/real-names-prompt.md). The path and the loader are not built.
    - [ ] Add new story pack versions (`cruise.v4` with templates for the new kinds) and the book writer for format 7. Never edit a used pack. First measure whether a two-fact sentence fits the grid (the old measure covered 32 letters or fewer).
    - [ ] Case board and mini games read the first fact of a clue only. Decide whether a second fact must show on the board.
    - Exit: exactly one culprit follows from the evidence.

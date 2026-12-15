@@ -26,6 +26,7 @@ Run commands from the repository root. Give the owner PowerShell commands only w
 | video-art | Case pictures and backgrounds for the video | `interior-art` |
 | pack | `uv run factory sync --book <slug>` | none |
 
+- Before the first save of cases for a book, the real-names list must exist. The owner makes it with the [real-names prompt](real-names-prompt.md) and an outside chatbot. Fill the placeholders from the brief, give the owner the prompt, and stop (see section 3). The check that reads the list is not built yet (Run E, item 1). Until then the list is an owner record and nothing refuses a story that breaks it.
 - Run `book/scripts/backup-db.ps1` once before any save of cases or picture phrases. The command guard blocks those saves without a backup from the last 30 minutes.
 - Save Claude's own content only through the reply door, as `Claude Code (<model id>)`. Never use `type-list` for it.
 - Choose defaults for small choices. List them in the report. Do not ask.
@@ -33,8 +34,9 @@ Run commands from the repository root. Give the owner PowerShell commands only w
 ## 3. Stop only here
 
 1. A creative pick that the owner has not made: theme, tone, look, a title choice. Ask once, with your recommended answer first, and gather all such questions in one call.
-2. The batch review. Run `uv run factory approve propose-batch --id <batch-id> --item kind=file ...` for all new art and records. Open the sheet it names. Ask one question that starts `[approve:<batch-id>]`. Then run `uv run factory approve apply`. A likeness record that the owner must sign stays on the sheet as "owner to sign".
-3. The KDP upload and the Print Previewer. Only the owner does these. Give the upload checklist.
+2. The real-names list of a book that has none, before its first cases are saved. Give the owner the filled prompt. The owner checks the sources and saves the list.
+3. The batch review. Run `uv run factory approve propose-batch --id <batch-id> --item kind=file ...` for all new art and records. Open the sheet it names. Ask one question that starts `[approve:<batch-id>]`. Then run `uv run factory approve apply`. A likeness record that the owner must sign stays on the sheet as "owner to sign".
+4. The KDP upload and the Print Previewer. Only the owner does these. Give the upload checklist.
 
 ## 4. Finish
 
