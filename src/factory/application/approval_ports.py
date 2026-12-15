@@ -2,7 +2,7 @@
 
 from typing import Protocol
 
-from factory.domain.approval import Proposal, Receipt
+from factory.domain.approval import Batch, Proposal, Receipt
 
 
 class ProposalStore(Protocol):
@@ -31,3 +31,11 @@ class RecordWriter(Protocol):
     def write(self, proposal: Proposal, answered_on: str) -> None:
         """Append the owner's record for an approved proposal. Never write the same record twice."""
         ...
+
+
+class BatchStore(Protocol):
+    def save(self, batch: Batch, sheet: str) -> None:
+        """Store the batch and its review sheet."""
+        ...
+
+    def find(self, batch_id: str) -> Batch | None: ...

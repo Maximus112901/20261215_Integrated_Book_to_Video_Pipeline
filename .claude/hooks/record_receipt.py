@@ -1,6 +1,7 @@
 """PostToolUse hook for AskUserQuestion: write a receipt for each answered approval (ADR 0003).
 
-A question that starts with `[approve:<id>]` asks about the open proposal `<id>`. The answer
+A question that starts with `[approve:<id>]` asks about the open proposal `<id>`, or about every
+member of the batch `<id>` (`approvals/batches/<id>.json`). The answer
 `Approve`, `Reject` or `Needs change` becomes a receipt for the proposal's file and SHA-256.
 Free text, a missing proposal or a changed file writes nothing, so the item stays unapproved.
 
@@ -18,6 +19,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+ID = re.compile(r"[a-z0-9][a-z0-9-]{0,63}")
 QUESTION = re.compile(r"\[approve:([a-z0-9][a-z0-9-]{0,63})\]")
 ANSWERS = {"approve": "approve", "reject": "reject", "needs change": "needs-change"}
 
@@ -42,28 +44,43 @@ def receipts_for(payload: dict, root: Path, today: str) -> list[Path]:
         answer = answer_of(label)
         if found is None or answer is None:
             continue
-        approval_id = found.group(1)
-        proposal_path = root / "approvals" / "proposals" / f"{approval_id}.json"
-        if not proposal_path.is_file():
-            continue
-        proposal = json.loads(proposal_path.read_text(encoding="utf-8"))
-        target = (root / proposal["file"]).resolve()
-        if root.resolve() not in target.parents or not target.is_file():
-            continue
-        if hashlib.sha256(target.read_bytes()).hexdigest() != proposal["sha256"]:
-            continue  # The file changed since the proposal. Ask again after a new proposal.
-        folder = root / "approvals" / "receipts"
-        folder.mkdir(parents=True, exist_ok=True)
-        receipt = {
-            "approval_id": approval_id,
-            "sha256": proposal["sha256"],
-            "answer": answer,
-            "answered_on": today,
-        }
-        path = folder / f"{approval_id}.json"
-        path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-        written.append(path)
+        for approval_id in _members(root, found.group(1)):
+            path = _write_receipt(root, approval_id, answer, today)
+            if path is not None:
+                written.append(path)
     return written
+
+
+def _members(root: Path, question_id: str) -> list[str]:
+    """The proposals that one question covers: the batch's members, or the proposal itself."""
+    batch_path = root / "approvals" / "batches" / f"{question_id}.json"
+    if batch_path.is_file():
+        batch = json.loads(batch_path.read_text(encoding="utf-8"))
+        return [member for member in batch["member_ids"] if ID.fullmatch(member)]
+    return [question_id]
+
+
+def _write_receipt(root: Path, approval_id: str, answer: str, today: str) -> Path | None:
+    proposal_path = root / "approvals" / "proposals" / f"{approval_id}.json"
+    if not proposal_path.is_file():
+        return None
+    proposal = json.loads(proposal_path.read_text(encoding="utf-8"))
+    target = (root / proposal["file"]).resolve()
+    if root.resolve() not in target.parents or not target.is_file():
+        return None
+    if hashlib.sha256(target.read_bytes()).hexdigest() != proposal["sha256"]:
+        return None  # The file changed since the proposal. Ask again after a new proposal.
+    folder = root / "approvals" / "receipts"
+    folder.mkdir(parents=True, exist_ok=True)
+    receipt = {
+        "approval_id": approval_id,
+        "sha256": proposal["sha256"],
+        "answer": answer,
+        "answered_on": today,
+    }
+    path = folder / f"{approval_id}.json"
+    path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 def main() -> int:

@@ -11,8 +11,14 @@ from factory.application.approve import (
     apply_approvals,
     propose,
 )
+from factory.application.approve_batch import (
+    BatchItem,
+    answer_batch_in_terminal,
+    propose_batch,
+)
 from factory.domain.approval import Answer, ApplyResult
 from factory.infrastructure.approval_files import (
+    JsonBatchStore,
     JsonProposalStore,
     JsonReceiptStore,
     RepositoryHasher,
@@ -125,3 +131,63 @@ def test_receipt_with_a_bad_hash_is_refused(root: Path):
     )
     with pytest.raises(ValueError, match="SHA-256"):
         _apply(root)
+
+
+SECOND = "book/designs/demo/interior/scene-2.svg"
+
+
+def _batch_root(root: Path) -> Path:
+    (root / SECOND).write_text("<svg id='2'/>", encoding="utf-8")
+    return root
+
+
+def _propose_batch(root: Path, items: list[BatchItem] | None = None):
+    proposals, _, hasher = _stores(root)
+    items = items or [BatchItem("art-approval", PICTURE), BatchItem("art-approval", SECOND)]
+    return propose_batch("sheet-1", items, proposals, JsonBatchStore(root), hasher)
+
+
+def test_batch_answer_approves_every_member(root: Path):
+    _batch_root(root)
+    batch = _propose_batch(root)
+    proposals, receipts, _ = _stores(root)
+    answer_batch_in_terminal(
+        batch.batch_id, Answer.APPROVE, "2026-12-15", JsonBatchStore(root), proposals, receipts
+    )
+    assert [item.result for item in _apply(root)] == [ApplyResult.APPLIED] * 2
+    assert (root / "approvals/proposals/sheet-1.md").is_file()
+
+
+def test_changed_file_voids_only_its_own_item(root: Path):
+    _batch_root(root)
+    batch = _propose_batch(root)
+    proposals, receipts, _ = _stores(root)
+    answer_batch_in_terminal(
+        batch.batch_id, Answer.APPROVE, "2026-12-15", JsonBatchStore(root), proposals, receipts
+    )
+    (root / SECOND).write_text("<svg id='changed'/>", encoding="utf-8")
+    assert [item.result for item in _apply(root)] == [ApplyResult.APPLIED, ApplyResult.VOID]
+
+
+def test_rejected_batch_approves_nothing(root: Path):
+    _batch_root(root)
+    batch = _propose_batch(root)
+    proposals, receipts, _ = _stores(root)
+    answer_batch_in_terminal(
+        batch.batch_id, Answer.REJECT, "2026-12-15", JsonBatchStore(root), proposals, receipts
+    )
+    assert [item.result for item in _apply(root)] == [ApplyResult.REJECTED] * 2
+    assert not (root / "video/config/art-approvals.toml").exists()
+
+
+def test_empty_batch_is_refused(root: Path):
+    with pytest.raises(ProposalError):
+        _propose_batch(root, items=[])
+
+
+def test_batch_id_that_fails_the_id_rule_is_refused(root: Path):
+    proposals, _, hasher = _stores(root)
+    with pytest.raises(ProposalError):
+        propose_batch(
+            "Bad Id", [BatchItem("art-approval", PICTURE)], proposals, JsonBatchStore(root), hasher
+        )

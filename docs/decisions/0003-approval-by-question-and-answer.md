@@ -31,6 +31,8 @@ The rule that lets Claude sign a case scene likeness after a fixed check (book A
 
 **Test before build (done).** The hooks page lists an `answers` input that Claude does not set, but it does not show what a hook receives after an answer [4]. Confirm this in a real session. If it does not work, the owner runs `factory approve` in a terminal. That command refuses a non-interactive shell.
 
+**Amendment 1 (2026-12-15, [ADR 0007](0007-lean-workflow.md)).** `factory approve propose-batch` groups many proposals under one batch id, and one question `[approve:<batch-id>]` writes a receipt for each member. Each member keeps its own SHA-256. A changed file voids only its own item.
+
 ## Alternatives considered
 
 | Option | For | Against |

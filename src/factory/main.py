@@ -6,16 +6,19 @@ import sys
 from pathlib import Path
 
 from factory.adapters.approve_command import run_approve
-from factory.adapters.console_report import describe
+from factory.adapters.console_report import describe, describe_stages
+from factory.application.stage_status import stage_status
 from factory.application.sync_book import sync_book
 from factory.domain.sync import FAILED_STATUS
 from factory.infrastructure.approval_files import (
+    JsonBatchStore,
     JsonProposalStore,
     JsonReceiptStore,
     RepositoryHasher,
     TomlRecordWriter,
 )
 from factory.infrastructure.child_processes import ChildPackImporter, ChildPackWriter
+from factory.infrastructure.stage_files import RepositoryStageFiles
 
 ROOT = Path(__file__).resolve().parents[2]
 # The slug becomes part of a path and a command, so only the form that the book allows passes.
@@ -29,6 +32,11 @@ def _parser() -> argparse.ArgumentParser:
         "sync", help="write the video packs of a book and import them, changing only what differs"
     )
     sync.add_argument("--book", required=True, help="slug of the book")
+    status = commands.add_parser(
+        "status", help="show which stages of a book are done, stale or missing"
+    )
+    status.add_argument("--book", required=True, help="slug of the book")
+    status.add_argument("--flow", choices=("book", "video"), help="show one flow only")
     approve = commands.add_parser(
         "approve", help="record the owner's approvals from answered questions (ADR 0003)"
     )
@@ -38,6 +46,11 @@ def _parser() -> argparse.ArgumentParser:
     propose.add_argument("--kind", required=True)
     propose.add_argument("--file", required=True, help="path from the repository root")
     propose.add_argument("--basis", default="", help="why the use is allowed (video-approval)")
+    batch = steps.add_parser("propose-batch", help="prepare many items for one question")
+    batch.add_argument("--id", required=True)
+    batch.add_argument(
+        "--item", action="append", required=True, help="kind=file or kind=file=basis, repeatable"
+    )
     answer = steps.add_parser("answer", help="the owner answers in a terminal (fallback)")
     answer.add_argument("--id", required=True)
     steps.add_parser("apply", help="write a record for each approved proposal")
@@ -54,10 +67,15 @@ def main(argv: list[str] | None = None) -> int:
             JsonReceiptStore(ROOT),
             RepositoryHasher(ROOT),
             TomlRecordWriter(ROOT),
+            JsonBatchStore(ROOT),
         )
     if SLUG.fullmatch(args.book) is None:
         print(f"error: {args.book!r} is not a book slug", file=sys.stderr)
         return FAILED_STATUS
+    if args.command == "status":
+        results = stage_status(args.book, RepositoryStageFiles(ROOT), args.flow)
+        print("\n".join(describe_stages(args.book, results)))
+        return 0
     report = sync_book(args.book, ChildPackWriter(ROOT), ChildPackImporter(ROOT))
     print("\n".join(describe(report)))
     return report.exit_status

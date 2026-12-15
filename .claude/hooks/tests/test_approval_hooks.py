@@ -107,3 +107,29 @@ def test_guard_allows_a_plain_question():
 def test_guard_fails_closed_on_bad_input():
     with pytest.raises(ValueError):
         guard_questions.deny_reason({"tool_input": "text"})
+
+
+def test_batch_question_writes_a_receipt_for_each_member(root: Path):
+    second = root / "book" / "scene-2.svg"
+    second.write_text("<svg id='2'/>", encoding="utf-8")
+    proposals = root / "approvals" / "proposals"
+    entry = json.loads((proposals / "scene-1.json").read_text(encoding="utf-8"))
+    (proposals / "sheet-2.json").write_text(
+        json.dumps({**entry, "approval_id": "sheet-2", "file": "book/scene-2.svg",
+                    "sha256": hashlib.sha256(second.read_bytes()).hexdigest()}),
+        encoding="utf-8",
+    )
+    batches = root / "approvals" / "batches"
+    batches.mkdir()
+    (batches / "sheet.json").write_text(
+        json.dumps({"batch_id": "sheet", "member_ids": ["scene-1", "sheet-2"]}), encoding="utf-8"
+    )
+    written = record_receipt.receipts_for(
+        payload("[approve:sheet] Approve all?", "Approve"), root, "2026-12-15"
+    )
+    assert sorted(path.name for path in written) == ["scene-1.json", "sheet-2.json"]
+    second.write_text("<svg id='changed'/>", encoding="utf-8")
+    again = record_receipt.receipts_for(
+        payload("[approve:sheet] Approve all?", "Approve"), root, "2026-12-16"
+    )
+    assert [path.name for path in again] == ["scene-1.json"]

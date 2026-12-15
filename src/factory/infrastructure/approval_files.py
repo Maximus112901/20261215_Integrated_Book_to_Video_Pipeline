@@ -13,11 +13,13 @@ from factory.domain.approval import (
     SHA256,
     VIDEO_APPROVAL,
     Answer,
+    Batch,
     Proposal,
     Receipt,
 )
 
 PROPOSALS = Path("approvals/proposals")
+BATCHES = Path("approvals/batches")
 RECEIPTS = Path("approvals/receipts")
 ART_APPROVALS_FILE = Path("video/config/art-approvals.toml")
 
@@ -70,6 +72,34 @@ class JsonProposalStore:
         data = _load(path)
         data["applied"] = True
         path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+class JsonBatchStore:
+    """A batch is a JSON list of member ids. The sheet is Markdown for the owner to open.
+
+    `.claude/hooks/record_receipt.py` reads the same JSON, because the hook runs without this
+    package.
+    """
+
+    def __init__(self, root: Path) -> None:
+        self._folder = root / BATCHES
+        self._sheets = root / PROPOSALS
+
+    def save(self, batch: Batch, sheet: str) -> None:
+        self._folder.mkdir(parents=True, exist_ok=True)
+        self._sheets.mkdir(parents=True, exist_ok=True)
+        data = {"batch_id": batch.batch_id, "member_ids": list(batch.member_ids)}
+        (self._folder / f"{batch.batch_id}.json").write_text(
+            json.dumps(data, indent=2) + "\n", encoding="utf-8"
+        )
+        (self._sheets / f"{batch.batch_id}.md").write_text(sheet, encoding="utf-8")
+
+    def find(self, batch_id: str) -> Batch | None:
+        path = self._folder / f"{batch_id}.json"
+        if not path.exists():
+            return None
+        data = _load(path)
+        return Batch(batch_id, tuple(str(member) for member in data["member_ids"]))
 
 
 class JsonReceiptStore:

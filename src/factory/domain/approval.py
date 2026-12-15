@@ -41,6 +41,15 @@ class Proposal:
 
 
 @dataclass(frozen=True)
+class Batch:
+    """Several proposals that the owner answers with one question. Each member keeps its own
+    file and SHA-256, so a changed file voids only its own item."""
+
+    batch_id: str
+    member_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Receipt:
     approval_id: str
     sha256: str

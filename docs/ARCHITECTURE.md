@@ -32,19 +32,19 @@ Layered after Clean Architecture (Robert C. Martin). **The Dependency Rule:** so
 
 ### 2.1 Entities (domain)
 
-`domain/sync.py`: the outcome of each step and the exit status of a sync (0 ok, 3 some cases held, 1 failed).
+`domain/sync.py`: the outcome of each step and the exit status of a sync (0 ok, 3 some cases held, 1 failed). `domain/approval.py`: proposals, batches, receipts. `domain/stages.py`: the stage list and the stale rule.
 
 ### 2.2 Use cases (application)
 
-`application/sync_book.py`: runs the pack writer, then the importer, and builds the report. `application/ports.py` holds the two ports.
+`application/sync_book.py`: runs the pack writer, then the importer, and builds the report. `application/ports.py` holds the two ports. `application/approve.py` and `approve_batch.py`: propose, answer and apply approvals, one at a time or as a batch ([ADR 0007](decisions/0007-lean-workflow.md)). `application/stage_status.py`: reports each stage of a book as done, stale or missing.
 
 ### 2.3 Interface adapters
 
-`adapters/console_report.py`: prints the report.
+`adapters/console_report.py`: prints the sync report and the stage table. `adapters/approve_command.py`: `factory approve`.
 
 ### 2.4 Frameworks and drivers (infrastructure)
 
-`infrastructure/child_processes.py`: runs `puzzlebook video-pack` and `kdp_longform import-book --sync` as child processes. The factory never opens the book database.
+`infrastructure/child_processes.py`: runs `puzzlebook video-pack` and `kdp_longform import-book --sync` as child processes. The factory never opens the book database. `infrastructure/stage_files.py` reads file times for `factory status`, and `approval_files.py` holds the approval files.
 
 ## 3. Data and stored formats
 
