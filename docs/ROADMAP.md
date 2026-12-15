@@ -7,10 +7,10 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-15
-- **Done:** Run A. The owner confirmed the data folders.
-- **Next:** `/nonstop Run B`: one factory.
+- **Done:** Run A. The owner confirmed the data folders. A clean-up left one copy of the guards ([ADR 0004](decisions/0004-guards-at-the-root-only.md)), parallel tests and no dead code.
+- **Next:** `/nonstop Run B`: one factory. It also removes the `src/app_…` template example.
 - **Open questions:** none.
-- **Gate:** passes (root 412 and 1 skipped, book 1274 and 215 hook tests, video 1432).
+- **Gate:** passes in about 144 s (root 424 and 1 skipped, book 1274, video 1228).
 - **Old repositories:** keep them. They hold the history and the backup. Do not work in them.
 - **Not verified:** a voice line from the rebuilt Chatterbox environment (deferred), a full video render, `/security-review` and `/simplify`, the guards in the Kiro, Kilo and Antigravity tools.
 - **Not built:** the ComfyUI Python environment. Build it before the next art work.

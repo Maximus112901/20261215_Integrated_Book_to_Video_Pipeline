@@ -34,7 +34,7 @@ try {
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
         & uv run --directory book pytest tests -q -n auto
         if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-        & uv run --directory video pytest tests -q
+        & uv run --directory video pytest tests -q -n auto --dist loadfile
         exit $LASTEXITCODE
     }
     if ($Fix) {

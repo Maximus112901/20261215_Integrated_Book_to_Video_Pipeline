@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Run the quality gate: ruff check, ruff format --check, pytest (including the hook tests).
+  Run the quality gate: ruff check, ruff format --check, pytest.
 
 .DESCRIPTION
   Prints CHECK PASSED, or CHECK FAILED: <step>, and exits non-zero on failure. With -Fix it
@@ -29,7 +29,7 @@ if ($Fix -and $Quick) { throw 'Use -Fix or -Quick, not both.' }
 Push-Location $PSScriptRoot
 try {
     if ($Quick) {
-        & uv run pytest tests -q
+        & uv run pytest tests -q -n auto --dist loadfile
         exit $LASTEXITCODE
     }
     if ($Fix) {

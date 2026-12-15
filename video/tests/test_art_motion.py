@@ -7,14 +7,12 @@ import pytest
 from kdp_longform.domain.art_motion import (
     Keyframe,
     Track,
-    centered,
     fade_window,
     ramp,
     tilted_bounds,
     wave,
 )
 from kdp_longform.domain.camera import clamp_rect
-from kdp_longform.domain.settings import Rect
 
 # ----- clamp_rect -----
 
@@ -140,7 +138,3 @@ def test_tilt_bounds_hold_the_turned_picture():
     assert width == pytest.approx(370 * math.cos(angle) + 560 * math.sin(angle))
     assert tilted_bounds(370, 560, 0.0) == (370, 560)
     assert tilted_bounds(370, 560, -3.0) == pytest.approx(tilted_bounds(370, 560, 3.0))
-
-
-def test_centered_puts_a_rect_in_the_middle_of_a_box():
-    assert centered(Rect(100, 100, 400, 300), 200, 100) == Rect(200, 200, 200, 100)

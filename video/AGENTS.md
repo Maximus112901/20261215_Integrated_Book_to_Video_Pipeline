@@ -30,8 +30,8 @@ Name the size (`Tweak`, `Slice`, or `Decision`) in your first reply (choose the 
 
 ## Verification & Done Gate
 
-- Fast feedback while working: `.\check.ps1 -Quick` (`uv run pytest tests -q`).
-- Required full gate: `.\check.ps1` (`ruff check`, `ruff format --check`, and `pytest -q` across `tests/` and `.claude/hooks/tests/`). Docs-only Tweaks need no gate.
+- Fast feedback while working: `.\check.ps1 -Quick` (`uv run pytest tests -q -n auto --dist loadfile`).
+- Required full gate: `.\check.ps1` (`ruff check`, `ruff format --check`, and `pytest` on `tests/`). Docs-only Tweaks need no gate.
 - Never weaken or remove a test to pass the gate. No full MP4 renders or live network calls in default tests.
 - Never report a check or behavior as verified unless run in this session; if user-visible, run it and report what was observed.
 - End with a short report: **Implemented**, **Verification**, **Documentation**, **Outstanding**.
@@ -41,4 +41,4 @@ Name the size (`Tweak`, `Slice`, or `Decision`) in your first reply (choose the 
 - Do **not** read or commit secrets (`.env*`, `secrets/**`, `*.pem`, `*.key`) and do **not** edit `.git/**`.
 - Do **not** edit `.claude/**`, `pyproject.toml`, or `uv.lock`, or run `uv add`/`uv remove`/`pip install`, without asking the user first.
 - Never run destructive commands (`rm -rf`, `git reset --hard`, `git clean -f`, `git push --force`, `git branch -D`), `git add -A`, `git add .`, or `--no-verify`.
-- Never push to a remote unless explicitly asked. Commits must follow `../.agents/skills/commit/SKILL.md` and pass `.githooks/commit-msg`.
+- Never push to a remote unless explicitly asked. Commits must follow `../.agents/skills/commit/SKILL.md` and pass the root `.githooks/commit-msg`.

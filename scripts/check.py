@@ -21,21 +21,8 @@ VIDEO = ["uv", "run", "--directory", "video"]
 STEPS: list[tuple[str, list[str]]] = [
     ("ruff check", [sys.executable, "-m", "ruff", "check"]),
     ("ruff format --check", [sys.executable, "-m", "ruff", "format", "--check"]),
-    ("pytest", [sys.executable, "-m", "pytest", "-q"]),
+    ("pytest", [sys.executable, "-m", "pytest", "-q", "-n", "auto", "--dist", "loadfile"]),
     ("book gate", [*BOOK, "python", "scripts/check.py"]),
-    (
-        "book hook tests",
-        [
-            *BOOK,
-            "--with",
-            "pytest",
-            "pytest",
-            ".claude/hooks/tests",
-            "-q",
-            "-p",
-            "no:cacheprovider",
-        ],
-    ),
     ("video gate", [*VIDEO, "python", "scripts/check.py"]),
 ]
 

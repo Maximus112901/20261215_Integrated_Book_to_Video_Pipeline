@@ -52,19 +52,6 @@ def portrait(palette: Palette, slot: int, prop: str, side: int = 400) -> Image.I
     return cut.resize((side, side), Image.Resampling.LANCZOS)
 
 
-def prop_sprite(prop: str, side: int, accent: str = "#c8a060") -> Image.Image:
-    """The prop alone, in the 100 x 100 box of a portrait, so it lands where a portrait draws it.
-    The board faces share it (ADR 0023 draws its outline from the rig layers instead)."""
-    size = side * SCALE
-    pen = _Pen(size, size / 100)
-    _PROPS.get(prop, _no_prop)(pen, rgb(accent), SKINS[0])
-    return pen.image.resize((side, side), Image.Resampling.LANCZOS)
-
-
-def has_prop(prop: str) -> bool:
-    return prop in _PROPS and prop != "none"
-
-
 def figure_portrait(
     palette: Palette, figure: Image.Image, top: float, height: float, side: int = 400
 ) -> Image.Image:

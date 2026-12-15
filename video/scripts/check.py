@@ -4,8 +4,7 @@ Run from the project root with `uv run python scripts/check.py`. Prints CHECK PA
 CHECK FAILED: <step> for the first failing step, and exits non-zero on failure. It changes no
 files; to fix findings run `uv run ruff check --fix` and `uv run ruff format`.
 
-pytest also collects .claude/hooks/tests (see pyproject.toml), so a change that weakens the
-command guard fails the gate instead of going unnoticed.
+The command guard and its tests are at the repository root, and the root gate runs them.
 """
 
 import subprocess
@@ -14,7 +13,7 @@ import sys
 STEPS: list[tuple[str, list[str]]] = [
     ("ruff check", [sys.executable, "-m", "ruff", "check"]),
     ("ruff format --check", [sys.executable, "-m", "ruff", "format", "--check"]),
-    ("pytest", [sys.executable, "-m", "pytest", "-q"]),
+    ("pytest", [sys.executable, "-m", "pytest", "-q", "-n", "auto", "--dist", "loadfile"]),
 ]
 
 

@@ -24,17 +24,17 @@ packages = ["src/kdp_longform"]
 [dependency-groups]
 dev = [
     "pytest>=8.0",
+    "pytest-xdist>=3.8.0",
     "ruff>=0.9",
 ]
 
 [tool.pytest.ini_options]
-# The hook tests are in the gate so the command guard cannot be weakened silently.
-testpaths = ["tests", ".claude/hooks/tests"]
+testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 100
-# The hook is a standalone script with long rule lines; it is tested, not linted.
+# Agent configuration, not project code.
 extend-exclude = [".claude"]
 src = ["src"]
 

@@ -62,4 +62,4 @@ Git does not track these folders. Back them up separately.
 
 ## 4. Security and privacy
 
-Each member validates its own untrusted input (model replies, video packs, scripts). The domain rules are in [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). The command guard for both members is in `.claude/hooks/`. Its copies under `book/.claude/` and `video/.claude/` apply only to a session opened in that folder.
+Each member validates its own untrusted input (model replies, video packs, scripts). The domain rules are in [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). The command guard for both members is in `.claude/hooks/`. It is the only copy, and it runs only in a session started at the root ([ADR 0004](decisions/0004-guards-at-the-root-only.md)).

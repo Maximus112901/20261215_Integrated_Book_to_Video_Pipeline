@@ -46,7 +46,7 @@ Name the size in your first reply. Between two sizes, pick the smaller and say s
   - None: text constants, layout styling, private helpers, library behaviour.
 - While building, run only the test files you touch (`uv run pytest tests/test_<name>.py -q`).
 - Tests use `tmp_path` and fixtures only: no real `out/`, database or `.env`; no network; model replies are recorded fixtures. Fix or delete a flaky test in the session that sees it. Never weaken or remove a test to make the gate pass.
-- The gate passes: `uv run python scripts/check.py`. A change to documents or agent configuration needs no gate. The hook tests run with `uv run --with pytest pytest .claude/hooks/tests -q -p no:cacheprovider`.
+- The gate passes: `uv run python scripts/check.py`. A change to documents or agent configuration needs no gate. The guard hooks and their tests are at the repository root ([ADR 0004](../docs/decisions/0004-guards-at-the-root-only.md)). Start a session there: a session started in `book/` runs no hook.
 - Browser and PDF checks for a Slice: if a page changed, drive it in a real browser with the `run-app` skill and write down what you saw. If PDF output changed, build a book, check it with pypdf, render one page and look at it. Only one Slice may be built and unchecked at a time.
 - Run `/security-review` if `content/llm.py`, an importer, `.env` handling or any external call changed.
 - Milestone 1 ends with the owner uploading the interior and cover to KDP as a **draft** and passing the Print Previewer. An agent never uploads or publishes.

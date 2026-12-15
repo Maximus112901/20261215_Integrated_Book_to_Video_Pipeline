@@ -2,14 +2,11 @@
 .SYNOPSIS
 Runs the gate: ruff check, ruff format --check and pytest.
 
-.PARAMETER Hooks
-Also run the tests of the agent guardrail hooks (CLAUDE.md "Done").
-
 .EXAMPLE
-.\scripts\check.ps1 -Hooks
+.\scripts\check.ps1
 #>
 [CmdletBinding()]
-param([switch]$Hooks)
+param()
 
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
@@ -31,10 +28,4 @@ if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
 
 # scripts/check.py is the one place that lists the gate's steps; this only calls it.
 & uv run python scripts/check.py
-if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-if ($Hooks) {
-    Write-Host "`n>>> hook tests"
-    & uv run --with pytest pytest .claude/hooks/tests -q -p no:cacheprovider
-    exit $LASTEXITCODE
-}
+exit $LASTEXITCODE

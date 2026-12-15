@@ -1,7 +1,6 @@
 """The book member's command gates, run by guard_commands.py. Each returns a deny reason or None.
 
-They came from book/.claude/hooks/guard_commands.py. That copy stays, so a session opened inside
-book/ is still guarded. Change both together.
+This is the only copy. A session opened inside book/ does not run it (docs/decisions/0004).
 """
 
 from __future__ import annotations

@@ -4,7 +4,6 @@ import math
 from dataclasses import dataclass
 
 from kdp_longform.domain.camera import ease_in_out_cubic
-from kdp_longform.domain.settings import Rect
 
 
 @dataclass(frozen=True)
@@ -80,7 +79,3 @@ def tilted_bounds(width: float, height: float, max_degrees: float) -> tuple[floa
     angle = math.radians(abs(max_degrees))
     cos, sin = math.cos(angle), math.sin(angle)
     return width * cos + height * sin, width * sin + height * cos
-
-
-def centered(box: Rect, width: float, height: float) -> Rect:
-    return Rect(box.x + (box.w - width) / 2, box.y + (box.h - height) / 2, width, height)

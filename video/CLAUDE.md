@@ -13,7 +13,7 @@ This is the `video/` member of the repository. Run commands from `video/`. Where
 
 | Need | File |
 |---|---|
-| Status, resume point, what is next | [docs/ROADMAP.md](docs/ROADMAP.md) (a SessionStart hook prints the status section; its header says how to update it) |
+| Status, resume point, what is next | [docs/ROADMAP.md](docs/ROADMAP.md) (read the status section when a session starts; its header says how to update it) |
 | Target design (approved, not built) | [docs/PLAN.md](docs/PLAN.md) |
 | Niche research worksheet (owner fills in) | [docs/research/youtube-niche-worksheet.md](docs/research/youtube-niche-worksheet.md) |
 | Design as built | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
@@ -76,4 +76,4 @@ Final report, short: **Implemented**, **Verification**, **Documentation**, **Out
 
 ## Guardrails
 
-`.claude/settings.json` denies destructive commands and secret reads and asks before a push. `.claude/hooks/guard_commands.py` is a second layer that reads shell commands before they run; it also blocks `git add -A`, `git add .` and `--no-verify`. `guard_commit.py` denies a commit that stages a secret file or credential. `.githooks/commit-msg` enforces the commit message limits. Edits to `.claude/`, `pyproject.toml` and `uv.lock`, and `uv add`/`uv remove`/`pip install`, ask first. Extra protected paths go in `.claude/hooks/protected_paths.json` and in `Edit(...)` deny rules in settings. Hook tests: `uv run pytest .claude/hooks/tests -q`. Do not edit the guardrails unless asked.
+The guard hooks are at the repository root ([ADR 0004](../docs/decisions/0004-guards-at-the-root-only.md)); see Guardrails in the root [AGENTS.md](../AGENTS.md#guardrails). Start a session at the root: a session started in `video/` has only the deny and ask lists of `.claude/settings.json`. Do not edit the guardrails unless asked.

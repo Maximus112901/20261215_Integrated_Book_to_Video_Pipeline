@@ -25,3 +25,7 @@ All entries were read through a fetch agent on the access date.
 [6] M. Thomson and D. Schinazi, "Maintaining Robust Protocols," RFC 9413 (Informational, IAB), June 2023. [Online]. Available: https://www.rfc-editor.org/rfc/rfc9413.html. Accessed: 2026-12-15.
 
 [7] T. Preston-Werner, "Semantic Versioning 2.0.0." [Online]. Available: https://semver.org/spec/v2.0.0.html. Accessed: 2026-12-15.
+
+[8] Anthropic, "Claude Code settings," Claude Code documentation. [Online]. Available: https://code.claude.com/docs/en/settings. Accessed: 2026-12-15.
+
+[9] "Basic Principles Of Information Protection," web document. [Online]. Available: https://web.mit.edu/Saltzer/www/publications/protection/Basic.html. Accessed: 2026-12-15. The page states no authors or venue. The last part of the page was not read.
