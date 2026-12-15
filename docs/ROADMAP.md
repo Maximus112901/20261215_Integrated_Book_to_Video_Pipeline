@@ -132,8 +132,6 @@ The parts of each run are in order. The detail of an old item stays in its old r
    - [ ] Narrate with `0.6B-Base` behind `SpeechSynth`: numbered WAVs, a merged track and `timestamps.json`.
    - [ ] Require a signed consent file before you clone another person's voice.
    - [ ] Keep voice profiles, audio output and model caches out of git.
-4. **Vertical Shorts** (video Q6). Find a primary source for Shorts safe zones first.
-5. **Ambient sessions, narrated commentary and upload package** (video M2, M3, M4).
 
 ## Done
 
