@@ -122,6 +122,10 @@ Changing an existing book to flat or to traced art is the owner's choice. Show a
 
 The series detective's art is in `puzzlebook/assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Putting her on a cover or in a case scene is not built.
 
+## Badges beside the count (pop only)
+
+`badges = ["format", "solutions"]` in `design.toml` adds small stickers beside the count badge. The words come from the built book: the puzzle type's name, and "Solutions Included" (every built book has solution pages). Never type a count, a page number or a claim into a sticker. `card-top` puts them in the gap between the card and the ribbon. `stack` puts them over the card's lower edge. The build refuses a row that cannot reach the minimum type size. At 160 px the stickers do not read, so the title and the art must carry the thumbnail. A design with no `badges` key prints exactly as before.
+
 ## Polish in Gemini (cover and thumbnail only)
 
 After a local draft, the owner may polish it in Gemini (Nano Banana) by hand. The app never calls it. The prompt is in [video/docs/thumbnail-gemini-prompts.md](../../../../video/docs/thumbnail-gemini-prompts.md). Never polish a rig part, a case scene, the series character master or a companion master. Steps:

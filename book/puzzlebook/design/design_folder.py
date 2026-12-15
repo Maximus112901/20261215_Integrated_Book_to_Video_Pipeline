@@ -51,7 +51,7 @@ ALLOWED_MODEL_LICENCES = frozenset({"Apache-2.0"})
 REFERENCE_FOLDER = "reference"  # inside the design folder: the model images that were traced
 # Keys only the "full" template reads, and "pop" keys it has no use for (ADR 0028).
 FULL_ONLY_KEYS = ("title_zone", "badge", "author_ground")
-NOT_ON_FULL_KEYS = ("layout", "title_tilt", "title_extrude")
+NOT_ON_FULL_KEYS = ("layout", "title_tilt", "title_extrude", "badges")
 # A part's scope when the model drew the whole cover layout, not one object (ADR 0028).
 COMPOSITION = "composition"
 # A part's scope when the model drew a whole case scene; interior art only (ADR 0029).
@@ -131,6 +131,9 @@ class DesignSettings(BaseModel):
     # art leaves in the field colour.
     title_zone: float = Field(default=0.42, ge=0.30, le=0.50)
     badge: Literal["right", "left", "none"] = "right"
+    # Pop only (Run D, B3): extra stickers beside the count badge. Their words come from the built
+    # book: the puzzle type's name, and "Solutions Included" (every built book has solution pages).
+    badges: list[Literal["format", "solutions"]] = []
     author_ground: bool = False  # a field-colour strip under the author line, over the art
 
     @model_validator(mode="after")
@@ -154,6 +157,8 @@ class DesignSettings(BaseModel):
 
     def _template_keys(self) -> None:
         """Refuse keys the template would silently ignore, and a full design without its needs."""
+        if self.badges and self.template != "pop":
+            raise ValueError('badges need template = "pop"')
         if self.template != "full":
             extra = [key for key in FULL_ONLY_KEYS if key in self.model_fields_set]
             if extra:

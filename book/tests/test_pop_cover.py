@@ -301,3 +301,47 @@ def test_a_pop_cover_is_one_exact_vector_page(tmp_path, palette):
     assert float(reader.pages[0].mediabox.width) == pytest.approx(geometry.width, abs=0.01)
     assert "COZY" in reader.pages[0].extract_text().upper()
     assert len(reader.pages[0].images) == 0  # rays and gradient stay vector
+
+
+def test_extra_badges_hold_words_from_the_built_book_in_both_layouts(tmp_path):
+    for layout in ("stack", "card-top"):
+        keys = f'layout = "{layout}"\nbadges = ["format", "solutions"]\n'
+        folder = tmp_path / layout
+        folder.mkdir()
+        design = load_design(_with_keys(folder, keys))
+        layout_data = _pop_title(design, subtitle="Cozy puzzles")
+        assert [pill["text"] for pill in layout_data["pills"]] == [
+            "WORD SEARCH",
+            "SOLUTIONS INCLUDED",
+        ]
+        assert layout_data["puzzle_count"] == 1
+        # Each sticker stays on the card's width, and the stickers do not overlap.
+        stage = _rect(layout_data["stage_box"])
+        boxes = [_rect(pill["box"]) for pill in layout_data["pills"]]
+        assert all(
+            box.x >= stage.x - 0.01 and box.x + box.width <= stage.x + stage.width + 0.01
+            for box in boxes
+        )
+        assert boxes[0].x + boxes[0].width <= boxes[1].x
+
+
+def test_no_badges_key_means_no_extra_stickers(tmp_path):
+    layout_data = _pop_title(load_design(_with_keys(tmp_path, "")))
+    assert layout_data["pills"] == []
+
+
+def test_badges_need_the_pop_template(tmp_path):
+    folder = _design(tmp_path)
+    path = folder / "design.toml"
+    path.write_text('badges = ["format"]\n' + path.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(DesignError, match="pop"):
+        load_design(folder)
+
+
+def test_badges_that_cannot_fit_are_refused(tmp_path, monkeypatch):
+    from puzzlebook.design import cover_html
+
+    monkeypatch.setattr(cover_html, "_pill_texts", lambda book, kinds: ["WORD " * 30])
+    design = load_design(_with_keys(tmp_path, 'badges = ["format"]\n'))
+    with pytest.raises(ValueError, match="do not fit"):
+        _pop_title(design, subtitle="Cozy puzzles")

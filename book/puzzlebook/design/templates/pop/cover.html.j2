@@ -52,6 +52,11 @@ html, body {
   font-weight: 700; text-align: center; transform: rotate(10deg); }
 .badge .count { font-size: {{ pop.badge_count_pt }}pt; line-height: 1; }
 .badge .what { font-size: {{ pop.badge_what_pt }}pt; letter-spacing: 0.12em; line-height: 1.2; }
+{%- if pop.pills %}
+.pill { border-radius: 999px; background: {{ palette.accent }}; color: {{ palette.on_accent }};
+  border: 0.04in solid {{ pop.ink }}; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; white-space: nowrap; font-size: {{ pop.pill_pt }}pt; letter-spacing: 0.06em; }
+{%- endif %}
 .author { justify-content: flex-end; font-weight: 700; font-size: {{ pop.author_pt }}pt; line-height: 1;
   letter-spacing: {{ pop.author_tracking }}em; text-transform: uppercase; white-space: nowrap; }
 .blurb .line { font-size: {{ pop.blurb_pt }}pt; line-height: 1.2; }
@@ -64,6 +69,9 @@ html, body {
 .title .line { text-shadow: none; }
 .ribbon { border: none; }
 .badge { border: none; box-shadow: none; }
+{%- if pop.pills %}
+.pill { border: none; }
+{%- endif %}
 .stage { background: none; border: none; border-radius: 0; box-shadow: none; padding: 0; }
 {%- endif %}
 </style>
@@ -92,6 +100,10 @@ html, body {
   <div class="badge" style="{{ place(pop.badge_box) }}">
     <div class="count">{{ pop.puzzle_count }}</div><div class="what">PUZZLES</div>
   </div>
+
+  {%- for pill in pop.pills %}
+  <div class="pill" style="{{ place(pill.box) }}">{{ pill.text }}</div>
+  {%- endfor %}
 
   <div class="author" style="{{ place(pop.author_box) }}"><div class="line">{{ author }}</div></div>
 

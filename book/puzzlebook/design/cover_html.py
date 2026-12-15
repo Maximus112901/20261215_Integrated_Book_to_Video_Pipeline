@@ -96,6 +96,11 @@ POP_RIBBON_PAD_PT = 6  # the ribbon stands this far above and below its text
 POP_BADGE_IN = 1.3
 POP_CARD_TOP_BADGE_IN = 1.05  # smaller, so it clears the art under the card's top corner
 POP_BADGE_INSET_PT = 4
+POP_PILL_MAX_PT = 13  # the type size of the format and solutions stickers
+POP_PILL_MAX_HEIGHT_PT = 28
+POP_PILL_GAP_PT = 6
+POP_PILL_PAD_PT = 9  # inside each sticker, left and right of its words
+POP_PILL_TRACKING = 0.06  # em; must match .pill letter-spacing in the pop template
 POP_SHADOW_IN = 0.035  # the flat title shadow
 POP_EXTRUDE_STEP_IN = 0.01  # small enough that the stepped shadow prints as one solid side
 POP_EXTRUDE_STEPS = 8
@@ -677,6 +682,48 @@ def _badge(box: Rect) -> dict:
     return {"box": _box(box), "count_pt": box.width * 0.40, "what_pt": box.width * 0.13}
 
 
+def _pill_texts(book: BookSpec, kinds: list[str]) -> list[str]:
+    """The words of the extra stickers, taken from the built book and never typed in."""
+    from puzzlebook.puzzles import REGISTRY  # importing the package registers every plugin
+
+    words = {
+        "format": REGISTRY[book.type_id].name if book.type_id in REGISTRY else None,
+        "solutions": "Solutions Included",
+    }
+    return [words[kind].upper() for kind in kinds if words.get(kind)]
+
+
+def _pop_pills(
+    texts: list[str], region: Rect, config: Config, arrangement: str
+) -> tuple[list[dict], float]:
+    """Row of stickers in a region, right aligned. The type is as large as the region's width and
+    height allow, and a row that cannot reach the minimum type size is refused."""
+    if not texts:
+        return [], 0.0
+    height = min(region.height, POP_PILL_MAX_HEIGHT_PT)
+    size = min(POP_PILL_MAX_PT, height * 0.5)
+    while True:
+        widths = [
+            stringWidth(text, BOLD_FONT, size) * (1 + POP_PILL_TRACKING) + 2 * POP_PILL_PAD_PT
+            for text in texts
+        ]
+        total = sum(widths) + POP_PILL_GAP_PT * (len(texts) - 1)
+        if total <= region.width:
+            break
+        size -= 0.5
+        if size < config.kdp.fonts.min_pt:
+            raise ValueError(
+                f"the badges {texts} do not fit beside the card in the {arrangement} layout"
+            )
+    pills = []
+    x = region.x + region.width - total
+    y = region.y + (region.height - height) / 2
+    for text, width in zip(texts, widths, strict=True):
+        pills.append({"box": _box(Rect(x, y, width, height)), "text": text})
+        x += width + POP_PILL_GAP_PT
+    return pills, size
+
+
 def _front_wrap(geometry: CoverGeometry) -> Rect:
     """The front with its bleed: from the spine fold to the outer edge, top to bottom."""
     return Rect(geometry.front.x, 0, geometry.width - geometry.front.x, geometry.height)
@@ -740,6 +787,19 @@ def _pop_layout(
         badge_x = stage.x + stage.width - badge_pt - POP_BADGE_INSET_PT
         badge_y = stage.y - badge_pt * 0.3
     badge = Rect(badge_x, badge_y, badge_pt, badge_pt)
+    # Extra stickers (B3). card-top: in the gap between the card and the ribbon. stack: over the
+    # card's lower edge, which the author line below leaves free.
+    pill_texts = _pill_texts(book, list(design.settings.badges)) if design else []
+    if arrangement == "card-top":
+        card_top = stage.y + stage.height
+        pill_region = Rect(
+            stage.x, card_top, stage.width, ribbon_text.y - POP_RIBBON_PAD_PT - card_top
+        )
+    else:
+        pill_region = Rect(
+            stage.x, stage.y - POP_PILL_MAX_HEIGHT_PT / 2, stage.width, POP_PILL_MAX_HEIGHT_PT
+        )
+    pills, pill_pt = _pop_pills(pill_texts, pill_region, config, arrangement)
     # The rays fan out from the card's centre over the whole right half of the wrap, bleed included.
     burst_box = _front_wrap(geometry)
     burst = _sunburst(
@@ -773,6 +833,8 @@ def _pop_layout(
         "stage_box": _box(stage),
         **{f"badge_{key}": value for key, value in _badge(badge).items()},
         "puzzle_count": len(book.puzzles),  # from the built book, never typed in
+        "pills": pills,
+        "pill_pt": pill_pt,
         "author_box": _box(
             Rect(front_safe.x + POP_PAD_PT, front_safe.y + PADDING_PT, author_width, author_pt)
         ),
