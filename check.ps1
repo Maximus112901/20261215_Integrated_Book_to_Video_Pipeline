@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-  Run the quality gate: ruff check, ruff format --check, pytest (including the hook tests).
+  Run the quality gate: ruff check, ruff format --check, pytest (including the hook tests),
+  then the gates of the book and video members, each from its own folder.
 
 .DESCRIPTION
   Prints CHECK PASSED, or CHECK FAILED: <step>, and exits non-zero on failure. With -Fix it
@@ -9,7 +10,7 @@
 .PARAMETER Fix
   Run `ruff check --fix` and `ruff format` before the gate.
 .PARAMETER Quick
-  Skip the gate and run only the tests under tests/ (fast feedback while developing).
+  Skip the gate and run only the tests under tests/, book/tests and video/tests.
 
 .EXAMPLE
   .\check.ps1
@@ -30,6 +31,10 @@ Push-Location $PSScriptRoot
 try {
     if ($Quick) {
         & uv run pytest tests -q
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & uv run --directory book pytest tests -q -n auto
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        & uv run --directory video pytest tests -q
         exit $LASTEXITCODE
     }
     if ($Fix) {

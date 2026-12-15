@@ -1,6 +1,8 @@
 import pytest
 
-from app_20261215_integrated_book_to_video_pipeline.adapters.in_memory_note_repository import InMemoryNoteRepository
+from app_20261215_integrated_book_to_video_pipeline.adapters.in_memory_note_repository import (
+    InMemoryNoteRepository,
+)
 from app_20261215_integrated_book_to_video_pipeline.application.add_note import AddNote
 
 

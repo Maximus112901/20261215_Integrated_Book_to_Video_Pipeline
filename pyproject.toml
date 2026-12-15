@@ -1,7 +1,7 @@
 [project]
 name = "20261215-integrated-book-to-video-pipeline"
 version = "0.1.0"
-description = "TODO: describe the project"
+description = "Turns a puzzle book idea into an Amazon KDP book and a YouTube video"
 requires-python = ">=3.13"
 dependencies = []
 
@@ -11,6 +11,10 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/app_20261215_integrated_book_to_video_pipeline"]
+
+# Each member keeps its own dependencies and gate. One lockfile and one Python floor (ADR 0001).
+[tool.uv.workspace]
+members = ["book", "video"]
 
 [dependency-groups]
 dev = [
@@ -26,7 +30,8 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 100
 # The hook is a standalone script with long rule lines; it is tested, not linted.
-extend-exclude = [".claude"]
+# book/ and video/ are linted by their own gates, with their own rules (scripts/check.py).
+extend-exclude = [".claude", "book", "video"]
 src = ["src"]
 
 [tool.ruff.lint]
