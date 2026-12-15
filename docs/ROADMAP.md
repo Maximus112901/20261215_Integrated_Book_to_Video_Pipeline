@@ -127,7 +127,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 | Run | Item | Size | Stops only for |
 |---|---|---|---|
 | 1 | Item 3: story, pacing and reveal (built) | Slice | nothing |
-| 2 | Item 5a: video template feedback (list below) | Slice | nothing |
+| 2 | Item 5a: video template feedback (built) | Slice | nothing |
 | 3 | Item 6a: repetition guard | Slice | nothing |
 | 4 | Item 4: shared scenes and the timeline puzzle | Decision | its plan (the run writes the plan and ADR draft first) |
 | 5 | Item 2: silhouette prologue, P1 to P3 ([ADR 0010](decisions/0010-silhouette-prologue.md)) | Decision, plan written | the owner's look at the sample scene and notice pages, which blocks no later run |
@@ -156,11 +156,11 @@ Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisio
    - [ ] Add a timeline puzzle through the book's plugin registry. Exit: one solution, in both outputs.
 5. **Video template feedback** (owner, 2026-12-09, and the dynamic scenes of 2026-12-15).
    - **5a. Run 2 (Slice, no stop):**
-     - [ ] **Clue 8 leap.** Board text must match what was said, or the spoken clue must place the person.
-     - [ ] **Backdrop hidden.** Story beats show the backdrop scene and not a dark panel over 90% of the frame.
-     - [ ] **Upload sheet template.** Fix the "first video" end-screen text and drop the link-card suggestion until YPP. Show the AI-use answer as a draft: "AI use: No (draft)" with YouTube's four items as a checklist (a real person made to say or do something they did not, altered footage of a real event or place, a realistic scene that did not occur, AI music as the main focus). The sheet flips to "Yes: check" when an episode uses a cloned voice or art flagged realistic. The owner still gives the final answer in YouTube. This changes a domain rule, so it is a Slice. Open YouTube's help page before the run ([source](https://support.google.com/youtube/answer/14328491)); the agent has read only a search summary of it.
-     - [ ] **Book rotation (QA WARN).** `release` already warns. Nothing to build.
-     - [ ] **Setting demand.** Lean toward train, Victorian, manor and cruise settings when a book is planned. A note in the `research` skill, not code.
+     - [x] **Clue 8 leap.** Built as the `release` WARN "Clue leap". Board text must match what was said, or the spoken clue must place the person.
+     - [x] **Backdrop hidden.** Built: `story_dim` and a text-height panel on the opening. Story beats show the backdrop scene and not a dark panel over 90% of the frame.
+     - [x] **Upload sheet template.** Built. The AI-use draft turns to "Yes: check" for the custom voice engine or `realistic_art` in `config/upload.toml`. YouTube's page (read 2026-12-15) lists cloning one's own voice as no-disclosure, so "Yes: check" is a cautious flag and the owner decides. Fix the "first video" end-screen text and drop the link-card suggestion until YPP. Show the AI-use answer as a draft: "AI use: No (draft)" with YouTube's four items as a checklist (a real person made to say or do something they did not, altered footage of a real event or place, a realistic scene that did not occur, AI music as the main focus). The sheet flips to "Yes: check" when an episode uses a cloned voice or art flagged realistic. The owner still gives the final answer in YouTube. This changes a domain rule, so it is a Slice. Open YouTube's help page before the run ([source](https://support.google.com/youtube/answer/14328491)); the agent has read only a search summary of it.
+     - [x] **Book rotation (QA WARN).** `release` already warns. Nothing to build.
+     - [x] **Setting demand.** Added to the `research` skill. Lean toward train, Victorian, manor and cruise settings when a book is planned. A note in the `research` skill, not code.
    - **Done by Run E item 1:** "item is given, not deduced". The v5 prompt now asks for clues that clear items, no clue that names the culprit alone, and herrings.
    - **Not planned:** a video-only case with no pack. It breaks the "No invented book facts" rule.
    - **5b. Dynamic scenes.** Plan: [ADR 0011](decisions/0011-dynamic-scenes.md). The owner means animated, loopable moments like visual novel cutscenes. Runs 6 to 8 build it: D1 the moments and the engine, D2 the plates (owner gate), D3 the first real episode (owner look).

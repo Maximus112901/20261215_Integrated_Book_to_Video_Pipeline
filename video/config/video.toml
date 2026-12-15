@@ -167,6 +167,7 @@ panel_alpha = 235             # the panel behind text. `release` checks contrast
 text_contrast = 4.5           # WCAG 2.2 ratio for text
 puzzle_contrast = 7.0         # WCAG 2.2 ratio for the word list and the timer
 screen_dim = 0.45             # case board, solution and mini games
+story_dim = 0.62              # the opening story: the crime scene stays visible behind its text
 scene_zoom = 0.06             # a clue scene zooms in by this share over its length
 # The detective stands in the foreground of a themed scene and the bottom edge cuts the legs, so
 # no room needs a floor line. Height and top of the figure, as shares of the stage height.

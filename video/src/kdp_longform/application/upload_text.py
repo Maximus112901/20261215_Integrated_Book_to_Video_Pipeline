@@ -24,6 +24,8 @@ class UploadSettings:
     # A cold open video asks about the figure (ADR 0023). "" keeps the plain prompts.
     cold_open_comment_prompt: str = ""
     cold_open_pinned_comment: str = ""
+    # The owner flags art that looks realistic. The upload sheet then says "Yes: check".
+    realistic_art: bool = False
 
     def link_for(self, book_slug: str, pack_link: str = "") -> str:
         """The owner's link wins. A format 3 pack supplies one when there is none (ADR 0017)."""

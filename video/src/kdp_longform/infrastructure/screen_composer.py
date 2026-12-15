@@ -33,6 +33,7 @@ from kdp_longform.infrastructure.roadmap_icons import draw_icon
 from kdp_longform.infrastructure.stage_text import (
     LABEL_HEIGHT,
     LABEL_SIZE,
+    LINE_SPACING,
     MIN_TEXT_SIZE,
     StagePainter,
 )
@@ -329,11 +330,14 @@ class ScreenComposer(StagePainter):
                 self.color("background_bottom"),
             )
         else:
-            image = self.scenery.dark_backdrop((stage.width, stage.height)).copy()
+            story = self.plan.kind == "opening"
+            image = self.scenery.dark_backdrop((stage.width, stage.height), story).copy()
             head, badge = self.layout.header, self.layout.badge
             width = stage.width - 2 * (head.x - 24)
             box = Rect(head.x - 24, head.y - 16, width, badge.bottom - head.y + 28)
             self.scenery.panel(image, box, self.color("panel"))
+            if story:
+                self._paint_story_panel(image)
         draw = ImageDraw.Draw(image)
         for slot in self.layout.slots if self.plan.kind == "end" else ():
             draw.rounded_rectangle(
@@ -354,6 +358,14 @@ class ScreenComposer(StagePainter):
             )
         self._draw_badge(draw)
         return image
+
+    def _paint_story_panel(self, image: Image.Image) -> None:
+        """A panel as tall as the story text only, so the scene shows below and around it."""
+        lead_box = self._blocks["lead"][0]
+        text_box, _role, text = self._blocks["text"]
+        bottom = min(text_box.bottom, text_box.y + len(text.lines) * text.size * LINE_SPACING)
+        box = Rect(lead_box.x - 24, lead_box.y - 8, lead_box.w + 48, bottom - lead_box.y + 24)
+        self.scenery.panel(image, box, self.color("panel"))
 
     def frame(self, t: float) -> Image.Image:
         state = screen_state_at(self.plan, t)

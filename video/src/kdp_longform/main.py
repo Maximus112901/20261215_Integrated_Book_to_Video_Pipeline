@@ -1210,6 +1210,7 @@ def _release(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
             args.review_anyway,
             load_themed_case(root, book, spec, settings),
             settings.pov_cold_open,
+            load_audio_settings(root / "config" / "audio.toml").voice.engine == "custom",
         )
     )
     for check in result.checks:

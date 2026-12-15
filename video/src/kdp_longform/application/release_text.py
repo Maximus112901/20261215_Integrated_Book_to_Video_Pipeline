@@ -39,6 +39,8 @@ class ReleaseFacts:
     video_name: str
     caption_name: str
     thumbnail_names: tuple[str, ...]  # default, background test, badge test
+    cloned_voice: bool = False  # the narrator is a cloned voice (the custom engine)
+    realistic_art: bool = False  # the owner flagged the art as realistic
 
 
 def packaging_text(packaging: Packaging, facts: ReleaseFacts) -> str:
@@ -84,6 +86,45 @@ def packaging_text(packaging: Packaging, facts: ReleaseFacts) -> str:
         "Titles B and C are spares and are not part of a test.",
     ]
     return "\n".join(lines) + "\n"
+
+
+AI_USE_ITEMS = (
+    "A real person made to say or do something they did not.",
+    "Altered footage of a real event or place.",
+    "A realistic scene that did not occur.",
+    "AI-generated music as the main focus of the video.",
+)
+AI_USE_SOURCE = (
+    'YouTube Help, "Disclosing use of GenAI content" '
+    "(https://support.google.com/youtube/answer/14328491), read 2026-12-15."
+)
+
+
+def ai_use_answer(facts: ReleaseFacts) -> str:
+    """A draft only. The owner gives the final answer in YouTube. It turns to "Yes: check" when
+    the episode uses a cloned voice or art that the owner flagged as realistic."""
+    return "Yes: check" if facts.cloned_voice or facts.realistic_art else "No (draft)"
+
+
+def _ai_use_lines(facts: ReleaseFacts) -> list[str]:
+    why = [
+        reason
+        for reason, applies in (
+            ("a cloned voice", facts.cloned_voice),
+            ("art flagged realistic", facts.realistic_art),
+        )
+        if applies
+    ]
+    made = ("an AI-generated voice and " if facts.narrated else "") + "flat AI-made art"
+    lines = [f"- AI use: **{ai_use_answer(facts)}**. This video has {made}."]
+    if why:
+        lines.append(f"  This episode uses {' and '.join(why)}. Check the four items below.")
+    lines.append(
+        "  This is a draft. You give the final answer in YouTube. It asks about these four items:"
+    )
+    lines += [f"  - [ ] {item}" for item in AI_USE_ITEMS]
+    lines.append(f"  Source: {AI_USE_SOURCE}")
+    return lines
 
 
 def _block(text: str) -> list[str]:
@@ -139,9 +180,7 @@ def upload_text(packaging: Packaging, facts: ReleaseFacts) -> str:
         "## Settings",
         "",
         f"- Made for kids: **{'Yes' if kids else 'No'}** (the episode says `{facts.audience}`).",
-        "- Altered or synthetic content question: **you answer it.** This video has an "
-        + ("AI-generated voice and " if facts.narrated else "")
-        + "flat AI-made art. Read YouTube's help page on this question before you answer.",
+        *_ai_use_lines(facts),
         "- Category: Entertainment.",
         "- Playlist: add it to a playlist of this channel.",
         "- Comments: sort by Newest.",
@@ -160,12 +199,11 @@ def upload_text(packaging: Packaging, facts: ReleaseFacts) -> str:
         "",
         "## End screen plan (last 20 seconds)",
         "",
-        "- This is the first video. There is no earlier video to show. Use the subscribe element.",
+        "- Use the subscribe element. Add a video element when the channel has an earlier video.",
+        "- A link card to the book waits until the channel is in the YouTube Partner Program.",
     ]
     if book_at:
-        lines.append(
-            f"- The book is shown at {book_at}. Add a link card to the book at about that time."
-        )
+        lines.append(f"- The book is shown at {book_at}. Its link goes in the description.")
     if facts.amazon_link:
         lines.append(f"- Book link: {facts.amazon_link}")
     else:

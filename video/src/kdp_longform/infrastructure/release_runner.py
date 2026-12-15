@@ -15,6 +15,7 @@ from pack_contract.book import Book
 from pack_contract.errors import PackError
 from PIL import Image
 
+from kdp_longform.application import case_variety as variety
 from kdp_longform.application import outliers
 from kdp_longform.application import packaging as pack
 from kdp_longform.application import release_qa as qa
@@ -98,6 +99,7 @@ class ReleaseInputs:
     review_anyway: bool = False  # write the review folder even when a check FAILs
     case: ThemedCase | None = None  # a case with its own theme gets the variety checks
     cold_open: PovColdOpenSettings | None = None  # from config/video.toml, for a POV spec
+    cloned_voice: bool = False  # config/audio.toml names the custom (cloned) voice engine
 
 
 @dataclass(frozen=True)
@@ -199,6 +201,7 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
     checks.append(outliers.remix_check(packaging.remix, marked, earlier, rules.outliers))
     crop_check, crop, grid_size = _crop(book, spec, packaging, rules, rounds)
     checks.append(crop_check)
+    checks.append(variety.leap_check(book, spec))
 
     release = source / "release"
     release.mkdir(parents=True, exist_ok=True)
@@ -245,6 +248,8 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
         video_name=f"{spec.episode_id}.mp4",
         caption_name=f"{spec.episode_id}.en.srt",
         thumbnail_names=names,
+        cloned_voice=inputs.cloned_voice,
+        realistic_art=inputs.upload.realistic_art,
     )
     _write_thumbnails(inputs, packaging, crop, release, names)
     _copy_files(source, release, spec.episode_id, with_video=not failed)

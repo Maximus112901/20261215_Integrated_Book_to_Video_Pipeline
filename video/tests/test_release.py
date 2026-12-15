@@ -777,3 +777,35 @@ def test_upload_text_has_the_settings_and_the_after_upload_rules():
     readme = review_readme(facts, [("01-packaging.md", "titles")], 12)
     assert "no video file" in readme and "keyframes/" in readme and "NOT READY" not in readme
     assert "NOT READY" in review_readme(facts, [], 0, not_ready=True)
+
+
+def _facts(**changes):
+    facts = ReleaseFacts(
+        "book", "case-1", "Book", 1462.0, "general", True, "A description.", "tag, tag",
+        "00:00 Opening\n10:37 The book\n", "", "Who did it?", "case-1.mp4", "case-1.en.srt",
+        ("a.png", "b.png", "c.png"),
+    )  # fmt: skip
+    return replace(facts, **changes)
+
+
+def test_the_upload_sheet_shows_the_ai_use_answer_as_a_draft_with_four_items():
+    text = upload_text(_packaging(), _facts())
+    assert "AI use: **No (draft)**" in text
+    assert text.count("  - [ ] ") == 4
+    assert "A realistic scene that did not occur." in text
+    assert "support.google.com/youtube/answer/14328491" in text
+    assert "You give the final answer in YouTube" in text
+
+
+def test_a_cloned_voice_or_realistic_art_flips_the_answer_to_check():
+    cloned = upload_text(_packaging(), _facts(cloned_voice=True))
+    assert "AI use: **Yes: check**" in cloned and "a cloned voice" in cloned
+    real = upload_text(_packaging(), _facts(realistic_art=True))
+    assert "AI use: **Yes: check**" in real and "art flagged realistic" in real
+
+
+def test_the_end_screen_plan_has_no_first_video_text_and_no_link_card_before_ypp():
+    text = upload_text(_packaging(), _facts())
+    assert "This is the first video" not in text
+    assert "waits until the channel is in the YouTube Partner Program" in text
+    assert "Add a link card to the book" not in text

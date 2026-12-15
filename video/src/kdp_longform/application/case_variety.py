@@ -7,10 +7,11 @@
 import re
 
 from pack_contract.book import Book
+from pack_contract.story import says_name
 
 from kdp_longform.application.case_theme import BookTheme, ContrastResult
 from kdp_longform.application.release_qa import FAIL, PASS, WARN, Check
-from kdp_longform.domain.case_episode import CaseEpisodeSpec
+from kdp_longform.domain.case_episode import BEAT_RETOLD_PREFIX, CaseEpisodeSpec
 
 NUMBER_WORDS = (
     "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
@@ -174,3 +175,27 @@ def contrast_check(results: list[ContrastResult]) -> Check:
     failed = [item for item in results if not item.passes]
     detail = ", ".join(f"{item.pair} {item.ratio:.1f}:1 (needs {item.needed})" for item in results)
     return Check("Contrast", FAIL if failed else PASS, detail)
+
+
+def leap_check(book: Book, spec: CaseEpisodeSpec) -> Check:
+    """Clue leap (owner, 2026-12-09): the board states a clue about named people, places or
+    items, but the narrator never said them. The viewer then sees a name that nothing placed.
+    The spoken text of a clue is the told case note and the lines of its own round."""
+    mystery = book.story.mystery(spec.mystery) if book.story else None
+    if mystery is None:
+        return Check("Clue leap", PASS, "the book has no story to compare")
+    leaps = []
+    for index, (fact, choice) in enumerate(zip(mystery.clues, spec.rounds, strict=False), 1):
+        beat = mystery.beats[index - 1] if mystery.beats else ""
+        spoken = " ".join(
+            [
+                spec.retold.get(f"{BEAT_RETOLD_PREFIX}{index}", beat),
+                *map(str, choice.lines.values()),
+            ]
+        )
+        unsaid = [name for name in fact.names if not says_name(spoken, name)]
+        if unsaid:
+            leaps.append(f"clue {index} shows {', '.join(unsaid)} but never says it")
+    if leaps:
+        return Check("Clue leap", WARN, "; ".join(leaps))
+    return Check("Clue leap", PASS, "every name on a clue is also said")

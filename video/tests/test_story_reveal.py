@@ -187,3 +187,18 @@ def test_a_hint_that_runs_past_the_timer_is_refused(book, document, timings, scr
     slow = Voiceover(TIMING, lambda text: 200.0)
     with pytest.raises(PlanError, match="puzzle 1"):
         plan_case_episode(spec, book, timings, screens, settings, slow)
+
+
+def test_a_clue_name_the_narrator_never_says_is_a_leap(book, document):
+    from kdp_longform.application.case_variety import leap_check
+
+    spec = parse_case_spec(json.dumps(document), book)
+    check = leap_check(book, spec)
+    mystery = book.story.mystery(1)
+    unsaid = [name for name in mystery.clues[0].names if name not in (mystery.beats[0] or "")]
+    if unsaid:
+        assert check.status == "WARN" and "clue 1" in check.detail
+    said = dict(document["rounds"][0], lines={"intro": " ".join(mystery.clues[0].names)})
+    data = _with(document, rounds=[said, *document["rounds"][1:]])
+    again = leap_check(book, parse_case_spec(json.dumps(data), book))
+    assert "clue 1 " not in again.detail

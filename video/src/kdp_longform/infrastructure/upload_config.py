@@ -24,7 +24,7 @@ def load_upload_settings(path: Path) -> UploadSettings:
         data = tomllib.loads(path.read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as error:
         raise UploadConfigError(f"{path}: {error}") from error
-    unknown = set(data) - {*_STRINGS, *_OPTIONAL, *_LISTS, "amazon_links"}
+    unknown = set(data) - {*_STRINGS, *_OPTIONAL, *_LISTS, "amazon_links", "realistic_art"}
     if unknown:
         raise UploadConfigError(f"{path}: unknown keys {sorted(unknown)}")
     for key in _STRINGS:
@@ -38,6 +38,8 @@ def load_upload_settings(path: Path) -> UploadSettings:
             raise UploadConfigError(
                 f"{path}: amazon_links.{slug} must be empty or an https Amazon address"
             )
+    if not isinstance(data.get("realistic_art", False), bool):
+        raise UploadConfigError(f"{path}: realistic_art must be true or false")
     for key in _OPTIONAL:
         if not isinstance(data.get(key, ""), str):
             raise UploadConfigError(f"{path}: {key} must be a string")
@@ -61,4 +63,5 @@ def load_upload_settings(path: Path) -> UploadSettings:
         adult_tags=tuple(data["adult_tags"]),
         cold_open_comment_prompt=data.get("cold_open_comment_prompt", ""),
         cold_open_pinned_comment=data.get("cold_open_pinned_comment", ""),
+        realistic_art=data.get("realistic_art", False),
     )

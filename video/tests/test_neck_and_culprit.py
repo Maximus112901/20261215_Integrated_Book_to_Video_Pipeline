@@ -155,3 +155,32 @@ def test_a_culprit_without_a_figure_leaves_the_closing_screen_as_it_was(
 ):
     layout, composer = _closing_screen(tmp_path, settings, theme, FontRegistry(font_folder), "")
     assert composer._blocks["lead"][0].w == layout.body.w
+
+
+def _opening_screen(tmp_path, settings, theme, fonts, story_dim):
+    Image.new("RGB", (192, 108), "#ffffff").save(tmp_path / "room.png")
+    look = CaseLook("case", "palette", "room", "frame", backdrops=(str(tmp_path / "room.png"),))
+    plan = CaseScreenPlan(
+        "opening",
+        "Port",
+        "The crime scene",
+        12.0,
+        lead="A cold night at the port.",
+        text="The lamp was still warm when the cook found the door open.",
+        names=(("Cook", "Baker"),),
+    )
+    case_look = replace(settings.case_look, story_dim=story_dim)
+    scenery = CaseScenery(look, 0, case_look)
+    layout = build_screen_layout(settings, False)
+    return ScreenComposer(plan, "From: A Book", settings, theme, fonts, layout, None, scenery)
+
+
+def test_the_story_opening_keeps_the_crime_scene_visible(tmp_path, settings, theme, font_folder):
+    """Backdrop hidden (owner, 2026-12-09): below the text panel the scene is as bright as
+    `story_dim` says, and not as dark as a board's backdrop."""
+    fonts = FontRegistry(font_folder)
+    brighter = _opening_screen(tmp_path, settings, theme, fonts, 0.8)._background
+    darker = _opening_screen(tmp_path, settings, theme, fonts, 0.3)._background
+    corner = (settings.stage.width - 40, settings.stage.height // 2)
+    assert brighter.getpixel(corner)[0] > darker.getpixel(corner)[0] + 60
+    assert settings.case_look.story_dim > settings.case_look.screen_dim

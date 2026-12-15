@@ -447,7 +447,7 @@ class ContrastResult:
 def contrast_results(skin: ThemeSkin, look: CaseLookSettings) -> list[ContrastResult]:
     """Every text colour on its panel, at the worst case: a white spot of the backdrop, darkened
     as far as the config dims it, showing through the panel."""
-    behind = _hex([255 * max(look.round_dim, look.screen_dim)] * 3)
+    behind = _hex([255 * max(look.round_dim, look.screen_dim, look.story_dim)] * 3)
     ground = mix(behind, skin.colors["panel"], look.panel_alpha / 255)
     pairs = (
         ("word list", "text", look.puzzle_contrast),

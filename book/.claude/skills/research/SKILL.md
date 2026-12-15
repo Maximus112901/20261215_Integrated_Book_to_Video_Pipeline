@@ -51,6 +51,7 @@ Use this when the owner has no keyword yet. It stores nothing and changes no sco
 - Keep to what the factory can build (word search, story word search) unless the owner asks otherwise; say when an idea needs a new puzzle type.
 - Compare with our books and keywords and leave out what we already have.
 - **No other brand's trademark or series name** in a keyword or idea, and never copy a listed book's title, cover or positioning.
+- **Setting demand (owner, 2026-12-09):** when two ideas rank close, lean toward a train, Victorian, manor or cruise setting. This is a tie-break from the owner's own reading. It is not a finding, and no chart shows it.
 - Mark seasonal ideas and check the build-by lead time in BACKLOG "Seasonal planning".
 - Say what the charts cannot show: result count, Best Sellers Rank, publication date, how crowded a search is. A top list shows what sells, not whether there is room.
 

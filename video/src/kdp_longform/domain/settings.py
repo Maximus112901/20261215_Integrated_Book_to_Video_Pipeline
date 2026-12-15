@@ -203,6 +203,7 @@ class CaseLookSettings:
     text_contrast: float  # WCAG ratio for text
     puzzle_contrast: float  # WCAG ratio for the word list and the timer
     screen_dim: float  # brightness left behind a case board, solution or game
+    story_dim: float  # brightness left behind the story of the opening: the scene shows through
     scene_zoom: float  # a clue scene zooms in by this share over its length
     # The detective stands in the foreground and the bottom edge cuts her legs (ADR 0020).
     # Height of the figure and where its top is, as shares of the stage height.

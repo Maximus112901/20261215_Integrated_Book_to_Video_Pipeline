@@ -119,7 +119,7 @@ def _section(data: dict, name: str, cls: type, path: Path):
 
 
 def _check_case_look(look: CaseLookSettings, path: Path) -> None:
-    for name in ("round_dim", "screen_dim"):
+    for name in ("round_dim", "screen_dim", "story_dim"):
         if not 0 < getattr(look, name) <= 1:
             raise ConfigError(f"{path}: [case_look] {name} must be above 0 and at most 1")
     if not 0 <= look.panel_alpha <= 255:

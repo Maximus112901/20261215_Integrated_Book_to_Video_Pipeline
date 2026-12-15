@@ -70,8 +70,10 @@ class CaseScenery:
         settings = self.settings
         return dim_blurred(self.backdrop(size), settings.round_dim, settings.round_blur_px)
 
-    def dark_backdrop(self, size: tuple[int, int]) -> Image.Image:
-        return dim_blurred(self.backdrop(size), self.settings.screen_dim, 0)
+    def dark_backdrop(self, size: tuple[int, int], story: bool = False) -> Image.Image:
+        """Dark behind a board or a game. The story of the opening keeps more of the scene."""
+        dim = self.settings.story_dim if story else self.settings.screen_dim
+        return dim_blurred(self.backdrop(size), dim, 0)
 
     def panel(self, image: Image.Image, box: Rect, color, radius: int = 18) -> None:
         """A see-through panel, so the text on it stays readable over a backdrop."""

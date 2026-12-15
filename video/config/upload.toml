@@ -10,6 +10,9 @@ pinned_comment = "Who do you think did it? 📚 More cases: {link}"
 # A video that opens with a silhouette cold open (ADR 0022) asks about the figure instead.
 cold_open_comment_prompt = "Who was the figure, and what gave them away? Comment before the reveal!"
 cold_open_pinned_comment = "Who was the figure, and what gave them away? 📚 More cases: {link}"
+# true when the art of the videos looks realistic. The upload sheet then shows "AI use: Yes:
+# check". The owner still answers YouTube's question.
+realistic_art = false
 # Added when the video has an AI voice. The owner still answers YouTube's AI-use question.
 ai_voice_line = "This video uses an AI-generated voice."
 
