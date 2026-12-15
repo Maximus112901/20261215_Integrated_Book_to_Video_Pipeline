@@ -1,0 +1,244 @@
+{
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "uv add *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "uv remove *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "pip install *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -rf *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -fr *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "rm -r *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Remove-Item * -Recurse*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Remove-Item * -Force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git clean -f*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch -D *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git filter-branch*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git reflog expire*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git stash clear*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "format *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "diskpart*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Format-Volume*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Clear-Disk*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git add -A*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git add .",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git commit*--no-verify*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "git push*--no-verify*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": ".env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*/.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.pem",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.key",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "secrets/*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": ".claude/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".agents/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".kiro/hooks/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".kiro/skills/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".kilo/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".opencode/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".githooks/*",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "pyproject.toml",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": "uv.lock",
+      "effect": "ask"
+    },
+    {
+      "action": "edit",
+      "resource": ".env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*/.env",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*/.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": ".git/*",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.env.example",
+      "effect": "allow"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Claude Code: personal overrides and agent worktrees stay local
+.claude/settings.local.json
+.claude/worktrees/
+.kilo/node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# OS and editors
+.DS_Store
+Thumbs.db

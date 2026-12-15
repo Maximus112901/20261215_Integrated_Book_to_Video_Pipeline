@@ -1,0 +1,60 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permission": {
+    "bash": {
+      "git push *": "ask",
+      "uv add *": "ask",
+      "uv remove *": "ask",
+      "pip install *": "ask",
+      "git push": "ask",
+      "sqlite3 *": "ask",
+      "cp *": "ask",
+      "copy *": "ask",
+      "Copy-Item *": "ask",
+      "rm -rf *": "deny",
+      "rm -fr *": "deny",
+      "rm -r *": "deny",
+      "Remove-Item * -Recurse*": "deny",
+      "Remove-Item * -Force*": "deny",
+      "git push --force*": "deny",
+      "git push -f*": "deny",
+      "git reset --hard*": "deny",
+      "git clean -f*": "deny",
+      "git branch -D *": "deny",
+      "git filter-branch*": "deny",
+      "git reflog expire*": "deny",
+      "git stash clear*": "deny",
+      "format *": "deny",
+      "diskpart*": "deny",
+      "Format-Volume*": "deny",
+      "Clear-Disk*": "deny"
+    },
+    "read": {
+      ".env": "deny",
+      ".env.*": "deny",
+      "*.env": "deny",
+      "*/.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "secrets/*": "deny",
+      "*.env.example": "allow"
+    },
+    "edit": {
+      ".claude/*": "ask",
+      ".agents/*": "ask",
+      ".kiro/hooks/*": "ask",
+      ".kiro/skills/*": "ask",
+      ".kilo/*": "ask",
+      ".opencode/*": "ask",
+      ".githooks/*": "ask",
+      "pyproject.toml": "ask",
+      "uv.lock": "ask",
+      ".env": "deny",
+      ".env.*": "deny",
+      "*/.env": "deny",
+      "*/.env.*": "deny",
+      ".git/*": "deny",
+      "*.env.example": "allow"
+    }
+  }
+}

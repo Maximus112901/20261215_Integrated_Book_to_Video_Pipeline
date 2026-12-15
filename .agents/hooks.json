@@ -1,0 +1,16 @@
+{
+  "command-guard": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|read_file|write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python -c \"import pathlib,runpy;here=pathlib.Path.cwd();runpy.run_path(str(next(folder/'.claude/hooks/agent_adapter.py' for folder in [here,*here.parents] if (folder/'.claude/hooks/agent_adapter.py').is_file())),run_name='__main__')\" antigravity",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

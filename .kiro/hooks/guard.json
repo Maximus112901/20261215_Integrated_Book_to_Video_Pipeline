@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "command-guard",
+      "trigger": "PreToolUse",
+      "matcher": "*",
+      "action": {
+        "type": "command",
+        "command": "uv run --no-project --quiet python .claude/hooks/agent_adapter.py kiro"
+      },
+      "timeout": 15
+    }
+  ]
+}

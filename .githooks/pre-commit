@@ -1,0 +1,9 @@
+#!/bin/sh
+# Blocks a commit that stages a secret. Enabled by: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel) || exit 1
+script="$root/.claude/hooks/guard_commit.py"
+[ -f "$script" ] || exit 0
+if command -v uv >/dev/null 2>&1; then
+  exec uv run --no-project --quiet python "$script" --pre-commit
+fi
+exec python "$script" --pre-commit

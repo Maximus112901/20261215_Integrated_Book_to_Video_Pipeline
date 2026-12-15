@@ -1,0 +1,2 @@
+# sh rejects CRLF line endings.
+.githooks/* text eol=lf
