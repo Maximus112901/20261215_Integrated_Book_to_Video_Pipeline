@@ -33,7 +33,9 @@ The owner chose the layouts above and the poses `point` and `lean-in` (2026-12-1
 
 ## 3. Prompt blocks
 
-A prompt is the **brand block**, then one block each for layout, angle, pose and mood. Paste the local detective picture or her master (`puzzlebook/assets/characters/auburn-curls/master.svg`, exported to PNG) as the reference image.
+**Superseded for Gemini (2026-12-15).** The first Gemini test drew its own grid letters and its own detective, and the owner judged it far from the target. Gemini now makes **scene backgrounds only**. Use section 8. The blocks below still describe the code-drawn layouts and the wording of mood, pose and angle. Do not paste them into Gemini.
+
+A prompt was the **brand block**, then one block each for layout, angle, pose and mood.
 
 **Brand block (fixed)**
 
@@ -88,7 +90,7 @@ Return the polished picture. For a cover, the next step is to trace it to vector
 ## 5. What the owner does, and what the app records
 
 1. Open the tool's own terms page. Check what it says about commercial use of its output. Record the address and the access date.
-2. Run the brand block plus one block each, or the polish block, in Gemini. The app never calls Gemini.
+2. In Gemini, upload the two reference pictures from [assets/thumbnail_references/](../../assets/thumbnail_references/). Then paste one prompt that Claude wrote for you (section 8). The app never calls Gemini.
 3. Save each picture you want to keep. Give Claude the file.
 4. For a cover picture, Claude adds a `[asset.part.polish]` record to `LICENCES.toml` with the tool name, `run_by = "owner"`, the polished image in `reference/`, the prompt, the terms address and the access date. The build refuses a polish record with a missing image or a non-https terms address.
 5. For a thumbnail picture, Claude writes the source, the trace step, the prompt and the terms access date beside the file. The licence gate for thumbnails is not built yet.
@@ -146,7 +148,7 @@ The owner gave three sample thumbnails and a sheet of 16 niche thumbnails. This 
 
 **Rotation rule.** Do not repeat a family in two videos in a row. The variety check already refuses the same layout twice in a row. It does not yet know the banner option or the Gemini families.
 
-**Prompt blocks for the Gemini families.** Use the brand block of section 3 with these changes. Remove the card sentence. Allow other people, because the suspects are people. Keep the rule that the picture shows no culprit, no weapon and no room of the answer.
+**Prompt blocks for the Gemini families (superseded by section 8, kept for the layout ideas).** These used the brand block of section 3 with these changes. Remove the card sentence. Allow other people, because the suspects are people. Keep the rule that the picture shows no culprit, no weapon and no room of the answer.
 
 > Scene block, `scene-lineup`: A {SETTING} scene fills the picture. Three labelled suspects, A, B and C, stand in a row in the middle. Each shows a different worried face. The detective stands at the right edge, with her hand at her chin. No suspect looks guilty.
 
@@ -165,3 +167,34 @@ The words go on in the composer or in the editor, not in Gemini: Gemini must not
 - The thumbnail licence gate is not built (section 5, step 5).
 - The Gemini families need a detective layer from the rig. The composer cannot yet place the detective over a full scene picture. That is a later Slice.
 - The ComfyUI Python environment and the tracing step for thumbnails are not built.
+
+## 8. Reference-based scene prompts (2026-12-15)
+
+**What the owner does:** in Gemini, upload the two pictures in [assets/thumbnail_references/](../../assets/thumbnail_references/) (`case-004-thumbnail.png` and `case-005-thumbnail.png`). Then paste one prompt below. Claude writes the prompts. The owner does not edit them.
+
+**What Gemini makes:** a scene background only, in the style of the two references. It draws no detective, no grid card, no banner, no text and no letters. The composer adds all four on top. This keeps the grid letters from the pack, keeps the one detective of the series, and keeps the series character out of the polish step (ADR 0006, amendment 1).
+
+**Style block.** Every prompt starts with it.
+
+> Two reference pictures are attached. They are finished YouTube thumbnails. Copy only their art style: flat cartoon shapes, saturated colours, soft glow behind the main subject, small star specks in the air, soft shadows and no photo look. Do not copy the woman, the red bar, the words or the letter grid. Make a new picture, 1920 x 1080 pixels, 16:9. Draw no person unless the prompt below asks for one. Draw no text, no letters, no numbers, no logo and no watermark.
+
+**Scene prompts.** `{HUE}` is one of the config hues. `{SETTING}` is a plain place that does not match any room of the answer.
+
+- `scene-clue` (clue close-up, like case 004):
+  > {Style block} A {SETTING} at night with a {HUE} glow. A plain empty table fills the lower half. The upper half shows a blurred room. One odd clue lies on the table, for example a footprint, a stain or a dropped key. Leave the right third and the whole top strip empty and calm.
+
+- `scene-lineup` (suspects):
+  > {Style block} A {SETTING} with a {HUE} wall. Three people stand in a row in the middle, each with a different worried face, in plain clothes. No one looks guilty. Each holds a blank cream card with no marks. Leave the right third and the top strip empty.
+
+- `scene-glow` (clean backdrop):
+  > {Style block} An empty {SETTING} in {HUE} with a strong soft glow in the right half and a darker left half. No objects in the glow. Add a few star specks.
+
+- `scene-split` (two halves):
+  > {Style block} One {SETTING} split by a thin vertical line into two halves. The halves match except for one small object that is missing on the right. Leave the centre of the line free.
+
+**After the owner returns a picture:**
+
+1. Claude checks it: no text or letters, no detective, empty zones where the card, the banner and the detective go, and it reads at 168 x 94 px.
+2. Claude writes the source, the prompt and the terms access date beside the file (section 5, step 5).
+3. A suspect face needs the owner's likeness record before the picture ships.
+4. The composer needs a background-image option for these scenes. It is not built, so the picture waits for a Slice.

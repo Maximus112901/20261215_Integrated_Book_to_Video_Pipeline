@@ -9,6 +9,7 @@ The one home of every asset that the book and the video share ([ADR 0008](../doc
 | `rigs/<id>/`, `rigs/kit/` | Rigs, the suspect kit and the dog rigs |
 | `interior_art/<pack id>/` | Story pack art |
 | `styles/<name>/` | Style references for the outside image model |
+| `thumbnail_references/` | Two finished thumbnails that the owner uploads to Gemini as references. No licence record, because nothing ships from it |
 | `audio/<kind>/` | Beds, foley, breaths, cold open, room. The files are git-ignored. The `LICENCES.toml` files are kept |
 | `books/<slug>/` | One book: `design.toml`, cover art, `interior/`, `companion/`, `video/`, `reference/` |
 
