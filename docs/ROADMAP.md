@@ -137,7 +137,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 | 7 | Item 5b, D2: plate prompts and approval batch | Prepared 2026-12-16: [video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md) | the owner makes the plates and answers the batch question |
 | 8 | Item 5b, D3: first real episode with moments | Draft on placeholder plates: `uv run python scripts/moment_draft.py` in `video/`, output `video/output/draft-moments/`. A real episode waits for plates | the owner's look at the draft |
 
-Approve [ADR 0010](decisions/0010-silhouette-prologue.md) and [ADR 0011](decisions/0011-dynamic-scenes.md) by reading them. Tell the agent to set both to Accepted, or name what to change. Run 4 writes its own plan first, so it stops once for that approval.
+[ADR 0010](decisions/0010-silhouette-prologue.md), [ADR 0011](decisions/0011-dynamic-scenes.md) and [ADR 0012](decisions/0012-shared-scenes-and-timeline-puzzle.md) are Accepted. The owner reviews ADR 0012 and the Run E checklist in the status section.
 
 2. **Silhouette prologue per case** (book Run 9: P1 to P3). Plan: [ADR 0010](decisions/0010-silhouette-prologue.md). Owner answers (2026-12-15): new books only (Cruise, Historical and Ghost Dog stay as printed), ADR 0043's fake-out only, and the prologue lives in the case reply. Built by Run 5 as `cruise.v5`, prompt `cases-mystery.v6`, two pages a case, code-drawn silhouettes, checks in the reply door, and a `cold-open` prefill from the saved prologue.
    - [x] **P1. Pages and art:** the scene page, the notice page, the endings text and the silhouette drawing.
@@ -222,4 +222,5 @@ What was built before the merge of the roadmaps is in [HISTORY.md](HISTORY.md).
 
 ## Open decisions
 
-- Approve ADR 0010 (silhouette prologue) and ADR 0011 (dynamic scenes). Both are proposed. Run 4 (shared scenes) needs its own ADR.
+- Review [ADR 0012](decisions/0012-shared-scenes-and-timeline-puzzle.md). Item 4 built only the timeline plugin. The scene record needs a new Decision with a pack format bump.
+- Decide whether the 2 extra pages a case of the silhouette prologue are worth the print cost.
