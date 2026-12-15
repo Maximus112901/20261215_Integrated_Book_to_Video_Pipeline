@@ -27,7 +27,8 @@
       "format *": "deny",
       "diskpart*": "deny",
       "Format-Volume*": "deny",
-      "Clear-Disk*": "deny"
+      "Clear-Disk*": "deny",
+      "uv publish*": "deny"
     },
     "read": {
       ".env": "deny",
@@ -54,6 +55,11 @@
       "*/.env": "deny",
       "*/.env.*": "deny",
       ".git/*": "deny",
+      "*.db": "deny",
+      "*.sqlite": "deny",
+      "*.sqlite3": "deny",
+      "session_log/*": "deny",
+      "*/session_log/*": "deny",
       "*.env.example": "allow"
     }
   }

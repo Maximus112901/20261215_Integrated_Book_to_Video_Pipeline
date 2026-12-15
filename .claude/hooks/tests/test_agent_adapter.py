@@ -78,6 +78,8 @@ def test_shell_commands(platform, command, expected):
         ("write", ".git/config", DENY),
         ("write", "private_notes/todo.md", DENY),
         ("write", "data/store.db", DENY),
+        ("write", "book/puzzlebook.db", DENY),
+        ("write", "cache/index.sqlite3", DENY),
         ("write", "src/../private_notes/todo.md", DENY),
         ("write", ".claude/settings.json", ASK),
         ("write", ".kilo/plugin/guard.js", ASK),

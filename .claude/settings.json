@@ -14,6 +14,12 @@
       "Edit(/.env.production)",
       "Edit(/.env.development)",
       "Edit(/.git/**)",
+      "Edit(/**/session_log/**)",
+      "Edit(/**/*.db)",
+      "Edit(/**/*.sqlite)",
+      "Edit(/**/*.sqlite3)",
+      "Bash(uv publish*)",
+      "PowerShell(uv publish*)",
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
       "Bash(rm -r *)",
@@ -55,6 +61,7 @@
       "Edit(/.githooks/**)",
       "Edit(/pyproject.toml)",
       "Edit(/uv.lock)",
+      "Edit(/book/config.toml)",
       "Bash(uv add *)",
       "Bash(uv remove *)",
       "Bash(pip install *)",
@@ -93,6 +100,16 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "WebSearch|WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/research_marker.py\"",
+            "timeout": 15
+          }
+        ]
+      },
       {
         "matcher": "Edit|Write|MultiEdit",
         "hooks": [

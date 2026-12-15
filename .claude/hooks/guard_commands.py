@@ -15,7 +15,11 @@ by ``Edit`` deny rules in settings. It is text matching, not a sandbox, so an ob
 can still get past it. It fails closed: malformed input, an unreadable config, or an internal
 error exits with code 2, which blocks the call.
 
-Protected paths: ``.git/`` and ``.env`` (not ``.env.example``) are always protected. Add more in
+The book member's gates (type-list, research before a brief, backup before cases) are in
+``book_gates.py``.
+
+Protected paths: ``.git/``, ``.env`` (not ``.env.example``) and database files are always
+protected. Add more in
 ``protected_paths.json`` next to this file, a JSON list such as ``["templates", "data/raw"]``.
 Shell writes to them are denied; reads stay allowed.
 """
@@ -27,6 +31,11 @@ import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+# The hook runs as a script, so its own folder is on the path; tests load it by file location.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import book_gates  # noqa: E402
 
 DENY = "deny"
 ASK = "ask"
@@ -69,7 +78,8 @@ _DESTRUCTIVE_FLAG = (
 )
 
 _ENV_FILE = r"(?<![\w.-])\.env(?!\.example)(?![\w-])"
-_ALWAYS_PROTECTED = (r"(?<![\w.-])\.git[/\\]", _ENV_FILE)
+_DATABASE_FILE = r"\.(?:db|sqlite3?)(?![\w-])"
+_ALWAYS_PROTECTED = (r"(?<![\w.-])\.git[/\\]", _ENV_FILE, _DATABASE_FILE)
 _MUTATORS = (
     r"(?:rmdir|remove-item|rename-item|set-content|add-content|clear-content|out-file|new-item"
     r"|move-item|erase|truncate|touch|tee|del|rm|ri|rd|mv|move|mi|rni|ren|sc|ac|ni"
@@ -162,7 +172,7 @@ def protected_rules(extra_paths: tuple[str, ...] = ()) -> tuple[Rule, ...]:
     protected = "(?:" + "|".join(alternatives) + ")"
     return (
         _rule(DENY, rf"{_START}{_MUTATORS}{_SEG}{protected}",
-              "Changing .git, .env, or a path listed in protected_paths.json is blocked."),
+              "Changing .git, .env, a database, or a path listed in protected_paths.json is blocked."),
         _rule(DENY, rf"{_REDIRECT}{protected}",
               "Redirecting output into a protected path is blocked."),
         _rule(ASK, rf"{_START}{_COPIERS}{_SEG}{protected}",
@@ -180,8 +190,17 @@ def load_extra_paths(config_path: Path = CONFIG_PATH) -> tuple[str, ...]:
     return tuple(paths)
 
 
-def check_shell_command(command: str, extra_paths: tuple[str, ...] | None = None) -> Verdict | None:
+def check_shell_command(
+    command: str, extra_paths: tuple[str, ...] | None = None, session_id: object = None
+) -> Verdict | None:
     """Return the strictest verdict for a command: a deny beats an ask."""
+    reason = (
+        book_gates.type_list_reason(command)
+        or book_gates.research_reason(command, session_id)
+        or book_gates.backup_reason(command)
+    )
+    if reason:
+        return Verdict(DENY, reason)
     if extra_paths is None:
         extra_paths = load_extra_paths()
     first_ask: Verdict | None = None
@@ -203,7 +222,7 @@ def evaluate(payload: dict) -> Verdict | None:
         command = tool_input.get("command")
         if not isinstance(command, str):
             raise ValueError("tool_input.command is missing or not a string")
-        return check_shell_command(command)
+        return check_shell_command(command, session_id=payload.get("session_id"))
     return None  # Other tools, including file edits, are covered by settings.json rules.
 
 

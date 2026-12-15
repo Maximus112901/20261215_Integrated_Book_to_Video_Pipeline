@@ -68,6 +68,7 @@ _PATCH_PATH = re.compile(
 )
 _SECRET_NAME = re.compile(r"(?:\.env(?:\..+)?|.+\.(?:pem|key))", re.IGNORECASE)
 _ENV_NAME = re.compile(r"\.env(?:\..+)?", re.IGNORECASE)
+_DATABASE_NAME = re.compile(r".+\.(?:db|sqlite3?)", re.IGNORECASE)
 # Editing these changes the guardrails or the dependencies, so the user decides.
 _GUARDED = re.compile(
     r"(?:(?:\.claude|\.agents|\.kiro/hooks|\.kiro/skills|\.kilo|\.opencode|\.githooks)(?:/|$)"
@@ -101,6 +102,8 @@ def check_path(kind: str, path: str, protected: tuple[str, ...]) -> guard.Verdic
         return guard.Verdict(guard.DENY, "Changing .env files is blocked.")
     if ".git" in segments:
         return guard.Verdict(guard.DENY, "Changing .git is blocked.")
+    if _DATABASE_NAME.fullmatch(name):
+        return guard.Verdict(guard.DENY, "Changing a database file is blocked.")
     for entry in protected:
         bare = entry.replace("\\", "/").strip("/").lower()
         if f"{relative.lower()}/".startswith(f"{bare}/"):
