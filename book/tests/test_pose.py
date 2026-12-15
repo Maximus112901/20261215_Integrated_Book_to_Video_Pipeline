@@ -163,7 +163,7 @@ def test_a_suspect_takes_the_head_of_one_figure_and_the_body_of_another(tmp_path
     entry = suspect_asset(kit, 2, "Stage Manager", chosen)
     assert _characters_problems([entry]) == []
     torso = next(part for part in entry["parts"] if part["part"] == "torso")
-    assert torso["recolour"] and torso["path"].startswith("puzzlebook/assets/rigs/kit/kit-one/")
+    assert torso["recolour"] and torso["path"].startswith("assets/rigs/kit/kit-one/")
     for body, head, colour in (("kit-nine", "kit-one", ""), ("kit-one", "kit-one", "green")):
         with pytest.raises(DesignError):
             suspect(kit, body, head, colour)

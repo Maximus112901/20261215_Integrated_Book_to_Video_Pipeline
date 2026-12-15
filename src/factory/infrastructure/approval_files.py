@@ -168,11 +168,11 @@ class TomlRecordWriter:
 
     def _art_entry(self, proposal: Proposal, answered_on: str) -> tuple[Path, str]:
         parts = PurePosixPath(proposal.file).parts
-        if parts[0] != "book":
-            raise ValueError("an art approval covers a file under book/")
+        if parts[0] != "assets":
+            raise ValueError("an art approval covers a file under assets/ (ADR 0008)")
         entry = (
             "[[approval]]\n"
-            f"path = {_quote('/'.join(parts[1:]))}\n"
+            f"path = {_quote('/'.join(parts))}\n"
             f'sha256 = "{proposal.sha256}"\n'
             f"approved_on = {answered_on}\n"
         )
@@ -180,8 +180,8 @@ class TomlRecordWriter:
 
     def _video_entry(self, proposal: Proposal, answered_on: str) -> tuple[Path, str]:
         parts = PurePosixPath(proposal.file).parts
-        if len(parts) < 4 or parts[:2] != ("book", "designs"):
-            raise ValueError("a video approval covers a file under book/designs/<slug>/")
+        if len(parts) < 4 or parts[:2] != ("assets", "books"):
+            raise ValueError("a video approval covers a file under assets/books/<slug>/")
         basis = proposal.fields.get("basis", "")
         if not basis:
             raise ValueError("a video approval needs a `basis` field")

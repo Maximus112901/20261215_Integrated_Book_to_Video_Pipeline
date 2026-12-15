@@ -311,7 +311,7 @@ def test_a_spoken_breath_needs_no_file_and_sits_at_its_own_level():
     spoken = type(settings)(
         **{**settings.__dict__, "mix": replace(settings.mix, breath_source="voice")}
     )
-    assert sound_files(spoken, ROOT / "input" / "audio").breaths == ()
+    assert sound_files(spoken, ROOT.parent / "assets" / "audio").breaths == ()
     assert spoken.mix.breath_level_db == spoken.mix.breath_voice_db
     assert settings.mix.breath_level_db == settings.mix.breath_db
 

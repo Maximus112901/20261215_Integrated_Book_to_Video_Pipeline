@@ -250,7 +250,7 @@ def test_a_staged_scene_waits_for_a_signed_likeness_record(tool, tmp_path):
     (tmp_path / "traced").mkdir()
     (tmp_path / "traced" / f"{name}.svg").write_text(SQUARE, encoding="utf-8")
     (tmp_path / "jobs.json").write_text(json.dumps([job]), encoding="utf-8")
-    folder = tmp_path / "root" / "designs" / "demo" / "interior"
+    folder = tmp_path / "assets" / "books" / "demo" / "interior"
     command = [sys.executable, str(STAGE_ART), "--kind", "scene", "--character", "auburn-curls"]
     command += ["--jobs", str(tmp_path / "jobs.json"), "--traced", str(tmp_path / "traced")]
     command += ["--output", str(tmp_path / "output"), "--to", str(folder), f"1={name}"]

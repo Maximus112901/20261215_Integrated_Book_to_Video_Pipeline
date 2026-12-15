@@ -344,7 +344,7 @@ def _entry(
 
 
 def _interior(root: Path, files: dict[str, str], entries: str, slug: str = "cruise") -> Path:
-    folder = root / "designs" / slug / "interior"
+    folder = root.parent / "assets" / "books" / slug / "interior"
     (folder / "reference").mkdir(parents=True, exist_ok=True)
     for name, svg in files.items():
         (folder / f"{name}.svg").write_text(svg, encoding="utf-8")
@@ -485,3 +485,11 @@ def test_export_places_scenes_records_them_and_leaves_the_page_count(tmp_path, m
     # Only the first mystery's opening page differs, and the scene is vector.
     assert len(changed) == 1 and "The ship docks" in drawn[changed[0]].extract_text()
     assert not drawn[changed[0]].images
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch book folder. Its parent holds `assets/`, as in the project (ADR 0008)."""
+    book = tmp_path / "book"
+    book.mkdir()
+    return book

@@ -152,6 +152,7 @@ from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
 from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
+from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
 from kdp_longform.infrastructure.sound_maker import make_sounds
 from kdp_longform.infrastructure.upload_config import load_upload_settings
 from kdp_longform.infrastructure.voice_audition import audition, humanized, read_lines
@@ -651,7 +652,7 @@ def _sound_job(
 ) -> tuple[SoundJob, Voiceover]:
     """Check the sound files, then synthesize every line, so the plan can use real lengths."""
     audio = _audio_settings(root)
-    files = sound_files(audio, root / "input" / "audio")
+    files = sound_files(audio, audio_dir(root))
     synth = _speech_synth(root, audio)
     profile = _case_profile(root)
     try:
@@ -743,7 +744,7 @@ def _cold_open_art(
     theme = parse_theme(
         (folder / "theme.json").read_text(encoding="utf-8"), config.library, config.themes
     )
-    fonts = FontRegistry(root / "input" / "fonts")
+    fonts = FontRegistry(fonts_dir(root))
     home = root / pov.hyperframes_home
     gsap = home / "node" / "node_modules" / "gsap" / "dist" / "gsap.min.js"
     if not gsap.is_file():
@@ -810,7 +811,7 @@ def _pov_track(
     wav = folder / f"{spec.episode_id}.wav"
     mix_cold_open(
         sound_cues(pov, lines, f"{facts.location.text} · {facts.time.text}"),
-        LicensedFolder(root / "input" / "audio" / "cold_open"),
+        LicensedFolder(audio_dir(root) / "cold_open"),
         audio.cold_open_mix,
         pov_length_s(pov),
         drone_gap(pov),
@@ -847,7 +848,7 @@ def _cold_open(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     lines = place_lines(found.choice.lines, pov)
     card = location_card_line(f"{facts.location.text} · {facts.time.text}", pov)
     art = _art(root, book, settings, off=False).art
-    fonts = FontRegistry(root / "input" / "fonts")
+    fonts = FontRegistry(fonts_dir(root))
     home = root / pov.hyperframes_home
     work = root / "work" / "cold_open" / book.slug / found.episode_id
     project = work / "page"
@@ -863,7 +864,7 @@ def _cold_open(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     wav = work / "cold-open.wav"
     mix_cold_open(
         sound_cues(pov, lines, card.text),
-        LicensedFolder(root / "input" / "audio" / "cold_open"),
+        LicensedFolder(audio_dir(root) / "cold_open"),
         audio.cold_open_mix,
         pov_length_s(pov),
         drone_gap(pov),
@@ -951,7 +952,7 @@ def _cold_open_qa(pov, fps: int, runner, project: Path, work: Path, raws, out: P
 
 
 def _make_sounds(root: Path) -> int:
-    for path in make_sounds(root / "input" / "audio", _audio_settings(root).mix):
+    for path in make_sounds(audio_dir(root), _audio_settings(root).mix):
         print(f"wrote {path}")
     return 0
 
@@ -1014,9 +1015,9 @@ def _humanized_audition(root: Path, audio: AudioSettings, lines: list[str]) -> l
         paths = (
             _spoken_breaths(settings, synth)
             if source == "voice"
-            else sound_files(settings, root / "input" / "audio").breaths
+            else sound_files(settings, audio_dir(root)).breaths
         )
-        files = sound_files(settings, root / "input" / "audio")
+        files = sound_files(settings, audio_dir(root))
         track = humanized(
             spoken,
             [shaped_breath(read_wav(path, rate), settings.mix) for path in paths],
@@ -1037,7 +1038,7 @@ def _import_audio(root: Path) -> int:
         ("breaths", "effect"),
         ("room", "bed"),
     ):
-        folder_path = root / "input" / "audio" / folder
+        folder_path = audio_dir(root) / folder
         if folder in ("breaths", "room") and not (folder_path / "sources.toml").is_file():
             continue  # the owner's own recordings are optional
         for path in import_audio(folder_path, audio.mix, audio.audio_import, level):
@@ -1283,8 +1284,8 @@ def _art(root: Path, book: Book, settings: VideoSettings, off: bool) -> ArtBuild
         return ArtBuild(None, ())
     rasteriser = PyMuPdfRasteriser(root / "cache" / "raster")
     approvals = load_art_approvals(root / "config" / "art-approvals.toml")
-    folder = root / "input" / "books" / book.slug
-    build = build_art(book, folder, settings, rasteriser, approvals)
+    # The pack's asset paths are relative to the repository root, and the files are read in place.
+    build = build_art(book, project_root(root), settings, rasteriser, approvals)
     for note in build.notes:
         print(f"warning: {note}", file=sys.stderr)
     return build
@@ -1313,7 +1314,7 @@ def _check_segments(
     pov_still: Path | None = None,
 ) -> None:
     """Build each composer once, so a missing font or long text fails before any worker starts."""
-    fonts = FontRegistry(root / "input" / "fonts")
+    fonts = FontRegistry(fonts_dir(root))
     if any(
         segment.kind == "character_scene" or is_clue_segment(segment) for segment in plan.segments
     ):
@@ -1386,7 +1387,7 @@ def _still(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         attribution_badge(book),
         settings,
         theme,
-        FontRegistry(root / "input" / "fonts"),
+        FontRegistry(fonts_dir(root)),
         _safe(build_layout(settings, bool(art and art.scenes)), settings),
         painter,
     )
@@ -1447,7 +1448,7 @@ def _still_screen(
         attribution_badge(book),
         settings,
         theme,
-        FontRegistry(root / "input" / "fonts"),
+        FontRegistry(fonts_dir(root)),
         art,
         look,
         pov_still=_pov_still_for(args, book, spec, facts, settings, art) if needs_still else None,
@@ -1474,7 +1475,7 @@ def _phone_check(args, book: Book, settings, theme, art, part, frame, out: Path)
         attribution_badge(book),
         settings,
         theme,
-        FontRegistry(root / "input" / "fonts"),
+        FontRegistry(fonts_dir(root)),
         build_layout(settings, bool(art and art.scenes)),
         ArtPainter(art, settings, part.art_index) if art else None,
     )
@@ -1522,7 +1523,7 @@ def _still_scene(
             part.backdrop,
             part.scene.card,
             theme,
-            FontRegistry(root / "input" / "fonts"),
+            FontRegistry(fonts_dir(root)),
             settings.case_look,
         ),
     )
@@ -1559,7 +1560,7 @@ def _still_clue(
         first_frame=part.start_frame + index,
         settings=settings,
         theme=theme,
-        fonts=FontRegistry(root / "input" / "fonts"),
+        fonts=FontRegistry(fonts_dir(root)),
         scenery=CaseScenery(look, part.backdrop, settings.case_look),
         layout=build_screen_layout(settings, bool(art and art.cover)),
         badge_text=attribution_badge(book),
@@ -1687,7 +1688,7 @@ def _clip_screen(
             attribution_badge(book),
             settings,
             theme,
-            FontRegistry(root / "input" / "fonts"),
+            FontRegistry(fonts_dir(root)),
             art,
             look,
             pov_still=pov_still,
@@ -1729,7 +1730,7 @@ def _clip(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         badge,
         settings,
         theme,
-        FontRegistry(root / "input" / "fonts"),
+        FontRegistry(fonts_dir(root)),
         _safe(build_layout(settings, bool(art and art.scenes)), settings),
         ArtPainter(art, settings, _scene_of(book, args.puzzle)) if art else None,
     )

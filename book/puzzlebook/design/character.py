@@ -13,7 +13,7 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
-from puzzlebook.core.pdf import FONT_DIR
+from puzzlebook.core.paths import ASSETS_DIR
 from puzzlebook.design.design_folder import (
     COMPOSITION,
     GREYS,
@@ -32,7 +32,7 @@ from puzzlebook.design.design_folder import (
 )
 from puzzlebook.design.flat_style import FlatStyleError, check_flat_art
 
-CHARACTERS_DIR = FONT_DIR.parent / "characters"
+CHARACTERS_DIR = ASSETS_DIR / "characters"
 CHARACTER_FILE = "character.toml"
 MASTER_ART = "master.svg"
 SERIES_FILE = "series.toml"

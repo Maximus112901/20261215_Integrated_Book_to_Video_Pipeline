@@ -65,7 +65,7 @@ def _art_entry(name: str, likeness: str = LIKENESS, companion: str = DOG) -> str
 
 
 def _companion(root: Path, *, entries: str | None = None, companion_id: str = DOG) -> Path:
-    folder = root / "designs" / "cruise" / "companion"
+    folder = root.parent / "assets" / "books" / "cruise" / "companion"
     (folder / "reference").mkdir(parents=True)
     (folder / "reference" / "dog.png").write_bytes(b"our own dog")
     features = json.dumps([f"feature {number}" for number in range(5)])
@@ -288,9 +288,17 @@ def test_a_companion_pack_build_without_the_companion_folder_stops(tmp_path):
 
 def test_a_preview_root_takes_the_companion_with_the_case_art(tmp_path):
     """`preview` builds from a scratch root; without the companion folder its scenes would stop."""
-    root, scratch = tmp_path / "root", tmp_path / "scratch"
+    root, scratch = tmp_path / "live" / "book", tmp_path / "scratch" / "book"
     _companion(root)
     candidates = _interior(tmp_path, {"scene-1": scene_svg()}, SCENE_ENTRY)
     write_opted_in_root(scratch, root, "cruise", candidates)
     art = load_interior_art(scratch, "cruise", PACK, set(), tmp_path / "art", [1, 2])
     assert list(art.scenes) == [1]
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch book folder. Its parent holds `assets/`, as in the project (ADR 0008)."""
+    book = tmp_path / "book"
+    book.mkdir()
+    return book

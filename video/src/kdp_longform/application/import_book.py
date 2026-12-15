@@ -77,7 +77,7 @@ def import_book(
         soft = None
         if {path, licence_path} & book.lenient_paths:
             soft = _Soft(lambda name: store.read_stored(book.slug, name), warnings)
-        _copy_checked(source, files, json_path, path, sha256, licence_path, soft)
+        _copy_checked(source, json_path, path, sha256, licence_path, soft)
 
     for asset in book.assets:
         copy(f"$.assets.{asset.role}", asset.path, asset.sha256, asset.licence_path)
@@ -149,26 +149,21 @@ class _Soft:
 
 def _copy_checked(
     source: PackSource,
-    files: dict[str, bytes],
     json_path: str,
     path: str,
     sha256: str,
     licence_path: str | None,
     soft: _Soft | None = None,
 ) -> None:
-    """Read one asset, check its hash and add it, with its licence file, to the files to store."""
+    """Read one asset in place and check its hash and its licence file. Nothing is stored: the
+    render reads `assets/` itself (ADR 0008)."""
     if any(name is not None and _is_pack_place(name) for name in (path, licence_path)):
         raise PackError(
             json_path, f"an asset must not use the name {PACK_FILE_NAME} or {CASE_FOLDER}/"
         )
-    data = _read_asset(source, path, json_path, sha256, soft)
-    if data is not None:
-        files[path] = data
-    # The licence file travels with the asset, as the licence gate needs it next to the book.
+    _read_asset(source, path, json_path, sha256, soft)
     if licence_path is not None:
-        licence = _read_soft(source, licence_path, f"{json_path}.licence", soft)
-        if licence is not None:
-            files[licence_path] = licence
+        _read_soft(source, licence_path, f"{json_path}.licence", soft)
 
 
 def _read_asset(

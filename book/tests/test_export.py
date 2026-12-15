@@ -92,7 +92,7 @@ def test_export_refuses_a_subtitle_the_cover_cannot_hold_before_writing(tmp_path
 
 def _design_copy(tmp_path, *, licences: str | None = None) -> Path:
     folder = tmp_path / "designs" / "garden"
-    shutil.copytree(Path("designs") / "cozy-murder", folder)
+    shutil.copytree(Path("../assets/books") / "cozy-murder", folder)
     # Pin the story look: these tests cover the story path, whatever the owner's real design uses.
     (folder / "design.toml").write_text(
         'template = "story"\ntitle_font = "bebas-neue"\nsubtitle = "Large-Print Cases"\n'

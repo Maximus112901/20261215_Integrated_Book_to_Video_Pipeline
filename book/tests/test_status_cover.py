@@ -37,7 +37,7 @@ def exported(tmp_path, monkeypatch):
 
 def _record_design_cover(tmp_path, out):
     """Rewrite the saved cover as an Edge design export would; Edge itself is not run."""
-    folder = tmp_path / "designs" / "cruise"
+    folder = tmp_path.parent / "assets" / "books" / "cruise"
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "design.toml").write_text('template = "pop"\npalette = "navy"\n', encoding="utf-8")
     design = load_design(folder)
@@ -63,7 +63,7 @@ def test_a_changed_or_missing_design_makes_the_export_stale(tmp_path, exported):
     (folder / "design.toml").write_text('template = "pop"\npalette = "slate"\n', encoding="utf-8")
     changed = stage()
     assert changed.name == "ready to export" and changed.export == EXPORT_STALE
-    assert changed.cover_cause == "designs/cruise changed since the export"
+    assert changed.cover_cause == "assets/books/cruise changed since the export"
 
     shutil.rmtree(folder)
     gone = stage()
@@ -93,3 +93,11 @@ def test_pack_art_the_book_has_not_opted_into_is_a_note_only(tmp_path, exported)
 
     _opt_in(tmp_path)
     assert stage().note is None
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch book folder. Its parent holds `assets/`, as in the project (ADR 0008)."""
+    book = tmp_path / "book"
+    book.mkdir()
+    return book

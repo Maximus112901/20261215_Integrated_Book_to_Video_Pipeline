@@ -118,7 +118,7 @@ def test_candidate_case_art_replaces_the_books_folder_without_installing(
 
 def test_the_listing_and_the_design_folder_follow_the_last_export(tmp_path, monkeypatch, project):
     root, database = project
-    folder = root / "designs" / "shared-look"
+    folder = root.parent / "assets" / "books" / "shared-look"
     folder.mkdir(parents=True)
     (folder / "design.toml").write_text('template = "pop"\npalette = "navy"\n', encoding="utf-8")
     last = root / "out" / "cruise"
@@ -171,7 +171,7 @@ def test_a_preview_may_go_under_previews_and_goes_there_by_default(project):
     ("change", "message"),
     [
         ({"target": "project/preview"}, "outside the project"),
-        ({"target": "project/designs/preview"}, "outside the project"),
+        ({"target": "project/assets/books/preview"}, "outside the project"),
         ({"target": "project/out/cruise"}, "outside the project"),
         ({"target": "project/previews"}, "outside the project"),
         ({"target": "project/previews/../out/cruise"}, "outside the project"),

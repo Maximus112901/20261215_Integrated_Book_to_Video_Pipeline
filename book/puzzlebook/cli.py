@@ -181,7 +181,7 @@ def _parser() -> argparse.ArgumentParser:
     character = commands.add_parser(
         "check-character", help="Run the licence gate over a series character's folder (ADR 0029)"
     )
-    character.add_argument("--id", required=True, help="Folder in puzzlebook/assets/characters/")
+    character.add_argument("--id", required=True, help="Folder in assets/characters/")
 
     new = commands.add_parser("new-book", help="Create a book to hold word lists")
     new.add_argument("--slug", required=True)

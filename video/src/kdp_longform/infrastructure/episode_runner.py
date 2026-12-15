@@ -34,6 +34,7 @@ from kdp_longform.infrastructure.audio_pipeline import (
 from kdp_longform.infrastructure.cold_open_page import ColdOpenArt
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
 from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, is_clue_segment
+from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir
 
 
 @dataclass(frozen=True)
@@ -110,7 +111,7 @@ def render_episode(
         (out / "captions.en.srt").write_text(srt_text(plan.cues), encoding="utf-8")
     credits = ""
     if sound:
-        credits = music_block(credit_texts(sound.settings, root / "input" / "audio", plan))
+        credits = music_block(credit_texts(sound.settings, audio_dir(root), plan))
     description = tags = None
     if listing and upload:
         # The owner pastes these into YouTube. The tool never uploads.
@@ -153,7 +154,7 @@ def render_video(
     renderer = PillowSegmentRenderer(
         settings,
         theme,
-        root / "input" / "fonts",
+        fonts_dir(root),
         work,
         badge_text,
         art=art,

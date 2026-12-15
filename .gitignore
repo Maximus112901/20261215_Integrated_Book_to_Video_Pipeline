@@ -21,3 +21,11 @@ Thumbs.db
 
 # Approvals: proposals and receipts are local to the owner's machine (ADR 0003)
 approvals/
+
+# Shared assets (ADR 0008): audio files are large and stay local, the licence records are kept.
+# The review page is generated.
+/assets/audio/**
+!/assets/audio/
+!/assets/audio/**/
+!/assets/audio/**/LICENCES.toml
+/assets/_index.html

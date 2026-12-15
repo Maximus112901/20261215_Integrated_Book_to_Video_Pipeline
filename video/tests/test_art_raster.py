@@ -8,7 +8,7 @@ from kdp_longform.application.art_raster import parse_raster_name, raster_name
 from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser
 
 SCENE = ART / "assets" / "case-1.svg"
-COVER = ART / "out" / "synthetic-case" / "cover.pdf"
+COVER = ART / "book" / "out" / "synthetic-case" / "cover.pdf"
 
 
 def _must_not_open(path):

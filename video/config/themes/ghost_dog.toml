@@ -1,6 +1,6 @@
 # Skin from the Ghost Dog cover: its purple (#3b204f) shifted toward indigo and brightened, so the
 # detective's purple coat (#7b2f9e) stands out. Amber accent and cream paper come from the cover.
-# Fonts must be listed in input/fonts/fonts.toml. A theme must keep every name below.
+# Fonts must be listed in assets/fonts/fonts.toml. A theme must keep every name below.
 [colors]
 background_top = "#4a4cbd"
 background_bottom = "#2a2878"

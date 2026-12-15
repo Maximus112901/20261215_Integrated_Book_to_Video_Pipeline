@@ -56,6 +56,7 @@ from puzzlebook.core.cover_pdf import PALETTES, TEMPLATES
 from puzzlebook.core.db import open_db
 from puzzlebook.core.layout import effective_solutions_per_page
 from puzzlebook.core.models import Book
+from puzzlebook.core.paths import book_assets
 from puzzlebook.design import has_cover_design, load_design, template_ids
 from puzzlebook.export import (
     EDGE,
@@ -123,7 +124,7 @@ def create_app(
     def cover_choices(book: Book) -> list[tuple[str, str]]:
         """(value, label) pairs for the export form; only these values are accepted."""
         choices = []
-        if has_cover_design(root / "designs" / book.slug):
+        if has_cover_design(book_assets(root, book.slug)):
             choices.append(("design", f"Illustrated design (designs/{book.slug})"))
         # "full" is nothing without its art, so only the design choice above can offer it.
         plain = [name for name in template_ids() if name != "full"]
@@ -136,7 +137,7 @@ def create_app(
             raise ValueError("Pick a cover.")
         design = None
         if cover == "design":
-            design = load_design(root / "designs" / book.slug)  # a DesignError is a ValueError
+            design = load_design(book_assets(root, book.slug))  # a DesignError is a ValueError
             renderer, template = EDGE, design.settings.template
         else:
             renderer, _, template = cover.partition(":")

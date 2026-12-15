@@ -18,7 +18,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from pathlib import Path
 
-from puzzlebook.core.pdf import FONT_DIR
+from puzzlebook.core.paths import ASSETS_DIR, book_assets
 from puzzlebook.core.scene import TAG_PROPS, Prop
 from puzzlebook.core.scene.svg_art import SvgArtError, VectorArt, parse_art
 from puzzlebook.design.character import load_character
@@ -42,7 +42,7 @@ from puzzlebook.design.design_folder import (
 from puzzlebook.design.flat_style import FlatStyleError, check_flat_art
 from puzzlebook.story import load_pack
 
-INTERIOR_ART_DIR = FONT_DIR.parent / "interior_art"
+INTERIOR_ART_DIR = ASSETS_DIR / "interior_art"
 _PICTURE_FILE = re.compile(r"(case|scene)-([1-9][0-9]*)\.svg")
 SCENE_ASPECT = 4 / 3
 _ASPECT_SLACK = 0.01  # a traced draft is 4:3 to the pixel; this only forgives rounding
@@ -177,7 +177,7 @@ def pack_art_folder(pack_id: str, art_root: Path | None = None) -> Path:
 
 
 def _book_folder(root: Path, slug: str) -> Path:
-    return root / "designs" / slug / INTERIOR_FOLDER
+    return book_assets(root, slug) / INTERIOR_FOLDER
 
 
 def _opted_in(root: Path, slug: str) -> bool:

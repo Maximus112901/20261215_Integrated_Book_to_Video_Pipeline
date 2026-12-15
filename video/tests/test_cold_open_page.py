@@ -108,7 +108,7 @@ def write(tmp_path, rig, settings, project_name="page"):
     pov = settings.pov_cold_open
     room = tmp_path / "room.png"
     room.write_bytes(b"png")
-    font = ROOT / "input" / "fonts" / "AtkinsonHyperlegible-Regular.ttf"
+    font = ROOT.parent / "assets" / "fonts" / "AtkinsonHyperlegible-Regular.ttf"
     gsap = tmp_path / "gsap.min.js"
     gsap.write_text("/* gsap */", encoding="utf-8")
     project = tmp_path / project_name

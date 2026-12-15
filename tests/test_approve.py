@@ -25,7 +25,7 @@ from factory.infrastructure.approval_files import (
     TomlRecordWriter,
 )
 
-PICTURE = "book/designs/demo/interior/scene-1.svg"
+PICTURE = "assets/books/demo/interior/scene-1.svg"
 
 
 @pytest.fixture
@@ -62,7 +62,7 @@ def test_approved_proposal_writes_one_record_and_closes(root: Path):
     answer_in_terminal("scene-1", Answer.APPROVE, "2026-12-15", proposals, receipts)
     assert [item.result for item in _apply(root)] == [ApplyResult.APPLIED]
     text = (root / "video/config/art-approvals.toml").read_text(encoding="utf-8")
-    assert 'path = "designs/demo/interior/scene-1.svg"' in text
+    assert 'path = "assets/books/demo/interior/scene-1.svg"' in text
     assert "approved_on = 2026-12-15" in text
     assert _apply(root) == []  # a second run changes nothing
 
@@ -93,7 +93,7 @@ def test_video_approval_appends_to_the_design_video_licences(root: Path):
     propose("scene-1", "video-approval", PICTURE, {"basis": "owner said so"}, proposals, hasher)
     answer_in_terminal("scene-1", Answer.APPROVE, "2026-12-15", proposals, receipts)
     _apply(root)
-    text = (root / "book/designs/demo/video/LICENCES.toml").read_text(encoding="utf-8")
+    text = (root / "assets/books/demo/video/LICENCES.toml").read_text(encoding="utf-8")
     assert 'picture = "scene-1.svg"' in text
     assert 'approved_by = "owner"' in text
 
@@ -133,7 +133,7 @@ def test_receipt_with_a_bad_hash_is_refused(root: Path):
         _apply(root)
 
 
-SECOND = "book/designs/demo/interior/scene-2.svg"
+SECOND = "assets/books/demo/interior/scene-2.svg"
 
 
 def _batch_root(root: Path) -> Path:

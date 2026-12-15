@@ -216,7 +216,7 @@ def main() -> None:
     if arguments.kind == "cover":
         # A cover's references go straight into designs/<slug>/, as cover-designer says.
         folder = arguments.to.resolve()
-        if not folder.is_relative_to(REPO / "designs"):
+        if not folder.is_relative_to(REPO.parent / "assets" / "books"):
             folder = writable(arguments.to)
         stage_cover(arguments, picks, folder)
         return

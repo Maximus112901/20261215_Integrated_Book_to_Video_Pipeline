@@ -75,7 +75,7 @@ def test_a_rig_cut_from_another_master_does_not_fit_the_book(tmp_path, monkeypat
     pack = SimpleNamespace(pack=SimpleNamespace(companion=SimpleNamespace(id=DOG_ID)))
     monkeypatch.setattr(video_pack, "load_pack", lambda _: pack)
     book = SimpleNamespace(story_pack="invented.v1", slug="invented")
-    master = tmp_path / "designs" / "invented" / "companion" / "master.svg"
+    master = tmp_path.parent / "assets" / "books" / "invented" / "companion" / "master.svg"
     master.parent.mkdir(parents=True)
     master.write_bytes(MASTER)
     assert video_pack.companion_problem(book, tmp_path, rigs) is None
@@ -102,7 +102,7 @@ BACKGROUND = (
 
 
 def video_records(root: Path, text: str, view_box: str | None = "0 0 1600 900") -> Path:
-    folder = root / "designs" / "invented" / "video"
+    folder = root.parent / "assets" / "books" / "invented" / "video"
     (folder / "reference").mkdir(parents=True)
     (folder / "reference" / "room.png").write_bytes(b"png")
     (folder / "LICENCES.toml").write_text(text, encoding="utf-8")
@@ -178,7 +178,9 @@ def test_a_stray_file_in_the_video_folder_is_refused(tmp_path):
 
 def test_an_unapproved_case_picture_is_named(tmp_path):
     folder = video_records(tmp_path, APPROVAL, view_box=None)
-    case = {"assets": {"case_art": [{"path": "designs/x/interior/scene-2.svg", "sha256": SHA}]}}
+    case = {
+        "assets": {"case_art": [{"path": "assets/books/x/interior/scene-2.svg", "sha256": SHA}]}
+    }
     assert "scene-2.svg" in video_pack._approve_case_art(case, folder)[0]
 
 
@@ -187,7 +189,7 @@ def test_a_refused_case_loses_its_earlier_pack_files(tmp_path, monkeypatch):
     pack_folder.mkdir()
     for name in ("case-001.json", "case-002.json"):
         (pack_folder / name).write_text("{}", encoding="utf-8")
-    art = {"path": "designs/x/interior/scene-1.svg", "sha256": SHA, "licence": "model-traced"}
+    art = {"path": "assets/books/x/interior/scene-1.svg", "sha256": SHA, "licence": "model-traced"}
     case = {"assets": {"case_art": [art]}, "story": {"cases": [{"value": {}}]}}
     monkeypatch.setattr(video_pack, "case_document", lambda *_: case)
     monkeypatch.setattr(video_pack, "load_sheet", lambda *_: b"sheet")  # ADR 0043, not tested here
@@ -202,3 +204,11 @@ def test_a_refused_case_loses_its_earlier_pack_files(tmp_path, monkeypatch):
     assert results[0].document is None and "scene-1.svg" in results[0].problems[0]
     assert removed == ["case-001.json"]
     assert [path.name for path in pack_folder.iterdir()] == ["case-002.json"]
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch book folder. Its parent holds `assets/`, as in the project (ADR 0008)."""
+    book = tmp_path / "book"
+    book.mkdir()
+    return book

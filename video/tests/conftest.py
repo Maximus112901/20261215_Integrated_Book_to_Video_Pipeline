@@ -7,7 +7,7 @@ from pack_fixtures import PACKS
 from kdp_longform.infrastructure.config import load_theme, load_video_settings
 
 ROOT = Path(__file__).resolve().parents[1]
-FONT_FOLDER = ROOT / "input" / "fonts"
+FONT_FOLDER = ROOT.parent / "assets" / "fonts"
 
 
 @pytest.fixture(scope="session")
@@ -33,5 +33,14 @@ def font_folder():
     """The licensed font files are git-ignored, so a clean checkout skips the drawing tests."""
     needed = ("AtkinsonHyperlegible-Bold.ttf", "InterDisplay-Black.ttf")
     if not all((FONT_FOLDER / name).is_file() for name in needed):
-        pytest.skip("input/fonts has no font files")
+        pytest.skip("assets/fonts has no font files")
     return FONT_FOLDER
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch video folder. Its parent is the scratch repository, where `assets/` lives, as in
+    the project (ADR 0008)."""
+    video = tmp_path / "video"
+    video.mkdir()
+    return video

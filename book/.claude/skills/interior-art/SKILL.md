@@ -5,7 +5,7 @@ description: Make, review and switch on a story book's interior art, tag objects
 
 # Interior art
 
-Tag objects are drawn by a local image model, traced to grey vectors, and shared by a story pack in `puzzlebook/assets/interior_art/<pack id>/` (ADR 0024). A book shows them only after it opts in. A mystery book may also have its own case pictures (see "Case pictures"). `interior-palette` owns the greys; `tools/image_art/README.md` owns the model.
+Tag objects are drawn by a local image model, traced to grey vectors, and shared by a story pack in `assets/interior_art/<pack id>/` (ADR 0024). A book shows them only after it opts in. A mystery book may also have its own case pictures (see "Case pictures"). `interior-palette` owns the greys; `tools/image_art/README.md` owns the model.
 
 **Why this order:** objects that passed a side-by-side sheet have failed on real pages and had to be redrawn. A sheet only narrows the choice. The pick is judged on the book's own pages at print size.
 
@@ -40,7 +40,7 @@ It prints the preview folder: `preview.db`, `out-noart\`, and `out-art\` when th
    - `diff_pages.py` between the two: pages differ only where art is placed; text does not differ. After a redraw, compare the `before` and `after` art interiors too.
 7. **Fix and repeat** steps 2 to 6 for any object that is faint, heavy, unrecognisable or crowds the page.
 8. **Stop for the owner.** Show the sheets and several full pages by absolute path, list the tags without art and what you saw that is weak. Wait for approval. If rejected, the installed pack is unchanged.
-9. **Install and opt in** (only after approval): copy the approved files from `<candidates>\<pack id>\` into the pack folder (see "Hard limits" for replaced files). For an unpublished book not yet opted in, create the empty file `designs/<slug>/interior/LICENCES.toml`; besides it, that folder may hold only case pictures, case scenes and `reference/`.
+9. **Install and opt in** (only after approval): copy the approved files from `<candidates>\<pack id>\` into the pack folder (see "Hard limits" for replaced files). For an unpublished book not yet opted in, create the empty file `assets/books/<slug>/interior/LICENCES.toml`; besides it, that folder may hold only case pictures, case scenes and `reference/`.
 10. **Export** with the `content` skill's Step 4, then read the printed `Licence:` and `Drawn in code` lines, check `disclosure` (images YES) and run `status`.
 
 ## Case pictures
@@ -48,7 +48,7 @@ It prints the preview folder: `preview.db`, `out-noart\`, and `out-art\` when th
 One object under each mystery's opening text, up to 3 in on its longest side, for a pack with `[narrative]`; none for the finale. They belong to one book:
 
 ```text
-designs/<slug>/interior/
+assets/books/<slug>/interior/
   LICENCES.toml      one [[asset]] per picture (file = "case-<n>.svg", model-traced, commercial_use = true) with its [[asset.part]]
   case-<n>.svg       n is the mystery number, no leading zero
   scene-<n>.svg      instead of case-<n>.svg: a whole scene (see "Case scenes")
@@ -61,7 +61,7 @@ Anything else in the folder stops the build. All the hard limits above apply.
 2. **Generate, look and narrow** as in steps 2 to 4, in a staging folder, judging at 3 in. Also read that mystery's solution: the picture must not show or suggest its culprit, place or item.
 3. **Preview before installing.** Make a candidates folder laid out as above (for example `previews\<slug>\case-candidates\`) with `stage_art.py --kind case ... --to <candidates> <n>=<job name>`, and run `preview --book <slug> --chatbot "<cover writer>" --case-art <candidates>`. It replaces the book's `interior/` folder for that preview and is not merged with it, so copy in every installed picture you want to keep, with its entry and reference. A gate error names the copy inside the preview folder; fix the file in the candidates folder.
 4. **Check the pages:** `check_pdf.py` on both interiors, `diff_pages.py` between them, and `scripts\render-pages.ps1` on every opening page. Read each one: legible, not crowded by the desk scene, no hint.
-5. **Stop for the owner** with those pages. **Install only after approval:** copy the approved pictures, entries and references into `designs/<slug>/interior/`, which opts the book in and marks an exported one out of date. Never for a published book. Then export (step 10) and check the build lists no mystery without a picture.
+5. **Stop for the owner** with those pages. **Install only after approval:** copy the approved pictures, entries and references into `assets/books/<slug>/interior/`, which opts the book in and marks an exported one out of date. Never for a published book. Then export (step 10) and check the build lists no mystery without a picture.
 
 ## Case scenes (ADR 0029)
 
@@ -69,7 +69,7 @@ A whole 4:3 scene with the series character under a mystery's opening text, 3.5 
 
 The folder is the case picture folder, with `scene-<n>.svg` files beside `case-<n>.svg`. A scene entry needs a part with `scope = "scene"` and `character`, and an `[asset.likeness]` record. Claude signs that record with `sign_scene.py` after the check in step 9 (ADR 0030). The owner may sign it by hand. **Never write `checked_by = "owner"`, never edit a record by hand, and never sign a character master or a cover.**
 
-1. **Check the character:** `uv run puzzlebook check-character --id <id>` passes. For a pack with `[companion]` (ADR 0032), `designs/<slug>/companion/` must also load: `scene-prompt` runs that gate, and the owner signs the companion master's likeness record. **Never write or edit that record.** Every picture then shows the character and the companion; follow "With a book companion" in `tools/image_art/README.md`, and add `--companion <id>` in step 8.
+1. **Check the character:** `uv run puzzlebook check-character --id <id>` passes. For a pack with `[companion]` (ADR 0032), `assets/books/<slug>/companion/` must also load: `scene-prompt` runs that gate, and the owner signs the companion master's likeness record. **Never write or edit that record.** Every picture then shows the character and the companion; follow "With a book companion" in `tools/image_art/README.md`, and add `--companion <id>` in step 8.
 2. **Description reply** (`content` skill, Step 3b3). Descriptions are saved through the reply door. A later reply corrects them.
 3. **Write the criteria first:** how many seeds, how many prompt rounds, and what fails a scene. Do not lower them after you see results. If a scene still fails after the last round, stop and report. The fallback (a traced pose, traced objects and a drawn background, ADR 0029) needs the owner's choice.
 4. **Image.** Start the server offline (`tools/image_art/README.md`, "Run"). Then run the commands in "A case scene" there: `scene-jobs`, `character_reference.py`, `generate.py`. Use a new `--first-seed` for each round. Stop the server when done.
@@ -85,11 +85,11 @@ The folder is the case picture folder, with `scene-<n>.svg` files beside `case-<
 
    Change or drop a scene that reads like something else, or that you are unsure of. Sign each scene that passes: `uv run python .claude/skills/interior-art/scripts/sign_scene.py --folder <candidates> --compared-with "<what each step looked at and found>" <n>`. A restaged scene loses its record: check it again.
 10. **Preview:** `preview --book <slug> --chatbot "<cover writer>" --case-art <candidates>`. Then `check_pdf.py` on both interiors (**image refs 0**, page counts equal), `diff_pages.py` (only the opening pages differ) and `scripts\render-pages.ps1` on every opening page. Read each page: the face and glasses stand off the wall, nothing crowds the text, no hint.
-11. **Stop for the owner** with the pages and sheets. Say which records you signed, and that no person searched for look-alikes. **Install only after approval:** copy the approved scenes, entries (with their records) and references into `designs/<slug>/interior/`. Then export and check the build lists no mystery without a picture.
+11. **Stop for the owner** with the pages and sheets. Say which records you signed, and that no person searched for look-alikes. **Install only after approval:** copy the approved scenes, entries (with their records) and references into `assets/books/<slug>/interior/`. Then export and check the build lists no mystery without a picture.
 
 ## Character rig (ADR 0036)
 
-A rig is the series character cut into parts, in `puzzlebook/assets/rigs/<id>/`. The video project animates it. A posed case scene may also use it, for a book that is not published or submitted (ADR 0040). The pack of a book that names the character carries it in `assets.characters`.
+A rig is the series character cut into parts, in `assets/rigs/<id>/`. The video project animates it. A posed case scene may also use it, for a book that is not published or submitted (ADR 0040). The pack of a book that names the character carries it in `assets.characters`.
 
 1. **A-pose.** One neutral front pose from the character's master as the reference, with the limits written first (seeds, prompt rounds, what fails a picture). Trace it with `trace_character.py ... colour`.
 2. **Split.** Write `cuts.toml` and run `tools/image_art/split_rig.py` (`uv run --no-project --with shapely`). It writes the parts and `character_full.svg` from the rest parts. Draw the infill, the closed eyes and the mouths in the same file. Use anchor colours and paths only.
@@ -99,7 +99,7 @@ A rig is the series character cut into parts, in `puzzlebook/assets/rigs/<id>/`.
 
 ## Suspect kit and posed scenes (ADR 0040)
 
-The kit in `puzzlebook/assets/rigs/kit/` is a few posable figures whose heads and bodies swap. The commands are in `tools/image_art/README.md`, "Posed rigs and the suspect kit".
+The kit in `assets/rigs/kit/` is a few posable figures whose heads and bodies swap. The commands are in `tools/image_art/README.md`, "Posed rigs and the suspect kit".
 
 1. Write the limits before the first picture. Build every file in a candidates folder.
 2. **Stop for the owner** with the pose sheets and the kit sheet. Install only after approval.
@@ -113,7 +113,7 @@ For the video pack only. The commands are in `tools/image_art/README.md`, "A com
 1. Write the limits before the first picture. Build every file in a candidates folder.
 2. **Stop for the owner** with the pose sheet and the backgrounds. Install only after approval.
 3. The owner signs the record on the dog's full figure and on each background. **Never write or edit either.**
-4. Write a `[[approval]]` in `designs/<slug>/video/LICENCES.toml` only to record a video approval that the owner stated.
+4. Write a `[[approval]]` in `assets/books/<slug>/video/LICENCES.toml` only to record a video approval that the owner stated.
 5. Never add a file to `interior/` or `companion/` for this: their bytes are in the export hash.
 
 ## Not checked by any of this

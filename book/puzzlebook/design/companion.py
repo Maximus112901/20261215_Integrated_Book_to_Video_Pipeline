@@ -11,6 +11,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from puzzlebook.core.paths import book_assets
 from puzzlebook.design.character import CharacterSpec, read_figure
 from puzzlebook.design.design_folder import (
     COMPANION_FOLDER,
@@ -45,7 +46,7 @@ class Companion:
 
 
 def companion_folder(root: Path, slug: str) -> Path:
-    return root / "designs" / slug / COMPANION_FOLDER
+    return book_assets(root, slug) / COMPANION_FOLDER
 
 
 def companion_reference_name(slug: str, companion_id: str) -> str:

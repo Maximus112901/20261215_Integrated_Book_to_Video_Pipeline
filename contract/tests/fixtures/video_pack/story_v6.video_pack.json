@@ -2,48 +2,48 @@
   "assets": {
     "backgrounds": [
       {
-        "licence": "designs/story_fixture/video/LICENCES.toml",
+        "licence": "assets/books/story_fixture/video/LICENCES.toml",
         "mystery": 1,
-        "path": "designs/story_fixture/video/background-1.svg",
+        "path": "assets/books/story_fixture/video/background-1.svg",
         "png": {
-          "licence": "designs/story_fixture/video/LICENCES.toml",
+          "licence": "assets/books/story_fixture/video/LICENCES.toml",
           "path": "out/story_fixture/video_pack/case-001-background.png",
           "sha256": "1b4e984f8105ea12537900d7625646abdb2f98071159787f359303bdcb74b8bd"
         },
-        "sha256": "8841299da36861601bc823d56450d942bfefd38c594754aeb3d4fa40790efb87",
+        "sha256": "e5ac6287e4cc8704a4a757b51a583c8cde4613b95ab1507f49e520a1b4ae29b2",
         "video_use": true
       }
     ],
     "case_art": [
       {
-        "licence": "designs/story_fixture/interior/LICENCES.toml",
+        "licence": "assets/books/story_fixture/interior/LICENCES.toml",
         "mystery": 1,
-        "path": "designs/story_fixture/interior/case-1.svg",
+        "path": "assets/books/story_fixture/interior/case-1.svg",
         "png": {
-          "licence": "designs/story_fixture/interior/LICENCES.toml",
+          "licence": "assets/books/story_fixture/interior/LICENCES.toml",
           "path": "out/story_fixture/video_pack/case-001.png",
           "sha256": "3ce4c8253b4ef6164189aab45f95ed93d83241beff4680ecd941fa2505447a52"
         },
-        "sha256": "672fa5e34fd74bdc1790726dcaa4db7ab8ecb4ee342402fc847f74a07176fa51",
+        "sha256": "5eca94f87000e494d3f7672079c46b74cc77a1798e9fa595ac0d5581ee115b1e",
         "video_use": true
       }
     ],
     "characters": [
       {
         "full": {
-          "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
-          "path": "puzzlebook/assets/rigs/test-figure/character_full.svg",
-          "sha256": "d69deeb7bd71efdc2798a56b46946d5bfa274e9c51511648597ea3886a2577ad"
+          "licence": "assets/rigs/test-figure/LICENCES.toml",
+          "path": "assets/rigs/test-figure/character_full.svg",
+          "sha256": "c6d2984b251e75d539b68492929f36250ce23b00c13a573cecca4062da51cb1a"
         },
         "id": "test-figure",
         "name": "Test Figure",
         "name_source": "owner",
         "parts": [
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": null,
             "part": "torso",
-            "path": "puzzlebook/assets/rigs/test-figure/torso.svg",
+            "path": "assets/rigs/test-figure/torso.svg",
             "pivot": [
               50,
               100
@@ -54,10 +54,10 @@
             "z": 20
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "torso",
             "part": "arm_left",
-            "path": "puzzlebook/assets/rigs/test-figure/arm_left.svg",
+            "path": "assets/rigs/test-figure/arm_left.svg",
             "pivot": [
               30,
               60
@@ -68,10 +68,10 @@
             "z": 30
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "torso",
             "part": "arm_right",
-            "path": "puzzlebook/assets/rigs/test-figure/arm_right.svg",
+            "path": "assets/rigs/test-figure/arm_right.svg",
             "pivot": [
               70,
               60
@@ -82,10 +82,10 @@
             "z": 30
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "arm_left",
             "part": "forearm_left",
-            "path": "puzzlebook/assets/rigs/test-figure/forearm_left.svg",
+            "path": "assets/rigs/test-figure/forearm_left.svg",
             "pivot": [
               25,
               85
@@ -96,10 +96,10 @@
             "z": 31
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "arm_right",
             "part": "forearm_right",
-            "path": "puzzlebook/assets/rigs/test-figure/forearm_right.svg",
+            "path": "assets/rigs/test-figure/forearm_right.svg",
             "pivot": [
               75,
               85
@@ -110,10 +110,10 @@
             "z": 31
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "torso",
             "part": "head",
-            "path": "puzzlebook/assets/rigs/test-figure/head.svg",
+            "path": "assets/rigs/test-figure/head.svg",
             "pivot": [
               50,
               40
@@ -124,10 +124,10 @@
             "z": 40
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "head",
             "part": "eyes_closed",
-            "path": "puzzlebook/assets/rigs/test-figure/eyes_closed.svg",
+            "path": "assets/rigs/test-figure/eyes_closed.svg",
             "pivot": [
               50,
               40
@@ -138,10 +138,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "head",
             "part": "eyes_open",
-            "path": "puzzlebook/assets/rigs/test-figure/eyes_open.svg",
+            "path": "assets/rigs/test-figure/eyes_open.svg",
             "pivot": [
               50,
               40
@@ -152,10 +152,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "head",
             "part": "mouth_closed",
-            "path": "puzzlebook/assets/rigs/test-figure/mouth_closed.svg",
+            "path": "assets/rigs/test-figure/mouth_closed.svg",
             "pivot": [
               50,
               40
@@ -166,10 +166,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "head",
             "part": "mouth_open",
-            "path": "puzzlebook/assets/rigs/test-figure/mouth_open.svg",
+            "path": "assets/rigs/test-figure/mouth_open.svg",
             "pivot": [
               50,
               40
@@ -180,10 +180,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-figure/LICENCES.toml",
+            "licence": "assets/rigs/test-figure/LICENCES.toml",
             "parent": "head",
             "part": "mouth_wide",
-            "path": "puzzlebook/assets/rigs/test-figure/mouth_wide.svg",
+            "path": "assets/rigs/test-figure/mouth_wide.svg",
             "pivot": [
               50,
               40
@@ -204,165 +204,165 @@
       },
       {
         "full": {
-          "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
-          "path": "puzzlebook/assets/rigs/test-dog/character_full.svg",
-          "sha256": "f342ffcf97eb42f649f28df031c71b9eab3347c17524fca7fa4314b15712d7a1"
+          "licence": "assets/rigs/test-dog/LICENCES.toml",
+          "path": "assets/rigs/test-dog/character_full.svg",
+          "sha256": "2db91fd1a949fcdffdbf468cd09e0fa737f7473534ba17600b58219134b78c1f"
         },
         "id": "test-dog",
         "name": "Test Dog",
         "name_source": "pack",
         "parts": [
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": null,
             "part": "body",
-            "path": "puzzlebook/assets/rigs/test-dog/body.svg",
+            "path": "assets/rigs/test-dog/body.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "c8ee57d13673931849c96652bf285dff623e336452313c6ec7f1fcfb7b9a6633",
+            "sha256": "9a251c03e7a73fc23bf09f69ecd6548d5e8cc65c1082eaa3d24ec739ea9d504b",
             "swap": null,
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "eyes_closed",
-            "path": "puzzlebook/assets/rigs/test-dog/eyes_closed.svg",
+            "path": "assets/rigs/test-dog/eyes_closed.svg",
             "pivot": [
               50,
               60
             ],
             "rest": false,
-            "sha256": "8fa5e766149d63cf57098aa304be3d557d8930a37932d5d0f234dc8d63780c5e",
+            "sha256": "8b8bd71f6332f208dd0e9387ca67a20693f16a6c7a5435c6b957b8d0c80ef35d",
             "swap": "eyes",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "eyes_open",
-            "path": "puzzlebook/assets/rigs/test-dog/eyes_open.svg",
+            "path": "assets/rigs/test-dog/eyes_open.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "941dce1fea37b8b0d666d5fb00cc90df4d0e7879e6e91739c4d778234937640e",
+            "sha256": "ae459d30ea83a8e0f0b733c71edf93e455b854f769c6f17305ab68a9367cc0ea",
             "swap": "eyes",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "haunch_far",
-            "path": "puzzlebook/assets/rigs/test-dog/haunch_far.svg",
+            "path": "assets/rigs/test-dog/haunch_far.svg",
             "pivot": [
               50,
               60
             ],
             "rest": false,
-            "sha256": "db3c9e744a37f4ade9d9dfa178711195509e13100222be3883910456d6c18997",
+            "sha256": "76419aac56c3456bc78393ca5c6a8d89a5712e97a3ab655629a4742686363680",
             "swap": "hind_far",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "haunch_near",
-            "path": "puzzlebook/assets/rigs/test-dog/haunch_near.svg",
+            "path": "assets/rigs/test-dog/haunch_near.svg",
             "pivot": [
               50,
               60
             ],
             "rest": false,
-            "sha256": "a4895d30f7e274f709734b2b80b90d3a52358908206af10ca8398e749bfa43d9",
+            "sha256": "9ab6934f8c469b3e01fb3ba3bf226bc97e03cc8cf73a4ee0783e32747d773728",
             "swap": "hind_near",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "head",
-            "path": "puzzlebook/assets/rigs/test-dog/head.svg",
+            "path": "assets/rigs/test-dog/head.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "2b2cc0b5a064532bfe05fbfde2d11e38eeee6767985ada2677cdaec7a35bb6df",
+            "sha256": "eee873d050993bd9030a5d19608265c9258dd8d8f5350275b53aa87e1824d440",
             "swap": null,
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "leg_back_far",
-            "path": "puzzlebook/assets/rigs/test-dog/leg_back_far.svg",
+            "path": "assets/rigs/test-dog/leg_back_far.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "b6e6b7bf3fcafae52f3f2f20ba7ae9e6078988ce42084c7b72900a411e0eaa2e",
+            "sha256": "68bc34337b1c471902bb9ceb0d5f02d75edcfc4b8a68e90b21237b1a979f6eac",
             "swap": "hind_far",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "leg_back_near",
-            "path": "puzzlebook/assets/rigs/test-dog/leg_back_near.svg",
+            "path": "assets/rigs/test-dog/leg_back_near.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "8818814a5d67d44f4f81b01e17839854ea8b320f9b2bb506d0b5e0e70f810442",
+            "sha256": "8ceb620d7dbd94a5029935742e4c32d4121c83d31a19b935ab650c42bce266a2",
             "swap": "hind_near",
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "leg_front_far",
-            "path": "puzzlebook/assets/rigs/test-dog/leg_front_far.svg",
+            "path": "assets/rigs/test-dog/leg_front_far.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "fa35aeabd3a3386b1fe2f59ab089732e535d554393a398049224ed815e826627",
+            "sha256": "b13e435a2bc7a5e34598c6392dc90ac265f192fb3c9659ee7d4901fc0bdeea83",
             "swap": null,
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "leg_front_near",
-            "path": "puzzlebook/assets/rigs/test-dog/leg_front_near.svg",
+            "path": "assets/rigs/test-dog/leg_front_near.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "4cef0d6372b366dbaae5d5b123a1503d607e006ff4278ebae2fbe7deb7f36c25",
+            "sha256": "1df8d3b4542d689e50291c5dcebf4c10f0c9443a060d75e1e3ac4d36e99e0408",
             "swap": null,
             "z": 10
           },
           {
-            "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+            "licence": "assets/rigs/test-dog/LICENCES.toml",
             "parent": "body",
             "part": "tail",
-            "path": "puzzlebook/assets/rigs/test-dog/tail.svg",
+            "path": "assets/rigs/test-dog/tail.svg",
             "pivot": [
               50,
               60
             ],
             "rest": true,
-            "sha256": "77d5482bf837da36522a939bd9bc6cf19de2a5640c319708a4560a14d47a157c",
+            "sha256": "ff8557f036f0d948cccf41d3f9c3da650b9e7d605e02c408ae3ea7d51f8335c8",
             "swap": null,
             "z": 10
           }
@@ -382,7 +382,7 @@
         ],
         "role": "companion",
         "sheet": {
-          "licence": "puzzlebook/assets/rigs/test-dog/LICENCES.toml",
+          "licence": "assets/rigs/test-dog/LICENCES.toml",
           "path": "out/story_fixture/video_pack/case-001-test-dog.png",
           "sha256": "d4ae5816f27b59efbb694eb3fac28c48db56147f60b0f402bd624a7f8b3427d7"
         },
@@ -414,10 +414,10 @@
         "name_source": "case",
         "parts": [
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": null,
             "part": "torso",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/torso.svg",
+            "path": "assets/rigs/kit/kit-one/torso.svg",
             "pivot": [
               50,
               40
@@ -431,10 +431,10 @@
             "z": 20
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "arm_left",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/arm_left.svg",
+            "path": "assets/rigs/kit/kit-one/arm_left.svg",
             "pivot": [
               50,
               40
@@ -445,10 +445,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "arm_right",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/arm_right.svg",
+            "path": "assets/rigs/kit/kit-one/arm_right.svg",
             "pivot": [
               50,
               40
@@ -459,10 +459,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "foot_left",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/foot_left.svg",
+            "path": "assets/rigs/kit/kit-one/foot_left.svg",
             "pivot": [
               50,
               40
@@ -473,10 +473,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "foot_right",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/foot_right.svg",
+            "path": "assets/rigs/kit/kit-one/foot_right.svg",
             "pivot": [
               50,
               40
@@ -487,10 +487,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "forearm_left",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/forearm_left.svg",
+            "path": "assets/rigs/kit/kit-one/forearm_left.svg",
             "pivot": [
               50,
               40
@@ -501,10 +501,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "forearm_right",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/forearm_right.svg",
+            "path": "assets/rigs/kit/kit-one/forearm_right.svg",
             "pivot": [
               50,
               40
@@ -515,10 +515,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "leg_lower_left",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/leg_lower_left.svg",
+            "path": "assets/rigs/kit/kit-one/leg_lower_left.svg",
             "pivot": [
               50,
               40
@@ -529,10 +529,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "leg_lower_right",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/leg_lower_right.svg",
+            "path": "assets/rigs/kit/kit-one/leg_lower_right.svg",
             "pivot": [
               50,
               40
@@ -543,10 +543,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "leg_upper_left",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/leg_upper_left.svg",
+            "path": "assets/rigs/kit/kit-one/leg_upper_left.svg",
             "pivot": [
               50,
               40
@@ -557,10 +557,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "torso",
             "part": "leg_upper_right",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/leg_upper_right.svg",
+            "path": "assets/rigs/kit/kit-one/leg_upper_right.svg",
             "pivot": [
               50,
               40
@@ -571,10 +571,10 @@
             "z": 25
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "torso",
             "part": "head",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/head.svg",
+            "path": "assets/rigs/kit/kit-two/head.svg",
             "pivot": [
               50,
               40
@@ -585,10 +585,10 @@
             "z": 40
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "brows_angry",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/brows_angry.svg",
+            "path": "assets/rigs/kit/kit-two/brows_angry.svg",
             "pivot": [
               50,
               40
@@ -599,10 +599,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "brows_neutral",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/brows_neutral.svg",
+            "path": "assets/rigs/kit/kit-two/brows_neutral.svg",
             "pivot": [
               50,
               40
@@ -613,10 +613,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "brows_raised",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/brows_raised.svg",
+            "path": "assets/rigs/kit/kit-two/brows_raised.svg",
             "pivot": [
               50,
               40
@@ -627,10 +627,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "brows_sad",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/brows_sad.svg",
+            "path": "assets/rigs/kit/kit-two/brows_sad.svg",
             "pivot": [
               50,
               40
@@ -641,10 +641,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "brows_skew",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/brows_skew.svg",
+            "path": "assets/rigs/kit/kit-two/brows_skew.svg",
             "pivot": [
               50,
               40
@@ -655,10 +655,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "eyes_closed",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/eyes_closed.svg",
+            "path": "assets/rigs/kit/kit-two/eyes_closed.svg",
             "pivot": [
               50,
               40
@@ -669,10 +669,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "eyes_narrow",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/eyes_narrow.svg",
+            "path": "assets/rigs/kit/kit-two/eyes_narrow.svg",
             "pivot": [
               50,
               40
@@ -683,10 +683,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "eyes_open",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/eyes_open.svg",
+            "path": "assets/rigs/kit/kit-two/eyes_open.svg",
             "pivot": [
               50,
               40
@@ -697,10 +697,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "eyes_wide",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/eyes_wide.svg",
+            "path": "assets/rigs/kit/kit-two/eyes_wide.svg",
             "pivot": [
               50,
               40
@@ -711,10 +711,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_left",
             "part": "hand_left_fist",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_left_fist.svg",
+            "path": "assets/rigs/kit/kit-one/hand_left_fist.svg",
             "pivot": [
               50,
               40
@@ -725,10 +725,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_left",
             "part": "hand_left_open",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_left_open.svg",
+            "path": "assets/rigs/kit/kit-one/hand_left_open.svg",
             "pivot": [
               50,
               40
@@ -739,10 +739,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_left",
             "part": "hand_left_point",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_left_point.svg",
+            "path": "assets/rigs/kit/kit-one/hand_left_point.svg",
             "pivot": [
               50,
               40
@@ -753,10 +753,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_right",
             "part": "hand_right_fist",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_right_fist.svg",
+            "path": "assets/rigs/kit/kit-one/hand_right_fist.svg",
             "pivot": [
               50,
               40
@@ -767,10 +767,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_right",
             "part": "hand_right_open",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_right_open.svg",
+            "path": "assets/rigs/kit/kit-one/hand_right_open.svg",
             "pivot": [
               50,
               40
@@ -781,10 +781,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
             "parent": "forearm_right",
             "part": "hand_right_point",
-            "path": "puzzlebook/assets/rigs/kit/kit-one/hand_right_point.svg",
+            "path": "assets/rigs/kit/kit-one/hand_right_point.svg",
             "pivot": [
               50,
               40
@@ -795,10 +795,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_closed",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_closed.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_closed.svg",
             "pivot": [
               50,
               40
@@ -809,10 +809,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_frown",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_frown.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_frown.svg",
             "pivot": [
               50,
               40
@@ -823,10 +823,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_open",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_open.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_open.svg",
             "pivot": [
               50,
               40
@@ -837,10 +837,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_side",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_side.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_side.svg",
             "pivot": [
               50,
               40
@@ -851,10 +851,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_smile",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_smile.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_smile.svg",
             "pivot": [
               50,
               40
@@ -865,10 +865,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_sneer",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_sneer.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_sneer.svg",
             "pivot": [
               50,
               40
@@ -879,10 +879,10 @@
             "z": 50
           },
           {
-            "licence": "puzzlebook/assets/rigs/kit/kit-two/LICENCES.toml",
+            "licence": "assets/rigs/kit/kit-two/LICENCES.toml",
             "parent": "head",
             "part": "mouth_wide",
-            "path": "puzzlebook/assets/rigs/kit/kit-two/mouth_wide.svg",
+            "path": "assets/rigs/kit/kit-two/mouth_wide.svg",
             "pivot": [
               50,
               40
@@ -908,7 +908,7 @@
         ],
         "role": "suspect",
         "sheet": {
-          "licence": "puzzlebook/assets/rigs/kit/kit-one/LICENCES.toml",
+          "licence": "assets/rigs/kit/kit-one/LICENCES.toml",
           "path": "out/story_fixture/video_pack/case-001-suspect-1.png",
           "sha256": "4779c2e199141a50ec90dd675ee09c91d402f8cbd80ff8dc26073e0c70369533"
         },
@@ -921,12 +921,12 @@
       }
     ],
     "cover_art": {
-      "licence": "designs/story_fixture/LICENCES.toml",
-      "path": "designs/story_fixture/art.svg",
-      "sha256": "6c59a01b00ffc44024cb1f84e70d9dd41121d541dec870a496ce0911b70e785b"
+      "licence": "assets/books/story_fixture/LICENCES.toml",
+      "path": "assets/books/story_fixture/art.svg",
+      "sha256": "1740b2807b30fcb17102f566cc065e8887509b8e4e919b1bfb9dba19eb5d051b"
     },
     "cover_pdf": {
-      "licence": "designs/story_fixture/LICENCES.toml",
+      "licence": "assets/books/story_fixture/LICENCES.toml",
       "path": "out/story_fixture/cover.pdf",
       "sha256": "11e3de6f4a3f4aa21453a48774be44a75c711e1a3ae7834de0864e17792f03ee"
     }

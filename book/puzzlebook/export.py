@@ -30,6 +30,7 @@ from puzzlebook.core.cover import cover_geometry
 from puzzlebook.core.cover_pdf import PALETTES, TEMPLATES, render_cover, subtitle_lines
 from puzzlebook.core.layout import max_puzzles, notes_pages
 from puzzlebook.core.models import Book, BookSpec
+from puzzlebook.core.paths import book_assets
 from puzzlebook.core.seeds import ornament_seed, puzzle_seed
 from puzzlebook.core.story_shape import StoryShape, opening_numbers, prop_tags
 from puzzlebook.design import (
@@ -229,7 +230,7 @@ def cover_change(record: object, root: Path) -> CoverChange | None:
     if record.get("design") is not None and name is None:
         return CoverChange("the saved cover entry names no usable design folder")
     try:
-        design = load_design(root / "designs" / name) if name else None
+        design = load_design(book_assets(root, name)) if name else None
         template = load_template(design.settings.template if design else template_id)
     except (OSError, ValueError) as error:  # DesignError is a ValueError
         problem = " ".join(str(error).split())
@@ -237,7 +238,7 @@ def cover_change(record: object, root: Path) -> CoverChange | None:
     if cover_fingerprint(template, design) == saved:
         return None
     if design and design.design_hash != record.get("design_hash"):
-        changed = f"designs/{name}"
+        changed = f"assets/books/{name}"
     else:
         changed = f"the {template.metadata.id} cover template"
     return CoverChange(f"{changed} changed since the export")

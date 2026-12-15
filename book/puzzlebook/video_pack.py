@@ -36,6 +36,7 @@ from puzzlebook.content import Screen, book_spec, saved_cases
 from puzzlebook.core.books import book_config
 from puzzlebook.core.build import generate_puzzles, plugin_input
 from puzzlebook.core.models import Book, BookSpec
+from puzzlebook.core.paths import book_assets, repo_root
 from puzzlebook.core.seeds import video_seed
 from puzzlebook.core.story_shape import mystery_of
 from puzzlebook.design import load_design
@@ -347,7 +348,7 @@ def pack_path(file: Path, root: Path, pack_folder: Path) -> str:
     relative to the pack for a folder outside the project. Never an absolute path, which would hold
     a user name."""
     try:
-        return file.resolve().relative_to(root.resolve()).as_posix()
+        return file.resolve().relative_to(repo_root(root).resolve()).as_posix()
     except ValueError:
         return file.resolve().relative_to(pack_folder.resolve(), walk_up=True).as_posix()
 
@@ -373,12 +374,12 @@ def collect_assets(
     assets: dict = {}
     design_licence = None
     if name:
-        design = load_design(root / "designs" / name)
+        design = load_design(book_assets(root, name))
         if (design.folder / LICENCES_FILE).is_file():  # a path to a missing file is never given
-            design_licence = f"designs/{name}/{LICENCES_FILE}"
+            design_licence = f"assets/books/{name}/{LICENCES_FILE}"
         if design.settings.art:
             assets["cover_art"] = _asset(
-                f"designs/{name}/{design.settings.art}",
+                f"assets/books/{name}/{design.settings.art}",
                 design.folder / design.settings.art,
                 design_licence,
             )
@@ -388,11 +389,13 @@ def collect_assets(
     art = interior_art_for(root, book, data)
     cases = []
     if art:
-        base = f"designs/{art.folder}/{INTERIOR_FOLDER}"
+        base = f"assets/books/{art.folder}/{INTERIOR_FOLDER}"
         pictures = {number: f"case-{number}.svg" for number in art.cases}
         pictures |= {number: f"scene-{number}.svg" for number in art.scenes}
         for number, name in sorted(pictures.items()):
-            entry = _asset(f"{base}/{name}", root / base / name, f"{base}/{LICENCES_FILE}")
+            entry = _asset(
+                f"{base}/{name}", repo_root(root) / base / name, f"{base}/{LICENCES_FILE}"
+            )
             cases.append(entry | {"mystery": number})
     assets["case_art"] = cases
     problem = companion_problem(book, root)
@@ -565,7 +568,7 @@ def _background(
     name = f"case-{number:03}-{_BACKGROUND}.png"
     png = Path(scratch) / name
     render_picture(file, png, config)
-    shown = records.relative_to(root)
+    shown = records.relative_to(repo_root(root))
     licence = (shown / LICENCES_FILE).as_posix()
     entry = {
         "licence": licence,
@@ -592,7 +595,7 @@ def contract_problems(document: dict) -> list[str]:
 
 def _pack_problems(path: Path, document: dict, root: Path, narrative: bool) -> list[str]:
     """Every check of one finished pack: this project's own rules, then the shared parser."""
-    problems = character_file_problems(document["assets"].get("characters", []), root)
+    problems = character_file_problems(document["assets"].get("characters", []), repo_root(root))
     problems += document_problems(document, narrative)
     problems += contract_problems(document)
     return [f"{path.name}: {problem}" for problem in problems]
@@ -644,7 +647,7 @@ def _case_packs(
                 for entry in case["assets"]["case_art"]:
                     name = f"case-{number:03}.png"
                     png = Path(scratch) / name
-                    render_picture(root / entry["path"], png, config)
+                    render_picture(repo_root(root) / entry["path"], png, config)
                     shown = pack_path(pack_folder / name, root, pack_folder)
                     entry["png"] = _asset(shown, png, entry["licence"])
                     pictures.append((pack_folder / name, png.read_bytes()))

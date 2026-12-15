@@ -178,8 +178,9 @@ def test_the_same_input_gives_the_same_bytes():
 
 
 def test_the_cover_path_follows_the_export_folder(tmp_path):
-    project = tmp_path / "project"
-    inside = project / "scratch" / "garden"
+    repo = tmp_path / "repo"  # pack paths are relative to the repository, above the book folder
+    project = repo / "book"
+    inside = repo / "scratch" / "garden"
     assert pack_path(inside / "cover.pdf", project, inside) == "scratch/garden/cover.pdf"
     outside = tmp_path / "elsewhere"
     assert pack_path(outside / "cover.pdf", project, outside) == "cover.pdf"

@@ -232,7 +232,7 @@ def test_every_dog_pose_matches_the_sheet():
     dog = real_dog()
     assert [pose.name for pose in dog.poses] == list(DOG_POSES)
     rig = CharacterRig(dog, str(DOG_RIG))
-    [sheet_path] = DOG_RIG.glob("out/*/video_pack/case-001-ghost-dog.png")
+    [sheet_path] = DOG_RIG.glob("book/out/*/video_pack/case-001-ghost-dog.png")
     with Image.open(sheet_path) as source:
         sheet = source.convert("RGB")
     lefts = [i * CELL_WIDTH for i in range(len(DOG_POSES))]

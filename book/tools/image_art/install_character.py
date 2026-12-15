@@ -33,7 +33,7 @@ from pixels import anchor_table
 from puzzlebook.design.character import CharacterSpec
 
 ROOT = Path(__file__).resolve().parents[2]
-CHARACTERS = ROOT / "puzzlebook" / "assets" / "characters"
+CHARACTERS = ROOT.parent / "assets" / "characters"
 SOURCE = "FLUX.2 klein 4B in local ComfyUI {how}, traced to vector (ADR 0029)"
 HEADER = (
     "# The series character's art (ADR 0029). The master needs an [asset.likeness] record\n"

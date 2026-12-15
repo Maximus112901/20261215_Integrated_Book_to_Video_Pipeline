@@ -54,8 +54,8 @@ def _design(
 def test_every_bundled_font_has_its_files_and_a_commercial_licence():
     for font in font_catalogue().values():
         assert font.commercial_use and font.licence == "OFL-1.1"
-        assert (Path("puzzlebook/assets/fonts") / font.file).is_file()
-        assert (Path("puzzlebook/assets/fonts") / font.licence_file).is_file()
+        assert (Path("../assets/fonts") / font.file).is_file()
+        assert (Path("../assets/fonts") / font.licence_file).is_file()
 
 
 def test_a_cleared_design_loads_and_lists_its_licences(tmp_path):

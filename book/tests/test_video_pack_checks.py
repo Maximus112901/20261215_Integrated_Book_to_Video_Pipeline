@@ -21,7 +21,7 @@ from puzzlebook.video_pack_checks import VIDEO_SIZES, document_problems
 
 PACKS = Path(__file__).resolve().parents[2] / "contract" / "tests" / "fixtures" / "video_pack"
 FIXTURE = PACKS / "story_v6.video_pack.json"
-LICENCE = "designs/story_fixture/LICENCES.toml"
+LICENCE = "assets/books/story_fixture/LICENCES.toml"
 
 
 def _case(position, port, suspects, places, items, solution, clues, missing, opening, reveal):
@@ -163,7 +163,7 @@ FIGURE_PARTS = [
     ("mouth_open", "head", 50, "mouth", False, [50, 40]),
     ("mouth_wide", "head", 50, "mouth", False, [50, 40]),
 ]
-FIGURE_FOLDER = "puzzlebook/assets/rigs/test-figure"
+FIGURE_FOLDER = "assets/rigs/test-figure"
 
 
 def figure_entry() -> dict:
@@ -198,7 +198,7 @@ def figure_entry() -> dict:
 
 def suspect_entry() -> dict:
     """An invented posable suspect: two kit figures, one pose, one expression and a sheet."""
-    folder = "puzzlebook/assets/rigs/kit"
+    folder = "assets/rigs/kit"
     rows = [("torso", None, 20, None, True, "kit-one")]
     rows += [
         (name, "torso", 25, None, True, "kit-one")
@@ -250,7 +250,7 @@ def suspect_entry() -> dict:
 
 def dog_entry() -> dict:
     """An invented companion: the pack's shape for a dog rig (ADR 0042)."""
-    folder = "puzzlebook/assets/rigs/test-dog"
+    folder = "assets/rigs/test-dog"
     licence = f"{folder}/LICENCES.toml"
     swaps = {name: group for group, names in DOG_SWAPS.items() for name in names}
     resting = {names[0] for names in DOG_SWAPS.values()}
@@ -300,11 +300,11 @@ def story_document() -> dict:
     finale["value"] |= {"detective": "Inspector Test", "prologue": "The test begins."}
     assets = {
         "cover_pdf": _asset("out/story_fixture/cover.pdf", LICENCE),
-        "cover_art": _asset("designs/story_fixture/art.svg", LICENCE),
+        "cover_art": _asset("assets/books/story_fixture/art.svg", LICENCE),
         "case_art": [
             _asset(
-                f"designs/story_fixture/interior/case-{number}.svg",
-                "designs/story_fixture/interior/LICENCES.toml",
+                f"assets/books/story_fixture/interior/case-{number}.svg",
+                "assets/books/story_fixture/interior/LICENCES.toml",
             )
             | {"mystery": number}
             for number in (1, 2)
@@ -331,9 +331,9 @@ def case_pack(book: dict) -> dict:
         png = _asset("out/story_fixture/video_pack/case-001.png", entry["licence"])
         entry["png"] = png
         entry["video_use"] = True
-    records = "designs/story_fixture/video/LICENCES.toml"
+    records = "assets/books/story_fixture/video/LICENCES.toml"
     pack["assets"]["backgrounds"] = [
-        _asset("designs/story_fixture/video/background-1.svg", records)
+        _asset("assets/books/story_fixture/video/background-1.svg", records)
         | {"mystery": 1, "video_use": True}
         | {"png": _asset("out/story_fixture/video_pack/case-001-background.png", records)}
     ]

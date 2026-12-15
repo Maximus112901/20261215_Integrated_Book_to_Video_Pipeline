@@ -27,7 +27,7 @@ def test_a_new_book_has_every_stage_missing(tmp_path: Path):
 
 
 def test_files_in_order_are_done(tmp_path: Path):
-    _touch(tmp_path, "book/designs/demo/cover.toml", 10)
+    _touch(tmp_path, "assets/books/demo/cover.toml", 10)
     _touch(tmp_path, "book/out/demo/interior.pdf", 20)
     _touch(tmp_path, "book/out/demo/video_pack.json", 30)
     states = _states(tmp_path)
@@ -38,7 +38,7 @@ def test_files_in_order_are_done(tmp_path: Path):
 def test_a_newer_design_makes_the_build_and_the_pack_stale(tmp_path: Path):
     _touch(tmp_path, "book/out/demo/interior.pdf", 20)
     _touch(tmp_path, "book/out/demo/video_pack.json", 30)
-    _touch(tmp_path, "book/designs/demo/cover.toml", 40)
+    _touch(tmp_path, "assets/books/demo/cover.toml", 40)
     states = _states(tmp_path)
     assert states["design"] is StageState.DONE
     assert states["build"] is StageState.STALE

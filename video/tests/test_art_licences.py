@@ -113,7 +113,7 @@ def test_a_file_outside_its_record_folder_has_no_entry(setup):
 def test_the_cover_is_cleared_by_the_valid_entry_for_its_art(setup):
     folder, assets = setup
     path = ArtLicences(folder).check_cover(assets["cover_pdf"], assets["cover_art"])
-    assert path == folder / "out" / SLUG / "cover.pdf"
+    assert path == folder / "book" / "out" / SLUG / "cover.pdf"
 
 
 def test_a_null_cover_licence_is_refused(setup):
@@ -139,17 +139,17 @@ def test_the_cover_is_refused_when_its_art_entry_is_refused(setup):
 
 def test_the_cover_pdf_hash_is_checked_too(setup):
     folder, assets = setup
-    (folder / "out" / SLUG / "cover.pdf").write_bytes(b"%PDF-1.4 changed")
+    (folder / "book" / "out" / SLUG / "cover.pdf").write_bytes(b"%PDF-1.4 changed")
     with pytest.raises(ArtLicenceError, match="sha256"):
         ArtLicences(folder).check_cover(assets["cover_pdf"], assets["cover_art"])
 
 
 def test_an_entry_for_the_pdf_itself_is_checked_strictly(setup):
     folder, assets = setup
-    record = folder / "out" / SLUG / "LICENCES.toml"
+    record = folder / "book" / "out" / SLUG / "LICENCES.toml"
     record.write_text(
         '[[asset]]\nfile = "cover.pdf"\nlicence = "own"\ncommercial_use = false\n', encoding="utf-8"
     )
-    own = replace(assets["cover_pdf"], licence_path=f"out/{SLUG}/LICENCES.toml")
+    own = replace(assets["cover_pdf"], licence_path=f"book/out/{SLUG}/LICENCES.toml")
     with pytest.raises(ArtLicenceError, match="commercial use"):
         ArtLicences(folder).check_cover(own, assets["cover_art"])

@@ -16,9 +16,10 @@ SIZES = {12, 13, 15, 17}
 
 @pytest.fixture
 def pack_dir(tmp_path):
-    # The factory layout: the pack sits in out/<slug>/, asset paths start at the factory root.
+    # The factory layout: the pack sits in book/out/<slug>/, asset paths start at the repository
+    # root (ADR 0008).
     factory = tmp_path / "kdp"
-    target = factory / "out" / "synthetic-demo"
+    target = factory / "book" / "out" / "synthetic-demo"
     target.mkdir(parents=True)
     shutil.copy(FIXTURE_DIR / "video_pack.json", target)
     shutil.copytree(FIXTURE_DIR / "assets", factory / "assets")
@@ -26,7 +27,7 @@ def pack_dir(tmp_path):
 
 
 def asset_file(pack_dir, name):
-    return pack_dir.parents[1] / "assets" / name
+    return pack_dir.parents[2] / "assets" / name
 
 
 def run_import(pack_dir, books, *, replace=False):
@@ -45,29 +46,23 @@ def edit_pack(pack_dir, change):
     path.write_text(json.dumps(data), encoding="utf-8")
 
 
-def test_import_copies_pack_assets_and_licence(pack_dir, tmp_path):
+def test_import_checks_pack_assets_in_place_and_stores_only_the_pack(pack_dir, tmp_path):
     books = tmp_path / "input" / "books"
     result = run_import(pack_dir, books)
-    assert result.files == (
-        "assets/LICENCES.toml",
-        "assets/cover.txt",
-        "assets/cover_pdf.txt",
-        "video_pack.json",
-    )
+    assert result.files == ("video_pack.json",)
     stored = books / "synthetic-demo"
     assert (stored / "video_pack.json").read_bytes() == (pack_dir / "video_pack.json").read_bytes()
     assert not list(books.glob(".staging-*"))
 
 
-def test_cover_without_a_licence_is_copied_and_hash_checked(pack_dir, tmp_path):
+def test_cover_without_a_licence_is_hash_checked(pack_dir, tmp_path):
     def unlicensed_cover_only(data):
         del data["assets"]["cover_art"]
         data["assets"]["cover_pdf"]["licence"] = None
 
     edit_pack(pack_dir, unlicensed_cover_only)
     books = tmp_path / "books"
-    # The licence file still sits in the factory folder, and no asset names it now.
-    assert run_import(pack_dir, books).files == ("assets/cover_pdf.txt", "video_pack.json")
+    assert run_import(pack_dir, books).files == ("video_pack.json",)
     asset_file(pack_dir, "cover_pdf.txt").write_bytes(b"changed")
     with pytest.raises(PackError, match="sha256"):
         run_import(pack_dir, books, replace=True)
@@ -75,7 +70,7 @@ def test_cover_without_a_licence_is_copied_and_hash_checked(pack_dir, tmp_path):
 
 def add_rig(pack_dir):
     """Add a two-part character to the pack, with real files and hashes in the factory folder."""
-    rig = pack_dir.parents[1] / "assets" / "rigs" / "tester"
+    rig = pack_dir.parents[2] / "assets" / "rigs" / "tester"
     rig.mkdir(parents=True)
     (rig / "LICENCES.toml").write_text("# rig licence", encoding="utf-8")
     entries = {}
@@ -110,20 +105,12 @@ def add_rig(pack_dir):
     return rig
 
 
-def test_import_copies_character_files_and_their_licence(pack_dir, tmp_path):
+def test_import_reads_character_files_in_place_and_copies_none(pack_dir, tmp_path):
     add_rig(pack_dir)
     books = tmp_path / "books"
     result = run_import(pack_dir, books)
-    rig_files = [name for name in result.files if name.startswith("assets/rigs/tester/")]
-    assert rig_files == [
-        "assets/rigs/tester/LICENCES.toml",
-        "assets/rigs/tester/character_full.svg",
-        "assets/rigs/tester/head.svg",
-        "assets/rigs/tester/torso.svg",
-    ]
-    assert (books / "synthetic-demo" / "assets/rigs/tester/head.svg").read_bytes() == (
-        b"<svg>head</svg>"
-    )
+    assert result.files == ("video_pack.json",)
+    assert not (books / "synthetic-demo" / "assets").exists()
 
 
 @pytest.mark.parametrize("name", ["torso", "character_full"])
@@ -148,7 +135,7 @@ def test_missing_character_file_or_licence_is_rejected(pack_dir, tmp_path):
 
 
 def test_import_never_writes_into_the_source_folder(pack_dir, tmp_path):
-    factory = pack_dir.parents[1]
+    factory = pack_dir.parents[2]
     before = sorted(path.name for path in factory.rglob("*"))
     run_import(pack_dir, tmp_path / "books")
     assert sorted(path.name for path in factory.rglob("*")) == before
@@ -169,7 +156,7 @@ def test_missing_asset_is_rejected(pack_dir, tmp_path):
 
 
 def test_asset_outside_the_factory_root_is_not_read(pack_dir, tmp_path):
-    outside = pack_dir.parents[1].parent / "secret.txt"
+    outside = pack_dir.parents[2].parent / "secret.txt"
     outside.write_bytes(b"secret")
     source = FilesystemPackSource(pack_dir / "video_pack.json")
     with pytest.raises(FileNotFoundError):

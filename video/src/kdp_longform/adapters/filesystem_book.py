@@ -26,8 +26,8 @@ class FilesystemPackSource:
     """Reads a pack file or a folder of case packs, and the assets they name. Never writes.
 
     Asset paths in the pack are relative to the factory project root, not to the pack file.
-    The factory writes the pack, or the folder of case packs, into `out/<slug>/`, so the root
-    is two folders above that.
+    The factory writes the pack, or the folder of case packs, into `book/out/<slug>/`, so the root
+    is three folders above that (ADR 0008).
     """
 
     def __init__(self, pack_path: Path, factory_root: Path | None = None) -> None:
@@ -38,10 +38,10 @@ class FilesystemPackSource:
         if factory_root is None:
             if pack_folder.parent.name != "out":
                 raise FileNotFoundError(
-                    "cannot find the factory root: the pack is not in out/<slug>/. "
+                    "cannot find the factory root: the pack is not in book/out/<slug>/. "
                     "Pass --factory-root."
                 )
-            factory_root = pack_folder.parent.parent
+            factory_root = pack_folder.parent.parent.parent
         self._root = factory_root.resolve()
 
     def read_packs(self) -> dict[str, bytes]:

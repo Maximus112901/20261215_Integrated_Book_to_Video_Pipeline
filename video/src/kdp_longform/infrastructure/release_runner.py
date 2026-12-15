@@ -63,6 +63,7 @@ from kdp_longform.infrastructure.case_release import (
 )
 from kdp_longform.infrastructure.fonts import FontRegistry
 from kdp_longform.infrastructure.media_probe import export_keyframe, measure
+from kdp_longform.infrastructure.shared_assets import fonts_dir
 from kdp_longform.infrastructure.thumbnail_composer import (
     ThumbnailComposer,
     ThumbnailLook,
@@ -328,7 +329,7 @@ def _detective(inputs: ReleaseInputs, expression: str) -> Image.Image:
 
 def _write_thumbnails(inputs, packaging, crop, release: Path, names) -> None:
     settings = inputs.settings.thumbnail
-    composer = ThumbnailComposer(settings, FontRegistry(inputs.root / "input" / "fonts"))
+    composer = ThumbnailComposer(settings, FontRegistry(fonts_dir(inputs.root)))
     thumb = packaging.thumbnail
     detective = _detective(inputs, thumb.expression)
     default = ThumbnailLook(

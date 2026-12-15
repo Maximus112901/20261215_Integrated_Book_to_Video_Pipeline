@@ -64,8 +64,8 @@ def _entry(file: str, extra: str = "", traced: bool = True, rig_id: str = ID) ->
 
 
 def build_rig(root: Path, parts: dict = PARTS, rig_id: str = ID, extra_toml: str = "") -> Path:
-    """A rig that passes, at root/puzzlebook/assets/rigs/<rig_id>. Returns the rigs folder."""
-    rigs = root / "puzzlebook" / "assets" / "rigs"
+    """A rig that passes, at root/assets/rigs/<rig_id>. Returns the rigs folder."""
+    rigs = root / "assets" / "rigs"
     folder = rigs / rig_id
     (folder / "reference").mkdir(parents=True)
     (folder / "reference" / "rig-pose.png").write_bytes(b"png")
@@ -110,7 +110,7 @@ def test_a_good_rig_loads_and_gives_the_pack_entry(tmp_path):
     entry = rig_asset(_load(build_rig(tmp_path)))
     assert entry["id"] == ID and entry["name_source"] == "owner"
     assert [part["part"] for part in entry["parts"]][:2] == ["torso", "arm_left"]
-    assert entry["full"]["path"] == f"puzzlebook/assets/rigs/{ID}/{FULL_ART}"
+    assert entry["full"]["path"] == f"assets/rigs/{ID}/{FULL_ART}"
     assert "\\" not in str(entry)
     assert {part["part"] for part in entry["parts"]} == set(REQUIRED_PARTS)
     assert entry["role"] == "detective" and "poses" not in entry
@@ -243,4 +243,4 @@ def test_a_pack_with_a_rigged_character_gives_relative_forward_slash_paths(tmp_p
     characters = video_pack.character_assets("haunted.v1", rigs, PALETTE)
     assert [entry["id"] for entry in characters] == [ID]
     paths = [characters[0]["full"]["path"]] + [part["path"] for part in characters[0]["parts"]]
-    assert all(path.startswith("puzzlebook/assets/rigs/") and "\\" not in path for path in paths)
+    assert all(path.startswith("assets/rigs/") and "\\" not in path for path in paths)

@@ -111,7 +111,7 @@ bitrate = "384k"
 aac_coder = "fast"
 
 [cold_open_mix]
-# The killer's POV cold open (ADR 0023). Files come from `make-sounds`, in input/audio/cold_open/.
+# The killer's POV cold open (ADR 0023). Files come from `make-sounds`, in assets/audio/cold_open/.
 drone_fade_s = 0.4
 peak = 0.6
 [cold_open_mix.gains_db]

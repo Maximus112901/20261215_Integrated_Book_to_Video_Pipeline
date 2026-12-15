@@ -21,6 +21,7 @@ from puzzlebook.core.db import open_db
 from puzzlebook.core.layout import effective_solutions_per_page
 from puzzlebook.core.migrations import copy_database
 from puzzlebook.core.models import Book
+from puzzlebook.core.paths import book_assets
 from puzzlebook.design import (
     CoverDesign,
     InteriorArt,
@@ -77,7 +78,7 @@ def _design(flags: CoverFlags, last: dict, root: Path, slug: str) -> CoverDesign
     name = design_name(cover) if isinstance(cover, dict) else None
     # A book may use a folder not named after it; the last export says which.
     if chosen is None and flags.template is None and name:
-        folder = root / "designs" / name
+        folder = book_assets(root, name)
         if has_cover_design(folder):
             chosen = folder
     return resolve_design(chosen, flags.template, root, slug)
@@ -164,8 +165,9 @@ def preview_book(
                 )
             if case_art and not book.story_pack:
                 raise ValueError("--case-art needs a story book")
-            noart_root, art_root = target / "root-noart", target / "root-art"
-            noart_root.mkdir()
+            # A scratch book folder, with `assets/` beside it as in the project (ADR 0008).
+            noart_root, art_root = target / "root-noart" / "book", target / "root-art" / "book"
+            noart_root.mkdir(parents=True)
             art = None
             if book.story_pack:
                 # Loaded before any export, so art that fails the gate stops here.

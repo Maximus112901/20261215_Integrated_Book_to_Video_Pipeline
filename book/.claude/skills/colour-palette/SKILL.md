@@ -5,7 +5,7 @@ description: Choose or adjust a cover's colours and apply the flat, outline-free
 
 # Colour palette and flat style
 
-For `pop` and `full` covers with `style = "flat"` in `designs/<slug>/design.toml` (ADR 0023, ADR 0028). The `cover-designer` skill owns the procedure; this one owns colour.
+For `pop` and `full` covers with `style = "flat"` in `assets/books/<slug>/design.toml` (ADR 0023, ADR 0028). The `cover-designer` skill owns the procedure; this one owns colour.
 
 ## The flat rule
 
@@ -175,7 +175,7 @@ On Dossier, Oxblood, Plum and Pine the darkest art colour sits close to the fiel
 ## Colouring traced art
 
 ```powershell
-uv run python .claude/skills/colour-palette/scripts/snap.py <traced.svg> <snapped.svg> --design designs/<slug>
+uv run python .claude/skills/colour-palette/scripts/snap.py <traced.svg> <snapped.svg> --design assets/books/<slug>
 ```
 
 Each fill goes to the nearest palette colour. Read the printed changes and look at the result: a shadow or a blotch can snap to the clue colour, so recolour or delete it by hand.
@@ -189,7 +189,7 @@ Each fill goes to the nearest palette colour. Read the printed changes and look 
 3. Add an anchor for a mid tone that traces as a sliver, and map it to the shape it belongs to.
 4. Trace, render, and look. Change the anchors until shapes that must stay apart do.
 
-`tools/image_art/styles/manor/anchors.toml` and `lantern/anchors.toml` are worked examples. The cover colours must be in the design's `art_palette`.
+`assets/styles/manor/anchors.toml` and `lantern/anchors.toml` are worked examples. The cover colours must be in the design's `art_palette`.
 
 ## Print
 

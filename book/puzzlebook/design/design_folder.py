@@ -26,6 +26,7 @@ from pydantic import (
 )
 
 from puzzlebook.core.cover_pdf import PALETTES, Palette
+from puzzlebook.core.paths import book_assets
 from puzzlebook.core.pdf import FONT_DIR
 from puzzlebook.core.scene.svg_art import SVG_NAMESPACE, fill_seams
 from puzzlebook.design.flat_style import (
@@ -463,7 +464,7 @@ def resolve_design(
     An explicit folder always wins. Otherwise designs/<slug> is used when it exists and no template
     was named, so naming a template is how a book opts out of its design folder.
     """
-    folder = design_arg or root / "designs" / slug
+    folder = design_arg or book_assets(root, slug)
     if design_arg is not None or (template_arg is None and has_cover_design(folder)):
         return load_design(folder)
     if template_arg is None:

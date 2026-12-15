@@ -14,13 +14,13 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Next:** Run D owner gates, then Runs C, E and F. Run C has the KDP Manuscript Guide PDF ([inbox](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf)). It still needs the chart and large print themes from the owner.
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
 - **Run D, owner gates:** the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Open for later: Gemini terms page, Gemini prompts, likeness signing.
-- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve` (they join the batch review). C4 installed into `puzzlebook/assets/rigs` (it voids signed records). A5 in `designs/` (needs the owner's record). The thumbnail sample sheet (exit check).
+- **Run D, not built:** likeness, licence-flag and spec re-approval kinds in `factory approve` (they join the batch review). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check).
 - **Lean workflow (2026-12-15, [ADR 0007](decisions/0007-lean-workflow.md)):** fewer guardrails and stops. `factory approve propose-batch` gives one question for many items. `factory status --book <slug>` shows stage state. Skills `book-flow` and `video-flow` run the stages. Likeness, licence-flag and spec re-approval kinds still wait for a batch kind.
-- **Gate:** `.\check.ps1` passed after the lean workflow (1246 root tests, both member gates).
+- **Shared assets (2026-12-15, [ADR 0008](decisions/0008-one-shared-assets-folder.md)):** rigs, characters, fonts, audio, styles and per-book art moved to root `assets/`. The video reads them in place. `scripts/assets_index.py` writes the review page. Gate passed after the move (root 436, book 1285, video 1246).
+- **Assets, left:** shared themes (merge `design.toml` with video themes and palettes, a later Slice). The owner deletes the unused `video/input/fonts/`. A held case with a changed file now only warns, because no copy is kept.
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
 - **Dynamic scenes:** planned inside Run E. Format 6 carries no room geometry.
-- **Not verified:** `/simplify`, `/code-review`, `/security-review` for Run D, a Ghost Dog `interior.pdf` hash before and after, a full `release` run, a full video render, the Kiro, Kilo and Antigravity guards, the question hook outside Claude Code.
-- **Not built:** the ComfyUI Python environment. Run D needed no new generation.
+- **Not verified:** `/simplify`, `/code-review`, `/security-review` for Run D, a Ghost Dog `interior.pdf` rebuild against the old hash (the moved files are byte-identical), a full `release` run, a full video render, the Kiro, Kilo and Antigravity guards, the question hook outside Claude Code.
 
 ## Milestones
 

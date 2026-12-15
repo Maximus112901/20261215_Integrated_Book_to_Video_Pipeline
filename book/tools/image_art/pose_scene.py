@@ -150,8 +150,8 @@ def main() -> None:
     parser.add_argument("--kit", type=Path, default=KIT_DIR)
     parser.add_argument("--trial", action="store_true", help="read unsigned candidates")
     arguments = parser.parse_args()
-    if "designs" in arguments.folder.resolve().parts:
-        raise ValueError("write to a candidates folder, never into designs/")
+    if "books" in arguments.folder.resolve().parts and "assets" in arguments.folder.resolve().parts:
+        raise ValueError("write to a candidates folder, never into assets/books/")
     scene = tomllib.loads(arguments.scene.read_text(encoding="utf-8"))
     number = int(scene["scene"])
     svg, sources, character = build(scene, arguments.rigs, arguments.kit, arguments.trial)

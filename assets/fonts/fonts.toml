@@ -36,3 +36,27 @@ commercial_use = true
 copyright = "Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)"
 source = "https://github.com/googlefonts/OswaldFont"
 accessed = "2026-11-22"
+
+# Added when the video fonts moved here (ADR 0008). Licence files opened and read by the video
+# project on 2026-12-02 (Atkinson) and 2026-12-07 (Inter, from the official release Inter-4.1.zip).
+[[font]]
+id = "atkinson-regular"
+file = "AtkinsonHyperlegible-Regular.ttf"
+weight = 400
+licence = "OFL-1.1"
+licence_file = "OFL.txt"
+commercial_use = true
+copyright = "Copyright 2020 Braille Institute of America, Inc."
+source = "https://github.com/googlefonts/atkinson-hyperlegible"
+accessed = "2026-12-02"
+
+[[font]]
+id = "inter-display-black"
+file = "InterDisplay-Black.ttf"
+weight = 900
+licence = "OFL-1.1"
+licence_file = "OFL-Inter.txt"
+commercial_use = true
+copyright = "Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)"
+source = "https://github.com/rsms/inter/releases/tag/v4.1"
+accessed = "2026-12-07"

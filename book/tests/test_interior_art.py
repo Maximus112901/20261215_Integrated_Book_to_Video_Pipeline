@@ -49,7 +49,7 @@ def _svg(body: str = f'<path d="{SQUARE}" fill="#595959" transform="translate(10
 
 
 def _opt_in(root: Path, slug: str = "cruise") -> Path:
-    folder = root / "designs" / slug / "interior"
+    folder = root.parent / "assets" / "books" / slug / "interior"
     folder.mkdir(parents=True)
     (folder / "LICENCES.toml").write_text("", encoding="utf-8")
     return folder
@@ -330,7 +330,7 @@ def test_export_draws_case_pictures_records_them_and_status_follows(tmp_path, mo
 
 def test_a_folder_holding_only_interior_art_is_not_a_cover_design(tmp_path):
     _opt_in(tmp_path)
-    folder = tmp_path / "designs" / "cruise"
+    folder = tmp_path.parent / "assets" / "books" / "cruise"
     assert not has_cover_design(folder)
     (folder / "design.toml").write_text("", encoding="utf-8")
     assert has_cover_design(folder)
@@ -468,7 +468,7 @@ def test_a_licence_file_error_says_which_file(tmp_path, text, message):
 @pytest.mark.parametrize("name", ["desktop.ini", "Thumbs.db", ".DS_Store"])
 def test_an_operating_system_file_does_not_make_a_cover_design(tmp_path, name):
     _opt_in(tmp_path)
-    folder = tmp_path / "designs" / "cruise"
+    folder = tmp_path.parent / "assets" / "books" / "cruise"
     (folder / name).write_bytes(b"")
     assert not has_cover_design(folder)
     (folder / "art.svg").write_text(_svg(), encoding="utf-8")  # a cover file, no design.toml
@@ -496,3 +496,11 @@ def test_every_image_model_name_reaches_the_provenance_log_in_full(tmp_path, mon
     log = json.loads((tmp_path / "out" / "provenance.json").read_text(encoding="utf-8"))
     models = [event["model"] for event in log["events"] if event["item_kind"] == "interior_art"]
     assert models == [", ".join(names)]
+
+
+@pytest.fixture
+def tmp_path(tmp_path):
+    """A scratch book folder. Its parent holds `assets/`, as in the project (ADR 0008)."""
+    book = tmp_path / "book"
+    book.mkdir()
+    return book

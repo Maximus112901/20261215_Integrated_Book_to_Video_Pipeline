@@ -25,7 +25,7 @@ def test_unknown_argument_is_rejected():
 
 def test_still_draws_a_case_round_and_the_quiz_round_on_request(tmp_path, font_folder, capsys):
     shutil.copytree(ROOT / "config", tmp_path / "config")
-    shutil.copytree(font_folder, tmp_path / "input" / "fonts")
+    shutil.copytree(font_folder, tmp_path.parent / "assets" / "fonts")
     book = tmp_path / "input" / "books" / "synthetic-case"
     book.mkdir(parents=True)
     shutil.copy(PACKS / "story_v2.video_pack.json", book / "video_pack.json")

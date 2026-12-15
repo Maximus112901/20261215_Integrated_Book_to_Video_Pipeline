@@ -70,7 +70,7 @@ uv run --no-project python tools/image_art/redraw_keyhole.py <out folder>
 
 Add `--grey` to `trace.py` (before the output folder). Prompt as above with the tone words of the
 `interior-palette` skill and no colour names. A story pack's objects go to
-`puzzlebook/assets/interior_art/<pack id>/<tag>.svg`, each with a `model-traced` entry in that
+`assets/interior_art/<pack id>/<tag>.svg`, each with a `model-traced` entry in that
 folder's `LICENCES.toml` and its PNG in `reference/`. Trace candidates elsewhere first: the
 `interior-art` skill gives the order (pick, stage with its `stage_art.py`, judge on real book pages,
 approval, install, opt in).
@@ -106,7 +106,7 @@ The tests for the pure parts are in `tests/test_image_art_tools.py`. The tracers
 
 ## A series character (ADR 0029)
 
-A character is a folder in `puzzlebook/assets/characters/<id>/`. A redesign takes a new id: books built with the old character must keep building the same.
+A character is a folder in `assets/characters/<id>/`. A redesign takes a new id: books built with the old character must keep building the same.
 
 Write the trial criteria and the pose pass bar before the first image. Keep trial files in a scratch folder. A prompt holds subject and style words only.
 
@@ -163,9 +163,9 @@ In a scene, a light skin on a light grey wall disappears. Give the wall white pa
 
 ## A companion dog rig and case backgrounds (ADR 0042)
 
-**Dog rig.** Cut it from the companion's `master.svg` with `split_rig.py`, in a candidates folder. `rig.toml` has `kind = "dog"`, `palette` (the companion's colour anchors) and `master_sha256`. The rig folder holds its own `poses.toml`. Draft the records with `draft_rig_licences.py <rig folder> --from designs/<slug>/companion/LICENCES.toml`. The owner signs the full figure.
+**Dog rig.** Cut it from the companion's `master.svg` with `split_rig.py`, in a candidates folder. `rig.toml` has `kind = "dog"`, `palette` (the companion's colour anchors) and `master_sha256`. The rig folder holds its own `poses.toml`. Draft the records with `draft_rig_licences.py <rig folder> --from assets/books/<slug>/companion/LICENCES.toml`. The owner signs the full figure.
 
-**Background.** The model edits the case scene draft: the reference is `interior/reference/scene-<n>.png`, the size is 1344 x 768, and the prompt names the same room with no people and no animals. Trace it with `trace_background.py`. The files go to `designs/<slug>/video/` after the owner approves them: `background-<n>.svg`, `reference/`, and an `[[asset]]` entry in `LICENCES.toml` with `video_use` and a part with `scope = "composition"`. The owner signs `[asset.likeness]`.
+**Background.** The model edits the case scene draft: the reference is `interior/reference/scene-<n>.png`, the size is 1344 x 768, and the prompt names the same room with no people and no animals. Trace it with `trace_background.py`. The files go to `assets/books/<slug>/video/` after the owner approves them: `background-<n>.svg`, `reference/`, and an `[[asset]]` entry in `LICENCES.toml` with `video_use` and a part with `scope = "composition"`. The owner signs `[asset.likeness]`.
 
 ## A case scene (ADR 0029)
 
@@ -175,7 +175,7 @@ The `interior-art` skill gives the whole procedure, with the preview and approva
 uv run puzzlebook scene-jobs --book <slug> --first-seed 4100 --seeds 4 > <jobs.json>
 uv run --with pymupdf python tools/image_art/character_reference.py --id <id>
 uv run --no-project python tools/image_art/generate.py <jobs.json>
-uv run --no-project --with vtracer==0.6.15 --with pillow --with numpy --with scikit-image==0.26.0 python tools/image_art/trace_case_scene.py puzzlebook/assets/characters/<id>/character.toml <out folder> <png>...
+uv run --no-project --with vtracer==0.6.15 --with pillow --with numpy --with scikit-image==0.26.0 python tools/image_art/trace_case_scene.py assets/characters/<id>/character.toml <out folder> <png>...
 uv run --with pymupdf python tools/image_art/svg_render.py --grey <png folder> <out folder>\<name>.svg
 uv run --with pymupdf python .claude/skills/interior-art/scripts/black_share.py <out folder>\*.svg
 ```
@@ -186,12 +186,12 @@ After staging, the scene needs a likeness record. Claude signs it with `sign_sce
 
 ### With a book companion (ADR 0032)
 
-A book on a pack with `[companion]` also needs `designs/<slug>/companion/`, with the owner's likeness record on its master. `scene-jobs` then names two reference pictures. Render both, and give the tracer the companion's spec:
+A book on a pack with `[companion]` also needs `assets/books/<slug>/companion/`, with the owner's likeness record on its master. `scene-jobs` then names two reference pictures. Render both, and give the tracer the companion's spec:
 
 ```powershell
 uv run --with pymupdf python tools/image_art/character_reference.py --id <character id>
 uv run --with pymupdf python tools/image_art/character_reference.py --id <companion id> --book <slug>
-uv run --no-project --with vtracer==0.6.15 --with pillow --with numpy --with scikit-image==0.26.0 python tools/image_art/trace_case_scene.py --companion designs/<slug>/companion/companion.toml puzzlebook/assets/characters/<character id>/character.toml <out folder> <png>...
+uv run --no-project --with vtracer==0.6.15 --with pillow --with numpy --with scikit-image==0.26.0 python tools/image_art/trace_case_scene.py --companion assets/books/<slug>/companion/companion.toml assets/characters/<character id>/character.toml <out folder> <png>...
 ```
 
 The tracer reads the companion's colours first, with a colour floor of 24 and a reach of 28, so a pale animal does not trace as the wall. One scene with two references took about 125 s.
@@ -217,7 +217,7 @@ Look for each of these in every draft and every trace.
 
 Look at every object: the model has drawn a magnifier with two handles and a life ring with extra
 rope. For interior art follow the `interior-art` skill. For a cover, follow the `cover-designer`
-and `colour-palette` skills: copy the reference PNG to `designs/<slug>/reference/`, record an
+and `colour-palette` skills: copy the reference PNG to `assets/books/<slug>/reference/`, record an
 `[[asset.part]]` in `LICENCES.toml`, and snap the colours.
 
 ## Measured (2026-11-28, GTX 1660 Ti 6 GB)

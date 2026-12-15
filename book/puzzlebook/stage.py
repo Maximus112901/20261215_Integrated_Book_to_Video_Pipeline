@@ -169,7 +169,7 @@ def _cover_flags(slug: str, cover: dict) -> str | None:
         return None  # a path or anything odd is never copied into a command
     if isinstance(design, str):
         # designs/<slug> is found by itself; another folder name has to be given.
-        flags.append("" if design == slug else f"--design designs/{design}")
+        flags.append("" if design == slug else f"--design assets/books/{design}")
     elif isinstance(template, str) and isinstance(palette, str):
         flags.append(f"--template {template} --palette {palette}")
     else:

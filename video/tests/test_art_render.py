@@ -67,7 +67,7 @@ def test_the_library_rasterises_scenes_and_the_cover(built, art_book, settings):
     assert len(art.scenes) == 1 and art.cover is not None
     assert art.scenes[0].width == round(settings.stage.width * settings.art.raster_scale)
     assert art.scenes[0].source == "assets/case-1.svg"
-    assert art.files() == ("assets/case-1.svg", "out/synthetic-case/cover.pdf")
+    assert art.files() == ("assets/case-1.svg", "book/out/synthetic-case/cover.pdf")
     assert art.scene(5) is art.scenes[0]  # scenes repeat when a book has fewer than asked for
 
 

@@ -19,6 +19,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from puzzlebook.core.paths import book_assets
 from puzzlebook.design.design_folder import (
     COMPOSITION,
     LICENCES_FILE,
@@ -57,7 +58,7 @@ class BackgroundEntry(AssetEntry):
 
 
 def video_folder(root: Path, slug: str) -> Path:
-    return root / "designs" / slug / VIDEO_FOLDER
+    return book_assets(root, slug) / VIDEO_FOLDER
 
 
 def background_file(number: int) -> str:

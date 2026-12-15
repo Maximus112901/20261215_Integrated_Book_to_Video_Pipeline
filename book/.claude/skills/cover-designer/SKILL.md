@@ -9,16 +9,16 @@ description: Design or redraw a book's cover art and look, as vector SVG (hand-w
 
 # Cover designer
 
-Covers are Jinja HTML/CSS templates (`story`, `pop`, `full`) printed by Edge, with per-book art in `designs/<slug>/` (ADR 0015, ADR 0020). You write the art and `design.toml`; the code owns geometry, licence checks and disclosure. Read the status of the root `docs/ROADMAP.md` first.
+Covers are Jinja HTML/CSS templates (`story`, `pop`, `full`) printed by Edge, with per-book art in `assets/books/<slug>/` (ADR 0015, ADR 0020). You write the art and `design.toml`; the code owns geometry, licence checks and disclosure. Read the status of the root `docs/ROADMAP.md` first.
 
 ## Hard limits (do not relax)
 
 - **Vector only.** Compose `art.svg` yourself. No hosted image API, no raster in the art, no outside image, no downloaded art. The SVG gate in `puzzlebook/design/design_folder.py` refuses `<image>`, `<script>`, `<foreignObject>`, event attributes and outside URLs; fix the SVG, never loosen the gate.
 - **The local model draws single objects** (ADR 0023) **or a whole-cover composition draft** (ADR 0028, below), through `tools/image_art/` with the weights its README pins. The draft reaches the cover only as vector art, traced or redrawn. You set the colours and add the story cue. A prompt holds subject and style words only: no personal data, brand, trademark, living artist or real person. Check each object for model flaws (a second handle, extra rope) and for a likeness to a known mark or character; redraw or drop it.
-- **Record every traced object and composition draft.** Save its reference image in `designs/<slug>/reference/`, set the art's `licence = "model-traced"`, and add one `[[asset.part]]` per object or draft (below). Never label traced art `claude-drawn`.
+- **Record every traced object and composition draft.** Save its reference image in `assets/books/<slug>/reference/`, set the art's `licence = "model-traced"`, and add one `[[asset.part]]` per object or draft (below). Never label traced art `claude-drawn`.
 - **Numbers come from the project, not from this skill.** Trim, bleed, spine, safe areas and the barcode box come from `cover_geometry` and `config.toml`. Colour is RGB (ADR 0015). Do not apply a generic "3 mm bleed", "CMYK" or "300 DPI" rule from any design advice.
-- **Fonts only from `puzzlebook/assets/fonts/fonts.toml`** (`atkinson-bold`, `bebas-neue`, `oswald-bold`). A new font is a licence check first (CLAUDE.md), not a design choice.
-- **Licence entry for every asset** in `designs/<slug>/LICENCES.toml` (`licence = "claude-drawn"` for art wholly written by you). The build refuses an asset without one.
+- **Fonts only from `assets/fonts/fonts.toml`** (`atkinson-bold`, `bebas-neue`, `oswald-bold`). A new font is a licence check first (CLAUDE.md), not a design choice.
+- **Licence entry for every asset** in `assets/books/<slug>/LICENCES.toml` (`licence = "claude-drawn"` for art wholly written by you). The build refuses an asset without one.
 - **Disclosure stays images = YES.** Claude-drawn and model-traced art both go through `export --chatbot "Claude Code (<model id>)"`, which calls `record_cover_design`. Never relabel it human.
 - **Nothing else's look:** no other brand's mark or trademark, no living artist's style, no real person.
 - **Never upload or open KDP.** The Print Previewer is the owner's step.
@@ -46,7 +46,7 @@ From the owner's comments on the era murder mystery cover (2026-11-28). Apply th
 
 ## Composition styles the owner likes
 
-From the A1b spike (2026-12-03). All are liked: none replaces the others. Choose by the book's story, and vary them between books. Each is a starter design in `tools/image_art/styles/`: `keyhole-arch`, `keyhole-shape`, `keyhole-plate`, `manor` and `lantern`.
+From the A1b spike (2026-12-03). All are liked: none replaces the others. Choose by the book's story, and vary them between books. Each is a starter design in `assets/styles/`: `keyhole-arch`, `keyhole-shape`, `keyhole-plate`, `manor` and `lantern`.
 
 Shared: flat colour with no outlines, a plain title zone in the upper part, one large focal scene in the lower part, a warm light against dark shapes, and one red accent.
 
@@ -89,13 +89,13 @@ For a new cover or a redraw, make **two or three** candidates before refining on
 - Each candidate is its own folder under the scratchpad, with `design.toml`, `art.svg` and `LICENCES.toml`. Build it with `--design`.
 - Vary something that shows at thumbnail size: palette, focal object, or `layout`. Not only a shade.
 - Compare them with `cover_compare.py --new <a.pdf> <b.pdf> <c.pdf> --to <scratch folder>` (add `--old` for an earlier cover). Read the sheets, say which one you would pick and why, and let the owner choose.
-- Copy only the chosen folder to `designs/<slug>/`.
+- Copy only the chosen folder to `assets/books/<slug>/`.
 
 ## Model-traced objects
 
 1. Generate several seeds of one object (`tools/image_art/make_jobs.py --style flat`, then `generate.py`; see `tools/image_art/README.md`), and look at them all.
 2. Trace the chosen ones (`trace.py`, which uses `cutout` mode for single objects).
-3. Run `uv run python .claude/skills/interior-art/scripts/stage_art.py --kind cover --jobs <jobs.json> --to designs/<slug> "<part name>=<job name>" ...`. It copies each chosen PNG to `designs/<slug>/reference/` and prints its `[[asset.part]]` table, after checking seed and prompt against the image's saved workflow.
+3. Run `uv run python .claude/skills/interior-art/scripts/stage_art.py --kind cover --jobs <jobs.json> --to assets/books/<slug> "<part name>=<job name>" ...`. It copies each chosen PNG to `assets/books/<slug>/reference/` and prints its `[[asset.part]]` table, after checking seed and prompt against the image's saved workflow.
 4. Snap the colours (`colour-palette` skill), then compose the scene in `art.svg`. Draw windows, ground and the clue yourself.
 5. Record the parts: paste the printed tables under the art's entry. Do not retype a seed or prompt. The shape:
 
@@ -120,7 +120,7 @@ Changing an existing book to flat or to traced art is the owner's choice. Show a
 
 ## Series character
 
-The series detective's art is in `puzzlebook/assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Case scenes are built. For a cover, set the character's master paths inside `art.svg`, add each fill to `art_palette`, and give the part `character = "auburn-curls"` in `LICENCES.toml`. A scratch candidate is in `previews/`. The owner signs the cover's likeness record.
+The series detective's art is in `assets/characters/auburn-curls/` (ADR 0029): a colour master and six grey poses. `uv run python -m puzzlebook.cli check-character --id auburn-curls` runs its gate. Only the owner adds the master's likeness record. Case scenes are built. For a cover, set the character's master paths inside `art.svg`, add each fill to `art_palette`, and give the part `character = "auburn-curls"` in `LICENCES.toml`. A scratch candidate is in `previews/`. The owner signs the cover's likeness record.
 
 ## Badges beside the count (pop only)
 
@@ -138,7 +138,7 @@ After a local draft, the owner may polish it in Gemini (Nano Banana) by hand. Th
 
 ## Reusing a design
 
-A book may use a folder not named after it (`--design`; `book.json`'s `cover.design` names it). **Before reusing or exporting an existing design, report its style to the owner:** run `uv run python .claude/skills/cover-designer/scripts/design_report.py designs/<folder>`, which prints the folder, `template`, `style` (no key means `outlined`), `layout`, each art licence and whether the build gate passes. An `outlined` design is reused only after the owner says so.
+A book may use a folder not named after it (`--design`; `book.json`'s `cover.design` names it). **Before reusing or exporting an existing design, report its style to the owner:** run `uv run python .claude/skills/cover-designer/scripts/design_report.py assets/books/<folder>`, which prints the folder, `template`, `style` (no key means `outlined`), `layout`, each art licence and whether the build gate passes. An `outlined` design is reused only after the owner says so.
 
 When replacing a look, compare old and new at full size and thumbnail size: copy the old `cover.pdf` into the scratch folder (the script refuses `out/`), then
 
@@ -154,7 +154,7 @@ The writer field (`--chatbot`) holds at most 40 characters. Name who drew the fi
 
 ## Procedure
 
-1. Read the book's `designs/<slug>/design.toml`, its `art.svg` if any, and the matching `template.toml`; report the style (above). Write the art brief and plan the candidates (above). Pick `template` (`story` dark, `pop` bright flat objects, `full` one composition, see above) and `palette`. `pop` also takes `layout` (`stack`: title on top; `card-top`: art card high, title below), `title_accent`, `title_tilt` (-6 to 6 degrees) `title_extrude` (not with flat), `type_tracking` (`wide` or `tight` letter-spacing) and `title_emphasis` (whole title words set on their own largest line, which takes the accent); vary them so books do not look alike.
+1. Read the book's `assets/books/<slug>/design.toml`, its `art.svg` if any, and the matching `template.toml`; report the style (above). Write the art brief and plan the candidates (above). Pick `template` (`story` dark, `pop` bright flat objects, `full` one composition, see above) and `palette`. `pop` also takes `layout` (`stack`: title on top; `card-top`: art card high, title below), `title_accent`, `title_tilt` (-6 to 6 degrees) `title_extrude` (not with flat), `type_tracking` (`wide` or `tight` letter-spacing) and `title_emphasis` (whole title words set on their own largest line, which takes the accent); vary them so books do not look alike.
 2. Write or edit `art.svg` with a short comment on what it shows. Keep it flat shapes.
 3. Build a **scratch** cover (`run-app` skill: scratch folder, `--db` and `--out` on scratch paths; `html-cover` or `export --design` as `content` Step 4 shows). Never write into the real `out/`.
 4. Render the front: `.\scripts\render-pages.ps1 -Pdf <scratch cover.pdf> -Pages 1`. Read the PNG.

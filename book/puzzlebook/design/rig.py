@@ -21,7 +21,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from puzzlebook.core.pdf import FONT_DIR
+from puzzlebook.core.paths import ASSETS_DIR
 from puzzlebook.design.character import load_character
 from puzzlebook.design.design_folder import (
     LICENCES_FILE,
@@ -45,8 +45,8 @@ from puzzlebook.design.pose import (
     map_path,
 )
 
-RIGS_DIR = FONT_DIR.parent / "rigs"
-SHOWN_RIGS_DIR = "puzzlebook/assets/rigs"  # the project-root path that the pack shows
+RIGS_DIR = ASSETS_DIR / "rigs"
+SHOWN_RIGS_DIR = "assets/rigs"  # the project-root path that the pack shows
 RIG_FILE = "rig.toml"
 FULL_ART = "character_full.svg"
 CLAUDE_DRAWN = "claude-drawn"

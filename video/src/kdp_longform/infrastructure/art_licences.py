@@ -19,6 +19,12 @@ class ArtLicenceError(AssetLicenceError):
     pass
 
 
+def _moved(path: str) -> str:
+    """The owner's file names a picture by its old path `designs/<slug>/...`. The picture moved
+    unchanged to `assets/books/<slug>/...` (ADR 0008), and its hash still has to match."""
+    return "assets/books/" + path.removeprefix("designs/") if path.startswith("designs/") else path
+
+
 def load_art_approvals(path: Path) -> frozenset[tuple[str, str]]:
     """The owner's own approvals of case pictures whose record has no `video_use` field, as
     (pack path, sha256). A changed picture is a new file, and the approval does not cover it."""
@@ -27,7 +33,7 @@ def load_art_approvals(path: Path) -> frozenset[tuple[str, str]]:
     try:
         with path.open("rb") as handle:
             entries = tomllib.load(handle).get("approval", [])
-        return frozenset((entry["path"], entry["sha256"]) for entry in entries)
+        return frozenset((_moved(entry["path"]), entry["sha256"]) for entry in entries)
     except (OSError, tomllib.TOMLDecodeError, KeyError, TypeError) as error:
         raise ArtLicenceError(f"cannot read {path}: {error}") from error
 

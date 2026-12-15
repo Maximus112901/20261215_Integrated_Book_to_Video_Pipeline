@@ -33,9 +33,9 @@ Owner decisions already made (2026-11-29):
 | Cover | `out/<slug>/cover.pdf` (full wrap) | PDF | Crop the front panel for the attribution thumbnail. |
 | Interior | `out/<slug>/interior.pdf` | PDF | Not parsed (fragile). Fallback only. |
 | Cover art | `designs/<design>/art.svg` + `LICENCES.toml` | SVG | Illustration for Ken Burns motion. |
-| Case illustrations | `designs/<slug>/interior/case-1..6.svg` + `LICENCES.toml` | SVG | One per story case. |
-| Pack art | `puzzlebook/assets/interior_art/eras.v1/*.svg` + `LICENCES.toml` | SVG | Props (candle, key, blade…) for scene decoration. |
-| Fonts | `puzzlebook/assets/fonts/` + `fonts.toml` (OFL, licence recorded) | TTF | Reusable for video typography. The licence records carry over. |
+| Case illustrations | `assets/books/<slug>/interior/case-1..6.svg` + `LICENCES.toml` | SVG | One per story case. |
+| Pack art | `assets/interior_art/eras.v1/*.svg` + `LICENCES.toml` | SVG | Props (candle, key, blade…) for scene decoration. |
+| Fonts | `assets/fonts/` + `fonts.toml` (OFL, licence recorded) | TTF | Reusable for video typography. The licence records carry over. |
 
 **Toolchain on this PC (checked):** ffmpeg 7.1 with `loudnorm`, `sidechaincompress`, `acrossfade`, `xfade`; H.264 encoders `libx264`, `h264_nvenc`, `h264_amf`, `h264_qsv`; uv with CPython 3.13.9.
 
@@ -164,7 +164,7 @@ Chapters: "Intro", then "Puzzle 1: The Castle Gatehouse"… and "Answers recap" 
 
 ### Buses
 
-1. **Ambient bed:** rain, hearth or study music from `input/audio/beds/`. It loops with `acrossfade` at the loop seam (2–4 s). It changes bed at chapter boundaries.
+1. **Ambient bed:** rain, hearth or study music from `assets/audio/beds/`. It loops with `acrossfade` at the loop seam (2–4 s). It changes bed at chapter boundaries.
 2. **Foley:** a pencil or highlighter stroke at each word reveal, a soft chime at a puzzle's completion, a page turn at a transition, a clock tick in the last 5 s of a timer (optional).
 3. **Narration:** one WAV per cue from local TTS.
 

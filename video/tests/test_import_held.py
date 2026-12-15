@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from pack_contract.errors import PackError
+from pack_contract.pack_fields import current_path
 from pack_fixtures import PACKS  # noqa: F401  (puts the contract's test builders on the path)
 
 from kdp_longform.adapters.filesystem_book import FilesystemBookStore, FilesystemPackSource
@@ -30,7 +31,7 @@ def make_factory(tmp_path: Path, fresh: tuple[int, ...], frozen: tuple[int, ...]
     """A factory folder. Each case names pictures of its own, so a changed picture of a frozen
     case is not a file of a new case. Their bytes are the file names."""
     root = tmp_path / "factory"
-    folder = root / "out" / "story_fixture" / "video_pack"
+    folder = root / "book" / "out" / "story_fixture" / "video_pack"
     folder.mkdir(parents=True)
     for number in (*fresh, *frozen):
         data = case_pack(number)
@@ -38,19 +39,21 @@ def make_factory(tmp_path: Path, fresh: tuple[int, ...], frozen: tuple[int, ...]
             data["format_version"] = 5
             data["export"]["interior_sha256"] = "0" * 64
         for entry in data["assets"]["case_art"]:
-            entry["path"] = f"designs/story_fixture/interior/case-{number}.svg"
+            entry["path"] = f"assets/books/story_fixture/interior/case-{number}.svg"
             entry["png"]["path"] = f"out/story_fixture/video_pack/case-{number:03}.png"
         for entry in data["assets"]["backgrounds"]:
-            entry["path"] = f"designs/story_fixture/video/background-{number}.svg"
+            entry["path"] = f"assets/books/story_fixture/video/background-{number}.svg"
             entry["png"]["path"] = f"out/story_fixture/video_pack/case-{number:03}-background.png"
         for entry in _entries(data["assets"]):
             for key in ("path", "licence"):
                 if entry.get(key):
-                    target = root / entry[key]
+                    target = root / current_path(entry[key])
                     target.parent.mkdir(parents=True, exist_ok=True)
                     if not target.exists():
                         target.write_bytes(entry[key].encode())
-            entry["sha256"] = hashlib.sha256((root / entry["path"]).read_bytes()).hexdigest()
+            entry["sha256"] = hashlib.sha256(
+                (root / current_path(entry["path"])).read_bytes()
+            ).hexdigest()
         (folder / f"case-{number:03}.json").write_text(text_of(data), encoding="utf-8")
     index = {"format_version": 6, "held_cases": sorted(frozen)}
     (folder / "index.json").write_text(text_of(index), encoding="utf-8")
@@ -78,30 +81,31 @@ def test_a_file_that_only_a_frozen_case_names_may_change_in_the_factory(tmp_path
     folder = make_factory(tmp_path, fresh=(2, 3), frozen=(1,))
     books = tmp_path / "books"
     run_import(folder, books)
-    picture = tmp_path / "factory" / "designs" / "story_fixture" / "interior" / "case-1.svg"
-    kept = (books / "story_fixture" / picture.relative_to(tmp_path / "factory")).read_bytes()
+    picture = (
+        tmp_path / "factory" / "assets" / "books" / "story_fixture" / "interior" / "case-1.svg"
+    )
     picture.write_bytes(b"redrawn")
 
+    # No asset copy is stored any more (ADR 0008), so nothing is kept for the frozen case.
     result = run_import(folder, books, only_if_changed=True)
-    assert any("kept the copy imported before" in warning for warning in result.warnings)
-    stored = books / "story_fixture" / "designs" / "story_fixture" / "interior" / "case-1.svg"
-    assert stored.read_bytes() == kept  # the frozen case still renders from what its video used
+    assert any("no copy is kept" in warning for warning in result.warnings)
+    assert not (books / "story_fixture" / "assets").exists()
 
 
 def test_a_changed_file_of_a_frozen_case_with_no_earlier_copy_is_a_warning(tmp_path):
     folder = make_factory(tmp_path, fresh=(2, 3), frozen=(1,))
-    (tmp_path / "factory" / "designs" / "story_fixture" / "interior" / "case-1.svg").write_bytes(
-        b"redrawn"
-    )
+    (
+        tmp_path / "factory" / "assets" / "books" / "story_fixture" / "interior" / "case-1.svg"
+    ).write_bytes(b"redrawn")
     result = run_import(folder, tmp_path / "books")
     assert any("no copy is kept" in warning for warning in result.warnings)
 
 
 def test_a_changed_file_of_a_new_case_is_still_an_error(tmp_path):
     folder = make_factory(tmp_path, fresh=(2, 3), frozen=(1,))
-    (tmp_path / "factory" / "designs" / "story_fixture" / "interior" / "case-2.svg").write_bytes(
-        b"redrawn"
-    )
+    (
+        tmp_path / "factory" / "assets" / "books" / "story_fixture" / "interior" / "case-2.svg"
+    ).write_bytes(b"redrawn")
     with pytest.raises(PackError, match="sha256"):
         run_import(folder, tmp_path / "books")
 

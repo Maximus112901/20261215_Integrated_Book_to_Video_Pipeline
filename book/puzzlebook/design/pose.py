@@ -13,10 +13,10 @@ from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, ValidationError
 
-from puzzlebook.core.pdf import FONT_DIR
+from puzzlebook.core.paths import ASSETS_DIR
 from puzzlebook.design.design_folder import DesignError, read_toml
 
-VOCABULARY_DIR = FONT_DIR.parent / "rigs"
+VOCABULARY_DIR = ASSETS_DIR / "rigs"
 POSES_FILE = "poses.toml"
 EXPRESSIONS_FILE = "expressions.toml"
 # Absolute commands whose numbers are x, y pairs. H and V hold one axis, which cannot be rotated.

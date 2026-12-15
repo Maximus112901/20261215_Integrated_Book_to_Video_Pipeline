@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 from pack_contract.book_files import parse_book_files
 from pack_contract.errors import PackError
+from pack_contract.pack_fields import current_path
 from pack_contract.pack_parser import parse_pack
 from pack_fixtures import PACKS
 
@@ -187,11 +188,11 @@ def test_a_missing_case_pack_is_rejected():
 def factory(tmp_path):
     """A factory folder with the case packs of mysteries 1 and 2 and the files they name."""
     root = tmp_path / "kdp"
-    folder = root / "out" / "story_fixture" / "video_pack"
+    folder = root / "book" / "out" / "story_fixture" / "video_pack"
     folder.mkdir(parents=True)
 
     def stored(relative):
-        target = root / relative
+        target = root / current_path(relative)
         target.parent.mkdir(parents=True, exist_ok=True)
         if not target.exists():
             target.write_bytes(relative.encode())
@@ -201,7 +202,7 @@ def factory(tmp_path):
         data = case_data(number, video=(1, 2))
         assets = data["assets"]
         for entry in assets["case_art"]:
-            entry["path"] = f"designs/story_fixture/interior/case-{number}.svg"
+            entry["path"] = f"assets/books/story_fixture/interior/case-{number}.svg"
             entry["png"]["path"] = f"out/story_fixture/video_pack/case-{number:03}.png"
         entries = [assets["cover_pdf"], assets["cover_art"]] if "cover_art" in assets else []
         entries = entries or [assets["cover_pdf"]]
@@ -230,7 +231,7 @@ def test_import_stores_every_case_pack_and_loads_it_again(factory, tmp_path):
     result = run_import(factory, books)
     assert "video_pack/case-001.json" in result.files
     assert "video_pack/case-002.json" in result.files
-    assert "out/story_fixture/video_pack/case-002.png" in result.files
+    assert not any(name.endswith(".png") for name in result.files)  # assets are read in place
     assert load_imported_book(tmp_path, "story_fixture", SIZES).filmed == (1, 2)
 
 
@@ -239,7 +240,8 @@ def test_failed_import_leaves_the_stored_book_unchanged(factory, tmp_path):
     run_import(factory, books)
     stored = books / "story_fixture"
     before = {path: path.read_bytes() for path in stored.rglob("*") if path.is_file()}
-    (factory / "case-002.png").write_bytes(b"changed")
+    picture = factory.parents[3] / "book" / "out" / "story_fixture" / "video_pack" / "case-002.png"
+    picture.write_bytes(b"changed")
     with pytest.raises(PackError, match="sha256"):
         run_import(factory, books, replace=True)
     assert {path: path.read_bytes() for path in stored.rglob("*") if path.is_file()} == before

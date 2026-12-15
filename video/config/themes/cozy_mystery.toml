@@ -1,4 +1,4 @@
-# One theme skin: colours and font ids. Fonts must be listed in input/fonts/fonts.toml.
+# One theme skin: colours and font ids. Fonts must be listed in assets/fonts/fonts.toml.
 # For another story, copy this file to config/themes/<name>.toml, change the values and pass
 # --theme <name>. A theme must keep every name below.
 [colors]

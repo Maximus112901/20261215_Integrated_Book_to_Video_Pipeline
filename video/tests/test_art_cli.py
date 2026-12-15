@@ -14,7 +14,7 @@ from kdp_longform.main import _print_art_report, main
 @pytest.fixture
 def root(tmp_path, font_folder):
     shutil.copytree(ROOT / "config", tmp_path / "config")
-    shutil.copytree(font_folder, tmp_path / "input" / "fonts")
+    shutil.copytree(font_folder, tmp_path.parent / "assets" / "fonts")
     folder, _ = make_art_book(tmp_path)
     return tmp_path, folder
 
@@ -43,7 +43,7 @@ def test_a_changed_scene_file_refuses_the_still(root, capsys):
 
 def test_a_changed_hash_in_the_pack_refuses_the_still(root, capsys):
     tmp_path, folder = root
-    pack = folder / "video_pack.json"
+    pack = tmp_path / "input" / "books" / SLUG / "video_pack.json"
     data = json.loads(pack.read_text(encoding="utf-8"))
     data["assets"]["case_art"][0]["sha256"] = "1" * 64
     pack.write_text(json.dumps(data), encoding="utf-8")
@@ -77,7 +77,7 @@ def test_a_likeness_result_other_than_unlike_refuses_the_still(root, capsys):
 
 def test_a_null_cover_licence_gives_the_text_badge_and_the_render_goes_on(root, capsys):
     tmp_path, folder = root
-    pack = folder / "video_pack.json"
+    pack = tmp_path / "input" / "books" / SLUG / "video_pack.json"
     data = json.loads(pack.read_text(encoding="utf-8"))
     data["assets"]["cover_pdf"]["licence"] = None
     pack.write_text(json.dumps(data), encoding="utf-8")

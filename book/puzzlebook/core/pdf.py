@@ -26,6 +26,7 @@ from puzzlebook.core.layout import (
     page_geometry,
 )
 from puzzlebook.core.models import BookSpec
+from puzzlebook.core.paths import ASSETS_DIR
 from puzzlebook.core.scene import (
     TAG_PROPS,
     Prop,
@@ -64,7 +65,7 @@ from puzzlebook.core.text_art import (
 from puzzlebook.core.type_floor import FloorCanvas
 from puzzlebook.puzzles.base import BODY_FONT, BOLD_FONT, Puzzle, PuzzleType, Rect
 
-FONT_DIR = Path(__file__).resolve().parent.parent / "assets" / "fonts"
+FONT_DIR = ASSETS_DIR / "fonts"
 # Point sizes come from the book's TypeScale, which rides on the page geometry (ADR 0035).
 SOLUTION_LABEL_GAP_PT = 4  # room under a solution label, below the grid
 DIVIDER_SHARE = 0.6  # a divider spans this share of the text width
