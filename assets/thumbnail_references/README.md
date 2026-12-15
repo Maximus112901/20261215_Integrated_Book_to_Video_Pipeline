@@ -1,12 +1,13 @@
 # thumbnail_references/
 
-Two finished thumbnails of the channel. The owner uploads them to Gemini as style references. They never ship and no build reads them.
+The owner's style references for Gemini. The owner uploads them. They never ship and no build reads them.
 
-| File | From | Look |
-|---|---|---|
-| `case-004-thumbnail.png` | Ghost Dog case 004 | Detective at left, grid card with a circled word at right, deep blue night |
-| `case-005-thumbnail.png` | Ghost Dog case 005 | Grid card at left, detective at right, wine red glow |
+| File | What it shows |
+|---|---|
+| `thumbnail_type_A.png` | Grid card with a circled word under a lens, detective at right, red banner |
+| `thumbnail_type_B.png` | Cabin scene, three labelled suspects, a footprint in a lens, detective at right |
+| `thumbnail_type_C.png` | Three close suspects labelled A, B and C, detective at right |
+| `word_search_reference_1.jpg` | Sheet of other channels' word search thumbnails (a layout reference only) |
+| `word_search_reference_2.jpg` | Sheet of 16 mystery thumbnails (a layout reference only) |
 
-These are copies. The originals stay in `video/output/ghost_dog_murder_mystery_word_search/case-<nnn>/release/thumbnail-default.png`.
-
-The pictures show the series detective. A Gemini scene made from them must not draw her. The composer adds her on top. See [thumbnail-gemini-prompts.md](../../video/docs/thumbnail-gemini-prompts.md).
+The first three show the series detective. A Gemini scene made from them must not draw her. The composer adds her on top. See [thumbnail-gemini-prompts.md](../../video/docs/thumbnail-gemini-prompts.md).

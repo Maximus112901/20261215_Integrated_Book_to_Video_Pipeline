@@ -90,7 +90,7 @@ Return the polished picture. For a cover, the next step is to trace it to vector
 ## 5. What the owner does, and what the app records
 
 1. Open the tool's own terms page. Check what it says about commercial use of its output. Record the address and the access date.
-2. In Gemini, upload the two reference pictures from [assets/thumbnail_references/](../../assets/thumbnail_references/). Then paste one prompt that Claude wrote for you (section 8). The app never calls Gemini.
+2. In Gemini, upload the three `thumbnail_type_*.png` pictures from [assets/thumbnail_references/](../../assets/thumbnail_references/). Then paste one prompt that Claude wrote for you (section 8). The app never calls Gemini.
 3. Save each picture you want to keep. Give Claude the file.
 4. For a cover picture, Claude adds a `[asset.part.polish]` record to `LICENCES.toml` with the tool name, `run_by = "owner"`, the polished image in `reference/`, the prompt, the terms address and the access date. The build refuses a polish record with a missing image or a non-https terms address.
 5. For a thumbnail picture, Claude writes the source, the trace step, the prompt and the terms access date beside the file. The licence gate for thumbnails is not built yet.
@@ -98,7 +98,13 @@ Return the polished picture. For a cover, the next step is to trace it to vector
 
 ## 6. Open items
 
-- The terms page of the tool has not been opened yet. No Gemini picture ships until it is.
+- **Terms pages read on 2026-12-15 (not yet enough to clear a picture).** A fetch tool read two pages. The owner has not read them.
+  - [Generative AI Additional Terms of Service](https://policies.google.com/terms/generative-ai?hl=en-US), "Last Modified: August 9, 2023". Its top notice says it no longer applies to most users since the May 22, 2024 update. It has nothing on ownership or commercial use.
+  - [Google Terms of Service](https://policies.google.com/terms?hl=en-US), "Effective July 30, 2026". It says "Google won't claim ownership over that content" for content that a user generates. It has no sentence on commercial use of generated output. It bans "misleading others into thinking that generative AI content was created by a human". It bans using AI output to develop machine learning models.
+  - [Service-specific terms](https://policies.google.com/terms/service-specific?hl=en-US), no date shown. The "Gemini Apps" row links only to the Terms of Service, the Prohibited Use Policy and the agentic calling terms. It has no sentence on output ownership or commercial use. The Gemini API is not listed and has its own terms.
+  - [Generative AI Prohibited Use Policy](https://policies.google.com/terms/generative-ai/use-policy?hl=en-US), "Last Modified: December 17, 2024". It says an update takes effect on 5 January 2027. Section 4.2 bans impersonating a person "in order to deceive". Section 4.5 bans claiming content was made "solely by a human, in order to deceive". It has no rule on likeness alone and no general duty to disclose AI use.
+  - **Result:** no page states a right or a ban on commercial use of Gemini Apps output. The pages ban nothing that a flat cartoon thumbnail or cover does. **Owner decision, 2026-12-15: this is enough.** The terms gate is cleared for pictures made before 5 January 2027. Read the policy update when it takes effect and record whether the decision still stands. The terms access date for every record is 2026-12-15.
+  - Disclosure stays "yes" for images made or polished with Gemini.
 - The sample sheet at 1280 x 720 and 168 x 94 needs the owner's chosen values and returned pictures.
 
 ## 7. Layout families from the owner's sample pictures (2026-12-15)
@@ -170,13 +176,13 @@ The words go on in the composer or in the editor, not in Gemini: Gemini must not
 
 ## 8. Reference-based scene prompts (2026-12-15)
 
-**What the owner does:** in Gemini, upload the two pictures in [assets/thumbnail_references/](../../assets/thumbnail_references/) (`case-004-thumbnail.png` and `case-005-thumbnail.png`). Then paste one prompt below. Claude writes the prompts. The owner does not edit them.
+**What the owner does:** in Gemini, upload the three `thumbnail_type_*.png` pictures in [assets/thumbnail_references/](../../assets/thumbnail_references/). Then paste one prompt below. Claude writes the prompts. The owner does not edit them.
 
 **What Gemini makes:** a scene background only, in the style of the two references. It draws no detective, no grid card, no banner, no text and no letters. The composer adds all four on top. This keeps the grid letters from the pack, keeps the one detective of the series, and keeps the series character out of the polish step (ADR 0006, amendment 1).
 
 **Style block.** Every prompt starts with it.
 
-> Two reference pictures are attached. They are finished YouTube thumbnails. Copy only their art style: flat cartoon shapes, saturated colours, soft glow behind the main subject, small star specks in the air, soft shadows and no photo look. Do not copy the woman, the red bar, the words or the letter grid. Make a new picture, 1920 x 1080 pixels, 16:9. Draw no person unless the prompt below asks for one. Draw no text, no letters, no numbers, no logo and no watermark.
+> Reference pictures are attached. They are finished YouTube thumbnails. Copy only their art style: flat cartoon shapes, saturated colours, soft glow behind the main subject, small star specks in the air, soft shadows and no photo look. Do not copy the woman, the red bar, the words or the letter grid. Make a new picture, 1920 x 1080 pixels, 16:9. Draw no person unless the prompt below asks for one. Draw no text, no numbers, no logo and no watermark. Draw no letters, except the single labels A, B and C if the prompt below asks for them.
 
 **Scene prompts.** `{HUE}` is one of the config hues. `{SETTING}` is a plain place that does not match any room of the answer.
 
@@ -184,7 +190,7 @@ The words go on in the composer or in the editor, not in Gemini: Gemini must not
   > {Style block} A {SETTING} at night with a {HUE} glow. A plain empty table fills the lower half. The upper half shows a blurred room. One odd clue lies on the table, for example a footprint, a stain or a dropped key. Leave the right third and the whole top strip empty and calm.
 
 - `scene-lineup` (suspects):
-  > {Style block} A {SETTING} with a {HUE} wall. Three people stand in a row in the middle, each with a different worried face, in plain clothes. No one looks guilty. Each holds a blank cream card with no marks. Leave the right third and the top strip empty.
+  > {Style block} A {SETTING} with a {HUE} wall. Three people stand in a row in the middle, each with a different worried face, in plain clothes. No one looks guilty. Each has a white circle on the chest with one capital letter, A, B or C, as in the references. Leave the right third and the top strip empty.
 
 - `scene-glow` (clean backdrop):
   > {Style block} An empty {SETTING} in {HUE} with a strong soft glow in the right half and a darker left half. No objects in the glow. Add a few star specks.
