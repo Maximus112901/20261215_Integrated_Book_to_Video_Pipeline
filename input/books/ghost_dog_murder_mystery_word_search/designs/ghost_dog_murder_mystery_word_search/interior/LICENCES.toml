@@ -1,0 +1,143 @@
+[[asset]]
+file = "scene-1.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4101
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She stands in an old theatre beside a tall pale curtain and a row of empty seats, and the dog sits at her feet looking up at her."
+reference = "scene-1.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic theatre curtain and chairs. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"
+
+[[asset]]
+file = "scene-2.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-2"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4207
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She walks up a wide white stone stair with very pale steps inside a lighthouse beside a large round window with rain outside, and the dog trots a few steps ahead of her."
+reference = "scene-2.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic stair, round window and rain; faint collar tag. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"
+
+[[asset]]
+file = "scene-3.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-3"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4108
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She stands beside a tall wooden door in a mountain inn with a large window full of falling snow, and the dog sits by the door with its ears pricked."
+reference = "scene-3.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic door and window with snow and hills. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"
+
+[[asset]]
+file = "scene-4.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-4"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4113
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She walks along a path in a moonlit glasshouse between large leafy plants under a tall arched roof, and the dog sniffs the ground just ahead of her."
+reference = "scene-4.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic greenhouse, large leaves and a crescent ornament. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"
+
+[[asset]]
+file = "scene-5.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024)"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-5"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4118
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She walks between two striped stalls at a quiet funfair under a string of round lamps, and the dog stays close beside her, looking up at her."
+reference = "scene-5.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic striped stalls and string lights. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"
+
+[[asset]]
+file = "scene-6.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); hand fix: sky recoloured to the tint grey and far hill to the light grey, and the comet drawn by hand"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "scene-6"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4122
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no gradients, no shading, no text, no letters, no signs. Black and white print illustration in a high key: pale light grey and white walls, floor and sky, only the woman, the dog and a few objects are darker grey, no colour, almost no black, large simple shapes. The same woman as in the first reference image. An adult woman detective with long curly auburn hair, thin burgundy glasses, a purple stand-collar coat, burgundy gloves and a brown cross-body bag. The same small ghost dog as in the second reference image. A small ghost dog: a fluffy pale lavender spitz with pointed ears, a curled tail, a dark red collar with a round tag, and paws that fade into curling wisps. Exactly one woman and exactly one dog. A wide scene: She stands on a hilltop beside a large domed observatory under a pale sky with one bright comet, looking up, and the dog sits next to her."
+reference = "scene-6.png"
+tracer = "tools/image_art/trace_case_scene.py, vtracer 0.6.15, scikit-image 0.26.0"
+scope = "scene"
+character = "auburn-curls"
+companion = "ghost-dog"
+
+[asset.likeness]
+checked_on = 2026-12-05
+checked_by = "claude"
+compared_with = "Retrace of the same draft with region snapping (ADR 0033). Read the draft PNG and the new trace near printed width. Compared with the auburn-curls character master and the ghost-dog companion master: one woman (our detective) and one dog (our companion), no other person or animal. No logo, lettering, known character, real landmark, famous artwork or trade dress seen. Setting: generic domed observatory, hill and comet; comet drawn by hand. One web search of a plain scene description (no owner data) returned only unrelated stock listings; its result images were not viewed. The dog does not point at, hold or look at the culprit, place or item. No person searched for look-alikes."
+result = "unlike"

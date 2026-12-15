@@ -1,0 +1,213 @@
+{
+  "assets": {
+    "cover_art": {
+      "licence": "assets/LICENCES.toml",
+      "path": "assets/cover.txt",
+      "sha256": "2e5f2703af967f2a3502772d80c3de9d5bde32f69e7666b01c6e8f2ea61dbe76"
+    },
+    "cover_pdf": {
+      "licence": "assets/LICENCES.toml",
+      "path": "assets/cover_pdf.txt",
+      "sha256": "e478e0fa6edcb9f1d6c1cdb4ab97640ef8f75462d93c954256bf602cb3e0ed63"
+    }
+  },
+  "book": {
+    "difficulty": "easy",
+    "grid_size": 6,
+    "seed": 1,
+    "slug": "synthetic-demo",
+    "theme": "cozy_mystery",
+    "title": "Synthetic Demo Book"
+  },
+  "format_version": 2,
+  "puzzles": [
+    {
+      "grids": [
+        {
+          "difficulty": "easy",
+          "grid_id": "p1-print",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "CAT"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "OLDMAN"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "BIRD"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": -1,
+              "row": 5,
+              "word": "DOG"
+            }
+          ],
+          "rows": [
+            "CATXXX",
+            "OLDMAN",
+            "BXXXXX",
+            "XIXXXG",
+            "XXRXXO",
+            "XXXDXD"
+          ],
+          "seed": 11,
+          "size": 6,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p1-video-a",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "CAT"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 1,
+              "word": "OLDMAN"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "BIRD"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": -1,
+              "row": 5,
+              "word": "DOG"
+            }
+          ],
+          "rows": [
+            "CATXXXXXXXXX",
+            "OLDMANXXXXXX",
+            "BXXXXXXXXXXX",
+            "XIXXXGXXXXXX",
+            "XXRXXOXXXXXX",
+            "XXXDXDXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX"
+          ],
+          "seed": 12,
+          "size": 12,
+          "source": "video"
+        }
+      ],
+      "position": 1,
+      "subtheme": "animals",
+      "type": "wordsearch",
+      "words": [
+        "CAT",
+        "OLD MAN",
+        "BIRD",
+        "DOG"
+      ]
+    },
+    {
+      "grids": [
+        {
+          "difficulty": "easy",
+          "grid_id": "p2-print",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "ALIBI"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "ALIBIX",
+            "XXXXXX",
+            "XXXXXC",
+            "XXXXXL",
+            "XXXXXU",
+            "XXXXXE"
+          ],
+          "seed": 21,
+          "size": 6,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p2-video-a",
+          "placements": [
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "ALIBI"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "CLUE"
+            }
+          ],
+          "rows": [
+            "ALIBIXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXCXXXXXX",
+            "XXXXXLXXXXXX",
+            "XXXXXUXXXXXX",
+            "XXXXXEXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX",
+            "XXXXXXXXXXXX"
+          ],
+          "seed": 22,
+          "size": 12,
+          "source": "video"
+        }
+      ],
+      "position": 2,
+      "subtheme": "clues",
+      "type": "wordsearch",
+      "words": [
+        "ALIBI",
+        "CLUE"
+      ]
+    }
+  ]
+}

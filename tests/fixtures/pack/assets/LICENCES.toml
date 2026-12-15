@@ -1,0 +1,4 @@
+# Synthetic test fixture. Not a real licence record.
+[[file]]
+path = "cover.txt"
+licence = "synthetic test data"

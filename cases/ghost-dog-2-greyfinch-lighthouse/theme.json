@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "book_slug": "ghost_dog_murder_mystery_word_search",
+  "mystery": 2,
+  "setting_type": "lighthouse",
+  "palette": "storm_blue",
+  "frame_style": "rope",
+  "motif": "ghost_dog",
+  "opening_props": [
+    "lighthouse",
+    "waves",
+    "gulls"
+  ],
+  "puzzle_props": [
+    [
+      "lighthouse",
+      "stairs",
+      "gulls"
+    ],
+    [
+      "lamp",
+      "gulls",
+      "lighthouse"
+    ],
+    [
+      "horn",
+      "lighthouse",
+      "waves"
+    ],
+    [
+      "desk",
+      "waves",
+      "gulls"
+    ],
+    [
+      "waves",
+      "gulls",
+      "lighthouse"
+    ],
+    [
+      "shutters",
+      "lighthouse",
+      "waves"
+    ],
+    [
+      "ropes",
+      "barrel",
+      "waves"
+    ],
+    [
+      "gulls",
+      "lighthouse",
+      "waves"
+    ],
+    [
+      "boat",
+      "lighthouse",
+      "waves"
+    ],
+    [
+      "lighthouse",
+      "waves",
+      "gulls"
+    ]
+  ],
+  "suspect_props": {
+    "Lamp Trimmer": "oilcan",
+    "Ferry Pilot": "captain",
+    "Young Apprentice": "wrench",
+    "Weather Watcher": "spyglass",
+    "Supply Clerk": "clipboard"
+  }
+}

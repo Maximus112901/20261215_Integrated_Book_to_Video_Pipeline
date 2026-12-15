@@ -1,0 +1,39 @@
+# Default wording for description.md and tags.txt (written beside each case video).
+# The owner reviews both before pasting them into YouTube. The tool never uploads.
+
+intro = "Find every hidden word before the timer runs out, and the clues will point to the culprit."
+# Left out of a made_for_kids description.
+comment_prompt = "Comment who you think did it before the reveal!"
+# The pinned comment of each video. {link} becomes the book's link from [amazon_links].
+# A made_for_kids video gets no pinned comment.
+pinned_comment = "Who do you think did it? 📚 More cases: {link}"
+# A video that opens with a silhouette cold open (ADR 0022) asks about the figure instead.
+cold_open_comment_prompt = "Who was the figure, and what gave them away? Comment before the reveal!"
+cold_open_pinned_comment = "Who was the figure, and what gave them away? 📚 More cases: {link}"
+# Added when the video has an AI voice. The owner still answers YouTube's AI-use question.
+ai_voice_line = "This video uses an AI-generated voice."
+
+# The book title is always the first tag. Order is priority: when the 500 characters run
+# out, tags from the end are dropped. No commas inside a tag.
+tags = [
+  "word search",
+  "murder mystery word search",
+  "cozy mystery",
+  "word search puzzle",
+  "mystery puzzle",
+  "detective puzzle",
+  "solve the mystery",
+  "whodunit",
+  "cozy mystery puzzle",
+  "brain games",
+  "relaxing puzzle",
+  "puzzle book",
+  "Auburn Curls",
+]
+# Left out of a made_for_kids tag list.
+adult_tags = ["word search for adults"]
+
+# The Amazon page of each book, by book slug. `release` fails while a link is empty.
+[amazon_links]
+ghost_dog_murder_mystery_word_search = ""
+historical_murder_mystery_word_search = ""

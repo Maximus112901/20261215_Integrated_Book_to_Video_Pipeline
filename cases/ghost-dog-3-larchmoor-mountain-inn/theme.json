@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "book_slug": "ghost_dog_murder_mystery_word_search",
+  "mystery": 3,
+  "setting_type": "hotel",
+  "palette": "pine_frost",
+  "frame_style": "wood",
+  "motif": "ghost_dog",
+  "opening_props": [
+    "fireplace",
+    "window",
+    "lamp"
+  ],
+  "puzzle_props": [
+    [
+      "snow",
+      "window",
+      "lamp"
+    ],
+    [
+      "fireplace",
+      "window",
+      "lamp"
+    ],
+    [
+      "stairs",
+      "fireplace",
+      "window"
+    ],
+    [
+      "teapot",
+      "window",
+      "lamp"
+    ],
+    [
+      "clock",
+      "lamp",
+      "fireplace"
+    ],
+    [
+      "barrel",
+      "fireplace",
+      "window"
+    ],
+    [
+      "snow",
+      "pawprints",
+      "window"
+    ],
+    [
+      "boots",
+      "lamp",
+      "fireplace"
+    ],
+    [
+      "bookshelf",
+      "fireplace",
+      "window"
+    ],
+    [
+      "antlers",
+      "armchair",
+      "window"
+    ]
+  ],
+  "suspect_props": {
+    "Innkeeper": "keys",
+    "Night Porter": "keys",
+    "Ski Instructor": "goggles",
+    "Travelling Violinist": "violin",
+    "Retired Judge": "gavel"
+  }
+}

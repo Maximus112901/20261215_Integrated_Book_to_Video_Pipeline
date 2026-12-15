@@ -1,0 +1,164 @@
+/* Base styles for GSAP scenes (shared with cold open) */
+
+/* Root and layout */
+html, body {
+  margin: 0;
+  background: #000;
+}
+
+#root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #000;
+}
+
+/* Common layer styles */
+.layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1920px;
+  height: 1080px;
+}
+
+.cam {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+
+.beat {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  visibility: hidden;
+  z-index: 1;
+}
+
+/* Text box styles */
+.text-box {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 36px;
+  border-radius: 10px;
+  background: rgba(6, 8, 12, 0.74);
+  font-family: var(--font-body, sans-serif);
+  color: #f2efe8;
+  line-height: 1.15;
+  visibility: hidden;
+  z-index: 20;
+  white-space: pre;
+}
+
+.text-box span {
+  opacity: 0;
+}
+
+/* Card style */
+.card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-body, sans-serif);
+  font-size: 34px;
+  letter-spacing: 0.18em;
+  color: #d8d2c4;
+  z-index: 20;
+  white-space: pre;
+  text-transform: uppercase;
+}
+
+/* Effects */
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.78) 100%);
+}
+
+.pulse {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  opacity: 0;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 40%, rgba(110,8,12,0.6) 100%);
+}
+
+.grain {
+  position: absolute;
+  inset: -64px;
+  z-index: 12;
+  opacity: 0.07;
+  background-image: url("assets/grain.png");
+  background-repeat: repeat;
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  background: #fff;
+  opacity: 0;
+}
+
+.fade-black {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #000;
+  opacity: 0;
+}
+
+/* Title style */
+.scene-title {
+  position: absolute;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading, sans-serif);
+  font-size: 96px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Puppet/character rendering */
+.pupwrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.pup {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+.pup img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  display: none;
+}
+
+/* Dust/mote particles */
+.mote {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(220, 232, 255, 0.85);
+}
+
+/* Utility classes */
+.grey {
+  filter: grayscale(1) contrast(1.12) brightness(0.92);
+}

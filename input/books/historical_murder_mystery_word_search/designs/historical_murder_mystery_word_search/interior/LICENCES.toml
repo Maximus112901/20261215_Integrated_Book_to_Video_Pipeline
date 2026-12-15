@@ -1,0 +1,91 @@
+# Case pictures for one book (ADR 0024). One entry per file.
+
+[[asset]]
+file = "case-1.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: arch light to mid, grid black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "portcullis"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1202
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a lowered castle portcullis, a heavy dark grey grid of thick bars with pointed spikes at the bottom, hanging inside a plain mid grey stone arch, centred on a plain solid bright green background"
+reference = "case-1.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-2.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: dark to mid, black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "hand lantern"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1210
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an old-fashioned railway hand lantern, a dark grey metal body with a carrying ring handle on top, a large light grey round glass lens and a wide base, centred on a plain solid bright green background"
+reference = "case-2.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-3.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "key with tassel"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1401
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an old-fashioned dark grey key with a round ornate head lying diagonally, with a very large mid grey silk tassel with a thick fringe of long threads hanging from the key's head ring on a short looped cord, the tassel as big as the key, no black, centred on a plain solid bright green background"
+reference = "case-3.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-4.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: light to mid, black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "column"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: one upright fluted Roman stone column, mid grey shaft with wide dark grey vertical grooves, a simple dark grey capital on top and a square base, centred on a plain solid bright green background"
+reference = "case-4.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-5.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: dark to mid, black to dark; a wall rail behind the hanger hook drawn by hand by Claude Code"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "coat on a peg"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1241
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a long dark grey old-fashioned greatcoat with a short shoulder cape, hanging empty on a wooden coat peg, centred on a plain solid bright green background"
+reference = "case-5.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-6.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024); greys edited by hand: dark to mid, black to dark"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "wagon wheel"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1251
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: one wooden wagon wheel from a stagecoach seen from the front, a thick dark grey rim, many mid grey spokes and a round hub, centred on a plain solid bright green background"
+reference = "case-6.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"

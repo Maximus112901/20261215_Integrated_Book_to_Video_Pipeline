@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width={{WIDTH}}, height={{HEIGHT}}">
+<!-- One character scene (ADR 0024): the detective on the cold open engine. The case's values are
+in scene-data.js, written by character_page.py. GSAP moves everything except the rig's pose,
+which Python computes per frame and the page plays on `hf-seek`. -->
+<title>Character Scene</title>
+<link rel="stylesheet" href="base.css">
+<style>
+{{CARD_FONT}}
+#camera { position: absolute; inset: 0; transform-origin: 50% 50%; }
+#background { position: absolute; inset: 0; }
+#walk { position: absolute; left: 0; top: 0; }
+#rig { position: absolute; transform-origin: 0 0; }
+#rig img { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: none; }
+#card { position: absolute; box-sizing: border-box; padding: 36px 44px; border-radius: 20px;
+  font-family: CardFont, sans-serif; font-size: 72px; line-height: 1.2; display: none; }
+#motif { position: absolute; display: none; }
+#motif img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; }
+#dust { overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="root" data-start="0" data-duration="{{DURATION}}"
+  data-width="{{WIDTH}}" data-height="{{HEIGHT}}">
+<div id="camera">
+  <div id="background"></div>
+  <div id="walk"><div id="rig">
+{{PARTS}}
+  </div></div>
+  <div id="card"></div>
+  <div id="motif">
+{{MOTIF_IMGS}}
+  </div>
+  <div id="dust" class="layer"></div>
+  <div id="flash" class="flash"></div>
+</div>
+</div>
+<script src="shared.js"></script>
+<script src="gsap.min.js"></script>
+<script src="scene-data.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

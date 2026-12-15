@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "card": {
+    "board_paper": "#fbf3e4",
+    "grid_line": "#8f93c9",
+    "letter": "#1e1b4d",
+    "highlight": "#ffc94a",
+    "highlight_alpha": 150,
+    "clue_highlight": "#3ec7c2",
+    "clue_highlight_alpha": 160
+  },
+  "fonts": { "letter": "atkinson-bold", "body": "atkinson-regular", "heading": "oswald-bold" },
+  "low_time": "#ffb3bd",
+  "palettes": {
+    "wine_gold": { "base": "#2a0a12", "mid": "#6e1b2d", "accent": "#f2c14e", "text": "#fff4e6" },
+    "forest_brass": { "base": "#0d2016", "mid": "#25503a", "accent": "#e0b25a", "text": "#f4f6e8" },
+    "navy_teal": { "base": "#071a2e", "mid": "#12606b", "accent": "#7fe3d4", "text": "#eef8fb" },
+    "slate_amber": { "base": "#161c28", "mid": "#43506b", "accent": "#ffb347", "text": "#f5f3ee" },
+    "charcoal_copper": { "base": "#171514", "mid": "#4a3f38", "accent": "#f0a074", "text": "#f7f1ea" },
+    "sepia_ink": { "base": "#22180e", "mid": "#6b5138", "accent": "#f0cf8a", "text": "#fbf0dc" },
+    "violet_moon": { "base": "#17123a", "mid": "#433a93", "accent": "#f5ae3d", "text": "#fff7ea" },
+    "storm_blue": { "base": "#0c1622", "mid": "#34556e", "accent": "#ffd27f", "text": "#eef5fa" },
+    "pine_frost": { "base": "#0b1f24", "mid": "#3b6670", "accent": "#ffcf70", "text": "#f2f9fa" },
+    "carnival_plum": { "base": "#24101f", "mid": "#7a2f4f", "accent": "#ffd35c", "text": "#fff3ec" }
+  }
+}

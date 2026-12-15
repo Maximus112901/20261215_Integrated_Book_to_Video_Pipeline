@@ -1,0 +1,106 @@
+{
+  "format_version": 1,
+  "families": {
+    "ghost_dog": {
+      "motif": "ghost_dog",
+      "mist": true,
+      "case_notes": false,
+      "settings": {
+        "theatre": "wine_gold",
+        "lighthouse": "storm_blue",
+        "hotel": "pine_frost",
+        "garden": "forest_brass",
+        "funfair": "carnival_plum",
+        "observatory": "violet_moon"
+      },
+      "spare": ["slate_amber", "charcoal_copper", "navy_teal"]
+    },
+    "cruise": {
+      "motif": "",
+      "mist": false,
+      "case_notes": true,
+      "settings": { "ship": "navy_teal", "harbour": "slate_amber" },
+      "spare": ["storm_blue", "charcoal_copper"]
+    },
+    "historical": {
+      "motif": "",
+      "mist": false,
+      "case_notes": true,
+      "settings": {
+        "castle": "slate_amber",
+        "train": "charcoal_copper",
+        "hotel": "wine_gold",
+        "villa": "sepia_ink",
+        "manor": "forest_brass",
+        "frontier": "sepia_ink"
+      },
+      "spare": ["sepia_ink", "charcoal_copper"]
+    }
+  },
+  "books": {
+    "ghost_dog_murder_mystery_word_search": {
+      "family": "ghost_dog",
+      "case_prefix": "ghost-dog",
+      "max_video_cases": 3,
+      "video_mysteries": [1, 2, 3]
+    },
+    "historical_murder_mystery_word_search": {
+      "family": "historical",
+      "case_prefix": "historical",
+      "max_video_cases": 3,
+      "video_mysteries": []
+    }
+  },
+  "settings": {
+    "theatre": { "keywords": ["theatre", "theater", "stage", "curtain"], "frame": "curtain", "props": ["curtain", "spotlight", "seats"] },
+    "lighthouse": { "keywords": ["lighthouse", "lantern room", "foghorn", "beacon"], "frame": "rope", "props": ["lighthouse", "waves", "gulls"] },
+    "ship": { "keywords": ["ship", "cruise", "deck", "cabin", "voyage"], "frame": "rope", "props": ["porthole", "waves", "lifering"] },
+    "harbour": { "keywords": ["harbour", "harbor", "port ", "quay"], "frame": "rope", "props": ["boat", "waves", "lamp"] },
+    "hotel": { "keywords": ["hotel", "inn", "lodge", "chalet"], "frame": "wood", "props": ["fireplace", "window", "lamp"] },
+    "manor": { "keywords": ["manor", "estate", "hall"], "frame": "wood", "props": ["window", "bookshelf", "lamp"] },
+    "garden": { "keywords": ["glasshouse", "greenhouse", "garden", "orchid"], "frame": "brass", "props": ["glasshouse", "plant", "wateringcan"] },
+    "funfair": { "keywords": ["funfair", "carnival", "circus", "carousel"], "frame": "bunting", "props": ["ferriswheel", "tent", "bunting"] },
+    "observatory": { "keywords": ["observatory", "telescope", "star"], "frame": "brass", "props": ["dome", "telescope", "stars"] },
+    "museum": { "keywords": ["museum", "gallery of", "exhibit"], "frame": "brass", "props": ["frame", "column", "lamp"] },
+    "castle": { "keywords": ["castle", "keep", "abbey"], "frame": "brass", "props": ["arch", "candle", "shield"] },
+    "train": { "keywords": ["train", "carriage", "railway", "express"], "frame": "brass", "props": ["train", "window", "lamp"] },
+    "villa": { "keywords": ["villa", "roman", "courtyard", "forum"], "frame": "brass", "props": ["column", "arch", "plant"] },
+    "frontier": { "keywords": ["frontier", "saloon", "stagecoach", "sheriff"], "frame": "wood", "props": ["saloon", "barrel", "lamp"] },
+    "village": { "keywords": ["village", "green", "cottage"], "frame": "wood", "props": ["cottage", "lamp", "tree"] },
+    "school": { "keywords": ["school", "academy", "college"], "frame": "wood", "props": ["bookshelf", "window", "desk"] }
+  },
+  "default_setting": "manor",
+  "prop_words": {
+    "stage door": "door", "door": "door", "curtain": "curtain", "light": "spotlight", "ghost light": "lamp",
+    "dressing": "mirror", "mirror": "mirror", "orchestra": "musicstand", "band": "musicstand", "music": "musicstand",
+    "costume": "coatrack", "coat": "coatrack", "cloak": "coatrack", "boot": "boots", "balcony": "seats", "seats": "seats",
+    "props": "table", "fly loft": "ropes", "rope": "ropes", "pulley": "ropes", "opening night": "spotlight",
+    "stair": "stairs", "lantern": "lamp", "lamp": "lamp", "lighthouse": "lighthouse", "foghorn": "horn", "log": "desk", "desk": "desk",
+    "archive": "bookshelf", "library": "bookshelf", "study": "desk", "tide": "waves", "storm": "shutters",
+    "shutter": "shutters", "shed": "barrel", "gull": "gulls", "sky": "gulls", "skies": "gulls", "boat": "boat",
+    "landing": "boat", "beacon": "lighthouse", "mist": "waves", "fire": "fireplace", "fireside": "fireplace",
+    "snow": "snow", "cocoa": "teapot", "kitchen": "teapot", "pantry": "bookshelf", "clock": "clock",
+    "cellar": "barrel", "wine": "barrel", "paw": "pawprints", "antler": "antlers", "lounge": "armchair",
+    "window": "window", "garden": "plant", "orchid": "plant", "seed": "bookshelf", "cactus": "plant",
+    "fern": "plant", "bloom": "plant", "flower": "plant", "pond": "waves", "watering": "wateringcan",
+    "pane": "window", "potting": "table", "carousel": "tent", "tent": "tent", "booth": "tent", "wheel": "ferriswheel",
+    "popcorn": "tent", "strongman": "barrel", "prize": "table", "telescope": "telescope", "dome": "dome",
+    "star": "stars", "meteor": "stars", "comet": "stars", "path": "tree", "gate": "arch", "feast": "table",
+    "banquet": "table", "chapel": "arch", "tower": "arch", "moat": "waves", "platform": "train", "carriage": "train",
+    "dining": "table", "luggage": "boxes", "saloon": "saloon", "church": "arch", "street": "cottage"
+  },
+  "role_words": {
+    "stage manager": "headset", "manager": "clipboard", "leading lady": "tiara", "actor": "tiara", "actress": "tiara",
+    "understudy": "script", "playwright": "quill", "poet": "quill", "writer": "quill", "rigger": "rope",
+    "butler": "bowtie", "maid": "apron", "housemaid": "apron", "keeper": "keys", "innkeeper": "keys",
+    "porter": "keys", "instructor": "goggles", "violinist": "violin", "saxophonist": "violin", "judge": "gavel",
+    "trimmer": "oilcan", "pilot": "captain", "captain": "captain", "apprentice": "wrench", "mechanic": "wrench",
+    "watcher": "spyglass", "clerk": "clipboard", "secretary": "clipboard", "gardener": "strawhat",
+    "collector": "magnifier", "merchant": "coin", "vendor": "coin", "seller": "coin", "student": "book",
+    "painter": "brush", "teller": "orb", "juggler": "balls", "professor": "book", "grinder": "goggles",
+    "assistant": "lantern", "cook": "chefhat", "chef": "chefhat", "doctor": "stethoscope", "sheriff": "star",
+    "gambler": "cards", "preacher": "book", "rancher": "strawhat", "prospector": "pan", "conductor": "captain",
+    "duchess": "tiara", "heiress": "tiara", "courier": "satchel", "squire": "satchel", "abbess": "veil",
+    "jester": "jester", "colonel": "medal", "housekeeper": "keys", "gamekeeper": "strawhat", "senator": "laurel"
+  }
+}

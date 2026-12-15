@@ -1,0 +1,1281 @@
+{
+  "assets": {
+    "case_art": [
+      {
+        "licence": "designs/story_fixture/interior/LICENCES.toml",
+        "path": "designs/story_fixture/interior/case-1.svg",
+        "sha256": "672fa5e34fd74bdc1790726dcaa4db7ab8ecb4ee342402fc847f74a07176fa51"
+      },
+      {
+        "licence": "designs/story_fixture/interior/LICENCES.toml",
+        "path": "designs/story_fixture/interior/case-2.svg",
+        "sha256": "42737b592c547123702b8f02794a91063a37f3007ee9979ffaf1d1b28731b37b"
+      }
+    ],
+    "cover_art": {
+      "licence": "designs/story_fixture/LICENCES.toml",
+      "path": "designs/story_fixture/art.svg",
+      "sha256": "6c59a01b00ffc44024cb1f84e70d9dd41121d541dec870a496ce0911b70e785b"
+    },
+    "cover_pdf": {
+      "licence": "designs/story_fixture/LICENCES.toml",
+      "path": "out/story_fixture/cover.pdf",
+      "sha256": "11e3de6f4a3f4aa21453a48774be44a75c711e1a3ae7834de0864e17792f03ee"
+    }
+  },
+  "book": {
+    "difficulty": "medium",
+    "grid_size": 10,
+    "seed": 7,
+    "slug": "story_fixture",
+    "theme": "Fixture",
+    "title": "Story Fixture"
+  },
+  "format_version": 2,
+  "puzzles": [
+    {
+      "clue": "The Baker was not in the Orchard.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-print",
+          "placements": [
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 5,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "APPLE"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 6,
+              "word": "PEAR"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 1,
+              "row": 0,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "TAPPLEHEBA",
+            "KERLWASNOT",
+            "INTHUEORCH",
+            "ARDZGMDJRZ",
+            "JKRQYEHHAQ",
+            "LKFIGTREEC",
+            "QJPEARAKUO",
+            "YHUIVQKCNK",
+            "HQZIPYHQOC",
+            "FPYFMICVLR"
+          ],
+          "seed": 17469523255737126788,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p1-v12-easy",
+          "placements": [
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "APPLE"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "PEAR"
+            },
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "THFIGTREEEBA",
+            "KERWASNOTINT",
+            "HEORCHARDWCR",
+            "LADTTCVZRFVY",
+            "IVHXYQNPGJMS",
+            "QVRKQTILZZQX",
+            "HUOAZENUQAAT",
+            "TPUMYEEMUPER",
+            "SDXVNPPKVPUB",
+            "HFYUPEVDOLNM",
+            "GLFNJAFGWETR",
+            "AOLJURVPZJQD"
+          ],
+          "seed": 3781864421572364751,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p1-v13-medium",
+          "placements": [
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 8,
+              "dc": 1,
+              "dr": 1,
+              "row": 1,
+              "word": "APPLE"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "PEAR"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "THEBAKERWASNO",
+            "TINTHEORACHAR",
+            "DMKMPTBILPUNA",
+            "PLUMETFDOJPJR",
+            "UDTJFKIGTJILE",
+            "RSKPYOEMTPBZE",
+            "TNYQJHIOZEFFV",
+            "VTOCGIOECAIZQ",
+            "GLONOXYXHRGIR",
+            "QICNCHTTGXTGY",
+            "YNDRAJCMHDRLE",
+            "QTQLMSJDITEBB",
+            "MAUGMMZKTXENV"
+          ],
+          "seed": 476879630209840843,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v15-hard",
+          "placements": [
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 8,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "APPLE"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": -1,
+              "row": 5,
+              "word": "PEAR"
+            },
+            {
+              "col": 4,
+              "dc": -1,
+              "dr": 0,
+              "row": 7,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "THEBAKERWASNOTI",
+            "NTHEORCHARDAXWX",
+            "JCSCFGWPRBCBNKY",
+            "ILMVZEMAAPPLEST",
+            "IVHZUQEDFOQTBKC",
+            "EVZBJPPRIFRXHOY",
+            "LGDUDETMGOWXZDV",
+            "XMULPIGNTSRDDSN",
+            "EIBHVXYGRAKPVXI",
+            "QGYMYYUOEGGYOHL",
+            "NQRRGLCVERWOEKV",
+            "MAXLUXHZZDKBTRO",
+            "ELJDNTIGEISHTOW",
+            "TNCCRBVYOZTFBUL",
+            "YNCAXLAQEMNVEWO"
+          ],
+          "seed": 13551287774918886230,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p1-v17-hard",
+          "placements": [
+            {
+              "col": 4,
+              "dc": 0,
+              "dr": -1,
+              "row": 6,
+              "word": "FIGTREE"
+            },
+            {
+              "col": 10,
+              "dc": -1,
+              "dr": 1,
+              "row": 7,
+              "word": "APPLE"
+            },
+            {
+              "col": 14,
+              "dc": -1,
+              "dr": 0,
+              "row": 10,
+              "word": "PEAR"
+            },
+            {
+              "col": 7,
+              "dc": -1,
+              "dr": 1,
+              "row": 13,
+              "word": "PLUM"
+            }
+          ],
+          "rows": [
+            "THEBEAKERWASNOTIN",
+            "THEOERCHARDNHPQOL",
+            "OAKORJRIBKVGJBOQA",
+            "YPLMTVRGYDCJRWYOF",
+            "ITPKGTAACVYQAHWLI",
+            "CFCJISPIREEDJJADT",
+            "CAUVFXYOHFRGOIWQP",
+            "WRMIYWVYYHAKDRCHS",
+            "OPVBGXSHUPWOTPTKY",
+            "YLQCEHHKPHIEFGUOB",
+            "NAUPSLYLHRKRAEPAX",
+            "GRAZWOEPVCBYIQUCT",
+            "MDMBCFPLGOSACENEN",
+            "NIODEKMPILKSNTFSM",
+            "KFKNNPLIBRBTSEAYU",
+            "UOVFSUIGJJXYGFFRN",
+            "FAMTMSDAGIVDYJCBT"
+          ],
+          "seed": 12576948919432771120,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "POTTING SHED",
+      "mystery": 1,
+      "position": 1,
+      "subtheme": "List 1",
+      "type": "casefile",
+      "words": [
+        "APPLE",
+        "FIG TREE",
+        "PEAR",
+        "PLUM",
+        "POTTING SHED"
+      ]
+    },
+    {
+      "clue": "The Brass Bell was not used.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-print",
+          "placements": [
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 4,
+              "word": "DAISY"
+            },
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 1,
+              "row": 1,
+              "word": "TULIP"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 8,
+              "word": "LILY"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 1,
+              "row": 3,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "THEBRASSBE",
+            "LLWATSNOTU",
+            "SEDLGUGUGY",
+            "QIFFKRLGEN",
+            "JDAISYOIOX",
+            "SICMBDESPP",
+            "TPZWFTEKEX",
+            "POGWWKSOHA",
+            "NSSSCLILYG",
+            "JNNIKPMVUF"
+          ],
+          "seed": 11438013139237267189,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p2-v12-easy",
+          "placements": [
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "DAISY"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "TULIP"
+            },
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "LILY"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "THEBRASSBDEL",
+            "LWASNOTUSAED",
+            "RTYIHXNGJIKV",
+            "UUJEEHFTLSWS",
+            "WLCMJUWMIYBD",
+            "HIEQGFNLLHMA",
+            "EPMALBSBYULV",
+            "DXXISBKMWFAX",
+            "ACFTCARPRSBQ",
+            "ROSEBGKBRSKQ",
+            "SPBCFMBXXDYY",
+            "HAIVNBOFFRUH"
+          ],
+          "seed": 4549850537532283614,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p2-v13-medium",
+          "placements": [
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "DAISY"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 7,
+              "word": "TULIP"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 0,
+              "row": 6,
+              "word": "LILY"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 1,
+              "row": 8,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "THEBRASSBELLW",
+            "ASNOTUSEDIWGR",
+            "FELYVBXHFSDTG",
+            "CEHPRSGPUQAFE",
+            "HJIOWAHOXFIHK",
+            "XXMTAQZBVVSMJ",
+            "CPDLILYVEKYNV",
+            "HTYPVJJPCPXHJ",
+            "CURNYTULSPFYF",
+            "WLFOELSYSTICU",
+            "XINQSXIGOKVQF",
+            "BPEUGEXRHOXCT",
+            "AUHGUPEVWJBWW"
+          ],
+          "seed": 12654395917075166121,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v15-hard",
+          "placements": [
+            {
+              "col": 4,
+              "dc": -1,
+              "dr": 0,
+              "row": 7,
+              "word": "DAISY"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": -1,
+              "row": 7,
+              "word": "TULIP"
+            },
+            {
+              "col": 8,
+              "dc": -1,
+              "dr": -1,
+              "row": 9,
+              "word": "LILY"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 3,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "THEBRASSBELLWAS",
+            "NOTUSEDLZTWZVJS",
+            "GMGEDRSCPZYUBDD",
+            "BQROSEJOPPLGADI",
+            "IMQONQGRYISDRAZ",
+            "JMVGUYSFMLPTIQD",
+            "TNYCMYKDYUKELYK",
+            "YSIADFLLJTTITET",
+            "IQNTZFKILPNMKZV",
+            "VQHYCRSVLOJESAX",
+            "LYCZVBPEPZQSMPA",
+            "IMCDVQELKPODNRA",
+            "PMLSICFWQSWFWBA",
+            "GZHOIFSEFKODCPK",
+            "IFHXNFJWWPJRYVZ"
+          ],
+          "seed": 18106198255026779949,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p2-v17-hard",
+          "placements": [
+            {
+              "col": 12,
+              "dc": 1,
+              "dr": 1,
+              "row": 5,
+              "word": "DAISY"
+            },
+            {
+              "col": 2,
+              "dc": 0,
+              "dr": -1,
+              "row": 8,
+              "word": "TULIP"
+            },
+            {
+              "col": 11,
+              "dc": -1,
+              "dr": -1,
+              "row": 13,
+              "word": "LILY"
+            },
+            {
+              "col": 6,
+              "dc": -1,
+              "dr": -1,
+              "row": 12,
+              "word": "ROSE"
+            }
+          ],
+          "rows": [
+            "THEBRASSBELLWASNO",
+            "TUSEDAAWUHRQDVMKD",
+            "NPAUPZWMMPBQJPOQF",
+            "CPPBTFNZCVKVHDKAM",
+            "XMPDFOYNFKCBHEIJQ",
+            "PWISCRONUAOPDOFJK",
+            "YALYFKKIFRTGLAKCM",
+            "DOUWENJDALRGMGIDS",
+            "HKTEKOMUGLWLEWUSO",
+            "KTGEUPWZAQKXNVEPY",
+            "VXEYSYEOYSUMSYMMV",
+            "YEMETOWBWLOYKBSMX",
+            "UMNTFARZABIZLUOGK",
+            "BHDIRISMCEULLPMQL",
+            "WIHSXVTVZDAWHNQHZ",
+            "JLFNBUWYWSPMVSAFD",
+            "ECYCAUQRIRPMOLICJ"
+          ],
+          "seed": 15475213532380013748,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "ROPE",
+      "mystery": 1,
+      "position": 2,
+      "subtheme": "List 2",
+      "type": "casefile",
+      "words": [
+        "DAISY",
+        "LILY",
+        "ROPE",
+        "ROSE",
+        "TULIP"
+      ]
+    },
+    {
+      "clue": "The Sailor held the Oar.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p3-print",
+          "placements": [
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 9,
+              "word": "ANCHOR"
+            },
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "KEEL"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "MAST"
+            },
+            {
+              "col": 0,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "SAIL"
+            }
+          ],
+          "rows": [
+            "TMASTHESAI",
+            "LORHELDTHE",
+            "SAILOARLMI",
+            "ESDMWQWPCG",
+            "VLMCFJOEBM",
+            "BOXGMGLDQA",
+            "CESULNBKHI",
+            "BNETMUIEKY",
+            "REISBRKERX",
+            "LANCHORLUF"
+          ],
+          "seed": 12492126278052448108,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p3-v12-easy",
+          "placements": [
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 5,
+              "word": "ANCHOR"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "KEEL"
+            },
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "MAST"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "SAIL"
+            }
+          ],
+          "rows": [
+            "THESAILORHME",
+            "LDTHEOARPCAV",
+            "RQNJXJMZXKSN",
+            "FHQEBFUBPETP",
+            "DTCCIVMDTELE",
+            "DXNUKAZIJLIL",
+            "OWZGANVMOIIZ",
+            "QOTOMCUZURBL",
+            "XFQZSHOBZMJH",
+            "FTVVGOAUAJNS",
+            "THDNLRFGPVSP",
+            "HDXNXJFSAILU"
+          ],
+          "seed": 7372640971816012506,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p3-v13-medium",
+          "placements": [
+            {
+              "col": 4,
+              "dc": 1,
+              "dr": 0,
+              "row": 2,
+              "word": "ANCHOR"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "KEEL"
+            },
+            {
+              "col": 1,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "MAST"
+            },
+            {
+              "col": 8,
+              "dc": 1,
+              "dr": 1,
+              "row": 0,
+              "word": "SAIL"
+            }
+          ],
+          "rows": [
+            "THESAILOSRHEL",
+            "DTHEOARKKAYXH",
+            "WENYANCHORIIM",
+            "YJJQGEUIRMKLS",
+            "FFPADNJMQUWBT",
+            "UMVKTZTXTFQEM",
+            "SKIMQRLSCDAIB",
+            "TEAISWDYUAXTC",
+            "CEQKPEVTTAZHE",
+            "WLBLTTDNDDJWV",
+            "ATNCGEXACLKJD",
+            "DMASTROGKDZAT",
+            "FCGHRXJZITAKN"
+          ],
+          "seed": 9363222850436255718,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p3-v15-hard",
+          "placements": [
+            {
+              "col": 13,
+              "dc": -1,
+              "dr": 0,
+              "row": 1,
+              "word": "ANCHOR"
+            },
+            {
+              "col": 2,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "KEEL"
+            },
+            {
+              "col": 12,
+              "dc": 0,
+              "dr": 1,
+              "row": 6,
+              "word": "MAST"
+            },
+            {
+              "col": 12,
+              "dc": 0,
+              "dr": -1,
+              "row": 14,
+              "word": "SAIL"
+            }
+          ],
+          "rows": [
+            "THKEELESAILORHE",
+            "LDTHEOARROHCNAX",
+            "MHOHLVNCVHTMRNC",
+            "DSWBGPQSOTCHBTH",
+            "ANYSMUQULCPLNBJ",
+            "YNCBKNOHGHRTEQX",
+            "XQRZWWXRBSTBMQU",
+            "MJSQEKHVNHFPANZ",
+            "OFXREWWFJVZWSPS",
+            "QPOQLTGJZWTNTIH",
+            "VGLTPAEBVKJWKXN",
+            "VYPMGZXKZXVMLHN",
+            "QQZPVGQKMXMBIQI",
+            "RRDLAZBISPZPADV",
+            "GXAKBLGNKEQMSTH"
+          ],
+          "seed": 8490801165883586582,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p3-v17-hard",
+          "placements": [
+            {
+              "col": 6,
+              "dc": -1,
+              "dr": -1,
+              "row": 10,
+              "word": "ANCHOR"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": -1,
+              "row": 3,
+              "word": "KEEL"
+            },
+            {
+              "col": 8,
+              "dc": -1,
+              "dr": 0,
+              "row": 4,
+              "word": "MAST"
+            },
+            {
+              "col": 11,
+              "dc": -1,
+              "dr": 0,
+              "row": 3,
+              "word": "SAIL"
+            }
+          ],
+          "rows": [
+            "THESALILORHELDTHE",
+            "OARQLESIXVFVREWLR",
+            "KOGITEQPDZUNVDPSC",
+            "TZXYGKYNLIASHZZWC",
+            "JFVEWTSAMXNIOCXPZ",
+            "KRUEZDXAVDPCDYXIS",
+            "NEOSIUGRSJHSZFTVY",
+            "WOHHZRNTRACLYTIJS",
+            "RGPZCDTOYVBGGIDPC",
+            "QGUYFNIMUIQPHWJFG",
+            "ZIVBXKAURDPBYJWHG",
+            "TKTWCCEVHQSIJASCR",
+            "CULFUBJVQPFFJTYBZ",
+            "ZWQGKOHSQKNVHDOAV",
+            "BRMEOWGOODWTKPEPT",
+            "FUPOGPVCLWSHDJUVN",
+            "OSENCPRMJRINTCKOO"
+          ],
+          "seed": 14748188946682327002,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "LANTERN",
+      "mystery": 2,
+      "position": 3,
+      "subtheme": "List 3",
+      "type": "casefile",
+      "words": [
+        "ANCHOR",
+        "KEEL",
+        "LANTERN",
+        "MAST",
+        "SAIL"
+      ]
+    },
+    {
+      "clue": "Nothing happened at the Pier.",
+      "grids": [
+        {
+          "difficulty": "medium",
+          "grid_id": "p4-print",
+          "placements": [
+            {
+              "col": 8,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "WHALE"
+            },
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 0,
+              "word": "CRAB"
+            },
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 1,
+              "row": 2,
+              "word": "GULL"
+            },
+            {
+              "col": 7,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "SEAL"
+            }
+          ],
+          "rows": [
+            "NCOTHINGHA",
+            "PRPENEDATT",
+            "HAEGPIERJN",
+            "SBKDUQSSWD",
+            "YLHQYLBEHU",
+            "TOZIHYLAAK",
+            "EIBBXTTLLI",
+            "TYGYVWFWEA",
+            "PJDZSZRTNV",
+            "HXFOWTFXDI"
+          ],
+          "seed": 3562052168536245768,
+          "size": 10,
+          "source": "print"
+        },
+        {
+          "difficulty": "easy",
+          "grid_id": "p4-v12-easy",
+          "placements": [
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 7,
+              "word": "WHALE"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "CRAB"
+            },
+            {
+              "col": 5,
+              "dc": 1,
+              "dr": 0,
+              "row": 11,
+              "word": "GULL"
+            },
+            {
+              "col": 5,
+              "dc": 0,
+              "dr": 1,
+              "row": 2,
+              "word": "SEAL"
+            }
+          ],
+          "rows": [
+            "NOTHINGHAPPE",
+            "NEDATTHEPIER",
+            "TQUJGSWRADGG",
+            "TQSPGEAXMVJB",
+            "KDYYNAFUJKZN",
+            "MKRKGLKSPDVO",
+            "SZZAKVQAJHMO",
+            "NBPVMPKQMGWX",
+            "MGQMHGBRACHI",
+            "LXQAGDCXHRAS",
+            "WNYNIUSVOALY",
+            "NGPDVGULLBED"
+          ],
+          "seed": 9969198696119711201,
+          "size": 12,
+          "source": "video"
+        },
+        {
+          "difficulty": "medium",
+          "grid_id": "p4-v13-medium",
+          "placements": [
+            {
+              "col": 3,
+              "dc": 1,
+              "dr": 1,
+              "row": 4,
+              "word": "WHALE"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 1,
+              "row": 6,
+              "word": "CRAB"
+            },
+            {
+              "col": 10,
+              "dc": 0,
+              "dr": 1,
+              "row": 3,
+              "word": "GULL"
+            },
+            {
+              "col": 7,
+              "dc": 1,
+              "dr": 0,
+              "row": 0,
+              "word": "SEAL"
+            }
+          ],
+          "rows": [
+            "NOTHINGSEALHA",
+            "PPENEDATTHEPI",
+            "ERNQQEAPOTLIB",
+            "EMLKILXVZEGZP",
+            "UONWAQLSUZUJV",
+            "EYLXHKTZXZLSM",
+            "CRIWYAPCUVLYA",
+            "JKBUJHLQROKSL",
+            "JEJMSDHEWAQUV",
+            "AECGXBPEJIBQE",
+            "PQKVCOJSHGAGK",
+            "BJCBNZQAZYEKG",
+            "TACAJADBIEPIB"
+          ],
+          "seed": 9389894329717967398,
+          "size": 13,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p4-v15-hard",
+          "placements": [
+            {
+              "col": 1,
+              "dc": 0,
+              "dr": 1,
+              "row": 8,
+              "word": "WHALE"
+            },
+            {
+              "col": 6,
+              "dc": 0,
+              "dr": -1,
+              "row": 3,
+              "word": "CRAB"
+            },
+            {
+              "col": 8,
+              "dc": -1,
+              "dr": -1,
+              "row": 12,
+              "word": "GULL"
+            },
+            {
+              "col": 5,
+              "dc": -1,
+              "dr": 1,
+              "row": 11,
+              "word": "SEAL"
+            }
+          ],
+          "rows": [
+            "NOTHINBGHAPPENE",
+            "DATTHEAPIERJYDY",
+            "NFBFUCRDFEMOJEN",
+            "EGIEVRCKBFLJPUC",
+            "QGTJDEKPEVUMRQH",
+            "XPNBCFWIYWTULRG",
+            "LBHKPJMYNNNSGUT",
+            "XGPLUYUHKVNGKDJ",
+            "LWTYEETAAYOLCPU",
+            "UHPUNLUBDFXODHI",
+            "YAIASSLFPOSIBTU",
+            "LLVWASFUFFUZYSP",
+            "LEUMEDRLGHFOGXB",
+            "IIDAUKJOMJOGAAN",
+            "PALDJPUYQXEDSIW"
+          ],
+          "seed": 5100794623728377014,
+          "size": 15,
+          "source": "video"
+        },
+        {
+          "difficulty": "hard",
+          "grid_id": "p4-v17-hard",
+          "placements": [
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 4,
+              "word": "WHALE"
+            },
+            {
+              "col": 11,
+              "dc": 1,
+              "dr": -1,
+              "row": 14,
+              "word": "CRAB"
+            },
+            {
+              "col": 16,
+              "dc": -1,
+              "dr": 0,
+              "row": 4,
+              "word": "GULL"
+            },
+            {
+              "col": 9,
+              "dc": 0,
+              "dr": 1,
+              "row": 12,
+              "word": "SEAL"
+            }
+          ],
+          "rows": [
+            "NOTHINGHAPPENEDAT",
+            "THEPIERUFXUCMLINM",
+            "TFYOCJVQPBWTNMQRD",
+            "KGQLHSQQVBKBWHLAW",
+            "SWGUCQXJKWEEPLLUG",
+            "BVYDPUXMDHCTOAXND",
+            "LOOTTCSSHAYFNUNEG",
+            "MHYHXXIGKLOZDMQBB",
+            "WQQFVWHMREWXKKCUE",
+            "VOONCGAQTBQVLRUXB",
+            "TZGECCHWBVZYEONMF",
+            "NNSVFUATFXEBMABSM",
+            "BWNQKZTUTSELQAPIT",
+            "HQHPSXABCEJQRPYXZ",
+            "PEDIVQGBGAKCDDTPA",
+            "OKERKWNOQLWRUCZQD",
+            "EEZNNVWWHQZPHNXMY"
+          ],
+          "seed": 12164895009138175027,
+          "size": 17,
+          "source": "video"
+        }
+      ],
+      "missing_word": "CLERK",
+      "mystery": 2,
+      "position": 4,
+      "subtheme": "List 4",
+      "type": "casefile",
+      "words": [
+        "CLERK",
+        "CRAB",
+        "GULL",
+        "SEAL",
+        "WHALE"
+      ]
+    }
+  ],
+  "skipped": [],
+  "story": {
+    "cases": [
+      {
+        "position": 1,
+        "subtheme": "Elm Village",
+        "value": {
+          "beats": [
+            "The Baker was not in the Orchard. The search goes on.",
+            "The Brass Bell was not used. The search goes on."
+          ],
+          "clues": [
+            {
+              "fact": "not_at",
+              "names": [
+                "Baker",
+                "Orchard"
+              ]
+            },
+            {
+              "fact": "not_weapon",
+              "names": [
+                "Brass Bell"
+              ]
+            }
+          ],
+          "hints": [
+            "Look at who stayed indoors.",
+            "The Spade was moved.",
+            "The Gardener did it in the Orchard with the Spade."
+          ],
+          "items": [
+            "Spade",
+            "Brass Bell",
+            "Rope"
+          ],
+          "missing_words": [
+            "POTTING SHED",
+            "ROPE"
+          ],
+          "opening": "A bell rang once in Elm Village.",
+          "places": [
+            "Orchard",
+            "Potting Shed",
+            "Chapel"
+          ],
+          "port": "Elm Village",
+          "reveal": "The Gardener hid the Spade under the leaves.",
+          "solution": {
+            "culprit": "Gardener",
+            "item": "Spade",
+            "place": "Orchard"
+          },
+          "suspects": [
+            "Gardener",
+            "Baker",
+            "Vicar"
+          ]
+        }
+      },
+      {
+        "position": 2,
+        "subtheme": "Grey Harbour",
+        "value": {
+          "beats": [
+            "The Sailor held the Oar. The search goes on.",
+            "Nothing happened at the Pier. The search goes on."
+          ],
+          "clues": [
+            {
+              "fact": "carried",
+              "names": [
+                "Sailor",
+                "Oar"
+              ]
+            },
+            {
+              "fact": "not_scene",
+              "names": [
+                "Pier"
+              ]
+            }
+          ],
+          "hints": [
+            "Look at who stayed indoors.",
+            "The Hook was moved.",
+            "The Porter did it in the Net Loft with the Hook."
+          ],
+          "items": [
+            "Oar",
+            "Lantern",
+            "Hook"
+          ],
+          "missing_words": [
+            "LANTERN",
+            "CLERK"
+          ],
+          "opening": "The tide was out at Grey Harbour.",
+          "places": [
+            "Pier",
+            "Net Loft",
+            "Office"
+          ],
+          "port": "Grey Harbour",
+          "reveal": "The Porter left the Hook in the Net Loft.",
+          "solution": {
+            "culprit": "Porter",
+            "item": "Hook",
+            "place": "Net Loft"
+          },
+          "suspects": [
+            "Sailor",
+            "Porter",
+            "Clerk"
+          ]
+        }
+      }
+    ],
+    "finale": {
+      "position": 0,
+      "subtheme": "Finale",
+      "value": {
+        "confession": "It was me.",
+        "phrase": "HOME"
+      }
+    },
+    "pack": "fixture.v1"
+  }
+}

@@ -1,0 +1,26 @@
+# One theme skin: colours and font ids. Fonts must be listed in input/fonts/fonts.toml.
+# For another story, copy this file to config/themes/<name>.toml, change the values and pass
+# --theme <name>. A theme must keep every name below.
+[colors]
+background_top = "#2b2118"
+background_bottom = "#18120d"
+board_paper = "#f4ecdc"
+grid_line = "#8a7a62"
+letter = "#241c14"
+panel = "#3a2d21"
+text = "#f4ecdc"
+text_dim = "#b9a98d"
+accent = "#d9a441"
+highlight = "#f2c14e"
+highlight_alpha = 150
+# The cells that spell a hidden clue. It must look different from a found word.
+clue_highlight = "#4fa3a5"
+clue_highlight_alpha = 160
+bar_back = "#241c14"
+bar_fill = "#d9a441"
+bar_low = "#c8553d"
+
+[fonts]
+letter = "atkinson-bold"
+body = "atkinson-regular"
+heading = "oswald-bold"

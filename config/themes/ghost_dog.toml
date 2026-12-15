@@ -1,0 +1,26 @@
+# Skin from the Ghost Dog cover: its purple (#3b204f) shifted toward indigo and brightened, so the
+# detective's purple coat (#7b2f9e) stands out. Amber accent and cream paper come from the cover.
+# Fonts must be listed in input/fonts/fonts.toml. A theme must keep every name below.
+[colors]
+background_top = "#4a4cbd"
+background_bottom = "#2a2878"
+board_paper = "#fbf3e4"
+grid_line = "#8f93c9"
+letter = "#1e1b4d"
+panel = "#34318a"
+text = "#fff7ea"
+text_dim = "#cfd3f2"
+accent = "#f5ae3d"
+highlight = "#ffc94a"
+highlight_alpha = 150
+# The cells that spell a hidden clue. It must look different from a found word.
+clue_highlight = "#3ec7c2"
+clue_highlight_alpha = 160
+bar_back = "#1e1b4d"
+bar_fill = "#f5ae3d"
+bar_low = "#ff5d73"
+
+[fonts]
+letter = "atkinson-bold"
+body = "atkinson-regular"
+heading = "oswald-bold"

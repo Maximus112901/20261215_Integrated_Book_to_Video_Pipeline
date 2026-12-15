@@ -1,0 +1,72 @@
+# Written by `kdp_longform make-sounds`.
+# Rerun the command to remake them. Hand edits are lost.
+
+[[file]]
+path = "drone.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "heartbeat.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "creak.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "sting.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "thud.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "fall.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "hit.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "blip.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "motif.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "title_sting.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"

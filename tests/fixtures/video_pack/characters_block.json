@@ -1,0 +1,104 @@
+[
+  {
+    "full": {
+      "licence": "assets/rigs/tester/LICENCES.toml",
+      "path": "assets/rigs/tester/character_full.svg",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000002"
+    },
+    "id": "tester",
+    "name": "Tester",
+    "name_source": "owner",
+    "parts": [
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": null,
+        "part": "torso",
+        "path": "assets/rigs/tester/torso.svg",
+        "pivot": [
+          512,
+          700
+        ],
+        "rest": true,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": null,
+        "z": 20
+      },
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": "torso",
+        "part": "head",
+        "path": "assets/rigs/tester/head.svg",
+        "pivot": [
+          512,
+          395
+        ],
+        "rest": true,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": null,
+        "z": 40
+      },
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": "head",
+        "part": "eyes_closed",
+        "path": "assets/rigs/tester/eyes_closed.svg",
+        "pivot": [
+          512,
+          700
+        ],
+        "rest": false,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": "eyes",
+        "z": 50
+      },
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": "head",
+        "part": "eyes_open",
+        "path": "assets/rigs/tester/eyes_open.svg",
+        "pivot": [
+          512,
+          700
+        ],
+        "rest": true,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": "eyes",
+        "z": 50
+      },
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": "head",
+        "part": "mouth_closed",
+        "path": "assets/rigs/tester/mouth_closed.svg",
+        "pivot": [
+          512,
+          700
+        ],
+        "rest": true,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": "mouth",
+        "z": 50
+      },
+      {
+        "licence": "assets/rigs/tester/LICENCES.toml",
+        "parent": "head",
+        "part": "mouth_open",
+        "path": "assets/rigs/tester/mouth_open.svg",
+        "pivot": [
+          512,
+          700
+        ],
+        "rest": false,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000001",
+        "swap": "mouth",
+        "z": 50
+      }
+    ],
+    "viewbox": [
+      0,
+      0,
+      1024,
+      1536
+    ]
+  }
+]

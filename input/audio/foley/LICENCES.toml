@@ -1,0 +1,93 @@
+# Written by `kdp_longform import-audio`.
+# Rerun the command after editing sources.toml. Hand edits are lost.
+
+[[file]]
+path = "pen_clicking.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Pen Clicking by YouTube Audio Library (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "YouTube Audio Library - Pen Clicking.mp3"
+track = "Pen Clicking"
+artist = "YouTube Audio Library"
+attribution = "Pen Clicking (YouTube Audio Library sound effect)"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "magic_chime.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Magic Chime by YouTube Audio Library (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "YouTube Audio Library - Magic Chime.mp3"
+track = "Magic Chime"
+artist = "YouTube Audio Library"
+attribution = "Magic Chime (YouTube Audio Library sound effect)"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "paper_folding.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Paper Folding by YouTube Audio Library (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "YouTube Audio Library - Paper Folding.mp3"
+track = "Paper Folding"
+artist = "YouTube Audio Library"
+attribution = "Paper Folding (YouTube Audio Library sound effect)"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "clock_ticking.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Clock Ticking by YouTube Audio Library (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "YouTube Audio Library - Clock Ticking.mp3"
+track = "Clock Ticking"
+artist = "YouTube Audio Library"
+attribution = "Clock Ticking (YouTube Audio Library sound effect)"
+downloaded = "2026-12-06"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
+
+[[file]]
+path = "tick.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "chime.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "page.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "clock.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"
+
+[[file]]
+path = "thud.wav"
+licence = "original work, synthesized by this repository's code, no third-party material"
+source = "src/kdp_longform/infrastructure/sound_maker.py"
+commercial_use = true
+accessed = "2026-12-10"

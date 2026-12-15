@@ -1,0 +1,266 @@
+{
+ "full": {
+  "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+  "path": "puzzlebook/assets/rigs/ghost-dog/character_full.svg",
+  "sha256": "c8fdc354dcea069f675ee0ddee78d324bc0626d86976cfacb4f0021a0dd07449"
+ },
+ "id": "ghost-dog",
+ "name": "Ghost Dog",
+ "name_source": "pack",
+ "parts": [
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "leg_front_far",
+   "path": "puzzlebook/assets/rigs/ghost-dog/leg_front_far.svg",
+   "pivot": [
+    370,
+    690
+   ],
+   "rest": true,
+   "sha256": "445b3ed73177ff88ebcd5663cf7d621ed8a8d6bc9e279298f290215b57f5430d",
+   "swap": null,
+   "z": 10
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "leg_back_far",
+   "path": "puzzlebook/assets/rigs/ghost-dog/leg_back_far.svg",
+   "pivot": [
+    575,
+    705
+   ],
+   "rest": true,
+   "sha256": "ec97e2d2932b23adb2f52ca43191a908b1ce7e88c337d5fba807ae06d1786030",
+   "swap": "hind_far",
+   "z": 11
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "haunch_far",
+   "path": "puzzlebook/assets/rigs/ghost-dog/haunch_far.svg",
+   "pivot": [
+    575,
+    705
+   ],
+   "rest": false,
+   "sha256": "a1ff7c7390e66d6c71dda4f5283296abf77dc8572ac40a5fad5f127205483e3c",
+   "swap": "hind_far",
+   "z": 12
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "tail",
+   "path": "puzzlebook/assets/rigs/ghost-dog/tail.svg",
+   "pivot": [
+    712,
+    585
+   ],
+   "rest": true,
+   "sha256": "805d5af42753083f2c3b8cbd93c4b078eacd2c09984f01aa0ff1879c6bce5c1e",
+   "swap": null,
+   "z": 15
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": null,
+   "part": "body",
+   "path": "puzzlebook/assets/rigs/ghost-dog/body.svg",
+   "pivot": [
+    425,
+    690
+   ],
+   "rest": true,
+   "sha256": "2ebb3e1b4ad5c906255ce5858da2e009b3c6f144dad02fd5d2ff419520728166",
+   "swap": null,
+   "z": 20
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "leg_front_near",
+   "path": "puzzlebook/assets/rigs/ghost-dog/leg_front_near.svg",
+   "pivot": [
+    475,
+    690
+   ],
+   "rest": true,
+   "sha256": "e279770fea18e1f81f49528237240f685515b8075ab4aceabfd612843aec000a",
+   "swap": null,
+   "z": 22
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "leg_back_near",
+   "path": "puzzlebook/assets/rigs/ghost-dog/leg_back_near.svg",
+   "pivot": [
+    675,
+    665
+   ],
+   "rest": true,
+   "sha256": "8e25ec022013b450117be121117106a408b76179e6c3647d2ba4d1fa101aee4e",
+   "swap": "hind_near",
+   "z": 23
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "haunch_near",
+   "path": "puzzlebook/assets/rigs/ghost-dog/haunch_near.svg",
+   "pivot": [
+    675,
+    665
+   ],
+   "rest": false,
+   "sha256": "de78e87b56733951ead8e88bc11f3b22a920466e874193c6e89a088ba628d3b2",
+   "swap": "hind_near",
+   "z": 24
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "head",
+   "path": "puzzlebook/assets/rigs/ghost-dog/head.svg",
+   "pivot": [
+    465,
+    505
+   ],
+   "rest": true,
+   "sha256": "7b296d1d9d86796d6b32b0a5d8b02969031110af143d1a39d01ab25d47fa466b",
+   "swap": null,
+   "z": 30
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "head",
+   "part": "eyes_closed",
+   "path": "puzzlebook/assets/rigs/ghost-dog/eyes_closed.svg",
+   "pivot": [
+    420,
+    340
+   ],
+   "rest": false,
+   "sha256": "c151bf73cb19988e101d8300493fc4cd39446c921288eadac56abfbf76cc6cb2",
+   "swap": "eyes",
+   "z": 31
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "head",
+   "part": "eyes_open",
+   "path": "puzzlebook/assets/rigs/ghost-dog/eyes_open.svg",
+   "pivot": [
+    420,
+    340
+   ],
+   "rest": true,
+   "sha256": "e8417451168ce1b378c2b3409fda68b4aae412964b1e68b491666af6f1694557",
+   "swap": "eyes",
+   "z": 31
+  },
+  {
+   "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+   "parent": "body",
+   "part": "collar",
+   "path": "puzzlebook/assets/rigs/ghost-dog/collar.svg",
+   "pivot": [
+    465,
+    515
+   ],
+   "rest": true,
+   "sha256": "e11e28fa7d548afec18ace2f74ef81820034ab40aa866d99cba70c463e57dee0",
+   "swap": null,
+   "z": 40
+  }
+ ],
+ "poses": [
+  {
+   "front": [],
+   "name": "stand",
+   "swaps": {
+    "hind_far": "leg_back_far",
+    "hind_near": "leg_back_near"
+   },
+   "turns": {}
+  },
+  {
+   "front": [],
+   "name": "sniff",
+   "swaps": {
+    "hind_far": "leg_back_far",
+    "hind_near": "leg_back_near"
+   },
+   "turns": {
+    "head": -40,
+    "tail": -12
+   }
+  },
+  {
+   "front": [],
+   "name": "look_up",
+   "swaps": {
+    "hind_far": "leg_back_far",
+    "hind_near": "leg_back_near"
+   },
+   "turns": {
+    "head": 20
+   }
+  },
+  {
+   "front": [],
+   "name": "head_tilt",
+   "swaps": {
+    "hind_far": "leg_back_far",
+    "hind_near": "leg_back_near"
+   },
+   "turns": {
+    "head": -13
+   }
+  },
+  {
+   "front": [],
+   "name": "tail_wag",
+   "swaps": {
+    "hind_far": "leg_back_far",
+    "hind_near": "leg_back_near"
+   },
+   "turns": {
+    "head": 4,
+    "tail": 26
+   }
+  },
+  {
+   "front": [],
+   "name": "sit",
+   "swaps": {
+    "hind_far": "haunch_far",
+    "hind_near": "haunch_near"
+   },
+   "turns": {
+    "body": 17,
+    "collar": -12,
+    "haunch_far": -17,
+    "haunch_near": -17,
+    "head": -17,
+    "leg_front_far": -17,
+    "leg_front_near": -17
+   }
+  }
+ ],
+ "role": "companion",
+ "sheet": {
+  "licence": "puzzlebook/assets/rigs/ghost-dog/LICENCES.toml",
+  "path": "out/ghost_dog_murder_mystery_word_search/video_pack/case-001-ghost-dog.png",
+  "sha256": "fdb7f15236ba352c8c0757c0471f471f64ff4b93a856b4dd1f855d4773640c63"
+ },
+ "viewbox": [
+  0,
+  0,
+  1024,
+  1024
+ ]
+}

@@ -1,0 +1,44 @@
+# Written by `kdp_longform import-audio`.
+# Rerun the command after editing sources.toml. Hand edits are lost.
+
+[[file]]
+path = "breath_1.wav"
+licence = "Own recording by the channel owner. No third-party material."
+source = "Breath 1 by channel owner (not applicable: the owner's own recording)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "breath 1.m4a"
+track = "Breath 1"
+artist = "channel owner"
+attribution = ""
+downloaded = "2026-12-07"
+terms_url = "not applicable: the owner's own recording"
+terms_note = "Recorded by the owner on 2026-12-07 in a quiet room, for use in the channel's videos."
+
+[[file]]
+path = "breath_2.wav"
+licence = "Own recording by the channel owner. No third-party material."
+source = "Breath 2 by channel owner (not applicable: the owner's own recording)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "breath 2.m4a"
+track = "Breath 2"
+artist = "channel owner"
+attribution = ""
+downloaded = "2026-12-07"
+terms_url = "not applicable: the owner's own recording"
+terms_note = "Recorded by the owner on 2026-12-07 in a quiet room, for use in the channel's videos."
+
+[[file]]
+path = "breath_3.wav"
+licence = "Own recording by the channel owner. No third-party material."
+source = "Breath 3 by channel owner (not applicable: the owner's own recording)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "breath 3.m4a"
+track = "Breath 3"
+artist = "channel owner"
+attribution = ""
+downloaded = "2026-12-07"
+terms_url = "not applicable: the owner's own recording"
+terms_note = "Recorded by the owner on 2026-12-07 in a quiet room, for use in the channel's videos."

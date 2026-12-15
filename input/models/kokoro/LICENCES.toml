@@ -1,0 +1,16 @@
+# Model files for the local narrator (ADR 0003). Listed only after opening the model card and the
+# kokoro-onnx release page. The SHA-256 of each file is pinned in config/audio.toml.
+
+[[file]]
+path = "kokoro-v1.0.onnx"
+licence = "Apache-2.0 (weights, per the Kokoro-82M model card); ONNX export by kokoro-onnx (MIT)"
+source = "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1 (model: https://huggingface.co/hexgrad/Kokoro-82M)"
+commercial_use = true
+accessed = "2026-12-05"
+
+[[file]]
+path = "voices-v1.0.bin"
+licence = "Apache-2.0 (voices of Kokoro-82M v1.0, per the model card)"
+source = "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.1 (model: https://huggingface.co/hexgrad/Kokoro-82M)"
+commercial_use = true
+accessed = "2026-12-05"
