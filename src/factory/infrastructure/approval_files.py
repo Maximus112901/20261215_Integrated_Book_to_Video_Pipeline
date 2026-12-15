@@ -1,0 +1,168 @@
+"""Files for approvals: proposals and receipts as JSON, records as appended TOML (ADR 0003).
+
+`.claude/hooks/record_receipt.py` writes receipts in the format of `JsonReceiptStore`. Both
+sides are plain JSON on purpose, because the hook runs without this package.
+"""
+
+import hashlib
+import json
+from pathlib import Path, PurePosixPath
+
+from factory.domain.approval import (
+    ART_APPROVAL,
+    SHA256,
+    VIDEO_APPROVAL,
+    Answer,
+    Proposal,
+    Receipt,
+)
+
+PROPOSALS = Path("approvals/proposals")
+RECEIPTS = Path("approvals/receipts")
+ART_APPROVALS_FILE = Path("video/config/art-approvals.toml")
+
+
+def _load(path: Path) -> dict:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"{path} is not a JSON object")
+    return data
+
+
+class JsonProposalStore:
+    def __init__(self, root: Path) -> None:
+        self._folder = root / PROPOSALS
+
+    def save(self, proposal: Proposal) -> None:
+        self._folder.mkdir(parents=True, exist_ok=True)
+        data = {
+            "approval_id": proposal.approval_id,
+            "kind": proposal.kind,
+            "file": proposal.file,
+            "sha256": proposal.sha256,
+            "fields": proposal.fields,
+            "applied": False,
+        }
+        path = self._folder / f"{proposal.approval_id}.json"
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+    def list_open(self) -> list[Proposal]:
+        if not self._folder.exists():
+            return []
+        found = []
+        for path in sorted(self._folder.glob("*.json")):
+            data = _load(path)
+            if data.get("applied"):
+                continue
+            found.append(
+                Proposal(
+                    data["approval_id"],
+                    data["kind"],
+                    data["file"],
+                    data["sha256"],
+                    dict(data.get("fields", {})),
+                )
+            )
+        return found
+
+    def mark_applied(self, approval_id: str) -> None:
+        path = self._folder / f"{approval_id}.json"
+        data = _load(path)
+        data["applied"] = True
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+class JsonReceiptStore:
+    def __init__(self, root: Path) -> None:
+        self._folder = root / RECEIPTS
+
+    def find(self, approval_id: str) -> Receipt | None:
+        path = self._folder / f"{approval_id}.json"
+        if not path.exists():
+            return None
+        data = _load(path)
+        sha256 = data.get("sha256", "")
+        if not isinstance(sha256, str) or SHA256.fullmatch(sha256) is None:
+            raise ValueError(f"receipt {approval_id} holds no valid SHA-256")
+        return Receipt(approval_id, sha256, Answer(data["answer"]), str(data["answered_on"]))
+
+    def save(self, receipt: Receipt) -> None:
+        self._folder.mkdir(parents=True, exist_ok=True)
+        data = {
+            "approval_id": receipt.approval_id,
+            "sha256": receipt.sha256,
+            "answer": receipt.answer.value,
+            "answered_on": receipt.answered_on,
+        }
+        path = self._folder / f"{receipt.approval_id}.json"
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+class RepositoryHasher:
+    def __init__(self, root: Path) -> None:
+        self._root = root.resolve()
+
+    def sha256_of(self, file: str) -> str | None:
+        path = (self._root / file).resolve()
+        # A proposal must not point outside the repository.
+        if self._root not in path.parents or not path.is_file():
+            return None
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _quote(text: str) -> str:
+    # A JSON string is a valid TOML basic string for the text that the fields hold.
+    return json.dumps(text, ensure_ascii=False)
+
+
+class TomlRecordWriter:
+    """Appends one `[[approval]]` entry. It never edits or removes an existing entry."""
+
+    def __init__(self, root: Path) -> None:
+        self._root = root
+
+    def write(self, proposal: Proposal, answered_on: str) -> None:
+        if proposal.kind == ART_APPROVAL:
+            target, entry = self._art_entry(proposal, answered_on)
+        elif proposal.kind == VIDEO_APPROVAL:
+            target, entry = self._video_entry(proposal, answered_on)
+        else:
+            raise ValueError(f"unknown kind {proposal.kind!r}")
+        path = self._root / target
+        existing = path.read_text(encoding="utf-8") if path.exists() else ""
+        if f'sha256 = "{proposal.sha256}"' in existing:
+            return
+        separator = "" if not existing or existing.endswith("\n\n") else "\n"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(existing + separator + entry, encoding="utf-8")
+
+    def _art_entry(self, proposal: Proposal, answered_on: str) -> tuple[Path, str]:
+        parts = PurePosixPath(proposal.file).parts
+        if parts[0] != "book":
+            raise ValueError("an art approval covers a file under book/")
+        entry = (
+            "[[approval]]\n"
+            f"path = {_quote('/'.join(parts[1:]))}\n"
+            f'sha256 = "{proposal.sha256}"\n'
+            f"approved_on = {answered_on}\n"
+        )
+        return ART_APPROVALS_FILE, entry
+
+    def _video_entry(self, proposal: Proposal, answered_on: str) -> tuple[Path, str]:
+        parts = PurePosixPath(proposal.file).parts
+        if len(parts) < 4 or parts[:2] != ("book", "designs"):
+            raise ValueError("a video approval covers a file under book/designs/<slug>/")
+        basis = proposal.fields.get("basis", "")
+        if not basis:
+            raise ValueError("a video approval needs a `basis` field")
+        target = Path(*parts[:3]) / "video" / "LICENCES.toml"
+        entry = (
+            "[[approval]]\n"
+            f"picture = {_quote(parts[-1])}\n"
+            f'sha256 = "{proposal.sha256}"\n'
+            "video_use = true\n"
+            f"video_use_basis = {_quote(basis)}\n"
+            'approved_by = "owner"\n'
+            f"approved_on = {answered_on}\n"
+        )
+        return target, entry

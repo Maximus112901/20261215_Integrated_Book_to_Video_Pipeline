@@ -18,3 +18,6 @@ __pycache__/
 # OS and editors
 .DS_Store
 Thumbs.db
+
+# Approvals: proposals and receipts are local to the owner's machine (ADR 0003)
+approvals/

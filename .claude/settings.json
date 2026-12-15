@@ -18,6 +18,8 @@
       "Edit(/**/*.db)",
       "Edit(/**/*.sqlite)",
       "Edit(/**/*.sqlite3)",
+      "Edit(/approvals/receipts/**)",
+      "Edit(/video/config/art-approvals.toml)",
       "Bash(uv publish*)",
       "PowerShell(uv publish*)",
       "Bash(rm -rf *)",
@@ -84,6 +86,16 @@
     ],
     "PreToolUse": [
       {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard_questions.py\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
         "matcher": "Bash|PowerShell",
         "hooks": [
           {
@@ -100,6 +112,16 @@
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run --no-project --quiet python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/record_receipt.py\"",
+            "timeout": 15
+          }
+        ]
+      },
       {
         "matcher": "WebSearch|WebFetch",
         "hooks": [

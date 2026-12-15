@@ -1,6 +1,6 @@
 # ADR 0003: The owner approves licence records by question and answer
 
-- **Status:** Accepted (2026-12-15). The owner approved the plan. The answer format is not yet tested.
+- **Status:** Accepted (2026-12-15). The owner approved the plan. Tested and built in Run D (2026-12-15).
 - **Size:** Decision (see `AGENTS.md`).
 
 ## Context
@@ -25,7 +25,11 @@ Guards:
 
 The rule that lets Claude sign a case scene likeness after a fixed check (book ADR 0030) stays.
 
-**Test before build.** The hooks page lists an `answers` input that Claude does not set, but it does not show what a hook receives after an answer [4]. Confirm this in a real session. If it does not work, the owner runs `factory approve` in a terminal. That command refuses a non-interactive shell.
+**Test result (2026-12-15, Claude Code).** A `PostToolUse` hook on `AskUserQuestion` receives the answers in `tool_input.answers` and `tool_response.answers`, keyed by question text. The test input showed `duration_ms: 2`, so the hook cannot tell who chose. The `PreToolUse` guard (denies a call that holds `answers`) and the fixed question prefix `[approve:<id>]` carry the control. A live round trip wrote a receipt, and a changed file voided it.
+
+**Built.** `factory approve propose|answer|apply|list` in `src/factory/`. Hooks `record_receipt.py` and `guard_questions.py`. Kinds built: `art-approval` (`video/config/art-approvals.toml`) and `video-approval` (a design's `video/LICENCES.toml`). Not built yet: licence flags, likeness records and spec re-approval. They still follow the old hand-edited route. Receipts and proposals are in the git-ignored `approvals/`. An agent shell could still write a receipt with a script, because the guard matches text and is not a sandbox. Staging `video/config/art-approvals.toml` is blocked for an agent by the path guard, so the owner stages it.
+
+**Test before build (done).** The hooks page lists an `answers` input that Claude does not set, but it does not show what a hook receives after an answer [4]. Confirm this in a real session. If it does not work, the owner runs `factory approve` in a terminal. That command refuses a non-interactive shell.
 
 ## Alternatives considered
 

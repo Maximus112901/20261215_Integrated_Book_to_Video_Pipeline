@@ -5,9 +5,16 @@ import re
 import sys
 from pathlib import Path
 
+from factory.adapters.approve_command import run_approve
 from factory.adapters.console_report import describe
 from factory.application.sync_book import sync_book
 from factory.domain.sync import FAILED_STATUS
+from factory.infrastructure.approval_files import (
+    JsonProposalStore,
+    JsonReceiptStore,
+    RepositoryHasher,
+    TomlRecordWriter,
+)
 from factory.infrastructure.child_processes import ChildPackImporter, ChildPackWriter
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,11 +29,32 @@ def _parser() -> argparse.ArgumentParser:
         "sync", help="write the video packs of a book and import them, changing only what differs"
     )
     sync.add_argument("--book", required=True, help="slug of the book")
+    approve = commands.add_parser(
+        "approve", help="record the owner's approvals from answered questions (ADR 0003)"
+    )
+    steps = approve.add_subparsers(dest="step", required=True)
+    propose = steps.add_parser("propose", help="prepare one item for a question")
+    propose.add_argument("--id", required=True)
+    propose.add_argument("--kind", required=True)
+    propose.add_argument("--file", required=True, help="path from the repository root")
+    propose.add_argument("--basis", default="", help="why the use is allowed (video-approval)")
+    answer = steps.add_parser("answer", help="the owner answers in a terminal (fallback)")
+    answer.add_argument("--id", required=True)
+    steps.add_parser("apply", help="write a record for each approved proposal")
+    steps.add_parser("list", help="show the open proposals")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "approve":
+        return run_approve(
+            args,
+            JsonProposalStore(ROOT),
+            JsonReceiptStore(ROOT),
+            RepositoryHasher(ROOT),
+            TomlRecordWriter(ROOT),
+        )
     if SLUG.fullmatch(args.book) is None:
         print(f"error: {args.book!r} is not a book slug", file=sys.stderr)
         return FAILED_STATUS

@@ -1,0 +1,33 @@
+"""What `approve` needs from the file system. The infrastructure layer implements these."""
+
+from typing import Protocol
+
+from factory.domain.approval import Proposal, Receipt
+
+
+class ProposalStore(Protocol):
+    def save(self, proposal: Proposal) -> None: ...
+
+    def list_open(self) -> list[Proposal]:
+        """Proposals that no record has been written for."""
+        ...
+
+    def mark_applied(self, approval_id: str) -> None: ...
+
+
+class ReceiptStore(Protocol):
+    def find(self, approval_id: str) -> Receipt | None: ...
+
+    def save(self, receipt: Receipt) -> None: ...
+
+
+class FileHasher(Protocol):
+    def sha256_of(self, file: str) -> str | None:
+        """The SHA-256 of a repository file, or None when it is missing."""
+        ...
+
+
+class RecordWriter(Protocol):
+    def write(self, proposal: Proposal, answered_on: str) -> None:
+        """Append the owner's record for an approved proposal. Never write the same record twice."""
+        ...
