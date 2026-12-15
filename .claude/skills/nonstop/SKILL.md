@@ -1,7 +1,7 @@
 ---
 name: nonstop
 description: Run a Slice or Decision task from research to completion with one stop at the start for the owner's decisions. Only the owner starts it, with /nonstop <task>.
-argument-hint: <task, for example Phase 1>
+argument-hint: <task, for example Run A>
 disable-model-invocation: true
 model: sonnet
 ---
@@ -17,7 +17,7 @@ This skill adds an order of work to the [slice skill](../slice/SKILL.md). The ru
 ## 1. Prepare (no code)
 
 1. Read the roadmap, then the decisions that cover the task. Read the code that the task touches.
-2. Load the project skill for each kind of work in the task. These skills live under `book/.claude/skills/` once the book project is here (roadmap Phase 1):
+2. Load the project skill for each kind of work in the task. These skills live under `book/.claude/skills/` once the book project is here (roadmap Run A):
 
 | Work | Skill |
 |---|---|
