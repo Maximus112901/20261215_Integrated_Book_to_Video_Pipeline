@@ -8,15 +8,15 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
-- **Date:** 2026-12-16
+- **Date:** 2026-12-17
 - **Built and pushed before today's work:** Runs A, B and G, Run F items 2 to 7, Run C items 1 and 2 (4f3abb9, without `research feedback`), and Runs D and E in part. Details are in [Done](#done) and the run sections.
-- **Acts structure built (branch `acts-structure`, not pushed, [ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md)):** a second case video order behind `"structure": "acts"`, the script lint, the shape card, `script` and `plan --structure acts`. The old order stays the default. The gate passed. `/simplify`, `/code-review` and `/security-review` are not run.
-- **First acts script:** `case-004-acts.json` in the git-ignored `video/input/` (Ghost Dog case 2, already uploaded in the old order). No FAIL, 3 warnings, about 22 min estimated. No video or voice is rendered. The owner has not read or approved it.
-- **Open on that script:** 37 to 44 s without narration from the last word call of a puzzle to the next line (the word's timer included), act 1 runs 5.5 min (aim 4), and the hunch is disproved at puzzle 8. The pack cover has no licence record, so there is no book mention or end screen.
-- **Next:** consult claude.ai on voice and pacing. The owner then decides the character rules that book and video share ([voice-style.md](voice-style.md)) and contractions, and allows the test video.
+- **Acts structure built (branch `acts-structure`, not pushed, [ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md)):** a second case video order behind `"structure": "acts"`, the script lint, the shape card, `script` and `plan --structure acts`. The old order stays the default. The gate passed and `/simplify` ran on the 2026-12-17 changes. `/code-review` and `/security-review` are not run.
+- **First acts script:** `case-004-acts.json` in the git-ignored `video/input/` (Ghost Dog case 2, already uploaded in the old order). Every script check passes, about 17.9 min estimated. No video or voice is rendered. The owner has not read or approved it. The pack cover has no licence record, so there is no book mention or end screen.
+- **claude.ai advice applied ([ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md), amendment 1):** shorter steps after each timer, the hunch rule and check, a new opening, two equal openers now fail. The owner approved [voice-style.md](voice-style.md) with contractions, and a hunch that is right in 1 video of 4. Still quiet: 7 to 9 s after each evidence line (the case note and the board).
+- **Next:** the owner reads the script and allows the test video. It checks the faster light-up and whether viewers pause at the spoken question.
 - **Not built:** the book page screen and suspect portraits (a later screen plan), the moment planner hook, rig actors in a moment, story-key placeholders, the item 4 scene record and its video timeline, and a real-names list.
 - **Run C, next:** item 3 needs the owner's chart and large print themes and an approved concept. Price and hardcover need the owner's cost estimate. After Run C: the [review pass](#after-run-c-review-pass). Pre-flight finding: the Cruise, Ghost Dog and Historical interiors draw 0.5 pt lines, under KDP's 0.75 pt. The owner decides.
-- **Narrator:** `audiobook-seed11-f1` ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md), amendment 5). Round 2 of `video/scripts/voice_ab.py` is ready and was not run. Owner gates: listen to the pauses in a render, check a real stem (O3), approve the style guide and answer YouTube's AI-use question. The compressor test is open.
+- **Narrator:** `audiobook-seed11-f1` ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md), amendment 5). Round 2 of `video/scripts/voice_ab.py` is ready and was not run. Owner gates: listen to the pauses in a render, check a real stem (O3) and answer YouTube's AI-use question. The compressor test is open.
 - **Owner gates, Run E:** the prologue sample pages (`book/scripts/prologue_sample.py`) and the print cost of +2 pages per case. The draft moment clip (`video/scripts/moment_draft.py`). The Gemini plate prompts ([video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md)), their licence entries and the batch `plates-001`. Nothing is signed or approved.
 - **Run D, open:** licence-flag and spec re-approval kinds in `factory approve` (design in the Run D section). The likeness kind is built, but no record has been signed through it yet (older owner records exist). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check). The two approval kinds stopped: a shell command that wrote all of their edits was denied with no reason, and nothing was written. The owner decides how to go on. the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Gemini terms: the owner accepted them on 2026-12-15 (re-check at the 2027-01-05 policy update). Gemini prompts are reference-based and background only ([§8](../video/docs/thumbnail-gemini-prompts.md)). Likeness signing waits for Run C.
 - **Assets, left:** shared themes (merge `design.toml` with video themes and palettes, a later Slice). The owner deletes the unused `video/input/fonts/`. A held case with a changed file now only warns, because no copy is kept.
@@ -149,7 +149,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 
 Items 2 to 7 are built (2026-12-16, [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). Item 1 (other mysteries) is dropped (owner, 2026-12-16): cases 4 to 6 stay book-only. Cloning a person's voice is in the [BACKLOG](BACKLOG.md). The listening checks are in the status section.
 
-- [ ] **Item 7, style guide:** the owner approves or replaces [voice-style.md](voice-style.md). The lint and the book prompts already use it.
+- [x] **Item 7, style guide:** the owner approved [voice-style.md](voice-style.md) on 2026-12-17. The lint and the book prompts use it.
 
 ### Run G: modular video production
 
@@ -189,7 +189,7 @@ Run this once, when Run C is finished. It covers the code of Runs D, E, F, G and
 
 What was built before the merge of the roadmaps is in [HISTORY.md](HISTORY.md).
 
-- Acts structure for case videos (2026-12-16, on branch `acts-structure`, outside the runs): a second video order with its script rules ([ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md)). Not yet used in a render.
+- Acts structure for case videos (2026-12-16, on branch `acts-structure`, outside the runs): a second video order with its script rules ([ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md)). claude.ai's design advice applied on 2026-12-17 (amendment 1). Not yet used in a render.
 - Run C items 1 and 2 (2026-12-16): pre-flight panel, large print beat check and concept handoff.
 - Run B (2026-12-15): one parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>` ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)).
 - Run G (2026-12-16): clip cache, scene review files, scene sheet and scene edit loop ([ADR 0026](../video/docs/decisions/0026-scene-clip-cache-key.md)).

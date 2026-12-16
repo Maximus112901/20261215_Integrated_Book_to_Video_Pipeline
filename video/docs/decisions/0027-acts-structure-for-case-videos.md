@@ -44,3 +44,19 @@ No paper or standard supports this order, the timings or the word counts. They a
 - "Stake" is a word list, so it is a WARN.
 - A voice line's real length differs from the estimate that `script` uses.
 - Two video screens of the design do not exist: the book page, and portraits with the suspect text. A later screen plan covers them.
+
+## Amendment 1 (2026-12-17): pacing, hunch and openers
+
+claude.ai reviewed the built structure before any render. Its advice is judgment and arithmetic. No study, platform guidance or viewer data supports it.
+
+| Change | Value or rule |
+|---|---|
+| Shorter steps after a timer (`[episode]` of `case_file.toml`) | reveal 3 s, 0.25 s per word, missing word 2 s, clue 3 s |
+| Other words of a puzzle | light one by one in video puzzles 1, 5 and 10, all at once in the rest, with one tick |
+| Planned time from the last timer to the start of the evidence line | 8.6 to 14.6 s (about 30.5 s before) |
+| New lint check "Hunch survives" | FAIL if an innocent hunch suspect is cleared by the act break. WARN if another stays open longer, or if the hunch dies by puzzle 6 |
+| Openers | 2 lines in a row with the same first word now FAIL (3 before) |
+
+**Not adopted:** the advice to speak the evidence line over the light-up. The clue sentence shows only after the light-up and the missing word, so the narrator would say a clue before the screen shows it. The steps are shorter instead, and the order stays.
+
+**Not heard or seen:** the faster light-up. It needs a test render.

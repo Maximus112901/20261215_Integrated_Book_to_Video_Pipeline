@@ -373,6 +373,7 @@ PUZZLE_LISTS = (
     "leftover_guess_puzzles",
     "coordinate_after_puzzles",
     "game_after_puzzles",
+    "acts_full_sweep_puzzles",
 )
 LIST_KEYS = ("grid_by_puzzle", *PUZZLE_LISTS)
 ZERO_OK = ("spotlights_per_puzzle", "who_did_it_s")  # 0 turns the part off
@@ -404,6 +405,7 @@ def load_case_episode(path: Path) -> CaseEpisodeSettings:
         ("update_build_s", "update_s"),
         ("case_board_build_s", "case_board_s"),
         ("solution_build_s", "solution_min_s"),
+        ("acts_clue_build_s", "acts_clue_s"),
     ):
         if getattr(settings, build) > getattr(settings, total):
             raise ConfigError(f"{path}: [episode] {build} must fit in {total}")

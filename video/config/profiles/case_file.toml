@@ -85,5 +85,15 @@ game_answer_s = 10.0
 game_reveal_s = 5.0
 # The acts structure (ADR 0027): the vote countdown, and the length band of its videos.
 acts_vote_s = 10.0
+# The acts structure shortens the silent steps after the last timer, so the evidence line starts
+# sooner. The order stays: the words light up, the missing word, the clue sentence, then the line.
+acts_spotlight_reveal_s = 3.0
+acts_reveal_per_word_s = 0.25
+acts_missing_s = 2.0
+acts_clue_s = 3.0
+acts_clue_build_s = 2.0
+# Puzzles of the video (1 is the first) that light the other words one by one. The rest light
+# them all at once.
+acts_full_sweep_puzzles = [1, 5, 10]
 acts_length_min_s = 960.0
 acts_length_max_s = 1440.0

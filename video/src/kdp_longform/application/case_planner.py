@@ -598,11 +598,22 @@ def plan_case_episode(
         number = index + 1
         backdrop = number
         chapter(f"Puzzle {number}")
+        round_timings = timings
+        if spec.acts:  # less silence between the last timer and the evidence line (ADR 0027)
+            one_by_one = number in screens.acts_full_sweep_puzzles
+            round_timings = dataclasses.replace(
+                timings,
+                spotlight_reveal_s=screens.acts_spotlight_reveal_s,
+                reveal_per_word_s=screens.acts_reveal_per_word_s if one_by_one else 0.0,
+                missing_s=screens.acts_missing_s,
+                clue_s=screens.acts_clue_s,
+                clue_build_s=screens.acts_clue_build_s,
+            )
         round_plan = plan_case_round(
             book,
             choice.puzzle,
             choice.grid_id,
-            timings,
+            round_timings,
             spotlights=[spotlight.word for spotlight in choice.spotlights],
             leftover_guess=choice.leftover_guess,
             countdown_s=choice.timer_s,
@@ -1054,6 +1065,8 @@ def _round_sounds(
     if plan.guess_s:
         end = start_s + plan.clue_start_s
         events += [SoundEvent(end - i, CLOCK) for i in range(1, int(timings.spotlight_tick_s) + 1)]
-    events += [SoundEvent(start_s + found_at, TICK) for found_at in plan.found_times_s]
+    # Words that light together make one tick, not a stack of them.
+    found = dict.fromkeys(plan.found_times_s)
+    events += [SoundEvent(start_s + found_at, TICK) for found_at in found]
     events.append(SoundEvent(start_s + plan.clue_start_s, CHIME))
     return events

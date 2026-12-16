@@ -15,11 +15,12 @@ from kdp_longform.application.acts_draft import acts_draft
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
-from kdp_longform.application.release_qa import FAIL, PASS
+from kdp_longform.application.release_qa import FAIL, PASS, WARN
 from kdp_longform.application.script_lint import script_checks
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.domain.deduction import reveal_order
 from kdp_longform.domain.errors import PlanError
+from kdp_longform.domain.narration import TICK
 from kdp_longform.infrastructure.art_library import ArtBuild
 from kdp_longform.infrastructure.config import (
     load_audio_settings,
@@ -135,10 +136,11 @@ def _set_evidence(index, value):
             lambda raw: raw["rounds"][0]["spotlights"][0]["lines"].__setitem__("prompt", "Go."),
             "Timed words and silent timers",
         ),
+        (_set_line("hint_2", "Stuck again? Ask which people the clues keep away."), "Line openers"),
         (lambda raw: raw["acts"]["opening"].__setitem__(0, "Dead " * 13), "Hook first line"),
         (
             lambda raw: raw["acts"].__setitem__(
-                "contract", [f"{n} " + "wait " * 35 for n in ("One", "Two", "Three")]
+                "contract", [f"{n} " + "so " * 60 for n in ("One", "Two", "Three")]
             ),
             "Promise, proof, plan, persona",
         ),
@@ -148,6 +150,49 @@ def test_each_rule_fails_its_own_break(book, build, rules, sample, change, name)
     raw = copy.deepcopy(sample)
     change(raw)
     assert _checks(book, build, rules, raw)[name].status == FAIL
+
+
+def test_the_evidence_line_follows_the_last_timer_closely(build, sample):
+    """Video puzzles 1, 5 and 10 light the other words one by one. The rest light them at once."""
+    spec, plan = build(sample)
+    rounds, at = [], 0.0
+    for segment in plan.segments:
+        if segment.kind == "case_round" and segment.start_frame == 0:
+            rounds.append((at, segment.round_plan))
+        at += segment.frames / plan.fps
+    assert len(rounds) == len(spec.rounds)
+    for number, ((start, round_plan), choice) in enumerate(
+        zip(rounds, spec.rounds, strict=True), start=1
+    ):
+        timer_end = start + round_plan.found_times_s[len(round_plan.spotlights) - 1]
+        said = next(
+            cue
+            for cue in plan.cues
+            if str(cue.text) == str(choice.evidence[0]) and cue.start_s > timer_end
+        )
+        # A bridge line between the words and the clue adds its own length.
+        assert said.start_s - timer_end <= 15.0, number
+        assert said.start_s >= start + round_plan.clue_start_s + round_plan.clue_build_s, number
+        assert (round_plan.reveal_per_word_s > 0) == (number in (1, 5, 10)), number
+    ticks = [event.start_s for event in plan.sounds if event.sound == TICK]
+    assert len(ticks) == len(set(ticks))
+
+
+@pytest.mark.parametrize(
+    "suspect, after_puzzle, status",
+    [
+        ("Supply Clerk", 2, PASS),  # cleared last, at puzzle 8
+        ("Young Apprentice", 2, WARN),  # another suspect stays open longer
+        ("Young Apprentice", 4, FAIL),  # cleared by puzzle 4, at the act break
+        ("Weather Watcher", 9, PASS),  # a right hunch has nothing to survive
+    ],
+)
+def test_the_hunch_must_outlive_the_act_break(
+    book, build, rules, sample, suspect, after_puzzle, status
+):
+    raw = copy.deepcopy(sample)
+    raw["hunch"] = {"suspect": suspect, "after_puzzle": after_puzzle}
+    assert _checks(book, build, rules, raw)["Hunch survives"].status == status
 
 
 def test_an_episode_must_differ_from_the_one_before(book, build, rules, sample):
@@ -192,6 +237,7 @@ def test_a_draft_is_a_valid_spec_with_placeholders(book, settings):
     text = acts_draft(themed.text, book.story.mysteries[0])
     spec = parse_case_spec(text, book, allow_placeholders=True)
     assert spec.acts is not None and "TODO:" in text
+    assert spec.hunch.suspect == "Supply Clerk"
 
 
 def test_script_command_writes_the_script_and_approve_blocks_a_fail(

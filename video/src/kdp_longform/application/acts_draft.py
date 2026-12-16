@@ -10,7 +10,7 @@ from pack_contract.story import Mystery
 
 from kdp_longform.application.acts_block import STRUCTURE, UNUSED_LINES
 from kdp_longform.application.episode_spec import PLACEHOLDER_PREFIX
-from kdp_longform.domain.deduction import reveal_order
+from kdp_longform.domain.deduction import latest_cleared, reveal_order
 
 DRAFT_WORDS = 3
 DRAFT_TIMER_S = 12
@@ -37,8 +37,10 @@ def acts_draft(themed_text: str, mystery: Mystery) -> str:
     lines.pop("hint_2", None)
     lines["outro"] = "Case closed. Mind how you go, detective."
     steps = reveal_order(mystery)
+    act_break = positions[min(DRAFT_BOARD_CHECK_AFTER, len(positions)) - 1]
     document.update(
         structure=STRUCTURE,
+        hunch={"suspect": latest_cleared(mystery), "after_puzzle": act_break},
         lines=lines,
         shape={
             "hook_form": "todo",
@@ -54,7 +56,7 @@ def acts_draft(themed_text: str, mystery: Mystery) -> str:
             "meet": [_todo("suspects, places and items")],
             "checks": [
                 {
-                    "after_puzzle": positions[min(DRAFT_BOARD_CHECK_AFTER, len(positions)) - 1],
+                    "after_puzzle": act_break,
                     "lines": [_todo("act break: what is crossed off, then the hunch")],
                 }
             ],

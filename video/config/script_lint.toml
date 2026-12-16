@@ -42,3 +42,5 @@ repeat_words = 6          # a sentence this long must not be said twice
 same_sentences_max = 3    # with each of the last two episodes
 opener_words = 4          # a slot opens differently from the last two episodes
 same_card_share = 0.5     # of the shape card's choices
+opener_run = 2            # this many lines in a row may not open with the same word
+relay_hunch_puzzles = 6   # a hunch that dies by this puzzle needs a second one

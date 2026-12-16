@@ -30,41 +30,42 @@
   },
   "acts": {
     "opening": [
-      "I only climbed these stairs to get out of the storm.",
-      "Then the pale dog stopped at a door. By dawn, the visiting lamp inspector was dead."
+      "Somebody on this rock killed the lamp inspector.",
+      "I only came up here to get out of the storm."
     ],
-    "promise": "Five people on this rock, and one of them is lying. Can you name them before I do?",
-    "persona": "I'm Auburn Curls. In a fog, I trust boots before words.",
+    "promise": "Five suspects, one killer. Find them before I do.",
+    "persona": "I'm Auburn Curls, and I trust boots before words.",
     "contract": [
       "Every clue lands on this board.",
-      "Every grid you'll see comes straight out of this book.",
+      "And every grid you'll see comes straight out of this book.",
       "Find the words, collect the clues, and name your suspect before I name mine."
     ],
     "meet": [
-      "Five suspects. The Young Apprentice. The Lamp Trimmer. The Ferry Pilot. The Supply Clerk. The Weather Watcher.",
-      "Five places. The Lamp Room, the Signal Gallery, the Boat Shed, the Oil Store and the Winding Stair.",
-      "And five things one of them could have carried.",
-      "A storm has pinned them all here. First, the stairs."
+      "The suspects: the Young Apprentice, the Lamp Trimmer, the Ferry Pilot, the Supply Clerk and the Weather Watcher.",
+      "Five of them, and one did it.",
+      "The places: the Lamp Room, the Signal Gallery, the Boat Shed, the Oil Store and the Winding Stair.",
+      "And five things one of them could've carried.",
+      "A storm's pinned them all here. First, the stairs."
     ],
     "checks": [
       {
         "after_puzzle": 2,
         "lines": [
           "Two places are quiet already.",
-          "My hunch: the Supply Clerk. A clerk does love things tidy.",
+          "My hunch: the Supply Clerk. Nothing on my board puts them anywhere yet.",
           "Let's see if the fog agrees."
         ]
       }
     ],
     "your_turn": [
-      "The board is full. One last test before you decide.",
-      "That last clue cleared a suspect. Which one?",
-      "The Supply Clerk. My own suspect, saved by a pair of dry boots."
+      "My board's full. One last test before you decide.",
+      "Think back to the gulls: one clue cleared a suspect. Which one?",
+      "The Supply Clerk. My own suspect, cleared by a witness, not by me."
     ],
     "reveal": [
       "Four quiet places. The Lamp Room, the Signal Gallery, the Oil Store, the Winding Stair. That leaves the Boat Shed.",
-      "The Young Apprentice left no wet marks. The Ferry Pilot would not go near it. The Supply Clerk's boots were dry.",
-      "The Lamp Trimmer was among the oil cans.",
+      "The Young Apprentice left no wet marks. The Ferry Pilot wouldn't go near it. The Supply Clerk's boots were dry.",
+      "And the Lamp Trimmer was among the oil cans.",
       "That leaves the Weather Watcher, and the Gutting Knife in that coat."
     ]
   },
@@ -78,7 +79,7 @@
         "reveal": "All those steps. Someone should sue the architect."
       },
       "evidence": [
-        "The Lamp Room first. I touch the glass, and it is cold and undisturbed."
+        "The Lamp Room first. I touch the glass, and it's cold and undisturbed."
       ],
       "spotlights": [
         {
@@ -135,7 +136,7 @@
       },
       "evidence": [
         "A tip comes in. Someone saw the Weather Watcher slip the Gutting Knife into a coat.",
-        "My note: a knife in a coat is not yet a crime scene."
+        "My note: a knife in a coat isn't yet a crime scene."
       ],
       "spotlights": [
         {
@@ -234,7 +235,7 @@
         "intro": "Something is rattling."
       },
       "evidence": [
-        "The Ferry Pilot would not go near the Boat Shed in that sea."
+        "The Ferry Pilot wouldn't go near the Boat Shed in that sea."
       ],
       "spotlights": [
         {
@@ -297,8 +298,8 @@
         "reveal": "Even the birds look guilty."
       },
       "evidence": [
-        "I have a witness who watched the Supply Clerk counting crates.",
-        "Where? Nobody says. My hunch is wobbling."
+        "A witness speaks up for the Supply Clerk. The book is blunt: innocent.",
+        "There goes my hunch. Back to the board."
       ],
       "spotlights": [
         {
@@ -402,7 +403,7 @@
       "after_puzzle": 2,
       "word": "WICK",
       "lines": {
-        "prompt": "Two copies of one corner. Four letters have changed. Spell them.",
+        "prompt": "Two copies of one corner. Spell the four letters that changed.",
         "reveal": "Wick. Something to light our way."
       }
     },
@@ -430,11 +431,11 @@
     "after_puzzle": 2
   },
   "lines": {
-    "hint_1": "Stuck? Here is a push, and only a small one. Cross out every quiet place, and see which is left.",
+    "hint_1": "Stuck? Here's a push, and only a small one: cross out every quiet place, and see which is left.",
     "hint_2": "Still nothing? Ask which people the clues keep away from that place.",
-    "who": "Pencils down. Who did it? Say it in the comments before I do.",
-    "solution": "Hold that thought. Someone is about to be very unhappy.",
-    "teaser_book": "The next case is waiting in the book. Three cases appear only there.",
+    "who": "Pencils down: who did it? Say it in the comments before I do.",
+    "solution": "Hold that thought. Someone's about to be very unhappy.",
+    "teaser_book": "Your next case is waiting in the book. Three cases appear only there.",
     "teaser_close": "Three more cases are waiting in the book, and they never appear on this channel.",
     "verdict": "I had the Supply Clerk down for it. Strike that from the record.",
     "outro": "Case closed. Mind how you go, detective."

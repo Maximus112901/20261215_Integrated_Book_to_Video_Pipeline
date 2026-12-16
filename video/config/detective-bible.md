@@ -32,6 +32,12 @@ A spec with `"structure": "acts"` does not use signature lines 1 and 2 above. It
 - **Voice:** first person, present tense in the case. Warm, dry, a little vain, quick to admit a wrong guess. Never mean about a suspect. Say "we", "you" and "I". Many viewers are older: use plain words and no slang.
 - **Persona:** one new line per episode, tied to the setting. Never reuse one.
 - **Hunch or note:** one per act, labelled "My hunch:" or "My note:". It is never a clue.
+- **Who the hunch picks:** the culprit in about 1 video of 4. Otherwise the innocent suspect whose clearing clue comes last. A clue clears a suspect when it calls them innocent, or says where they were or weren't. Never pick one cleared by the act break.
+- **Why:** give a fact that the board shows now, for example "Nothing on my board puts them anywhere yet." Never a guess about their character.
+- **Late enough:** if the last clearing clue is puzzle 6 or earlier, add a second "My hunch:" line at the turn.
+- **End of the hunch:** the book's own clue kills it on screen, in one short line. The close pays it off.
+- **Roll calls:** one for suspects and one for places, each one sentence, with a short comment after it.
+- **Openers:** two lines in a row never open with the same word. The word calls are the exception.
 - **Humor:** at most one dry joke per act, never about the victim.
 - **Timers:** only "Find <word>.", and at most one tease per puzzle.
 - **Beats:** where the detective is, what is found or heard, what it clears. Say only what the book clue says.
@@ -62,7 +68,7 @@ The fixed idea: **every clue you need is on screen, and every puzzle comes from 
 - **One opinion.** 1 or 2 light sentences that are not about the plot: a puzzle word, the setting or a mystery cliché. Put it in a natural pause.
 - **A log entry.** Fill `hunch_suspect`, `hunch_correct` and `opinion_topic` in `output/release-log.csv` after `release`.
 
-The hunch is right in about 2 of 3 videos. Check the log before you choose.
+The hunch is right in about 1 of 4 videos (owner, 2026-12-17). Check the log before you choose.
 
 ## Never
 

@@ -11,6 +11,25 @@ from pack_contract.story import Mystery
 
 from kdp_longform.domain.errors import PlanError
 
+# Clue kinds that a viewer reads as clearing a suspect whom they name.
+_CLEARING = ("not_culprit", "not_at", "at")
+
+
+def clearing_clue(mystery: Mystery, suspect: str) -> int:
+    """The first puzzle (from 0) whose clue clears an innocent suspect as a viewer reads it: the
+    book calls them innocent, or says where they were or were not. The number of clues when no
+    clue does. This is not the solver's proof, which often needs the place first."""
+    for index, clue in enumerate(mystery.clues):
+        if any(fact[0] in _CLEARING and suspect in fact[1:] for fact in clue.facts()):
+            return index
+    return len(mystery.clues)
+
+
+def latest_cleared(mystery: Mystery) -> str:
+    """The innocent suspect who stays open longest, the best one for a hunch."""
+    innocent = [name for name in mystery.suspects if name != mystery.solution.culprit]
+    return max(innocent, key=lambda name: clearing_clue(mystery, name))
+
 
 def reveal_order(mystery: Mystery) -> tuple[Step, ...]:
     """The deductions of the reveal, in order. `Step.clues` holds fact indexes."""

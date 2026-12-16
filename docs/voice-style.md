@@ -2,7 +2,7 @@
 
 One guide for the words of the book and the video. The goal is text that sounds like one person telling a story, not like a form.
 
-**Status:** draft. The owner has not approved it.
+**Status:** approved by the owner on 2026-12-17. The character and the split into shared, video and book rules come from claude.ai's advice. No study or viewer test supports them.
 
 It does not override any domain rule in [AGENTS.md](../AGENTS.md#domain-rules-non-negotiable). Facts, names and counts still come from the book's data. Text that a model writes is still AI-generated for disclosure.
 
@@ -16,16 +16,30 @@ It does not override any domain rule in [AGENTS.md](../AGENTS.md#domain-rules-no
 | Signature lines in the [detective bible](../video/config/detective-bible.md#signature-lines) | no, keep their words exactly | allowed |
 | Titles, descriptions, listings | no | never |
 
-## Rules
+## Character (shared)
 
-1. **Use contractions.** Write "it's", "don't", "we'll", "can't" and "that's". Keep the long form only for stress: "You did not."
+The detective is warm, dry, a little vain and quick to admit a mistake. The detective is never mean about a suspect.
+
+It applies to video narration and to first-person or dialogue text in future books. Book story text stays in the third person, and published books do not change. When a video retells it, keep the book's names and nouns exactly.
+
+## Shared rules
+
+1. **Use contractions.** In speech and dialogue. A clue sentence on screen stays as the book wrote it. Write "it's", "don't", "we'll", "can't" and "that's". Keep the long form only for stress: "You did not."
 2. **Mix sentence lengths.** Follow a long sentence with a short one. Do not write 3 sentences in a row of nearly the same length.
-3. **Add light fillers, not many.** Use "well", "now", "so", "right", "look" or "you know". Use at most one in every 4 lines. Never use one in two lines in a row.
-4. **Vary the openers.** Two lines in a row do not start with the same word.
-5. **Avoid list cadence.** Do not write "the rope, the lamp, and the key" for effect. Name one thing, or two. A list of 3 suspects that the plot needs is fine.
+3. **Add light fillers, not many.** Use "well", "now", "so", "right", "look" or "you know". Use at most one in every 4 lines. Never use one in two lines in a row. Never use one in a hook, a clue line or an evidence line.
+4. **Vary the openers.** Two lines in a row do not start with the same word. The word calls ("Find lens.") are the exception.
+5. **Avoid list cadence.** Do not write "the rope, the lamp, and the key" for effect. Name one thing, or two. A list of 3 suspects that the plot needs is fine. So is one roll call of suspects and one of places in a video, each as one sentence, with a short comment after it.
 6. **Talk to one person.** Say "you". Ask a real question and wait for it.
 7. **Let a thought change.** "It was the porter. Or so I thought."
 8. **Use plain words.** Say "looked at", not "examined closely". Cut "indeed", "moreover" and "however".
+
+## Video only
+
+The rules of the acts structure are in the [detective bible](../video/config/detective-bible.md#the-acts-structure-adr-0027): timer silence, the hunch, one joke per act, hints, vote, reveal, banned phrases and the script lint.
+
+## Book only
+
+The third-person story prose and the illustrated scenes. The [book prompt](../book/puzzlebook/content/prompts/voice-style.v1.txt) carries the shared rules.
 
 ## Examples
 

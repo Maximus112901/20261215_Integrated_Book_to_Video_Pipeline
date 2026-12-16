@@ -15,6 +15,7 @@ from kdp_longform.application.release_qa import FAIL, PASS, WARN, Check
 from kdp_longform.application.repetition_guard import normalize, spec_lines
 from kdp_longform.application.shape_card import same_share, shape_card
 from kdp_longform.domain.case_episode import CaseEpisodeSpec
+from kdp_longform.domain.deduction import clearing_clue, latest_cleared
 from kdp_longform.domain.delivery_markers import plain_words
 from kdp_longform.domain.episode_plan import EpisodePlan
 
@@ -46,6 +47,8 @@ class ScriptRules:
     repeat_words: int
     same_sentences_max: int
     opener_words: int
+    opener_run: int
+    relay_hunch_puzzles: int
     same_card_share: float
 
 
@@ -75,10 +78,11 @@ def script_checks(
         _banned(said, spec, rules),
         _sentence_length(said, spec, rules),
         _short_lines(said, spec, rules),
-        _openers(said),
+        _openers(said, rules),
         _repeats(said, earlier, rules),
         _culprit(said, spec, mystery),
         _beat_names(spec, mystery),
+        _hunch(spec, mystery, rules),
         _timed(spec, rules),
         *_hook(spec, plan, rules),
         _board_time(plan, rules),
@@ -131,7 +135,7 @@ def _short_lines(said: list[str], spec: CaseEpisodeSpec, rules: ScriptRules) -> 
     return _check("Very short lines per act", (), warns)
 
 
-def _openers(said: list[str]) -> Check:
+def _openers(said: list[str], rules: ScriptRules) -> Check:
     fails, run = [], []
     for line in said:
         if _WORD_CALL.fullmatch(line):  # the fixed call repeats by design
@@ -139,8 +143,8 @@ def _openers(said: list[str]) -> Check:
             continue
         first = normalize(line).split()[:1]
         run = [*run, line] if run and normalize(run[-1]).split()[:1] == first else [line]
-        if len(run) == 3:
-            fails.append(f"three lines open with {' '.join(first)!r}: {run}")
+        if len(run) == rules.opener_run:
+            fails.append(f"{len(run)} lines in a row open with {' '.join(first)!r}: {run}")
     return _check("Line openers", fails)
 
 
@@ -198,6 +202,27 @@ def _beat_names(spec: CaseEpisodeSpec, mystery: Mystery) -> Check:
         if not named & stated:
             fails.append(f"{where}: the beat names nothing that its clue names")
     return _check("Beats match the book clues and the board", fails)
+
+
+def _hunch(spec: CaseEpisodeSpec, mystery: Mystery, rules: ScriptRules) -> Check:
+    """An innocent hunch must still be open at the act break, and should die as late as it can."""
+    name = "Hunch survives"
+    hunch = spec.hunch
+    if hunch is None or hunch.suspect == mystery.solution.culprit:
+        return _check(name, ())
+    positions = [choice.puzzle for choice in spec.rounds]
+    act_break = positions.index(hunch.after_puzzle)  # puzzles of the video, from 0
+    cleared = clearing_clue(mystery, hunch.suspect)
+    if cleared <= act_break:
+        early = f"{hunch.suspect} is cleared by puzzle {cleared + 1}, before the hunch"
+        return _check(name, [early])
+    warns = []
+    later = latest_cleared(mystery)
+    if clearing_clue(mystery, later) > cleared:
+        warns.append(f"{later} stays open longer than {hunch.suspect}")
+    elif cleared < min(rules.relay_hunch_puzzles, len(mystery.clues)):
+        warns.append(f"cleared at puzzle {cleared + 1}: add a second 'My hunch:' line at the turn")
+    return _check(name, (), warns)
 
 
 def _timed(spec: CaseEpisodeSpec, rules: ScriptRules) -> Check:
