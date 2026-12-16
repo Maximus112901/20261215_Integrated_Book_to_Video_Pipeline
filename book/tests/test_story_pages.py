@@ -154,7 +154,7 @@ def test_a_pack_with_pages_prints_its_wording_and_the_same_page_count(story_sess
 
 # Pinned before the page wording moved into the pack (ADR 0021, step 9b): a book on a pack with no
 # [pages] section must print the same bytes. Update only when story pages are meant to change.
-STORY_BOOK_SHA256 = "5dc3a1f605047306c9ff9e648dc034859d8ca1bf01a0b900a67ffa9b47f71c0c"
+STORY_BOOK_SHA256 = "d9d87e411d24de6f1bb012197d94e12b52dc48c1ec1b5c2e0e19d2f09315e58d"
 
 
 def test_story_interior_bytes_are_unchanged_for_a_pack_without_pages(story_session):

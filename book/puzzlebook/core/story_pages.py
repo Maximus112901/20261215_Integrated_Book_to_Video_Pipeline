@@ -252,6 +252,7 @@ def draw_reveals(
 
 PANEL_MIN_PT = 14  # a panel caption is read at a glance, so it is never smaller (the brief)
 SILHOUETTE_HEIGHT_PT = 200
+SILHOUETTE_FOOT_PT = 12
 
 
 def draw_prologue_scene(
@@ -272,12 +273,13 @@ def draw_prologue_scene(
             y = _wrapped(canvas, geometry, paragraph, y)
     y = _wrapped(canvas, geometry, f"{prologue.planted} {prologue.two_meaning}", y)
     content = geometry.content
-    room = y - content.y
+    foot = content.y + SILHOUETTE_FOOT_PT  # clear of the page number
+    room = y - foot
     if room < SILHOUETTE_HEIGHT_PT * 0.6:
         raise ValueError("The prologue scene page does not have room for the silhouette")
     height = min(SILHOUETTE_HEIGHT_PT, room)
     width = height * 0.8
-    box = Rect(geometry.center_x - width / 2, content.y, width, height)
+    box = Rect(geometry.center_x - width / 2, foot, width, height)
     draw_silhouette(canvas, box, (prologue.detail,))
     return [_body_used(geometry, content.y)]
 
@@ -291,15 +293,16 @@ def draw_prologue_notice(
     left, right = geometry.content.x, geometry.content.x + geometry.content.width
     body = geometry.scale.body_pt
     for _ in range(3):
-        y -= body * 1.4
+        y -= body * 1.8  # room to write by hand
         canvas.line(left, y, right, y)
-    y -= body
+    y -= body * 1.6
     y = _wrapped(canvas, geometry, wording.notice_suspects, y)
     box = body * 1.1
     for name in mystery.suspects:
-        if y - box < geometry.content.y:
+        box_bottom = y - body * 0.2  # level with the name's baseline
+        if box_bottom < geometry.content.y:
             raise ValueError("The notice page does not have room for every suspect")
-        canvas.rect(left, y - box + body * 0.3, box, box)
+        canvas.rect(left, box_bottom, box, box)
         canvas.setFont(BODY_FONT, body)
         canvas.drawString(left + box + 8, y, name)
         y -= box * 1.5

@@ -94,7 +94,7 @@ def draw_stamp(
     canvas.rotate(tilt)
     canvas.setLineWidth(1.4)
     canvas.rect(-width / 2, -height / 2, width, height)
-    canvas.setLineWidth(0.5)
+    canvas.setLineWidth(0.75)
     canvas.rect(-width / 2 + 2, -height / 2 + 2, width - 4, height - 4)
     canvas.setFont(BOLD_FONT, size)
     canvas.drawCentredString(0, -size * 0.35, text)
@@ -127,7 +127,7 @@ def draw_magnifier(canvas, content: Rect, left: float, bottom: float, size: floa
     canvas.setFillGray(TAB_GREY)
     canvas.setLineWidth(size * 0.04)
     canvas.circle(lens_x, lens_y, radius, stroke=1, fill=1)
-    canvas.setLineWidth(size * 0.015)
+    canvas.setLineWidth(max(size * 0.015, 0.75))
     canvas.arc(
         lens_x - radius * 0.62,
         lens_y - radius * 0.62,
@@ -148,7 +148,7 @@ def draw_fingerprint(canvas, content: Rect, left: float, bottom: float, size: fl
     rings = 7
     canvas.saveState()
     canvas.setLineCap(1)
-    canvas.setLineWidth(size * 0.022)
+    canvas.setLineWidth(max(size * 0.022, 0.75))
     for ring in range(1, rings + 1):
         radius = size / 2 * ring / rings
         # A fixed gap per ring, rotated ring by ring, breaks the circles like ridges.

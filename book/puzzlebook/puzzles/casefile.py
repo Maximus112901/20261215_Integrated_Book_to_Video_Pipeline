@@ -195,7 +195,7 @@ class CaseFile:
         grid_top = inner.y + inner.height
         canvas.saveState()
         canvas.setStrokeGray(0.35)
-        canvas.setLineWidth(0.6)
+        canvas.setLineWidth(0.75)
         for row, col in data["clue_cells"]:
             canvas.circle(
                 grid_left + (col + 0.5) * cell, grid_top - (row + 0.5) * cell, cell * 0.45

@@ -9,7 +9,6 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.pdfgen.canvas import Canvas
 
 from puzzlebook.config import Config
 from puzzlebook.core.detective_style import (
@@ -25,6 +24,7 @@ from puzzlebook.core.layout import (
     effective_solutions_per_page,
     page_geometry,
 )
+from puzzlebook.core.line_floor import LineFloorCanvas
 from puzzlebook.core.models import BookSpec
 from puzzlebook.core.paths import ASSETS_DIR
 from puzzlebook.core.scene import (
@@ -222,7 +222,8 @@ def _draw_puzzle_page(
     if note:  # story books: where this puzzle's letter goes in the final puzzle
         canvas.setFont(BODY_FONT, scale.note_pt)
         # Below the tab's rule when there is one; the header height is the same either way.
-        note_drop = tab_height_pt(heading) + 12 if tabbed else heading + 14
+        # A large note needs more drop, or its capitals touch the tab's rule.
+        note_drop = tab_height_pt(heading) + max(12, scale.note_pt + 2) if tabbed else heading + 14
         canvas.drawString(content.x, top - note_drop, note)
         header += scale.note_pt + 6
     if beat:  # story books with narrative: one line of story under the note, above the grid
@@ -315,11 +316,16 @@ def render_interior(
     # invariant=1 fixes the dates and document id, so the same book gives the same bytes (NFR-2).
     # initialFontName: ReportLab otherwise lists unembedded Helvetica in every page's resources.
     floor = config.layout.type_floor
-    # Only a large print book gets the checking canvas, so other books are drawn as before.
+    drawing = {
+        "invariant": 1,
+        "initialFontName": BODY_FONT,
+        "min_line_pt": config.kdp.preflight.min_line_pt,
+    }
+    # Only a large print book gets the canvas that also checks text sizes.
     canvas = (
-        FloorCanvas(str(out_path), invariant=1, initialFontName=BODY_FONT, floor=floor)
+        FloorCanvas(str(out_path), floor=floor, **drawing)
         if floor
-        else Canvas(str(out_path), invariant=1, initialFontName=BODY_FONT)
+        else LineFloorCanvas(str(out_path), **drawing)
     )
     per_page = effective_solutions_per_page(config, plugin.solutions_per_page)
     canvas.setTitle(book.title)

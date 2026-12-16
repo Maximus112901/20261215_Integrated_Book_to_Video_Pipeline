@@ -54,6 +54,7 @@ puzzlebook/
     db.py              # opens the SQLite file; schema version guard (PRAGMA user_version) and append-only triggers on the provenance log
     migrations.py      # backs up and upgrades an older database file (ADR 0011)
     layout.py          # trim/bleed/margins, PagePlan (§6); `plan_pages` takes an optional `StoryShape` and with none gives the plain word search plan; `PageGeometry` carries the book's `TypeScale`
+    line_floor.py      # `LineFloorCanvas`, the interior canvas: no line under `kdp.preflight.min_line_pt`
     type_floor.py      # ADR 0035: `FloorCanvas`, a canvas that refuses text under a large print book's floor
     story_shape.py     # ADR 0019 item 5: plain data for the story pages (mysteries, per-puzzle letter and box) and the printed page total; no plugin or pack import
     story_pages.py     # draws the story pages (how to play, case board, verdict, final puzzle, hints, final answer, and with narrative text a prologue, an opening per case, reveals, the epilogue and a beat under each puzzle note) from `StoryShape`; the wording is `StoryShape.wording` (`StoryWording`, built-in text unless a pack has a `[pages]` section)

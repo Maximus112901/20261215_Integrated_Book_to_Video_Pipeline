@@ -20,6 +20,7 @@ margin_in = 0.5
 min_pt = 7
 
 # The pre-flight panel (B5). It only warns or reports; it blocks no build.
+# min_line_pt is also the drawing floor: the interior canvas draws no line thinner than it.
 # Line width and grey fill: KDP "Save Your Manuscript File" (topic G202145060), accessed
 # 2026-12-16. KDP calls the 10% grey fill a recommendation.
 # Blank pages: KDP "Fix Paperback and Hardcover Formatting Issues" (topic G201834260), accessed

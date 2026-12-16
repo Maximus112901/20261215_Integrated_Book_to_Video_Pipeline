@@ -13,9 +13,10 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Acts structure built (merged into `master`, not pushed, [ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md)):** a second case video order behind `"structure": "acts"`, the script lint, the shape card, `script` and `plan --structure acts`. The old order stays the default. The gate passed. `/simplify` ran. `/code-review` found 9 defects, all fixed. The security review was done by hand (no finding), because the skill needs `origin/HEAD`, which this clone does not set.
 - **First acts script:** `case-004-acts.json` in the git-ignored `video/input/` (Ghost Dog case 2, already uploaded in the old order). Every script check passes, about 17.1 min estimated. No video or voice is rendered. The owner has not read or approved it. The pack cover has no licence record, so there is no book mention or end screen.
 - **claude.ai advice applied ([ADR 0027](../video/docs/decisions/0027-acts-structure-for-case-videos.md), amendment 1):** shorter steps after each timer, the hunch rule and check, a new opening, two equal openers now fail. The owner approved [voice-style.md](voice-style.md) with contractions, and a hunch that is right in 1 video of 4. Amendment 2 cut the silence after each evidence line to 4.3 s and set the vote pause to 10 s.
-- **Next:** the owner pushes or allows the push of `master`, reads the script and allows the test video (faster light-up, 2.5 s boards, the spoken question). Work that needs no owner input: `research feedback` (Run C item 2).
+- **Next (owner, 2026-12-17):** publish a new book first: [Run I](#runs-h-and-i-publish-the-next-book). Video work, the owner gates below and the push wait for the upload.
+- **Run H done, not committed:** a scratch large print `cruise.v5` book exports with no pre-flight FAIL and no thin line warning, and the gate passed. The owner looks at `book/previews/large-print-rehearsal/` and keeps or drops the prologues (+2 pages a case, about 170 pages at 60 puzzles). Run I: the cover has no "Large Print" badge yet, and traced interior art can still draw thin seam lines.
 - **Not built:** the book page screen and suspect portraits (a later screen plan), the moment planner hook, rig actors in a moment, story-key placeholders, the item 4 scene record and its video timeline, and a real-names list.
-- **Run C, next:** item 3 needs the owner's chart and large print themes and an approved concept. Price and hardcover need the owner's cost estimate. After Run C: the [review pass](#after-run-c-review-pass). Pre-flight finding: the Cruise, Ghost Dog and Historical interiors draw 0.5 pt lines, under KDP's 0.75 pt. The owner decides.
+- **Run C, next:** item 3 is now Runs H and I and needs an approved concept. Price and hardcover need the owner's cost estimate, after Run I. After Run C: the [review pass](#after-run-c-review-pass). Pre-flight finding: the Cruise, Ghost Dog and Historical interiors draw 0.5 pt lines, under KDP's 0.75 pt. The owner decides.
 - **Narrator:** `audiobook-seed11-f1` ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md), amendment 5). Round 2 of `video/scripts/voice_ab.py` is ready and was not run. Owner gates: listen to the pauses in a render, check a real stem (O3) and answer YouTube's AI-use question. The compressor test is open.
 - **Owner gates, Run E:** the prologue sample pages (`book/scripts/prologue_sample.py`) and the print cost of +2 pages per case. The draft moment clip (`video/scripts/moment_draft.py`). The Gemini plate prompts ([video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md)), their licence entries and the batch `plates-001`. Nothing is signed or approved.
 - **Run D, open:** licence-flag and spec re-approval kinds in `factory approve` (design in the Run D section). The likeness kind is built, but no record has been signed through it yet (older owner records exist). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check). The two approval kinds stopped: a shell command that wrote all of their edits was denied with no reason, and nothing was written. The owner decides how to go on. the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Gemini terms: the owner accepted them on 2026-12-15 (re-check at the 2027-01-05 policy update). Gemini prompts are reference-based and background only ([§8](../video/docs/thumbnail-gemini-prompts.md)). Likeness signing waits for Run C.
@@ -32,7 +33,17 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 
 Each run is one `/nonstop Run <letter>` session, in order. A new run starts only where the run needs something from the owner. A large run can take more than one session: the status section records where to resume. Each part keeps its own gate. If one part stops, the run goes on with the parts that do not depend on it.
 
-Runs A and B are the integration. Runs D, E, F and C hold the open work of both old roadmaps. Run G is new (owner, 2026-12-16). The order is D, E, F, G, C, then the [review pass](#after-run-c-review-pass). Run C is the last build run because the book uses stills and design assets that Runs D and E create. The letters did not change, because other documents refer to them. "Book Run 8" and "video Run 13" are the old run names.
+Runs A and B are the integration. Runs D, E, F and C hold the open work of both old roadmaps. Run G is new (owner, 2026-12-16). The letters did not change, because other documents refer to them. "Book Run 8" and "video Run 13" are the old run names.
+
+**Order from 2026-12-17 (owner):** publish a new book first.
+
+1. **Run H, press ready:** [details](#runs-h-and-i-publish-the-next-book). No owner input to start.
+2. **Run I, book one:** [details](#runs-h-and-i-publish-the-next-book). It needs the owner's claude.ai concept reply.
+3. **Run J, first video:** the video pack of the new book, the acts test video, the narrator stem check, the AI-use answer and the push of `master`.
+4. **Run K, art and story leftovers:** the open parts of Runs D and E.
+5. **Run L, review pass:** the [review pass](#after-run-c-review-pass) for Runs C to G.
+
+The price check and the hardcover (Run C item 4) come after Run I. The new book no longer waits for the stills, shared scenes, rigs or art of Runs D and E. The table below keeps the contents and state of the earlier runs.
 
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
@@ -46,6 +57,40 @@ Runs A and B are the integration. Runs D, E, F and C hold the open work of both 
 | Review pass | `/simplify`, `/code-review`, `/security-review` | Run C finished | Decide on findings that change behaviour | The gate passes and each finding is fixed or recorded | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
+
+## Runs H and I: publish the next book
+
+Owner choices (2026-12-17): a new theme from a claude.ai brief, large print 8.5 x 11, paperback only, video work paused until the upload.
+
+### Run H: press ready
+
+A Tweak for the line width, plus fixes that the rehearsal finds.
+
+- [x] Raise interior lines under 0.75 pt: `book/puzzlebook/core/detective_style.py:97`, `book/puzzlebook/core/scene/background.py:73` and `:101`, `book/puzzlebook/puzzles/casefile.py:198`. Find scaled widths with the pre-flight panel. No old book is exported again. Built: the interior canvas also floors every line at `kdp.preflight.min_line_pt`.
+- [x] Build a scratch large print mystery book from fixtures with `cruise.v5`, including prologues. Use a scratch `--db`.
+- [x] Run the pre-flight panel. Render and look at the case, prologue, puzzle, hint and reveal pages and the 8.5 x 11 cover. Fix what fails.
+- [x] Run `.\check.ps1`, `/simplify` and `/code-review`. The layout faults found on the puzzle, notice and prologue scene pages are fixed.
+
+Exit: the scratch book exports with no pre-flight FAIL and no thin line warning. **Owner gate:** look at the sample pages, then keep or drop the prologues (2 more pages a case).
+
+### Run I: book one
+
+Before the start, the owner runs this from `book\` and uses the prompt in claude.ai. The reply check is strict, so a free-form brief fails.
+
+```powershell
+uv run python -m puzzlebook.cli research prompt concept --niche "<your theme> murder mystery word search"
+```
+
+1. Save the concept: `research concept --file <reply> --chatbot claude.ai`.
+2. **Owner stop:** approve it in an own terminal: `research concept --id <id> --status approved`.
+3. Write the story pack `book/puzzlebook/stories/<theme>.v1.toml` from `cruise.v5.toml`. Add no new series character or companion.
+4. Create the book: `new-book ... --large-print --concept <id>`.
+5. **Owner stop:** run `research prompt brief --book <slug>` in claude.ai, and make the real names list from the filled prompt.
+6. Back up the database. Save names, words and cases through the reply door.
+7. Make the cover and interior art with code-drawn art and a licence entry for each file. No detective on the cover.
+8. Export, run the pre-flight panel and write the upload checklist.
+9. **Owner stop:** read the cases for fairness, pick the title and cover look, and do the batch review.
+10. **Owner stop:** upload, check the Print Previewer, set the price and publish. Then record it with `mark-published`.
 
 ## Books and owner steps
 
@@ -167,7 +212,7 @@ Done 2026-12-16 ([ADR 0026](../video/docs/decisions/0026-scene-clip-cache-key.md
    - [ ] Add `research feedback`: production lessons and video results to paste into claude.ai.
    - The only CSV today is `metadata/outlier-swipe.csv`. It stays, and no new master CSV is added.
    - Exit met for the real database: only an approved concept starts a book. A scratch `--db` needs none.
-3. **First large print book** (book Run 4, L1). Start only when the owner has a stored chart theme and a large print theme (the owner step of the idea engine), the print checks are done, and the stills and design assets exist: the dynamic scene stills (Run E item 5), the shared scenes (Run E item 4) and the Run D art. Real run: theme from the `research` skill, then content, preview and export. Ends at two owner gates: the look at the pages, then the KDP draft and Previewer.
+3. **First large print book** (book Run 4, L1). Now [Run H and Run I](#runs-h-and-i-publish-the-next-book) (owner, 2026-12-17). The owner's approved concept replaces the stored chart theme and large print theme. The book does not wait for the Run D and E art.
 4. **Price and hardcover** (book Run 6). Waits for the owner's own cost estimate (2026-12-15, discussed in claude.ai). Parts 1 to 3 do not need it. Both steps need the same KDP cost pages. K1 comes first, because its figures inform K2.
    - [ ] **K1. Price and royalty check** (FR-53, open question 6): open KDP's royalty and printing cost pages first. Large trim has its own cost table.
    - [ ] **K2. Decision: hardcover edition** of proven themes. The weekly limit counts per format.

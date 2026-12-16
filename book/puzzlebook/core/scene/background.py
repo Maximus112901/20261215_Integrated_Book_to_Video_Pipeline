@@ -70,7 +70,7 @@ def draw_table(canvas: Canvas, width: float, height: float, rng: Random) -> None
         planks.append((left, plank_width))
         left += plank_width
     canvas.setStrokeGray(WOOD_GRAIN)
-    canvas.setLineWidth(0.5)
+    canvas.setLineWidth(0.75)
     for plank_left, plank_width in planks:
         for _ in range(GRAIN_LINES_PER_PLANK):
             _grain_line(canvas, plank_left, plank_width, height, rng)
@@ -98,7 +98,7 @@ def draw_sheet(canvas: Canvas, geometry: PageGeometry) -> Rect:
     )
     canvas.setFillGray(PAPER)
     canvas.setStrokeGray(WOOD_SEAM)
-    canvas.setLineWidth(0.5)
+    canvas.setLineWidth(0.75)
     canvas.rect(sheet.x, sheet.y, sheet.width, sheet.height, stroke=1, fill=1)
     canvas.restoreState()
     return sheet

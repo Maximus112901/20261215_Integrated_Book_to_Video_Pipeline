@@ -48,7 +48,7 @@ class Prop:
 
 def stroke_style(canvas: Canvas, gray: float = INK, line: float = 1.0) -> None:
     canvas.setStrokeGray(gray)
-    canvas.setLineWidth(line)
+    canvas.setLineWidth(max(line, 0.75))  # thinner lines may not print
     canvas.setLineCap(1)
     canvas.setLineJoin(1)
 

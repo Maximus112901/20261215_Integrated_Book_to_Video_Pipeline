@@ -22,6 +22,7 @@ from story_fixtures import (
 from test_migrations import make_v1
 
 from puzzlebook.cli import main
+from puzzlebook.compliance.pdf_facts import read_pdf
 from puzzlebook.config import Config, load_config
 from puzzlebook.content import book_spec, saved_cases, saved_items
 from puzzlebook.core.books import book_config, create_book
@@ -270,6 +271,8 @@ def test_a_large_print_story_book_gives_hints_their_own_pages_and_keeps_the_floo
     for page in plan_pages(20, 1, data.page_count, data.story):
         floor = SMALL_FLOOR if page.kind == "copyright" else READING_FLOOR
         assert sizes[page.number] >= floor - 0.01, (page.kind, sizes[page.number])
+    thinnest = min(page.min_line_pt for page in read_pdf(path) if page.min_line_pt is not None)
+    assert thinnest >= CONFIG.kdp.preflight.min_line_pt - 0.01
     assert saved_items(session, book.id) and saved_cases(session, book.id)
 
 

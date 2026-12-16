@@ -9,12 +9,11 @@ or moves text: a violation stops the build.
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from reportlab.pdfgen.canvas import Canvas
-
 from puzzlebook.config import TypeFloor
+from puzzlebook.core.line_floor import LineFloorCanvas
 
 
-class FloorCanvas(Canvas):
+class FloorCanvas(LineFloorCanvas):
     def __init__(self, *args, floor: TypeFloor, **kwargs):
         super().__init__(*args, **kwargs)
         self._type_floor = floor
