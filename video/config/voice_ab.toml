@@ -1,0 +1,58 @@
+# Voice A/B variants (ADR 0025, amendment 5). Run from video/:
+#   uv run python scripts/voice_ab.py --round 1
+#   uv run python scripts/voice_ab.py --round 2 --profile <the reference picked in round 1>
+# Each variant changes one thing. No speed or pitch processing is applied. A [variant.X.design]
+# table makes a new reference once. A profile is never replaced: change the id for a new try.
+# The overrides of a variant are any of: x_vector_only, temperature, subtalker_temperature, top_p,
+# top_k, seed. The other values come from voice_qwen.toml.
+lines = "config/voice_ab_lines.txt"
+
+[variant.A-current]
+round = 1
+profile = "dramatic-storyteller-f1"
+
+[variant.C1-audiobook]
+round = 1
+profile = "audiobook-f1"
+[variant.C1-audiobook.design]
+seed = 7
+prompt = "A professional adult female audiobook narrator with a warm, clear, naturally expressive voice. Medium conversational pace with smooth, controlled variations in rhythm and intonation. Engaging storytelling delivery with subtle dramatic emphasis, natural pauses, and restrained emotional expression. Capable of conveying suspense, curiosity, surprise, and excitement without sounding exaggerated. Clear diction, neutral English accent, intimate close-microphone recording, dry studio sound, no background noise."
+sample_line = "Let me tell you how the evening began. Have you ever noticed which door is left open? I reached for the handle... and someone on the other side held it shut. Oh, that changes everything! The answer was sitting on the kitchen table all along."
+
+[variant.C2-brisk]
+round = 1
+profile = "audiobook-brisk-f1"
+[variant.C2-brisk.design]
+seed = 7
+prompt = "A professional adult female audiobook narrator with a warm, clear, naturally expressive voice. Medium-brisk conversational pace with smooth, controlled variations in rhythm and intonation. Engaging storytelling delivery with subtle dramatic emphasis, natural pauses, and restrained emotional expression. Capable of conveying suspense, curiosity, surprise, and excitement without sounding exaggerated. Clear diction, neutral English accent, intimate close-microphone recording, dry studio sound, no background noise."
+sample_line = "Let me tell you how the evening began. Have you ever noticed which door is left open? I reached for the handle... and someone on the other side held it shut. Oh, that changes everything! The answer was sitting on the kitchen table all along."
+
+[variant.C3-seed11]
+round = 1
+profile = "audiobook-seed11-f1"
+[variant.C3-seed11.design]
+seed = 11
+prompt = "A professional adult female audiobook narrator with a warm, clear, naturally expressive voice. Medium conversational pace with smooth, controlled variations in rhythm and intonation. Engaging storytelling delivery with subtle dramatic emphasis, natural pauses, and restrained emotional expression. Capable of conveying suspense, curiosity, surprise, and excitement without sounding exaggerated. Clear diction, neutral English accent, intimate close-microphone recording, dry studio sound, no background noise."
+sample_line = "Let me tell you how the evening began. Have you ever noticed which door is left open? I reached for the handle... and someone on the other side held it shut. Oh, that changes everything! The answer was sitting on the kitchen table all along."
+
+# Round 2: the reference comes from --profile. B0 is its own comparison point.
+[variant.B0-defaults]
+round = 2
+
+[variant.B1-temp060]
+round = 2
+temperature = 0.6
+subtalker_temperature = 0.6
+
+[variant.B2-temp075]
+round = 2
+temperature = 0.75
+subtalker_temperature = 0.75
+
+[variant.B3-identity-only]
+round = 2
+x_vector_only = true
+
+[variant.B4-plain-punctuation]
+round = 2
+lines = "config/voice_ab_lines_plain.txt"

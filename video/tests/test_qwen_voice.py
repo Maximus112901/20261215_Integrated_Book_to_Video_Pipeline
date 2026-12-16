@@ -2,6 +2,7 @@
 profile gates, the child protocol with a fake child, and `voice-narrate` timing."""
 
 import hashlib
+import importlib.util
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -43,11 +44,15 @@ def test_the_shipped_config_loads_with_the_picked_narrator():
         ('design_dtype = "float16"', 'design_dtype = "bfloat16"'),
         ('narrate_dtype = "float32"', 'narrate_dtype = "float64"'),
         ('attention = "sdpa"', 'attention = "flash_attention_2"'),
-        ('profile = "dramatic-storyteller-f1"', 'profile = "../x"'),
+        ('profile = "audiobook-seed11-f1"', 'profile = "../x"'),
         ('python = "work/qwen_env/Scripts/python.exe"', 'python = "../python.exe"'),
         ("max_new_tokens = 1024", "max_new_tokens = 0"),
         ("seed = 7\nmax_new_tokens", 'seed = "7"\nmax_new_tokens'),
         ('prompt = "A calm', 'prompt = "  "\n# A calm'),
+        ("x_vector_only = false", 'x_vector_only = "no"'),
+        ("\ntemperature = 0.9", "\ntemperature = 3.0"),
+        ("top_p = 1.0", "top_p = 0.0"),
+        ("top_k = 50", "top_k = 2.5"),
     ],
 )
 def test_a_bad_value_in_the_voice_config_is_refused(tmp_path, old, new):
@@ -87,6 +92,11 @@ def test_the_hashes_in_the_config_name_each_file_of_both_models():
         {"seed": 8},
         {"max_new_tokens": 512},
         {"narrate_model_sha256": {"model.safetensors": "c" * 64}},
+        {"x_vector_only": True},
+        {"temperature": 0.6},
+        {"subtalker_temperature": 0.6},
+        {"top_p": 0.8},
+        {"top_k": 20},
     ],
 )
 def test_every_recipe_part_changes_the_cache_key(change):
@@ -195,8 +205,46 @@ def test_a_line_is_spoken_once_and_then_read_from_the_cache(tmp_path, fake_child
     setup = FakeChild.started[0]["setup"]
     assert setup["mode"] == "narrate" and setup["transcript"] == "Good evening."
     assert setup["reference"].endswith("reference.wav")
+    assert setup["x_vector_only"] is False
+    assert request["sampling"] == {
+        "temperature": 0.9,
+        "subtalker_temperature": 0.9,
+        "top_p": 1.0,
+        "top_k": 50,
+    }
     synth.close()
     assert FakeChild.closed == 1
+
+
+def test_the_default_narration_values_keep_the_key_of_older_clips():
+    voice, _ = load_qwen_settings(CONFIG)
+    before_amendment_5 = [
+        "Hello.",
+        "qwen-tts 0.1.1",
+        sorted(voice.narrate_model_sha256.items()),
+        "a" * 64,
+        voice.narrate_dtype,
+        voice.attention,
+        voice.language,
+        voice.seed,
+        voice.max_new_tokens,
+    ]
+    old_key = hashlib.sha256(
+        json.dumps(before_amendment_5, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    assert qwen_cache_key("Hello.", voice, "a" * 64, "qwen-tts 0.1.1") == old_key
+
+
+def test_the_worker_passes_only_the_named_sampling_options():
+    spec = importlib.util.spec_from_file_location(
+        "qwen_worker", ROOT / "scripts" / "voice" / "qwen_worker.py"
+    )
+    worker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(worker)
+    assert worker.sampling_options({"sampling": {"top_k": 20}}) == {"top_k": 20}
+    assert worker.sampling_options({}) == {}
+    with pytest.raises(ValueError, match="max_new_tokens"):
+        worker.sampling_options({"sampling": {"max_new_tokens": 9}})
 
 
 def test_a_failed_line_leaves_no_clip_in_the_cache(tmp_path, fake_child, monkeypatch):

@@ -46,6 +46,8 @@ A marker goes inside a spoken line of an episode spec. Captions and on-screen te
 | `{fast}` | Faster from here to the end of the line |
 | `*word*` | Nothing. The voice takes no emphasis instruction. It is accepted, so a script can note stress |
 
+`{slow}` and `{fast}` change nothing now: `config/audio.toml` sets both speeds to 1.0 (ADR 0025, amendment 5).
+
 1. Put `{pause}` only after punctuation. Put `{slow}` and `{fast}` at the start of a line or after punctuation. Anywhere else is refused.
 2. To pause before a word that surprises, write punctuation first: "It was the porter, {pause 500} of all people."
 3. Keep a pause between 200 and 1000 ms, the range of an ordinary spoken pause ([reference [85]](../video/docs/REFERENCES.md)).

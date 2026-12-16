@@ -7,7 +7,12 @@ from pathlib import Path
 from typing import Protocol
 
 from kdp_longform.domain.narration import marked_pause_s, speed_of
-from kdp_longform.domain.settings import CustomVoiceSettings, QwenVoiceSettings, VoiceSettings
+from kdp_longform.domain.settings import (
+    QWEN_NARRATION_DEFAULTS,
+    CustomVoiceSettings,
+    QwenVoiceSettings,
+    VoiceSettings,
+)
 
 
 @dataclass(frozen=True)
@@ -84,4 +89,11 @@ def qwen_cache_key(
         voice.seed,
         voice.max_new_tokens,
     ]
+    changed = {
+        name: getattr(voice, name)
+        for name, default in QWEN_NARRATION_DEFAULTS.items()
+        if getattr(voice, name) != default
+    }
+    if changed:
+        parts.append(sorted(changed.items()))
     return hashlib.sha256(json.dumps(parts, ensure_ascii=False).encode("utf-8")).hexdigest()

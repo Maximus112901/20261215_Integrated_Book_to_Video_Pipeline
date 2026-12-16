@@ -95,7 +95,6 @@ from kdp_longform.domain.settings import (
     AudioSettings,
     CaseEpisodeSettings,
     CaseRoundSettings,
-    QwenVoiceSettings,
     StemSettings,
     ThemeSkin,
     VideoSettings,
@@ -160,7 +159,7 @@ from kdp_longform.infrastructure.motion_check import (
 )
 from kdp_longform.infrastructure.pillow_composer import RoundComposer
 from kdp_longform.infrastructure.pymupdf_rasteriser import PyMuPdfRasteriser
-from kdp_longform.infrastructure.qwen_synth import QwenSpeechSynth
+from kdp_longform.infrastructure.qwen_synth import local_qwen_synth
 from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
 from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
@@ -1059,10 +1058,6 @@ def _delivered(root: Path, audio: AudioSettings, voice, *, native_speed: bool = 
     )
 
 
-def _qwen_voice(root: Path, voice: QwenVoiceSettings) -> QwenSpeechSynth:
-    return QwenSpeechSynth(root, root / "cache" / "tts_qwen", voice, root / "work" / "voice")
-
-
 def _generated_voice(root: Path, audio: AudioSettings):
     """The narrator voice that `config/audio.toml` names. Kokoro `af_heart` is the fallback."""
     native_speed = False
@@ -1073,7 +1068,7 @@ def _generated_voice(root: Path, audio: AudioSettings):
         )
     elif audio.voice.engine == "qwen":
         qwen, _design = load_qwen_settings(root / "config" / "voice_qwen.toml")
-        voice = _qwen_voice(root, qwen)
+        voice = local_qwen_synth(root, qwen)
     else:
         voice = KokoroSpeechSynth(
             root / "input" / "models" / "kokoro", root / "cache" / "tts", audio.voice
@@ -1177,7 +1172,7 @@ def _voice_narrate(args: argparse.Namespace) -> int:
     if args.variation:
         audio = replace(audio, delivery=replace(audio.delivery, variation=True))
     lines = [spoken_line(line, f"line {number}") for number, line in enumerate(lines, start=1)]
-    synth = _delivered(root, audio, _qwen_voice(root, qwen))
+    synth = _delivered(root, audio, local_qwen_synth(root, qwen))
     try:
         files = narrate(
             synth,

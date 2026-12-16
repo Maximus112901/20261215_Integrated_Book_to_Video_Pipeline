@@ -144,3 +144,41 @@ This replaces items 1 to 3 of amendment 1:
 - **Why:** the owner found `warm-storyteller-f1` monotonous inside each line and across lines.
 
 **Tried and dropped:** separate `bright` and `hushed` reference profiles for single lines. The owner heard three different voices, because the design model does not keep one identity across designs. The code was removed.
+
+## Amendment 5: pace and expression come from Qwen3-TTS, not from ffmpeg (2026-12-16)
+
+- **Size:** Slice. No new model, dependency or stored format.
+- **What changes:** every speed and pitch change is off. Narration gets five settings. A test script compares variants.
+- **Why:** the owner found the processed voice unnatural, and asked to test the model's own settings and prompts instead.
+- **What stays:** both models, `float32` narration, the pauses, the ffmpeg code, the profiles and the compressor.
+
+| `[delivery]` value | Before | Now | Reason |
+|---|---|---|---|
+| `variation` | true | false | It shifted the pitch of every line by up to 0.4 semitones and its speed by up to 7 %. |
+| `pace` | 1.10 | 1.0 | No stretch of any line. |
+| `exclaim_tempo`, `ellipsis_tempo` | 1.05, 0.93 | 1.0 | No stretch by line ending. |
+| `slow_rate`, `fast_rate` | 0.88, 1.12 | 1.0 | `{slow}` and `{fast}` stay valid and change nothing. |
+
+This replaces the values of amendment 3. A marked pause and the pauses between lines only add silence, so they stay. To turn a change on again, edit `config/audio.toml`.
+
+**Model controls.** `0.6B-Base` takes no style instruction and has no speed setting (read in the installed `qwen-tts` 0.1.1). What can change its delivery is the reference audio, `x_vector_only`, the sampling values and the text. `[voice]` in `config/voice_qwen.toml` now holds `x_vector_only`, `temperature`, `subtalker_temperature`, `top_p` and `top_k`, at the model's own values. A value that differs from them enters the cache key, so older clips stay valid.
+
+**Test.** `scripts/voice_ab.py` speaks the lines of `config/voice_ab_lines.txt` with each variant of `config/voice_ab.toml`, with no post-processing and no mix. Round 1 compares references. Round 2 compares model settings on the reference that the owner picks.
+
+**Profile limits.** A profile now takes a prompt of 1000 characters (before: 500) and a sample line of 400 (before: 200). The new prompt has 509 characters, and a 200-character line is too short for a 15 to 20 s reference. The 30 s reference limit stays. `voice-design` now checks both lengths before the model loads.
+
+**Not supported:** that a clone follows the pace of its reference. No vendor source states it. The script measures words per minute, and the owner judges by ear.
+
+**Measured, round 1 (2026-12-16, GTX 1660 Ti, seven test lines, one run each).** Words per minute count the raw clips without the silence at both ends.
+
+| Variant | Words per minute | Reference | Peak VRAM |
+|---|---|---|---|
+| Current `dramatic-storyteller-f1` | 186 | 13.5 s | 5.27 GB |
+| New prompt, seed 7 | 195 | 15.0 s | 5.31 GB |
+| New prompt, "Medium-brisk" | 193 | 15.1 s | 5.30 GB |
+| New prompt, seed 11 | 192 | 17.2 s | 5.43 GB |
+
+The three new references read 3 to 5 % faster than the current one. The word "brisk" made no measurable difference. The differences are small and come from one run each. The owner listened and picked seed 11.
+
+**The narrator (2026-12-16):** `audiobook-seed11-f1`, with the model's own settings. It replaces `dramatic-storyteller-f1` of amendment 4. Round 2 was not run. The owner wants to look at the voice again after a couple of uploads.
+

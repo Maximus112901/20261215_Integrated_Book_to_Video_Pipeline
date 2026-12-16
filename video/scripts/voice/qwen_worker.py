@@ -8,7 +8,8 @@ First request, mode "narrate": {"mode": "narrate", "model_dir", "dtype", "attent
                                 "reference", "transcript"}
 Reply to it: {"ok": true, "rate": 24000, "device": "cuda"} or {"ok": false, "error": text}.
 Each later request, design:  {"text", "instruct", "language", "out", "seed", "max_new_tokens"}
-Each later request, narrate: {"text", "language", "out", "seed", "max_new_tokens"}
+Each later request, narrate: {"text", "language", "out", "seed", "max_new_tokens", "sampling"}
+"sampling" holds only the names in SAMPLING. Narrate mode setup also takes "x_vector_only".
 Reply: {"ok": true, "seconds": s, "peak_vram_mb": n} or {"ok": false, "error": text}.
 Output is a mono 16-bit WAV at the model's rate. The caller sets HF_HUB_OFFLINE=1, so nothing
 here uses the network. Batch size is always 1.
@@ -21,6 +22,16 @@ import sys
 
 EXPECTED_RATE = 24000
 DTYPES = ("float16", "float32")  # bfloat16 is not native on a GTX 1660 Ti
+SAMPLING = ("temperature", "subtalker_temperature", "top_p", "top_k")
+
+
+def sampling_options(request: dict) -> dict:
+    """The sampling values of a narration request. Any other name would reach `model.generate`."""
+    sampling = request.get("sampling", {})
+    unknown = sorted(set(sampling) - set(SAMPLING))
+    if unknown:
+        raise ValueError(f"unknown sampling option(s): {', '.join(unknown)}")
+    return dict(sampling)
 
 
 def main() -> None:
@@ -63,7 +74,9 @@ def main() -> None:
         prompt = None
         if setup["mode"] == "narrate":
             prompt = model.create_voice_clone_prompt(
-                ref_audio=setup["reference"], ref_text=setup["transcript"], x_vector_only_mode=False
+                ref_audio=setup["reference"],
+                ref_text=setup["transcript"],
+                x_vector_only_mode=setup.get("x_vector_only") is True,
             )
         elif setup["mode"] != "design":
             raise ValueError(f"unknown mode {setup['mode']!r}")
@@ -91,6 +104,7 @@ def main() -> None:
                         language=request["language"],
                         voice_clone_prompt=prompt,
                         **options,
+                        **sampling_options(request),
                     )
             samples = numpy.asarray(wavs[0], dtype="float32").reshape(-1)
             # A float16 fault gives NaN or silence. Say so: a silent clip must not be cached.

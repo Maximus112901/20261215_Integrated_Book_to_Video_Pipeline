@@ -8,6 +8,7 @@ from kdp_longform.domain.voice_profile import (
     VoiceProfile,
     VoiceProfileError,
     check_profile_files,
+    check_profile_id,
     parse_profile,
 )
 from kdp_longform.infrastructure.kokoro_synth import file_sha256
@@ -15,6 +16,11 @@ from kdp_longform.infrastructure.kokoro_synth import file_sha256
 REFERENCE = "reference.wav"
 TRANSCRIPT = "transcript.txt"
 METADATA = "profile.toml"
+
+
+def profile_folder(root: Path, profile_id: str) -> Path:
+    """Where a profile lives. The id is checked, so it cannot climb out of the folder."""
+    return root / "input" / "voices" / "profiles" / check_profile_id(profile_id)
 
 
 def load_profile(folder: Path) -> VoiceProfile:

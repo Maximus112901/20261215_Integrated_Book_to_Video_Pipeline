@@ -19,19 +19,22 @@ engine = "qwen"
 [delivery]
 # Humanized delivery (ADR 0025, amendments 1 and 2). The voice speaks each line whole. Markers
 # work at punctuation only: {pause 300}, {slow}, {fast}. *emphasis* changes nothing. `variation`
-# adds a small change of speed, pitch and marked pauses to every line. The owner turned it on by
-# ear (2026-12-16). The same line always gets the same change. A recorded stem is never changed.
-variation = true
+# adds a small change of speed, pitch and marked pauses to every line. The same line always gets
+# the same change. A recorded stem is never changed.
+# Off since 2026-12-16 (ADR 0025, amendment 5): the stretched voice sounded unnatural, so pace and
+# expression come from Qwen3-TTS. Every speed below is 1.0, so {slow} and {fast} change nothing.
+# A marked pause still works: it only adds silence.
+variation = false
 # The speed of every line of a generated voice, except Kokoro. 1.0 is the voice's own. A line
-# that ends with ! or ... also takes its own factor. The owner tunes these by ear.
-pace = 1.10
-exclaim_tempo = 1.05
-ellipsis_tempo = 0.93
+# that ends with ! or ... also takes its own factor.
+pace = 1.0
+exclaim_tempo = 1.0
+ellipsis_tempo = 1.0
 speed_jitter = 0.07
 pitch_jitter_semitones = 0.4
 pause_jitter = 0.2
-slow_rate = 0.88
-fast_rate = 1.12
+slow_rate = 1.0
+fast_rate = 1.0
 # Audio under this level is silence. A marker acts on a silence of at least min_silence_ms that
 # is within search_share of the line from its place in the text.
 trim_silence_db = -45.0

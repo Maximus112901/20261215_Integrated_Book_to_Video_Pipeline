@@ -583,6 +583,19 @@ class StemSettings:
     sample_rate: int  # the decoded WAV, the same as the speech cache
 
 
+# The model's own behaviour: its generation_config.json, and the full reference for a clone. A
+# setting that equals its default stays out of the cache key, so older clips stay valid.
+QWEN_NARRATION_DEFAULTS = {
+    "x_vector_only": False,
+    "temperature": 0.9,
+    "subtalker_temperature": 0.9,
+    "top_p": 1.0,
+    "top_k": 50,
+}
+# The ones that go with each request. x_vector_only is set once, when the reference is read.
+QWEN_SAMPLING_NAMES = tuple(name for name in QWEN_NARRATION_DEFAULTS if name != "x_vector_only")
+
+
 @dataclass(frozen=True)
 class QwenVoiceSettings:
     """The designed narrator voice (ADR 0025). It runs in an isolated environment, so the main
@@ -601,6 +614,13 @@ class QwenVoiceSettings:
     language: str
     seed: int
     max_new_tokens: int
+    # How narration uses the model (ADR 0025, amendment 5). The model takes no style instruction
+    # and no speed, so these and the reference are what can change how it sounds.
+    x_vector_only: bool  # True copies only the speaker's identity, not the reference's delivery
+    temperature: float  # higher is more varied and less stable
+    subtalker_temperature: float
+    top_p: float
+    top_k: int
 
 
 @dataclass(frozen=True)

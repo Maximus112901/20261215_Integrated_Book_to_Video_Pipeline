@@ -14,8 +14,8 @@ KINDS_RESERVED = ("cloned",)
 PROFILE_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,39}")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
-MAX_PROMPT_CHARS = 500
-MAX_SAMPLE_LINE_CHARS = 200
+MAX_PROMPT_CHARS = 1000
+MAX_SAMPLE_LINE_CHARS = 400  # about 25 s of speech, under MAX_REFERENCE_S
 MAX_REFERENCE_S = 30.0
 
 TOP_KEYS = {"format_version", "kind", "id", "created", "design", "reference"}
@@ -67,6 +67,14 @@ def _table(data: object, name: str, keys: set[str]) -> dict:
         extra = sorted(set(data) - keys)
         raise VoiceProfileError(f"profile: {name} missing {missing}, unknown {extra}")
     return data
+
+
+def check_design_texts(prompt: str, sample_line: str) -> None:
+    """The profile's rules for the two design texts. Also used before the design model runs, so a
+    refused text never leaves a WAV with no profile."""
+    design = {"prompt": prompt, "sample_line": sample_line}
+    _text(design, "prompt", MAX_PROMPT_CHARS)
+    _text(design, "sample_line", MAX_SAMPLE_LINE_CHARS)
 
 
 def _text(table: dict, key: str, limit: int) -> str:

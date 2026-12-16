@@ -500,6 +500,16 @@ def load_qwen_settings(path: Path) -> tuple[QwenVoiceSettings, QwenDesignSetting
     data = _read_toml(path)
     voice = _section(data, "voice", QwenVoiceSettings, path)
     design = _section(data, "design", QwenDesignSettings, path)
+    check_qwen_voice(voice, path)
+    if type(design.seed) is not int:
+        raise ConfigError(f"{path}: seed must be a whole number")
+    if not design.prompt.strip() or not design.sample_line.strip():
+        raise ConfigError(f"{path}: [design] prompt and sample_line must not be empty")
+    return voice, design
+
+
+def check_qwen_voice(voice: QwenVoiceSettings, path: Path) -> None:
+    """Also used for the variants of `scripts/voice_ab.py`, so a test run obeys the same limits."""
     for key in ("design_model_folder", "narrate_model_folder", "python", "worker"):
         _inside(path, "voice", key, getattr(voice, key))
     _model_hashes(path, "design_model_sha256", voice.design_model_sha256)
@@ -512,15 +522,21 @@ def load_qwen_settings(path: Path) -> tuple[QwenVoiceSettings, QwenDesignSetting
         )
     if voice.attention not in ("sdpa", "eager"):
         raise ConfigError(f"{path}: [voice] attention must be sdpa or eager (ADR 0025)")
-    if type(voice.seed) is not int or type(design.seed) is not int:
+    if type(voice.seed) is not int:
         raise ConfigError(f"{path}: seed must be a whole number")
     if type(voice.max_new_tokens) is not int or not 0 < voice.max_new_tokens <= 8192:
         raise ConfigError(f"{path}: [voice] max_new_tokens must be from 1 to 8192")
     if voice.profile and not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,39}", voice.profile):
         raise ConfigError(f"{path}: [voice] profile must be a profile id")
-    if not design.prompt.strip() or not design.sample_line.strip():
-        raise ConfigError(f"{path}: [design] prompt and sample_line must not be empty")
-    return voice, design
+    if type(voice.x_vector_only) is not bool:
+        raise ConfigError(f"{path}: [voice] x_vector_only must be true or false")
+    bounds = {"temperature": (0.1, 1.5), "subtalker_temperature": (0.1, 1.5), "top_p": (0.1, 1.0)}
+    for name, (low, high) in bounds.items():
+        value = getattr(voice, name)
+        if type(value) not in (int, float) or not low <= value <= high:
+            raise ConfigError(f"{path}: [voice] {name} must be from {low} to {high}")
+    if type(voice.top_k) is not int or not 1 <= voice.top_k <= 200:
+        raise ConfigError(f"{path}: [voice] top_k must be a whole number from 1 to 200")
 
 
 def load_audio_settings(path: Path) -> AudioSettings:

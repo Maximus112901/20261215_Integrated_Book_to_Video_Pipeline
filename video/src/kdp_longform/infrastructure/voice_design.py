@@ -11,11 +11,16 @@ from kdp_longform.domain.voice_profile import (
     ReferenceRecord,
     VoiceProfile,
     VoiceProfileError,
-    check_profile_id,
+    check_design_texts,
 )
 from kdp_longform.infrastructure.audio_import import prepared
 from kdp_longform.infrastructure.kokoro_synth import file_sha256
-from kdp_longform.infrastructure.profile_files import METADATA, REFERENCE, write_profile
+from kdp_longform.infrastructure.profile_files import (
+    METADATA,
+    REFERENCE,
+    profile_folder,
+    write_profile,
+)
 from kdp_longform.infrastructure.qwen_child import QwenChild, checked_qwen_folder
 from kdp_longform.infrastructure.wav_files import read_wav, wav_seconds, write_wav
 
@@ -32,9 +37,10 @@ def design_voice(
 ) -> Path:
     """Returns the new profile folder. A profile id that exists is refused, so no voice that a
     video used is ever replaced."""
-    folder = root / "input" / "voices" / "profiles" / check_profile_id(design.profile_id)
+    folder = profile_folder(root, design.profile_id)
     if (folder / METADATA).exists():
         raise VoiceProfileError(f"{folder} already holds a profile: choose a new profile_id")
+    check_design_texts(design.prompt, design.sample_line)  # before the model loads
     model = checked_qwen_folder(
         root / "input" / "models", voice.design_model_folder, voice.design_model_sha256
     )
