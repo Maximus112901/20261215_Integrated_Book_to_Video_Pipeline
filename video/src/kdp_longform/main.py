@@ -316,6 +316,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     generate.add_argument("--no-art", action="store_true", help="draw no book art")
     generate.add_argument(
+        "--fresh", action="store_true", help="render every clip again, not from cache/segments/"
+    )
+    generate.add_argument(
         "--until-puzzle",
         type=int,
         metavar="N",
@@ -1393,6 +1396,7 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         look=look,
         pov_art=pov_art,
         pov_still=pov_still,
+        fresh=args.fresh,
     )
     print(f"wrote {result.video} ({result.segment_seconds:.1f} s of parallel render)")
     if result.sound is not None and sound is not None:
@@ -1922,7 +1926,7 @@ def _clip_screen(
             look,
             pov_still=pov_still,
         )
-    seconds = render_video(
+    stats = render_video(
         [segment],
         video,
         settings=settings,
@@ -1936,7 +1940,7 @@ def _clip_screen(
         pov_art=pov_art,
         pov_still=pov_still,
     )
-    print(f"wrote {video} ({frames} frames, {seconds:.1f} s of render)")
+    print(f"wrote {video} ({frames} frames, {stats.seconds:.1f} s of render)")
     return 0
 
 
@@ -1971,7 +1975,7 @@ def _clip(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     name = f"puzzle{args.puzzle}_{plan.grid.grid_id}"
     video = root / "output" / book.slug / "clip" / f"{name}.mp4"
     print(f"{len(segments)} segments, {frames} frames, {frames / fps:.1f} s, {slots} slot(s)")
-    seconds = render_video(
+    stats = render_video(
         segments,
         video,
         settings=settings,
@@ -1982,5 +1986,5 @@ def _clip(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         slots=slots,
         art=art,
     )
-    print(f"wrote {video} ({seconds:.1f} s of parallel render)")
+    print(f"wrote {video} ({stats.seconds:.1f} s of parallel render)")
     return 0
