@@ -85,12 +85,16 @@ def pause_after_s(text: str) -> float:
 
 def punctuation_pause_s(text: str, pauses: tuple[float, float, float]) -> float:
     """Extra silence after a line, from how it ends: `pauses` is (question, exclaim, ellipsis)."""
+    question, exclaim, ellipsis = pauses
+    return {"?": question, "!": exclaim, "...": ellipsis}.get(ending_of(text), 0.0)
+
+
+def ending_of(text: str) -> str:
+    """ "?", "!" or "..." when the line ends that way, else "". A closing quote does not count."""
     ending = str(text).rstrip(" \"'”’)")
     if ending.endswith(("...", "…")):
-        return pauses[2]
-    if ending.endswith("?"):
-        return pauses[0]
-    return pauses[1] if ending.endswith("!") else 0.0
+        return "..."
+    return ending[-1] if ending.endswith(("?", "!")) else ""
 
 
 def gap_factor(text: str) -> float:

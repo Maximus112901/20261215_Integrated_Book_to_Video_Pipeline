@@ -455,6 +455,9 @@ class DeliverySettings:
     variation applies only with `variation`."""
 
     variation: bool = False
+    pace: float = 1.0  # the speed of every generated line. 1 is the voice's own
+    exclaim_tempo: float = 1.0  # also applies to a line that ends with !
+    ellipsis_tempo: float = 1.0  # also applies to a line that ends with ...
     speed_jitter: float = 0.04  # each line is up to this share faster or slower
     pitch_jitter_semitones: float = 0.4
     pause_jitter: float = 0.2  # each marked pause varies by up to this share

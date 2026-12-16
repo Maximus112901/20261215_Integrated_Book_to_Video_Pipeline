@@ -43,7 +43,7 @@ def test_the_shipped_config_loads_with_the_picked_narrator():
         ('design_dtype = "float16"', 'design_dtype = "bfloat16"'),
         ('narrate_dtype = "float32"', 'narrate_dtype = "float64"'),
         ('attention = "sdpa"', 'attention = "flash_attention_2"'),
-        ('profile = "warm-storyteller-f1"', 'profile = "../x"'),
+        ('profile = "dramatic-storyteller-f1"', 'profile = "../x"'),
         ('python = "work/qwen_env/Scripts/python.exe"', 'python = "../python.exe"'),
         ("max_new_tokens = 1024", "max_new_tokens = 0"),
         ("seed = 7\nmax_new_tokens", 'seed = "7"\nmax_new_tokens'),

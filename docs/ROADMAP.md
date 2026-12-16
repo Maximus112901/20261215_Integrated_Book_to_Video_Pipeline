@@ -9,15 +9,14 @@ Risks are in [RISKS.md](RISKS.md). Unordered ideas, later phases and things not 
 Rewritten once at the end of each session, 15 lines or fewer, one bullet per fact. A new session reads this first.
 
 - **Date:** 2026-12-16
-- **Run E built (committed 2026-12-16, 6fe80d0 to 604ee3e, none pushed):** items 3, 5a, 6a, 4 (timeline plugin only), 2 (silhouette prologue, P1 to P3) and 5b (D1, D2 prepared, D3 draft on placeholder plates). Item 1 is [ADR 0009](decisions/0009-mystery-model.md). Run table below.
-- **Run F items 2 and 3 built (committed 2026-12-16, ccfb21e, not pushed, [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)):** voice stems by line ID (`voice-stems list`, WAV or MP3), a designed Qwen3-TTS voice (`voice-design`, `voice-narrate`), engine `qwen`. Narration runs in `float32` (owner approved, 5.1 GB peak VRAM). The narrator is the detective: one voice reads every line. Cloning moved to [BACKLOG](BACKLOG.md).
-- **Run F items 4 to 7 built (2026-12-16):** AI use is "Yes: check" for engine `qwen`. The voice speaks each line whole. `{pause}`, `{slow}` and `{fast}` work at punctuation only, and `*word*` changes nothing (ADR 0025, amendments 1 and 2). [voice-style.md](voice-style.md) (draft), `style-lint`, and `voice-style.v1` in every book case prompt.
-- **Narrator (owner, 2026-12-16):** `warm-storyteller-f1`, engine `qwen`, variation on.
+- **Run E built (committed and pushed 2026-12-16, 6fe80d0 to 604ee3e):** items 3, 5a, 6a, 4 (timeline plugin only), 2 (silhouette prologue, P1 to P3) and 5b (D1, D2 prepared, D3 draft on placeholder plates). Item 1 is [ADR 0009](decisions/0009-mystery-model.md). Run table below.
+- **Run F items 2 to 7 built (2026-12-16, [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)):** voice stems by line ID, a designed Qwen3-TTS voice (engine `qwen`, narration in `float32`), delivery markers, [voice-style.md](voice-style.md) (draft) and `style-lint`. One voice, the detective, reads every line. Cloning is in [BACKLOG](BACKLOG.md).
+- **Narrator (owner, 2026-12-16):** `dramatic-storyteller-f1`, variation on, `pace` 1.10 (ADR 0025, amendments 3 and 4). It replaces `warm-storyteller-f1`, which was monotonous and slow. Per-line mood voices were tried and dropped: they sounded like different people.
 - **Next:** Run F item 1 (ask the owner what is still wanted), then Run C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
-- **Owner gates, Run F:** listen to `video/work/voice_demo/marked-new.wav` (pauses). Check a real stem beside generated lines (O3). Approve the style guide. Answer YouTube's AI-use question.
+- **Owner gates, Run F:** listen to the pauses and the pace with the new voice. Check a real stem beside generated lines (O3). Approve the style guide. Answer YouTube's AI-use question.
 - **Owner gates, Run E:** the prologue sample pages (`book/scripts/prologue_sample.py`) and the print cost of +2 pages per case. The draft moment clip (`video/scripts/moment_draft.py`). The Gemini plate prompts ([video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md)), their licence entries and the batch `plates-001`. Nothing is signed or approved.
 - **Run E, not built:** the item 4 scene record, its animation and the timeline in the video pack. The planner hook that puts a moment into an episode, and rig actors in a moment. Drafter placeholders for the item 3 keys. A real-names list (skipped until the first real book).
-- **Not verified:** a full video render, a real `release` or `generate` run, a real chatbot reply on the v6 prompt, a full book build with prologues, a full render with the designed voice and a real stem. `/code-review` for Runs D to F, a real chatbot reply with the style block, `/security-review` for Runs D to F (the skill does not run here, so Run F had a manual review), and `/simplify` for Run E items 5a to 5b beyond a self-review.
+- **Not verified:** a full video render, a real `release` or `generate` run, a real chatbot reply on the v6 prompt, a full book build with prologues, a full render with the new narrator and a real stem. `/code-review` for Runs D to F, a real chatbot reply with the style block, `/security-review` for Runs D to F (the skill does not run here, so Run F had a manual review), and `/simplify` for Run E items 5a to 5b beyond a self-review.
 - **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
 - **Run D, owner gates:** the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Gemini terms: the owner accepted them on 2026-12-15 (re-check at the 2027-01-05 policy update). Gemini prompts are reference-based and background only ([§8](../video/docs/thumbnail-gemini-prompts.md)). Likeness signing waits for Run C.
@@ -42,7 +41,7 @@ Runs A and B are the integration. Runs D, E, F and C hold the open work of both 
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | In progress (built in part 2026-12-15) |
 | E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Built in part 2026-12-16: items 1, 2, 3, 5a, 6a. Item 4 and 5b in part. Owner gates open |
-| F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12. Items 4 to 7: voice fixes and humanizing | The owner's voice choice by ear | Voice choice, listening checks, watch the videos | A designed voice renders a line on the 6 GB GPU (met 2026-12-16) | Items 2 to 7 built 2026-12-16 (ADR 0025). Owner gates open. Item 1 not started |
+| F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12. Items 4 to 7: voice fixes and humanizing | The owner's voice choice by ear | Voice choice, listening checks, watch the videos | A designed voice renders a line on the 6 GB GPU (met 2026-12-16) | Items 2 to 7 built 2026-12-16 (ADR 0025). Narrator picked. Other owner gates open. Item 1 not started |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Stills and design assets from Runs D and E (dynamic scenes, shared scenes, rigs, art). Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
@@ -63,7 +62,7 @@ Moved from the video roadmap (state of 2026-12-12). Live items only. The rest is
 - **Filmed cases:** Ghost Dog 1 (`case-003`, uploaded), 2 (`case-004`, uploaded) and 3 (`case-005`, rendered and released 2026-12-12, watch pending). Cases 4 to 6 are book-only. `release` warns on two videos from one book until another book is ready. **The uploaded video shows `ROTUNDA`**, a word of book-only case 6, in an odd-one-out game. This breaks the book cap rule. The owner decides.
 - **Historical book:** six blank `cases/historical-*/case-notes.md` files wait for the owner. The cover has no licence, so there is no mention or end screen. Its spec `case-001` still has `TODO:` lines.
 - **Phone check:** on a 844 px wide screen a 12-cell grid gives 11.6 px letters (passes the 10 px minimum), a 15-cell grid 8.6 to 9.1 px (fails), a 17-cell grid about 8 px (estimated). Printed grids are 15 cells, so `case-003` fails this check. The owner accepts that for now (2026-12-07). The camera-zoom fallback is not built. The owner decides: lower `min_letter_px`, zoom the camera, or ask the factory for smaller grids (a Decision).
-- **Not verified:** the −14 LUFS loudness target (no primary source for YouTube's level), the owner's watch of the `case-005` full render, `generate` for the old `case-002` and `case-003` specs, a 17-cell round at its full 90 s, the made_for_kids check (it catches only the word "comment"). For Run E item 1: `/code-review`, `/security-review`, a real chatbot reply on the v5 prompt, and the owner's fairness read of the first v4 mysteries.
+- **Not verified:** the −14 LUFS loudness target (no primary source for YouTube's level), the owner's watch of the `case-005` full render, `generate` for the old `case-002` and `case-003` specs, a 17-cell round at its full 90 s, the made_for_kids check (it catches only the word "comment"). For Run E item 1: `/code-review`, `/security-review`, a real chatbot reply on the current mystery prompt, and the owner's fairness read of the first v4 mysteries.
 - **Owner, before the first real `release` of a book:** set `amazon_link` in `config/upload.toml`. Confirm that `output/<slug>/<episode>/release/` and the two logs `output/packaging-log.csv` and `output/release-log.csv` are the right places.
 
 ## Run B: one factory
@@ -96,7 +95,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [x] Add proposals, receipts, `factory approve apply` and the two guards (commit `aa74e8c`). Exit: a changed file needs a new answer, and a rejected item stays unapproved.
    - [x] Likeness kind built (ADR 0003, amendment 2): `factory approve` writes `[asset.likeness]` only after the owner's answer, and `guard_owner_records.py` denies a hand edit. Licence-flag and spec re-approval kinds are open.
 2. **Rounded ends on every moving part** (book Run 8, C4, owner 2026-12-08). Scratch cuts done (commit `3264ca9`).
-   - [ ] Install into `puzzlebook/assets/rigs`. It voids signed likeness records.
+   - [ ] Install into `assets/rigs`. It voids signed likeness records.
    - **C4. Round every connecting end:** each part that moves against another (head and neck, arms, hands, legs, feet and any other) gets a rounded end at its joint. This prevents clipping and cut edges in animation. It covers the detective, the four kit figures and the ghost dog.
    - **Today** ([ADR 0041](../book/docs/decisions/0041-kit-groups-and-rounded-joints.md)): `tools/image_art/split_rig.py` rounds the arms, hands, legs, torso and feet of the detective and the kit (the `round` option, commit `3264ca9`, scratch only). The `cuts.toml` files give no rounding to a head or to any ghost dog part. Some rounded parts keep a drawn end (`flat`, `keep`), so check those too.
    - **Check:** compose every pose on a loud background. No joint shows a gap, notch or stray shape.
@@ -125,7 +124,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [x] Add story pack `cruise.v4` (the new kinds, a cap of 48 clue letters), the v5 mystery prompt and the book writer for format 7. Measured: 48 letters fit a 13 by 13 grid with 15 words in 99.3% of trials. Not built: `eras.v4`, a pack with `[rich]` and a character or an outline.
    - [x] Case board and mini games read the first fact of a clue only. Decided (owner, 2026-12-15): the second fact shows in the grid clue only.
    - Exit: exactly one culprit follows from the evidence.
-**Run queue for `/nonstop` (items 2 to 6, owner decisions of 2026-12-15 already recorded).** Run them in this order. Each run needs no stop except the gate it names. Run 1 to Run 4 are Slices. Runs 5 to 8 build Decisions whose plans are the ADRs below, so the owner's approval of those two ADRs is the only stop before them.
+**Run queue for `/nonstop` (items 2 to 6).** All eight runs have run. The table records what each built and what still waits for the owner.
 
 | Run | Item | Size | Stops only for |
 |---|---|---|---|
@@ -182,19 +181,20 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 
 1. **Other mysteries** (video Run 13). Cases 4 to 6 are now book-only, so ask the owner at the start stop what is still wanted.
 2. **Human voice stems** (Phase 9): [x] built 2026-12-16 ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). A line ID is 12 hex characters of the text's SHA-256. The exit was met with a stand-in MP3, not a real recording.
-3. **Qwen3-TTS voices** (Phase 12): [x] built 2026-12-16 (ADR 0025). Design with `1.7B-VoiceDesign` (float16), narrate with `0.6B-Base` (float32), one profile format in `input/voices/profiles/`. Open: the owner's choice of voice and listening check.
+3. **Qwen3-TTS voices** (Phase 12): [x] built 2026-12-16 (ADR 0025). Design with `1.7B-VoiceDesign` (float16), narrate with `0.6B-Base` (float32), one profile format in `input/voices/profiles/`. The owner picked the voice (`dramatic-storyteller-f1`).
    - Cloning a person's voice moved to the [BACKLOG](BACKLOG.md), with the old text and a signed consent file first.
-4. **AI-use check for the qwen engine** (Tweak). `upload.md` flags "Yes: check" only for engine `custom` (`main.py`, `cloned_voice`). A realistic synthetic voice from engine `qwen` must flag it too.
+4. **AI-use check for the qwen engine** (Tweak). Before this item, `upload.md` flagged "Yes: check" only for engine `custom`. A realistic synthetic voice from engine `qwen` flags it too.
    - [x] Set the flag for `custom` and `qwen`. Add a release test.
    - Exit: a draft with engine `qwen` shows "AI use: Yes: check".
 5. **Female narrator profile** (Tweak, owner gate).
    - [x] Add "adult woman" to the `[design]` prompt in `config/voice_qwen.toml`, use a new `profile_id` (`warm-storyteller-f1`), run `voice-design`, then `voice-narrate`. The old profile stays.
-   - Exit: the owner listens and picks. Only then the agent sets `[voice] profile` and `engine = "qwen"`.
-6. **Humanized delivery** (Slice, amends ADR 0025). Post-process and chunking, offline. Qwen Base has no style control, and `Line.speed` works only in Kokoro.
+   - Exit met: the owner listened and picked. The pick later changed to `dramatic-storyteller-f1` (ADR 0025, amendment 4).
+6. **Humanized delivery** (Slice, amends ADR 0025). Post-process, offline. Qwen Base has no style control. Amendment 2 replaced the chunking: the voice speaks each line whole, and `*word*` changes nothing.
    - [x] Parse inline markers per line: `*word*` emphasis, `{pause 300}`, `{slow}` and `{fast}`. Reject unknown markers. A plain line stays unchanged.
    - [x] Add seeded variation per line (speed, pitch, pauses inside a line) from `gap_factor`, so a plan never changes between runs. Bounds in `config/audio.toml` `[delivery]`. Default off keeps every old cache key.
-   - [x] Speak a marked line in chunks, then stretch, shift pitch, raise emphasis gain and join with the pauses. Keep measured-duration timing. Map `Line.speed` to the same step so it works for every engine.
-   - Exit: a draft plays one line with emphasis and a pause. The owner's listening check is the gate.
+   - [x] Stretch, shift pitch and lengthen marked pauses in the whole line's audio. Keep measured-duration timing. `Line.speed` works for every engine.
+   - [x] Add `pace`, and a speed by line ending (amendment 3).
+   - Exit: the owner's listening check of a pause is the gate.
 7. **Human-like script, shared by book and video** (Slice).
    - [ ] (written, not approved) One style guide at `docs/voice-style.md`: contractions, mixed sentence length, light fillers, no repeated openers, no list cadence, where to use the markers. The owner approves it.
    - [x] Video: a lint that warns and never blocks, next to `repetition_guard.py`. Link the guide from `config/detective-bible.md`.
@@ -223,7 +223,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 What was built before the merge of the roadmaps is in [HISTORY.md](HISTORY.md).
 
 - Run B (2026-12-15): one parser in `contract/`, pack format 6, held cases, `factory sync --book <slug>` ([ADR 0005](decisions/0005-run-b-shared-contract-held-cases-and-sync.md)).
-- Run F items 2 to 7 (2026-12-16): voice stems, a designed Qwen3-TTS narrator, delivery markers and the voice style guide ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). The owner's listening checks are open.
+- Run F items 2 to 7 (2026-12-16): voice stems, a designed Qwen3-TTS narrator, delivery markers and the voice style guide ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). The owner picked the narrator. The other listening checks are open.
 - Run E, in part (2026-12-16): items 1, 2, 3, 5a, 6a, the timeline plugin and the dynamic scene engine. The open parts and owner gates are in the status section.
 - Run D, in part (2026-12-15): approval by question and answer, C4 scratch cuts, cover badges, the Gemini polish record, thumbnail layouts and banners. The open parts are in the Run D section.
 - Run A (2026-12-15): both projects moved in ([ADR 0001](decisions/0001-one-repository-for-book-and-video.md)). A commit made in an old repository comes over with `git subtree pull --squash`.

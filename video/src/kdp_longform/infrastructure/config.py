@@ -126,6 +126,9 @@ def _check_delivery(delivery: DeliverySettings, path: Path) -> None:
     if not isinstance(delivery.variation, bool):
         raise ConfigError(f"{path}: [delivery] variation must be true or false")
     bounds = {
+        "pace": (0.8, 1.3),
+        "exclaim_tempo": (0.8, 1.2),
+        "ellipsis_tempo": (0.8, 1.2),
         "speed_jitter": (0.0, 0.2),
         "pitch_jitter_semitones": (0.0, 2.0),
         "pause_jitter": (0.0, 0.5),

@@ -7,7 +7,15 @@ Every variation comes from the text of the line, so a plan never changes between
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.narration import FAST, SLOW, Line, chunks_of, gap_factor, speed_of
+from kdp_longform.domain.narration import (
+    FAST,
+    SLOW,
+    Line,
+    chunks_of,
+    ending_of,
+    gap_factor,
+    speed_of,
+)
 from kdp_longform.domain.settings import DeliverySettings
 
 
@@ -30,11 +38,15 @@ class Delivery:
 
 def delivery_of(text: str, settings: DeliverySettings, *, native_speed: bool) -> Delivery | None:
     """What to do to the clip of a line, or None when the voice's own clip is already right. With
-    `native_speed` the voice reads `Line.speed` itself, so it is not stretched again."""
+    `native_speed` the voice reads `Line.speed` itself, so it is not stretched again, and the pace
+    settings do not apply to it."""
     speed = speed_of(text)
     parts = chunks_of(text)
     line_tempo = 1.0 if native_speed or speed is None else speed
     pitch = 0.0
+    if not native_speed:
+        by_ending = {"!": settings.exclaim_tempo, "...": settings.ellipsis_tempo}
+        line_tempo *= settings.pace * by_ending.get(ending_of(text), 1.0)
     if settings.variation:
         line_tempo *= 1 + settings.speed_jitter * gap_factor(f"speed|{text}")
         pitch = settings.pitch_jitter_semitones * gap_factor(f"pitch|{text}")

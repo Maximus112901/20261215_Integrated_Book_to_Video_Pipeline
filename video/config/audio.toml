@@ -22,7 +22,12 @@ engine = "qwen"
 # adds a small change of speed, pitch and marked pauses to every line. The owner turned it on by
 # ear (2026-12-16). The same line always gets the same change. A recorded stem is never changed.
 variation = true
-speed_jitter = 0.04
+# The speed of every line of a generated voice, except Kokoro. 1.0 is the voice's own. A line
+# that ends with ! or ... also takes its own factor. The owner tunes these by ear.
+pace = 1.10
+exclaim_tempo = 1.05
+ellipsis_tempo = 0.93
+speed_jitter = 0.07
 pitch_jitter_semitones = 0.4
 pause_jitter = 0.2
 slow_rate = 0.88

@@ -125,3 +125,22 @@ This replaces items 1 to 3 of amendment 1:
 **Measured:** in the four demo lines every mark found a silence. One marked 400 ms pause grew from 260 to 410 ms. One 300 ms mark kept the voice's own 450 ms.
 
 **Not supported:** how natural a lengthened pause sounds [85], [86]. The owner judges it by ear.
+
+## Amendment 3: a faster pace and more speed variation (2026-12-16)
+
+- **Size:** Slice. No new model, dependency or stored format.
+- **What changes:** `[delivery]` gets `pace`, `exclaim_tempo` and `ellipsis_tempo`. `speed_jitter` rises from 0.04 to 0.07.
+- **Why:** the owner found `warm-storyteller-f1` monotonous and a bit slow.
+- **What stays:** speech is never cut. Kokoro and recorded stems do not change. A marked pause keeps its marked length.
+
+`pace` is the speed of every line of the `qwen` and `custom` voices. A line that ends with `!` or `...` also takes its own factor. The values are in `config/audio.toml`. They are start values that the owner tunes by ear.
+
+**Not supported:** how natural a stretched line sounds at these values. Only the owner's listening check judges it. A faster pace also shortens a video.
+
+## Amendment 4: a livelier narrator (2026-12-16)
+
+- **Size:** Tweak. A config value changes.
+- **What changes:** the narrator is `dramatic-storyteller-f1`, designed with a wider-range prompt and a 13 s sample.
+- **Why:** the owner found `warm-storyteller-f1` monotonous inside each line and across lines.
+
+**Tried and dropped:** separate `bright` and `hushed` reference profiles for single lines. The owner heard three different voices, because the design model does not keep one identity across designs. The code was removed.

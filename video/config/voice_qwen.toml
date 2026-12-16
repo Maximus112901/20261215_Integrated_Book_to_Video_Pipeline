@@ -11,8 +11,8 @@ narrate_model_sha256 = { "config.json" = "2e714c787c8edb98b05432685cddb634add2de
 python = "work/qwen_env/Scripts/python.exe"
 worker = "scripts/voice/qwen_worker.py"
 # The profile id (input/voices/profiles/<id>/) that narration uses. The owner picked this one by ear on
-# 2026-12-16 (owner gate O2).
-profile = "warm-storyteller-f1"
+# 2026-12-16, in place of warm-storyteller-f1, which sounded monotonous (ADR 0025, amendment 3).
+profile = "dramatic-storyteller-f1"
 # Limits for the 6 GB GTX 1660 Ti: sdpa (or eager), no flash-attn, batch size 1. Design runs in
 # float16 (4.7 GB peak). Narration gives NaN in float16 (the code_predictor overflows), so the
 # owner approved float32 for it on 2026-12-16 (5.1 GB peak).

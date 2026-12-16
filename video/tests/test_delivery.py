@@ -168,8 +168,18 @@ def test_the_stretch_command():
 
 def test_delivery_values_out_of_bounds_are_refused(tmp_path):
     text = (ROOT / "config" / "audio.toml").read_text(encoding="utf-8")
-    assert load_audio_settings(ROOT / "config" / "audio.toml").delivery == VARIED
+    configured = DeliverySettings(
+        variation=True, pace=1.1, exclaim_tempo=1.05, ellipsis_tempo=0.93, speed_jitter=0.07
+    )
+    assert load_audio_settings(ROOT / "config" / "audio.toml").delivery == configured
     path = tmp_path / "audio.toml"
     path.write_text(text.replace("slow_rate = 0.88", "slow_rate = 0.1"), encoding="utf-8")
     with pytest.raises(ConfigError, match="slow_rate"):
         load_audio_settings(path)
+
+
+def test_pace_and_ending_change_the_speed_but_not_for_a_native_speed_voice():
+    paced = DeliverySettings(pace=1.1, exclaim_tempo=1.05, ellipsis_tempo=0.9)
+    for text, tempo in (("Plain.", 1.1), ("Found!", 1.155), ("Or so...", 0.99)):
+        assert delivery_of(text, paced, native_speed=False).tempo == tempo
+        assert delivery_of(text, paced, native_speed=True) is None
