@@ -12,7 +12,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Run E built (committed and pushed 2026-12-16, 6fe80d0 to 604ee3e):** items 3, 5a, 6a, 4 (timeline plugin only), 2 (silhouette prologue, P1 to P3) and 5b (D1, D2 prepared, D3 draft on placeholder plates). Item 1 is [ADR 0009](decisions/0009-mystery-model.md). Run table below.
 - **Run F items 2 to 7 built (2026-12-16, [ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)):** voice stems by line ID, a designed Qwen3-TTS voice (engine `qwen`, narration in `float32`), delivery markers, [voice-style.md](voice-style.md) (draft) and `style-lint`. One voice, the detective, reads every line. Cloning is in [BACKLOG](BACKLOG.md).
 - **Narrator (owner, 2026-12-16):** `dramatic-storyteller-f1`, variation on, `pace` 1.10 (ADR 0025, amendments 3 and 4). It replaces `warm-storyteller-f1`, which was monotonous and slow. Per-line mood voices were tried and dropped: they sounded like different people.
-- **Next:** Run F item 1 (ask the owner what is still wanted), then Run C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
+- **Next:** Run G (modular video production), then Run C. Run C still needs the owner's chart and large print themes and the [KDP Manuscript Guide](../book/research/inbox/20261215/KDP_Print_Publishing_Guidelines_01_24_2018._CB1516837113_.pdf).
 - **Owner gates, Run F:** listen to the pauses and the pace with the new voice. Check a real stem beside generated lines (O3). Approve the style guide. Answer YouTube's AI-use question.
 - **Owner gates, Run E:** the prologue sample pages (`book/scripts/prologue_sample.py`) and the print cost of +2 pages per case. The draft moment clip (`video/scripts/moment_draft.py`). The Gemini plate prompts ([video/docs/plate-gemini-prompts.md](../video/docs/plate-gemini-prompts.md)), their licence entries and the batch `plates-001`. Nothing is signed or approved.
 - **Run E, not built:** the item 4 scene record, its animation and the timeline in the video pack. The planner hook that puts a moment into an episode, and rig actors in a moment. Drafter placeholders for the item 3 keys. A real-names list (skipped until the first real book).
@@ -20,7 +20,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 - **Done:** Runs A and B. Run D in part: approval by question and answer ([ADR 0003](decisions/0003-approval-by-question-and-answer.md), kinds `art-approval` and `video-approval`), `round` in `split_rig.py` (C4, scratch only), cover badges and a polish record ([ADR 0006](decisions/0006-owner-polish-in-gemini-for-covers-and-thumbnails.md)), the Gemini prompts ([video/docs/thumbnail-gemini-prompts.md](../video/docs/thumbnail-gemini-prompts.md)), and thumbnail layouts `grid-low`, `grid-close` and `evidence-close` with banner styles.
 - **Cost pages:** deferred. The owner estimates costs and discusses them in claude.ai. Run C price and hardcover (K1, K2) waits for that.
 - **Run D, owner gates:** the owner checked the C4 sheets, the cover badges and the three thumbnail layouts: ok. Decided: no new Ghost Dog cover upload. Gemini terms: the owner accepted them on 2026-12-15 (re-check at the 2027-01-05 policy update). Gemini prompts are reference-based and background only ([§8](../video/docs/thumbnail-gemini-prompts.md)). Likeness signing waits for Run C.
-- **Run D, not built:** licence-flag and spec re-approval kinds in `factory approve`. The likeness kind is built, but no owner record is signed yet (the owner answers the question). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check).
+- **Run D, not built:** licence-flag and spec re-approval kinds in `factory approve`. The likeness kind is built, but no record has been signed through it yet (older owner records exist). C4 installed into `assets/rigs` (it voids signed records). A5 in `assets/books/<slug>/` (needs the owner's record). The thumbnail sample sheet (exit check).
 - **Assets, left:** shared themes (merge `design.toml` with video themes and palettes, a later Slice). The owner deletes the unused `video/input/fonts/`. A held case with a changed file now only warns, because no copy is kept.
 - **Owner steps:** approve specs again before the next `generate` or `release` (Ghost Dog cases 2 to 5, Historical quiz-001). Add case marks and sheets for Historical and Cozy Cruise.
 
@@ -33,7 +33,7 @@ Rewritten once at the end of each session, 15 lines or fewer, one bullet per fac
 
 Each run is one `/nonstop Run <letter>` session, in order. A new run starts only where the run needs something from the owner. A large run can take more than one session: the status section records where to resume. Each part keeps its own gate. If one part stops, the run goes on with the parts that do not depend on it.
 
-Runs A and B are the integration. Runs D, E, F and C hold the open work of both old roadmaps, in that order. Run C is last because the book uses stills and design assets that Runs D and E create. The letters did not change, because other documents refer to them. "Book Run 8" and "video Run 13" are the old run names.
+Runs A and B are the integration. Runs D, E, F and C hold the open work of both old roadmaps. Run G is new (owner, 2026-12-16). The order is D, E, F, G, C. Run C is last because the book uses stills and design assets that Runs D and E create. The letters did not change, because other documents refer to them. "Book Run 8" and "video Run 13" are the old run names.
 
 | Run | Contents | Owner supplies before the start | Owner gate at the end | Exit check | State |
 |---|---|---|---|---|---|
@@ -41,7 +41,8 @@ Runs A and B are the integration. Runs D, E, F and C hold the open work of both 
 | B. One factory | Phases 2 and 3 | Nothing | None | A new field is defined once. One bad case does not block the others | Built 2026-12-15 |
 | D. Art and approval | Book Runs 8 and 5. Phases 4 and 11 | Nothing | Likeness records, thumbnail and cover look | No receipt, no record. New layouts pass the owner's brand check | In progress (built in part 2026-12-15) |
 | E. Story | Book Run 9. Phases 6, 7, 8 and 10. Video template feedback | Choice on the Cruise and Historical reworks | First reworked case's two pages, then a draft episode | A draft episode passes the fair-play check | Built in part 2026-12-16: items 1, 2, 3, 5a, 6a. Item 4 and 5b in part. Owner gates open |
-| F. Video formats and voice | Video Run 13, Q6, M2 to M4. Phases 9 and 12. Items 4 to 7: voice fixes and humanizing | The owner's voice choice by ear | Voice choice, listening checks, watch the videos | A designed voice renders a line on the 6 GB GPU (met 2026-12-16) | Items 2 to 7 built 2026-12-16 (ADR 0025). Narrator picked. Other owner gates open. Item 1 not started |
+| F. Video formats and voice | Video Run 13. Phases 9 and 12. Items 4 to 7: voice fixes and humanizing | The owner's voice choice by ear | Voice choice, listening checks, watch the videos | A designed voice renders a line on the 6 GB GPU (met 2026-12-16) | Built 2026-12-16 (items 2 to 7, ADR 0025). Item 1 dropped. Narrator picked. Other owner gates open |
+| G. Modular video production | Scene cache, scene review files, scene sheet, scene edit loop | Nothing | Watch the scene files and name the scenes to edit | A one-line change renders only that scene's clips | Not started |
 | C. Print and publish | Book Runs 3, 4 and 6. Phase 5 | Stills and design assets from Runs D and E (dynamic scenes, shared scenes, rigs, art). Chart themes and a large print theme. The Manuscript Guide PDF is supplied. The cost pages wait for the owner's estimate (K1, K2 only) | Page look, KDP draft and Previewer | A large print book from an approved concept is ready to upload | Not started |
 
 **Owner work that needs no run:** watch the `case-005` render. If it passes, deleting `ClueSceneComposer` and `work/hf_char` is a Tweak. The video roadmap also leaves these to the owner: the `ROTUNDA` leak in the uploaded video, the failing `release` of `case-002` and `case-003`, and the phone letter size.
@@ -179,7 +180,7 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
 
 ### Run F: video formats and voice
 
-1. **Other mysteries** (video Run 13). Cases 4 to 6 are now book-only, so ask the owner at the start stop what is still wanted.
+1. **Other mysteries** (video Run 13): dropped (owner, 2026-12-16). Cases 1 to 3 are filmed and cases 4 to 6 are book-only.
 2. **Human voice stems** (Phase 9): [x] built 2026-12-16 ([ADR 0025](../video/docs/decisions/0025-qwen3-tts-designed-voice-and-voice-stems.md)). A line ID is 12 hex characters of the text's SHA-256. The exit was met with a stand-in MP3, not a real recording.
 3. **Qwen3-TTS voices** (Phase 12): [x] built 2026-12-16 (ADR 0025). Design with `1.7B-VoiceDesign` (float16), narrate with `0.6B-Base` (float32), one profile format in `input/voices/profiles/`. The owner picked the voice (`dramatic-storyteller-f1`).
    - Cloning a person's voice moved to the [BACKLOG](BACKLOG.md), with the old text and a signed consent file first.
@@ -200,6 +201,16 @@ The parts of each run are in order. Each part keeps the detail of its old item, 
    - [x] Video: a lint that warns and never blocks, next to `repetition_guard.py`. Link the guide from `config/detective-bible.md`.
    - [x] Book: add the guide's rules to the story prompts. The reply door stays as it is. Markers never reach the printed text.
    - Exit: a lint report on `case-001` and a book prompt that holds the rules.
+
+### Run G: modular video production
+
+Owner request (2026-12-16): render scenes separately, join them quickly, review them and edit only the chosen scenes. `generate` already renders separate clips and joins them, but it empties its work folder first, so every clip renders again. A scene is a chapter of the video. Each part is a Slice.
+
+1. [ ] **Scene cache.** Keep each rendered clip in `video/cache/segments/`. Its key covers the segment plan, settings, theme, look, art and font bytes, and a hash of the renderer code. The segment index is not in the key. An unchanged clip is not rendered again. A doubtful case renders again. Write an ADR for the key.
+2. [ ] **Scene review files.** Write `output/<slug>/<episode>/scenes/NN-<title>.mp4`, cut from the final video at the chapter times, so each has its sound.
+3. [ ] **Scene sheet.** Write `scenes.md` beside them: scene number, time, spoken lines with line IDs, and the spec keys that change that scene.
+4. [ ] **Scene edit loop** in the `video-flow` skill. The owner names a scene and the change. The agent edits the spec and runs `generate --draft`. The report lists the scenes that changed. A final render still needs a new spec approval.
+- Exit, with a real episode draft: a second render with no change renders 0 clips. A change to one hint line renders only that scene's clips. The cached final video matches a clean render in length, chapters and sampled frames.
 
 ### Run C: print and publish
 
