@@ -66,7 +66,7 @@ def build(book, settings):
     def run(raw):
         spec = parse_case_spec(json.dumps(raw), book)
         plan = plan_case_episode(
-            spec, book, timings, screens, settings, voice, promote=True, scenes=True
+            spec, book, timings, screens, settings, voice, promote=True, scenes=True, themed=True
         )
         return spec, plan
 
@@ -174,6 +174,14 @@ def test_the_evidence_line_follows_the_last_timer_closely(build, sample):
         assert said.start_s - timer_end <= 15.0, number
         assert said.start_s >= start + round_plan.clue_start_s + round_plan.clue_build_s, number
         assert (round_plan.reveal_per_word_s > 0) == (number in (1, 5, 10)), number
+    for choice, following in zip(spec.rounds, spec.rounds[1:], strict=False):
+        said = max(
+            (cue for cue in plan.cues if str(cue.text) == str(choice.evidence[-1])),
+            key=lambda cue: cue.start_s,
+        )
+        after = next(cue for cue in plan.cues if cue.start_s >= said.end_s)
+        if str(after.text) == str(following.lines["intro"]):  # no game or act break between
+            assert after.start_s - said.end_s <= 5.0, choice.puzzle
     ticks = [event.start_s for event in plan.sounds if event.sound == TICK]
     assert len(ticks) == len(set(ticks))
 

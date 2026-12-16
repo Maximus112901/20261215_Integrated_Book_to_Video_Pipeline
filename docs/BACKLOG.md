@@ -10,6 +10,7 @@ Not ordered and not committed. A step moves to [ROADMAP.md](ROADMAP.md) when it 
 - **What a future book supplies to an acts video** (claude.ai advice, 2026-12-17). A pack field or a stored-format change here is a Decision.
   - Per clue: the exact text and the suspect, place or item that it clears or points to.
   - A clue order that clears at least one innocent suspect late (puzzle 8 to 10), with 2 to 3 clues about items and no item clue that names the culprit.
+  - No suspect cleared by two clues (in case 2 the Supply Clerk is cleared twice).
   - A first-person opening scene of 2 to 3 sentences that names neither the culprit nor the crime scene.
   - One persona seed per case, tied to the setting.
   - One line of book text for each suspect, place and item.

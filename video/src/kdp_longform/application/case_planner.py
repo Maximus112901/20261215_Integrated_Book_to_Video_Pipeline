@@ -445,12 +445,15 @@ def plan_case_episode(
         if voiceover is not None and any(said):
             start_s = voiceover.settings.lead_s
             speaking = (start_s, start_s + sum(voiceover.speech_s(line) for line in said if line))
+        # An acts video ends this screen with the evidence line, so no silence follows (ADR 0027).
+        said_ends_it = spec.acts is not None and speaking is not None
+        read_s = reading(note, timings.note_min_s) + timings.note_extra_s
         screen(
             CaseScreenPlan(
                 "clue",
                 "Case note",
                 f"{port} · {puzzle.subtheme}",
-                reading(note, timings.note_min_s) + timings.note_extra_s,
+                0.0 if said_ends_it else read_s,
                 lead=puzzle.case.clue,
                 text=note,
                 subjects=subjects,
@@ -637,7 +640,7 @@ def plan_case_episode(
         timed = len(choice.spotlights)
         board(
             after,
-            screens.update_s,
+            screens.acts_update_s if spec.acts else screens.update_s,
             screens.update_build_s,
             number,
             index,

@@ -406,6 +406,8 @@ def load_case_episode(path: Path) -> CaseEpisodeSettings:
         ("case_board_build_s", "case_board_s"),
         ("solution_build_s", "solution_min_s"),
         ("acts_clue_build_s", "acts_clue_s"),
+        ("update_build_s", "acts_update_s"),
+        ("solution_build_s", "acts_solution_min_s"),
     ):
         if getattr(settings, build) > getattr(settings, total):
             raise ConfigError(f"{path}: [episode] {build} must fit in {total}")

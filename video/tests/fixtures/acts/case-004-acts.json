@@ -33,7 +33,7 @@
       "Somebody on this rock killed the lamp inspector.",
       "I only came up here to get out of the storm."
     ],
-    "promise": "Five suspects, one killer. Find them before I do.",
+    "promise": "Five suspects, one killer. Name the killer before I do.",
     "persona": "I'm Auburn Curls, and I trust boots before words.",
     "contract": [
       "Every clue lands on this board.",
@@ -59,8 +59,8 @@
     ],
     "your_turn": [
       "My board's full. One last test before you decide.",
-      "Think back to the gulls: one clue cleared a suspect. Which one?",
-      "The Supply Clerk. My own suspect, cleared by a witness, not by me."
+      "Think back to the gulls: whose name did the witness clear?",
+      "The Supply Clerk. My own suspect, cleared by a witness, and I only checked the boots."
     ],
     "reveal": [
       "Four quiet places. The Lamp Room, the Signal Gallery, the Oil Store, the Winding Stair. That leaves the Boat Shed.",
@@ -441,6 +441,6 @@
     "outro": "Case closed. Mind how you go, detective."
   },
   "retold": {
-    "reveal": "The Weather Watcher did it, in the Boat Shed, with the Gutting Knife. Then I open an old log. It tells of a pale dog and a woman named Nora who once waited here for the morning boat."
+    "reveal": "Four places stayed quiet, so it happened in the Boat Shed. The apprentice, pilot and clerk weren't there, and the trimmer was among the oil cans. That leaves the Weather Watcher, with the Gutting Knife. Then I open an old log. It tells of a pale dog and a woman named Nora who once waited here for the morning boat."
   }
 }

@@ -60,3 +60,16 @@ claude.ai reviewed the built structure before any render. Its advice is judgment
 **Not adopted:** the advice to speak the evidence line over the light-up. The clue sentence shows only after the light-up and the missing word, so the narrator would say a clue before the screen shows it. The steps are shorter instead, and the order stays.
 
 **Not heard or seen:** the faster light-up. It needs a test render.
+
+## Amendment 2 (2026-12-17): shorter pauses
+
+A second review of the script asked for these. It is judgment, and nothing was rendered.
+
+| Change | Value | Planned effect |
+|---|---|---|
+| The case note screen ends with its evidence line | with narration only | about 8 s of silence after each evidence line becomes 4.3 s |
+| `acts_update_s`, the board after each puzzle | 2.5 s (was 5 s) | a new cross-out shows finished for about 0.5 s |
+| `acts_solution_min_s` | 15 s (was 35 s) | the solution screen ends with its narration |
+| `acts_vote_s` | 15 s (was 10 s) | 10 s from the vote question to the next line |
+
+The case 2 script also retells the whole book solution on the solution screen, so the viewer hears the deduction twice.

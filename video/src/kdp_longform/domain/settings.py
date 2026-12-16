@@ -383,6 +383,8 @@ class CaseEpisodeSettings:
     game_reveal_s: float  # the answer shows, at least this long
     # The acts structure (ADR 0027).
     acts_vote_s: float  # countdown before the reveal
+    acts_update_s: float  # the board after each puzzle
+    acts_solution_min_s: float
     # The shorter steps of a puzzle round after a timer, in place of the values of [round].
     acts_spotlight_reveal_s: float
     acts_reveal_per_word_s: float

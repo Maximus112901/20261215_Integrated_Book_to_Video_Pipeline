@@ -137,7 +137,7 @@ def plan_ending(
             "solution",
             "Solution",
             port,
-            screens.solution_min_s,
+            screens.acts_solution_min_s,
             screens.solution_build_s,
             lead=mystery.hints[-1],
             text=mystery.reveal,
