@@ -131,9 +131,9 @@ def _check_delivery(delivery: DeliverySettings, path: Path) -> None:
         "pause_jitter": (0.0, 0.5),
         "slow_rate": (0.5, 1.0),
         "fast_rate": (1.0, 1.5),
-        "emphasis_gain_db": (0.0, 9.0),
         "trim_silence_db": (-90.0, -20.0),
-        "keep_silence_ms": (0, 500),
+        "min_silence_ms": (20, 500),
+        "search_share": (0.05, 0.5),
     }
     for name, (low, high) in bounds.items():
         value = getattr(delivery, name)

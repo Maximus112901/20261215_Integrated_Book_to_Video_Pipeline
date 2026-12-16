@@ -44,7 +44,7 @@ def test_each_rule_reports(lines, found):
 
 def test_markers_and_placeholders_are_not_words():
     assert style_findings(["TODO: write what is not yet written."], RULES) == []
-    assert normalize("The {pause 300} *lamp* was lit.") == "the lamp was lit"
+    assert normalize("Wait, {pause 300} the *lamp* was lit.") == "wait the lamp was lit"
 
 
 def test_a_wrong_config_is_refused(tmp_path):

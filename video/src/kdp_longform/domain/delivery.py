@@ -1,62 +1,58 @@
-"""How a line is spoken (ADR 0025, amendment 1): its markers and a small seeded variation become a
-list of pieces with a speed, a pitch, a loudness and a pause. The narration models take no style
-instruction, so all of this is done to the audio after it is made.
+"""How a line is spoken (ADR 0025, amendments 1 and 2). The voice speaks the whole line once. Its
+markers and a small seeded variation then say where to lengthen a silence, how fast each part
+plays and how high. The narration models take no style instruction, so all of it is done to audio.
 
 Every variation comes from the text of the line, so a plan never changes between runs.
 """
 
 from dataclasses import dataclass
 
-from kdp_longform.domain.narration import (
-    FAST,
-    SLOW,
-    Chunk,
-    Line,
-    chunks_of,
-    gap_factor,
-    speed_of,
-)
+from kdp_longform.domain.narration import FAST, SLOW, Line, chunks_of, gap_factor, speed_of
 from kdp_longform.domain.settings import DeliverySettings
 
 
 @dataclass(frozen=True)
-class Piece:
-    """`line` goes to the voice. The rest is done to the clip that comes back."""
+class Change:
+    """Something that happens at a punctuation mark inside the line."""
 
-    line: Line
-    tempo: float  # 1 is the clip's own speed
+    position: float  # where the mark is, as a share of the line's characters
+    pause_ms: int  # 0 keeps the voice's own silence
+    tempo: float  # the speed from here on
+
+
+@dataclass(frozen=True)
+class Delivery:
+    line: Line  # the whole line, as the voice gets it
+    tempo: float  # the speed up to the first change. 1 is the clip's own
     pitch_semitones: float
-    gain_db: float
-    pause_before_ms: int
+    changes: tuple[Change, ...] = ()
 
 
-def delivery_pieces(
-    text: str, settings: DeliverySettings, *, native_speed: bool
-) -> tuple[Piece, ...] | None:
-    """The pieces of a line, or None when the plain clip of the voice is already right. With
+def delivery_of(text: str, settings: DeliverySettings, *, native_speed: bool) -> Delivery | None:
+    """What to do to the clip of a line, or None when the voice's own clip is already right. With
     `native_speed` the voice reads `Line.speed` itself, so it is not stretched again."""
     speed = speed_of(text)
-    marks = chunks_of(text)
+    parts = chunks_of(text)
     line_tempo = 1.0 if native_speed or speed is None else speed
     pitch = 0.0
     if settings.variation:
         line_tempo *= 1 + settings.speed_jitter * gap_factor(f"speed|{text}")
         pitch = settings.pitch_jitter_semitones * gap_factor(f"pitch|{text}")
-    if not marks and line_tempo == 1.0 and pitch == 0.0:
+    if not parts and line_tempo == 1.0 and pitch == 0.0:
         return None
     rates = {SLOW: settings.slow_rate, FAST: settings.fast_rate}
-    pieces = []
-    for number, chunk in enumerate(marks or (Chunk(str(text)),)):
-        pause = chunk.pause_before_ms
-        if pause and settings.variation:
-            pause = round(pause * (1 + settings.pause_jitter * gap_factor(f"{number}|{text}")))
-        pieces.append(
-            Piece(
-                Line(chunk.text, speed if native_speed else None),
-                round(line_tempo * rates.get(chunk.rate, 1.0), 4),
-                round(pitch, 4),
-                settings.emphasis_gain_db if chunk.emphasis else 0.0,
-                pause,
-            )
-        )
-    return tuple(pieces)
+    tempos = [round(line_tempo * rates.get(part.rate, 1.0), 4) for part in parts]
+    changes, before = [], 0
+    for number, part in enumerate(parts):
+        if number:
+            pause = part.pause_before_ms
+            if pause and settings.variation:
+                pause = round(pause * (1 + settings.pause_jitter * gap_factor(f"{number}|{text}")))
+            changes.append(Change(before / len(str(text)), pause, tempos[number]))
+        before += len(part.text) + 1
+    return Delivery(
+        Line(str(text), speed if native_speed else None),
+        tempos[0] if tempos else round(line_tempo, 4),
+        round(pitch, 4),
+        tuple(changes),
+    )

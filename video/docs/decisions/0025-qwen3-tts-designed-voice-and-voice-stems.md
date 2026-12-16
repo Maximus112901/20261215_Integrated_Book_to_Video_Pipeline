@@ -106,3 +106,22 @@ Checked on 2026-12-16 with `uv pip install --dry-run` in a scratch environment, 
 **Not supported:** how natural the pieces sound. A voice that speaks a single word alone can sound cut. Only the owner's listening check judges it.
 
 **Female profile (Run F item 5):** `warm-storyteller-f1` was designed with "adult woman" in the prompt and seed 7. The owner has not picked a voice.
+
+## Amendment 2: the whole line is spoken, and the narrator is picked (2026-12-16)
+
+- **Size:** Slice. No new model, dependency or stored format.
+- **Why:** the owner heard amendment 1. The pause after "wait," sounded ok. The pause and the emphasis in the middle of a phrase sounded unnatural. Each piece was spoken alone, so a piece got the intonation of a whole sentence.
+- **Evidence:** `0.6B-Base` has no instruction control [82]. Five samples with an ellipsis, a comma, a dash or capitals left no silence inside the phrase, and the owner heard no difference. So the plain text stays.
+
+This replaces items 1 to 3 of amendment 1:
+
+1. The voice speaks each line once, whole. Speech is never cut.
+2. `{pause N}`, `{slow}` and `{fast}` work only at punctuation (or the line's start, for speed). Anywhere else the spec is refused.
+3. A pause lengthens the silence nearest the mark, up to the marked length. A longer silence of the voice stays. With no silence near, the line plays unchanged and a warning prints. `[delivery] min_silence_ms` and `search_share` set what counts.
+4. `*word*` is accepted and changes nothing.
+
+**The narrator (owner gate O2, closed):** `warm-storyteller-f1`, engine `qwen`, `variation` on. New lines take about 20 s each on the GPU. `upload.md` drafts "AI use: Yes: check".
+
+**Measured:** in the four demo lines every mark found a silence. One marked 400 ms pause grew from 260 to 410 ms. One 300 ms mark kept the voice's own 450 ms.
+
+**Not supported:** how natural a lengthened pause sounds [85], [86]. The owner judges it by ear.

@@ -41,16 +41,18 @@ A marker goes inside a spoken line of an episode spec. Captions and on-screen te
 
 | Marker | Effect |
 |---|---|
-| `*word*` | Emphasis on the words between the asterisks |
-| `{pause 300}` | 300 ms of silence between two words (50 to 2000) |
+| `{pause 300}` | Makes the silence at a punctuation mark at least 300 ms long (50 to 2000) |
 | `{slow}` | Slower from here to the end of the line |
 | `{fast}` | Faster from here to the end of the line |
+| `*word*` | Nothing. The voice takes no emphasis instruction. It is accepted, so a script can note stress |
 
-1. Use at most one emphasis in a line.
-2. Put a pause before the word that surprises.
-3. Use `{slow}` for the last clue and the culprit, not for whole screens.
-4. The voice is made in pieces around a marker, so a marker can sound choppy. Listen to each marked line.
-5. A recorded stem ignores the markers, because you speak them yourself.
+1. Put `{pause}` only after punctuation. Put `{slow}` and `{fast}` at the start of a line or after punctuation. Anywhere else is refused.
+2. To pause before a word that surprises, write punctuation first: "It was the porter, {pause 500} of all people."
+3. Keep a pause between 200 and 1000 ms, the range of an ordinary spoken pause ([reference [85]](../video/docs/REFERENCES.md)).
+4. Use `{slow}` for the last clue and the culprit, not for whole screens.
+5. The voice speaks the line whole and speech is never cut. A marker acts on the silence the voice made. If it finds none, `generate` warns and the line plays unchanged.
+6. A pause the voice already made longer than you marked stays as it is.
+7. A recorded stem ignores the markers, because you speak them yourself.
 
 A wrong or unknown marker is refused when the spec is read.
 

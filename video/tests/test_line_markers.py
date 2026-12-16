@@ -219,10 +219,10 @@ def test_inline_markers_of_a_spec_never_reach_captions_or_the_script(
     case_book, document, timings, screens, video
 ):
     def change(data):
-        data["lines"]["intro"] = "Good {pause 300} *evening*. {slow} Sit down."
+        data["lines"]["intro"] = "Good *evening*. {pause 300} {slow} Sit down."
 
     spec = _parse(document, case_book, change)
-    assert spec.lines["intro"] == marked_line("Good {pause 300} *evening*. {slow} Sit down.")
+    assert spec.lines["intro"] == marked_line("Good *evening*. {pause 300} {slow} Sit down.")
     plan = plan_case_episode(
         spec, case_book, timings, screens, video, Voiceover(TIMING, lambda text: 1.0)
     )

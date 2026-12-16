@@ -23,10 +23,10 @@ INPUTS = {"owner": "a" * 64, "friend": "b" * 64}
 SIGNED = "Signature: I agree\nSignature: I agree\n"
 
 
-def test_the_shipped_config_loads_and_the_fallback_voice_stays_default():
+def test_the_shipped_config_loads_with_the_picked_narrator():
     voice = load_custom_voice(CONFIG)
     assert 0 <= voice.friend_weight <= 1 and 0.0 in voice.audition_weights
-    assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "kokoro"
+    assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "qwen"  # owner pick
 
 
 @pytest.mark.parametrize(

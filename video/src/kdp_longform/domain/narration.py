@@ -19,7 +19,6 @@ class Chunk:
 
     text: str
     rate: str = NORMAL
-    emphasis: bool = False
     pause_before_ms: int = 0
 
 

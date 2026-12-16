@@ -460,9 +460,9 @@ class DeliverySettings:
     pause_jitter: float = 0.2  # each marked pause varies by up to this share
     slow_rate: float = 0.88  # the speed after `{slow}`
     fast_rate: float = 1.12
-    emphasis_gain_db: float = 3.0
-    trim_silence_db: float = -45.0  # the voice's own silence is cut where two pieces join
-    keep_silence_ms: int = 40
+    trim_silence_db: float = -45.0  # audio under this level is silence
+    min_silence_ms: int = 120  # a shorter silence is part of a word, not a pause
+    search_share: float = 0.2  # how far from its mark a silence may be, as a share of the line
 
 
 @dataclass(frozen=True)

@@ -14,23 +14,24 @@ lang = "en-us"
 speech_wpm = 165.0
 # "kokoro" is the fallback voice. "custom" reads config/voice_custom.toml (the owner's and a
 # friend's voice, run 11 slice b). Change it only after the owner picked the voice at stop B.
-engine = "kokoro"
+engine = "qwen"
 
 [delivery]
-# Humanized delivery (ADR 0025, amendment 1). Markers in a spoken line always work:
-# *emphasis*, {pause 300}, {slow}, {fast}. `variation` adds a small change of speed, pitch and
-# marked pauses to every line. It is off until the owner has listened. The same line always
-# gets the same change. A recorded stem is never changed.
-variation = false
+# Humanized delivery (ADR 0025, amendments 1 and 2). The voice speaks each line whole. Markers
+# work at punctuation only: {pause 300}, {slow}, {fast}. *emphasis* changes nothing. `variation`
+# adds a small change of speed, pitch and marked pauses to every line. The owner turned it on by
+# ear (2026-12-16). The same line always gets the same change. A recorded stem is never changed.
+variation = true
 speed_jitter = 0.04
 pitch_jitter_semitones = 0.4
 pause_jitter = 0.2
 slow_rate = 0.88
 fast_rate = 1.12
-emphasis_gain_db = 3.0
-# The voice's own silence is cut where two pieces of one line join.
+# Audio under this level is silence. A marker acts on a silence of at least min_silence_ms that
+# is within search_share of the line from its place in the text.
 trim_silence_db = -45.0
-keep_silence_ms = 40
+min_silence_ms = 120
+search_share = 0.2
 
 [narration]
 lead_s = 0.6

@@ -30,11 +30,11 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "voice_qwen.toml"
 
 
-def test_the_shipped_config_loads_and_the_fallback_voice_stays_default():
+def test_the_shipped_config_loads_with_the_picked_narrator():
     voice, design = load_qwen_settings(CONFIG)
     assert voice.design_dtype == "float16" and voice.attention in ("sdpa", "eager")
     assert "flash" not in voice.attention and design.prompt and design.sample_line
-    assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "kokoro"
+    assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "qwen"  # owner pick
 
 
 @pytest.mark.parametrize(
@@ -43,7 +43,7 @@ def test_the_shipped_config_loads_and_the_fallback_voice_stays_default():
         ('design_dtype = "float16"', 'design_dtype = "bfloat16"'),
         ('narrate_dtype = "float32"', 'narrate_dtype = "float64"'),
         ('attention = "sdpa"', 'attention = "flash_attention_2"'),
-        ('profile = ""', 'profile = "../x"'),
+        ('profile = "warm-storyteller-f1"', 'profile = "../x"'),
         ('python = "work/qwen_env/Scripts/python.exe"', 'python = "../python.exe"'),
         ("max_new_tokens = 1024", "max_new_tokens = 0"),
         ("seed = 7\nmax_new_tokens", 'seed = "7"\nmax_new_tokens'),
@@ -216,7 +216,9 @@ def test_a_failed_line_leaves_no_clip_in_the_cache(tmp_path, fake_child, monkeyp
 def test_the_synth_needs_a_profile_a_matching_wav_and_the_model(tmp_path, fake_child):
     voice, _ = load_qwen_settings(CONFIG)
     with pytest.raises(ValueError, match="design a voice first"):
-        qwen_synth.QwenSpeechSynth(tmp_path, tmp_path / "c", voice, tmp_path / "w")
+        qwen_synth.QwenSpeechSynth(
+            tmp_path, tmp_path / "c", replace(voice, profile=""), tmp_path / "w"
+        )
     voice = make_root(tmp_path, voice)
     reference = tmp_path / "input/voices/profiles/warm/reference.wav"
     reference.write_bytes(reference.read_bytes() + b"x")
