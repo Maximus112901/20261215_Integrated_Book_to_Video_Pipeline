@@ -99,7 +99,7 @@ class ReleaseInputs:
     review_anyway: bool = False  # write the review folder even when a check FAILs
     case: ThemedCase | None = None  # a case with its own theme gets the variety checks
     cold_open: PovColdOpenSettings | None = None  # from config/video.toml, for a POV spec
-    cloned_voice: bool = False  # config/audio.toml names the custom (cloned) voice engine
+    voice_engine: str = "kokoro"  # [voice] engine of config/audio.toml
 
 
 @dataclass(frozen=True)
@@ -248,7 +248,8 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
         video_name=f"{spec.episode_id}.mp4",
         caption_name=f"{spec.episode_id}.en.srt",
         thumbnail_names=names,
-        cloned_voice=inputs.cloned_voice,
+        cloned_voice=inputs.voice_engine == "custom",
+        synthetic_voice=inputs.voice_engine == "qwen",
         realistic_art=inputs.upload.realistic_art,
     )
     _write_thumbnails(inputs, packaging, crop, release, names)

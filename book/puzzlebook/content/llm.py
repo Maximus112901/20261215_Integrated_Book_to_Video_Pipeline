@@ -887,6 +887,7 @@ def save_themes_reply(
 
 # --- Case content (ADR 0019). Same door, same rules: strict JSON, nothing repaired. ---
 
+CASE_STYLE = "voice-style.v1"  # added to every case prompt
 FINALE = 0  # the position of the finale item; the mysteries are 1, 2, ...
 
 
@@ -1031,6 +1032,16 @@ def _outline_values(finale: dict, part: int) -> dict:
     }
 
 
+def _with_style(template_text: str, prompt_dir: Path) -> str:
+    """Put the writing style rules (docs/voice-style.md) before the reply instruction, which
+    stays last. The template files stay as they were, so the style has its own version."""
+    style = (prompt_dir / f"{CASE_STYLE}.txt").read_text(encoding="utf-8")
+    rules, ask, shape = template_text.rpartition("\nReply with JSON")
+    if not ask:
+        raise ValueError("a case prompt must end with its reply instruction")
+    return f"{rules}\n{style}{ask}{shape}"
+
+
 def render_case_prompt(
     book: Book, work: _CaseWork, part: int, prompt_dir: Path = PROMPT_DIR
 ) -> RenderedPrompt:
@@ -1039,7 +1050,9 @@ def render_case_prompt(
     theme = _theme_line(book)
     pack, per_mystery = work.pack, work.pack.puzzles_per_mystery
     template_id = case_template_id(pack, part)
-    template_text = (prompt_dir / f"{template_id}.txt").read_text(encoding="utf-8")
+    template_text = _with_style(
+        (prompt_dir / f"{template_id}.txt").read_text(encoding="utf-8"), prompt_dir
+    )
     values = {
         "theme": theme,
         "reference": ", ".join(work.reference),
@@ -1121,7 +1134,9 @@ def render_case_prompt(
             values |= _outline_values(finale.value, part)
     # substitute, not safe_substitute: a missing field must fail loudly.
     text = Template(template_text).substitute(values)
-    return RenderedPrompt(template_id, _sha256(template_text), text, _sha256(text))
+    return RenderedPrompt(
+        f"{template_id}+{CASE_STYLE}", _sha256(template_text), text, _sha256(text)
+    )
 
 
 def case_prompt(session: Session, book: Book, part: int, total_puzzles: int) -> RenderedPrompt:

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
 
-from kdp_longform.domain.narration import speed_of
+from kdp_longform.domain.narration import marked_pause_s, speed_of
 from kdp_longform.domain.settings import CustomVoiceSettings, QwenVoiceSettings, VoiceSettings
 
 
@@ -61,7 +61,8 @@ def estimated_speech_s(text: str, words_per_minute: float, voice_speed: float = 
     """For `plan`, which runs before any line is synthesized. `words_per_minute` holds at
     `voice_speed`, so a line with its own speed scales from there."""
     speed = speed_of(text) or voice_speed
-    return len(text.split()) * 60 / words_per_minute * voice_speed / speed
+    spoken = len(text.split()) * 60 / words_per_minute * voice_speed / speed
+    return spoken + marked_pause_s(text)
 
 
 def qwen_cache_key(

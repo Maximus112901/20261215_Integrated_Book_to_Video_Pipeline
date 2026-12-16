@@ -25,6 +25,7 @@ from kdp_longform.domain.settings import (
     CharacterSettings,
     ColdOpenMixSettings,
     CustomVoiceSettings,
+    DeliverySettings,
     ImportSettings,
     LayoutSettings,
     LoudnessSettings,
@@ -119,6 +120,25 @@ def _section(data: dict, name: str, cls: type, path: Path):
             for key, value in table.items()
         }
     )
+
+
+def _check_delivery(delivery: DeliverySettings, path: Path) -> None:
+    if not isinstance(delivery.variation, bool):
+        raise ConfigError(f"{path}: [delivery] variation must be true or false")
+    bounds = {
+        "speed_jitter": (0.0, 0.2),
+        "pitch_jitter_semitones": (0.0, 2.0),
+        "pause_jitter": (0.0, 0.5),
+        "slow_rate": (0.5, 1.0),
+        "fast_rate": (1.0, 1.5),
+        "emphasis_gain_db": (0.0, 9.0),
+        "trim_silence_db": (-90.0, -20.0),
+        "keep_silence_ms": (0, 500),
+    }
+    for name, (low, high) in bounds.items():
+        value = getattr(delivery, name)
+        if not isinstance(value, int | float) or not low <= value <= high:
+            raise ConfigError(f"{path}: [delivery] {name} must be from {low} to {high}")
 
 
 def _check_case_look(look: CaseLookSettings, path: Path) -> None:
@@ -510,7 +530,9 @@ def load_audio_settings(path: Path) -> AudioSettings:
         loudness=_section(data, "loudness", LoudnessSettings, path),
         output=_section(data, "output", AudioOutputSettings, path),
         cold_open_mix=_section(data, "cold_open_mix", ColdOpenMixSettings, path),
+        delivery=_section(data, "delivery", DeliverySettings, path),
     )
+    _check_delivery(settings.delivery, path)
     gains = settings.cold_open_mix.gains_db
     if not isinstance(gains, dict) or set(gains) != set(COLD_OPEN_SOUNDS):
         raise ConfigError(

@@ -114,7 +114,7 @@ def test_a_pack_with_a_character_gets_prompts_that_describe_her(tmp_path, part):
         prompt = case_prompt(session, _book(session), part, TOTAL)
     engine.dispose()
     name = "finale" if part == 0 else "mystery"
-    assert prompt.template_id == f"cases-{name}.v3"
+    assert prompt.template_id == f"cases-{name}.v3+voice-style.v1"
     assert DESCRIPTION in prompt.text and "adult woman" in prompt.text
 
 
@@ -127,7 +127,10 @@ def test_a_pack_without_a_character_keeps_its_prompts(tmp_path):
     with Session(engine) as session:
         prompts = [case_prompt(session, _book(session), part, TOTAL) for part in (0, 1)]
     engine.dispose()
-    assert [prompt.template_id for prompt in prompts] == ["cases-finale.v2", "cases-mystery.v2"]
+    assert [prompt.template_id for prompt in prompts] == [
+        "cases-finale.v2+voice-style.v1",
+        "cases-mystery.v2+voice-style.v1",
+    ]
     assert all(DESCRIPTION not in prompt.text for prompt in prompts)
     for name in OLD_TEMPLATES:
         assert "$character" not in (PROMPT_DIR / f"{name}.txt").read_text(encoding="utf-8")

@@ -247,7 +247,10 @@ def test_the_v5_pack_takes_the_v6_prompt_and_a_good_reply_saves(world):
     session, book = world
     assert case_template_id(load_pack("cruise.v5").pack, 1) == "cases-mystery.v6"
     prompt = case_prompt(session, book, 1, TOTAL)
-    assert prompt.template_id == "cases-mystery.v6"
+    assert prompt.template_id == "cases-mystery.v6+voice-style.v1"
+    # The style rules come before the reply instruction, which stays last (docs/voice-style.md).
+    assert prompt.text.index("Writing style") < prompt.text.index("Reply with JSON only")
+    assert "no asterisks, braces" in prompt.text
     assert 'kind"' in prompt.text and "closed list: tall, short" in prompt.text
     assert "culprit" in prompt.text and "Ben" not in prompt.text.split("Theme:")[0]
     result = _check(world, make_reply())

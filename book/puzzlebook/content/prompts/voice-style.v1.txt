@@ -1,0 +1,10 @@
+Writing style, for every sentence of story text you write (not for names, and not for the clue facts):
+- Sound like one person telling a story to the solver, not like a report.
+- Use contractions: it's, don't, can't, that's.
+- Mix sentence lengths. Follow a long sentence with a short one.
+- Now and then use a light filler such as "well", "now", "so" or "look". At most one in every 4 sentences, never in two sentences in a row.
+- Do not start two sentences in a row with the same word.
+- Avoid three-part lists written for rhythm.
+- Use plain words. Do not use "indeed", "moreover" or "however".
+- Write plain text only: no asterisks, braces, markdown or stage directions.
+These style rules never change a fact, a name, a length limit or the JSON shape above.

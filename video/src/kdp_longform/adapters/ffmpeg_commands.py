@@ -190,6 +190,23 @@ def parse_ebur128(stderr: str) -> tuple[str, float, float]:
     return "\n".join(lines).strip() + "\n", float(integrated.group(1)), float(peak.group(1))
 
 
+def stretch_args(
+    source: Path,
+    out: Path,
+    tempo: float,
+    pitch_semitones: float,
+    sample_rate: int,
+    ffmpeg: str = "ffmpeg",
+) -> list[str]:
+    """Change the speed and the pitch of a mono WAV apart from each other (rubberband)."""
+    ratio = 2 ** (pitch_semitones / 12)
+    return [
+        ffmpeg, "-y", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", str(source),
+        "-af", f"rubberband=tempo={tempo:.4f}:pitch={ratio:.6f}",
+        "-ac", "1", "-ar", str(sample_rate), "-c:a", "pcm_s16le", str(out),
+    ]  # fmt: skip
+
+
 def decode_args(source: Path, out: Path, sample_rate: int, ffmpeg: str = "ffmpeg") -> list[str]:
     """Decode any audio file to mono 16-bit PCM WAV at the mix rate (`import-audio`)."""
     return [

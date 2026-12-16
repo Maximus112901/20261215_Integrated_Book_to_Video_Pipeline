@@ -20,6 +20,7 @@ from kdp_longform.application.episode_spec import (
     check_placeholders,
     check_repeated_lines,
     read_line,
+    spoken_line,
 )
 from kdp_longform.application.mini_games import CLUE_GAMES, WORD_GAMES, build_game, check_placed
 from kdp_longform.application.moment_block import read_moments
@@ -197,10 +198,10 @@ def _read_reveal(reader: ObjectReader, mystery: Mystery) -> RevealChoice | None:
         return None
     if not mystery.steps and not mystery.herrings:
         raise PackError(item.path, "the pack's mystery has no steps and no herrings to reveal")
-    words = read_line(item, "words")
+    words = read_line(item, "words", styled=True)
     cleared = _read_counted(item, "cleared", len(mystery.herrings), "herring")
     steps = _read_counted(item, "steps", len(mystery.steps), "step")
-    rebuild = read_line(item, "rebuild")
+    rebuild = read_line(item, "rebuild", styled=True)
     item.finish()
     return RevealChoice(words, cleared, steps, rebuild)
 
@@ -212,7 +213,7 @@ def _read_counted(item: ObjectReader, key: str, count: int, what: str) -> tuple[
     for line in lines:
         if len(line) > MAX_REVEAL_LINE_LENGTH:
             raise PackError(f"{item.path}.{key}", f"a line is over {MAX_REVEAL_LINE_LENGTH} chars")
-    return lines
+    return tuple(spoken_line(line, f"{item.path}.{key}") for line in lines)
 
 
 def _read_hunch(reader: ObjectReader, mystery: Mystery, puzzles: list[Puzzle]) -> Hunch | None:

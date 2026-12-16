@@ -1,6 +1,6 @@
 # Detective bible: Auburn Curls
 
-Read this file before you write or edit a case video script.
+Read this file before you write or edit a case video script. Then read the [voice and style guide](../../docs/voice-style.md), which holds the writing rules and the delivery markers.
 
 ## Who
 

@@ -1,0 +1,17 @@
+# The style lint (docs/voice-style.md). `style-lint` and `generate` only warn.
+
+# This many sentences in a row whose lengths differ by at most `length_spread` words sound alike.
+same_length_run = 3
+length_spread = 1
+# Sentences shorter than this do not count for the length rule.
+min_length_words = 4
+# Words that open a line as a filler, and the largest share of lines that may open with one.
+fillers = ["well", "now", "so", "right", "look", "you know"]
+max_filler_share = 0.25
+# The signature lines of config/detective-bible.md keep their words, so they are not checked.
+exempt = [
+    "I'm Auburn Curls, and somebody here is fibbing.",
+    "Sharp eyes now. The clock won't wait for us.",
+    "Hold that thought. Someone's about to be very unhappy.",
+    "Case closed. Mind how you go, detective.",
+]

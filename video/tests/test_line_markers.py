@@ -11,10 +11,13 @@ from pack_contract.errors import PackError
 from pack_contract.pack_parser import parse_pack
 from pack_fixtures import PACKS
 
+from kdp_longform.application.captions import srt_text
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
+from kdp_longform.application.episode_outputs import script_text
 from kdp_longform.application.speech import estimated_speech_s, speech_cache_key
+from kdp_longform.domain.delivery_markers import marked_line
 from kdp_longform.domain.narration import Line, pause_after_s, speed_of
 from kdp_longform.domain.settings import NarrationSettings, VoiceSettings
 from kdp_longform.infrastructure import kokoro_synth
@@ -210,3 +213,19 @@ def test_a_pause_delays_the_next_line_of_its_screen_and_keeps_the_clip(
     story = spec.retold.get("opening", mystery.opening)
     assert cue(paused, story).start_s - cue(quiet, story).start_s == pytest.approx(1.5)
     assert paused.duration_s >= quiet.duration_s
+
+
+def test_inline_markers_of_a_spec_never_reach_captions_or_the_script(
+    case_book, document, timings, screens, video
+):
+    def change(data):
+        data["lines"]["intro"] = "Good {pause 300} *evening*. {slow} Sit down."
+
+    spec = _parse(document, case_book, change)
+    assert spec.lines["intro"] == marked_line("Good {pause 300} *evening*. {slow} Sit down.")
+    plan = plan_case_episode(
+        spec, case_book, timings, screens, video, Voiceover(TIMING, lambda text: 1.0)
+    )
+    for text in (srt_text(plan.cues), script_text(plan)):
+        assert "Good evening. Sit down." in text
+        assert not any(marker in text for marker in ("*", "{", "}"))

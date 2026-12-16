@@ -25,9 +25,10 @@ max_new_tokens = 1024
 
 [design]
 # The new profile's id. A profile that exists is never replaced: choose a new id for a new try.
-profile_id = "warm-storyteller-1"
-# The owner chose this style prompt on 2026-12-16. It names no person.
-prompt = "A calm, warm adult narrator with a slightly dry wit. Mid-low pitch, medium-slow pace, clear diction, neutral accent. Sounds like a friendly storyteller reading a cozy mystery aloud. Close microphone, no background noise."
+profile_id = "warm-storyteller-f1"
+# The owner chose this style prompt on 2026-12-16. It names no person. Profile f1 (Run F item 5)
+# adds "woman" to it. Profile warm-storyteller-1 was made without that word.
+prompt = "A calm, warm adult woman narrator with a slightly dry wit. Mid-low pitch, medium-slow pace, clear diction, neutral accent. Sounds like a friendly storyteller reading a cozy mystery aloud. Close microphone, no background noise."
 # The first line of config/voice_audition.txt.
 sample_line = "Good evening, detective. The ghost dog was never the culprit."
 seed = 7

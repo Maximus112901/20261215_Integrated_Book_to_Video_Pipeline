@@ -804,6 +804,12 @@ def test_a_cloned_voice_or_realistic_art_flips_the_answer_to_check():
     assert "AI use: **Yes: check**" in real and "art flagged realistic" in real
 
 
+def test_the_designed_voice_flips_the_answer_to_check():
+    text = upload_text(_packaging(), _facts(synthetic_voice=True))
+    assert "AI use: **Yes: check**" in text and "a realistic synthetic voice" in text
+    assert "a cloned voice" not in text
+
+
 def test_the_end_screen_plan_has_no_first_video_text_and_no_link_card_before_ypp():
     text = upload_text(_packaging(), _facts())
     assert "This is the first video" not in text

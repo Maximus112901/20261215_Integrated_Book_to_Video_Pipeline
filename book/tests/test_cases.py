@@ -72,7 +72,7 @@ def save_finale(world, phrase=PHRASE):
 def test_finale_prompt_holds_the_inputs_and_no_owner_detail(world):
     session, book = world
     prompt = case_prompt(session, book, FINALE, TOTAL)
-    assert prompt.template_id == "cases-finale.v1"
+    assert prompt.template_id == "cases-finale.v1+voice-style.v1"
     assert "Cruise" in prompt.text and "exactly 20 letters" in prompt.text
     assert "trowel, compost" in prompt.text  # the brief's vocabulary
     assert book.author not in prompt.text
@@ -85,7 +85,7 @@ def test_mystery_prompt_needs_the_finale_and_then_carries_its_phrase(world):
         case_prompt(session, book, MYSTERY, TOTAL)
     save_finale(world)
     prompt = case_prompt(session, book, MYSTERY, TOTAL)
-    assert prompt.template_id == "cases-mystery.v1"
+    assert prompt.template_id == "cases-mystery.v1+voice-style.v1"
     assert PHRASE in prompt.text and "1. Camp 1:" in prompt.text
     assert '"fact": "at", "names": ["<suspect>", "<place>"]' in prompt.text
     assert "The <suspect> was in the <place>." in prompt.text
@@ -143,7 +143,7 @@ def test_a_saved_case_is_llm_content_with_its_prompt_and_reply(world):
         select(ProvenanceEvent).where(ProvenanceEvent.content_item_id == item.id)
     ).one()
     assert (event.source, event.model) == ("llm", "Claude Code (test)")
-    assert event.raw_reply == reply and event.template_id == "cases-finale.v1"
+    assert event.raw_reply == reply and event.template_id == "cases-finale.v1+voice-style.v1"
     drafts = {draft.label: draft.source for draft in first_drafts(session, book.id)}
     assert drafts["Finale"] == "llm"
     assert book_disclosure(session, book.id)["text"].ai_generated

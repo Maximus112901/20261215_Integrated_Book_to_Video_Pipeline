@@ -450,6 +450,22 @@ class NarrationSettings:
 
 
 @dataclass(frozen=True)
+class DeliverySettings:
+    """Humanized delivery (ADR 0025, amendment 1). Markers in a line always apply. The seeded
+    variation applies only with `variation`."""
+
+    variation: bool = False
+    speed_jitter: float = 0.04  # each line is up to this share faster or slower
+    pitch_jitter_semitones: float = 0.4
+    pause_jitter: float = 0.2  # each marked pause varies by up to this share
+    slow_rate: float = 0.88  # the speed after `{slow}`
+    fast_rate: float = 1.12
+    emphasis_gain_db: float = 3.0
+    trim_silence_db: float = -45.0  # the voice's own silence is cut where two pieces join
+    keep_silence_ms: int = 40
+
+
+@dataclass(frozen=True)
 class MixSettings:
     sample_rate: int
     voice_db: float
@@ -550,6 +566,7 @@ class AudioSettings:
     loudness: LoudnessSettings
     output: AudioOutputSettings
     cold_open_mix: ColdOpenMixSettings | None = None  # None only where a test builds settings
+    delivery: DeliverySettings = DeliverySettings()
 
 
 @dataclass(frozen=True)

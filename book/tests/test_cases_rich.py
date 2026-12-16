@@ -86,7 +86,7 @@ def test_a_rich_pack_reads_and_a_base_pack_does_not_have_the_section():
 def test_the_mystery_prompt_is_v5_and_names_the_new_parts(world):
     session, book = world
     prompt = case_prompt(session, book, MYSTERY, TOTAL)
-    assert prompt.template_id == "cases-mystery.v5"
+    assert prompt.template_id == "cases-mystery.v5+voice-style.v1"
     for expected in ("motives", "at most 48 letters", "herrings", "steps", "The Purser"[:0]):
         assert expected in prompt.text
     assert "not_crime_window" in prompt.text and book.author not in prompt.text
@@ -94,7 +94,7 @@ def test_the_mystery_prompt_is_v5_and_names_the_new_parts(world):
 
 def test_the_finale_prompt_stays_v2(world):
     session, book = world
-    assert case_prompt(session, book, FINALE, TOTAL).template_id == "cases-finale.v2"
+    assert case_prompt(session, book, FINALE, TOTAL).template_id == "cases-finale.v2+voice-style.v1"
 
 
 def test_a_rich_mystery_saves_as_llm_with_both_facts(world):
@@ -107,7 +107,7 @@ def test_a_rich_mystery_saves_as_llm_with_both_facts(world):
     event = session.exec(
         select(ProvenanceEvent).where(ProvenanceEvent.content_item_id == stored.id)
     ).one()
-    assert (event.source, event.template_id) == ("llm", "cases-mystery.v5")
+    assert (event.source, event.template_id) == ("llm", "cases-mystery.v5+voice-style.v1")
     assert format_version_of({"cases": [{"value": stored.value}]}) == 7
     pack = load_pack("cruise.v4").pack
     assert all(len(sentence) > 0 for sentence in rendered_clues(pack, stored.value))

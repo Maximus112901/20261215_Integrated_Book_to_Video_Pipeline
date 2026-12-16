@@ -9,6 +9,8 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 
+from kdp_longform.domain.delivery_markers import plain_words
+
 # Entries of `rounds.json` that are still screens: they draw no puzzle and no moving scene.
 STILL_TYPES = ("roadmap", "case_board", "solution", "cold_open_caption")
 # Spec keys whose value is a line of new text, or an object that holds lines.
@@ -32,7 +34,7 @@ class EarlierEpisode:
 
 
 def normalize(line: str) -> str:
-    return " ".join(re.findall(r"[a-z0-9']+", line.casefold()))
+    return " ".join(re.findall(r"[a-z0-9']+", plain_words(line).casefold()))
 
 
 def _strings(value: object) -> Iterable[str]:

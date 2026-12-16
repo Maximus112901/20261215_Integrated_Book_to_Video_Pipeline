@@ -48,7 +48,7 @@ from kdp_longform.application.case_variety import book_checks
 from kdp_longform.application.cold_open_facts import parse_cold_open_facts, sheet_name
 from kdp_longform.application.cold_open_notes import cold_open_text, fair_play_lines
 from kdp_longform.application.episode_outputs import cold_open_scene, round_list
-from kdp_longform.application.episode_spec import AUDIENCES, parse_episode_spec
+from kdp_longform.application.episode_spec import AUDIENCES, parse_episode_spec, spoken_line
 from kdp_longform.application.fair_play_report import fair_play_checks, fair_play_text
 from kdp_longform.application.import_book import decode_packs, import_book
 from kdp_longform.application.packaging import earlier_rows
@@ -58,11 +58,12 @@ from kdp_longform.application.quiz_drafter import draft_episode
 from kdp_longform.application.quiz_planner import act_title, plan_episode
 from kdp_longform.application.release_qa import FAIL
 from kdp_longform.application.render_scheduler import RenderError
-from kdp_longform.application.repetition_guard import repetition_findings
+from kdp_longform.application.repetition_guard import repetition_findings, spec_lines
 from kdp_longform.application.retold_review import review_text
 from kdp_longform.application.spec_header import read_spec_header
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.application.still_round import find_puzzle, plan_still_round
+from kdp_longform.application.style_lint import style_findings
 from kdp_longform.application.upload_text import Listing
 from kdp_longform.application.voice_stems import StemSpeechSynth, stem_report, unused_stems
 from kdp_longform.domain.art import ArtSet
@@ -92,6 +93,7 @@ from kdp_longform.domain.settings import (
     AudioSettings,
     CaseEpisodeSettings,
     CaseRoundSettings,
+    QwenVoiceSettings,
     StemSettings,
     ThemeSkin,
     VideoSettings,
@@ -141,6 +143,7 @@ from kdp_longform.infrastructure.config import (
     load_video_settings,
 )
 from kdp_longform.infrastructure.coordinate_composer import CoordinateRoundComposer
+from kdp_longform.infrastructure.delivery_synth import DeliveryError, DeliverySpeechSynth
 from kdp_longform.infrastructure.episode_runner import render_episode, render_video
 from kdp_longform.infrastructure.fonts import FontLicenceError, FontRegistry
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
@@ -164,6 +167,7 @@ from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_s
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
 from kdp_longform.infrastructure.sound_maker import make_sounds
 from kdp_longform.infrastructure.stem_decoder import decode_stem
+from kdp_longform.infrastructure.style_files import load_style_rules
 from kdp_longform.infrastructure.upload_config import load_upload_settings
 from kdp_longform.infrastructure.voice_audition import audition, humanized, read_lines
 from kdp_longform.infrastructure.voice_design import design_voice
@@ -364,6 +368,10 @@ def build_parser() -> argparse.ArgumentParser:
     stems.add_argument("action", choices=["list"])
     stems.add_argument("spec", type=Path, help="path to the episode spec JSON")
     stems.add_argument("--promote", action="store_true", help="count the book mention lines")
+    lint = commands.add_parser(
+        "style-lint", help="list the lines of an episode spec that break docs/voice-style.md"
+    )
+    lint.add_argument("spec", type=Path, help="path to the episode spec JSON")
     commands.add_parser(
         "voice-design",
         help="design the narrator voice from the style prompt in config/voice_qwen.toml and "
@@ -377,6 +385,9 @@ def build_parser() -> argparse.ArgumentParser:
     narrate_parser.add_argument("--profile", help="profile id (default: [voice] profile)")
     narrate_parser.add_argument(
         "--lines", type=Path, help="text file, one line each (default: config/voice_audition.txt)"
+    )
+    narrate_parser.add_argument(
+        "--variation", action="store_true", help="add the seeded change of speed and pitch"
     )
     commands.add_parser(
         "import-audio",
@@ -416,6 +427,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _voice_audition(args.root)
         if args.command == "voice-stems":
             return _voice_stems_list(args, grid_sizes)
+        if args.command == "style-lint":
+            return _style_lint(args)
         if args.command == "voice-design":
             return _voice_design(args.root)
         if args.command == "voice-narrate":
@@ -441,6 +454,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         AudioFileError,
         SourcesError,
         VoiceError,
+        DeliveryError,
         RenderError,
         OSError,
     ) as error:
@@ -638,6 +652,24 @@ def _warn_repetition(
     )
     for finding in findings:
         print(f"warning: repetition: {finding}", file=sys.stderr)
+
+
+def _style_findings(root: Path, spec_text: str) -> list[str]:
+    """What in the spec's own lines sounds written and not spoken (docs/voice-style.md)."""
+    rules = load_style_rules(root / "config" / "style.toml")
+    return style_findings(spec_lines(json.loads(spec_text)), rules)
+
+
+def _style_lint(args: argparse.Namespace) -> int:
+    """Report only, so it also reads a spec that still has placeholders."""
+    spec_text, mode, _slug = read_spec_header(read_spec(args.spec))
+    if mode != CASE_MODE:
+        raise PackError("spec", "only a case file video has narration lines")
+    findings = _style_findings(args.root, spec_text)
+    for finding in findings:
+        print(f"style: {finding}")
+    print(f"{len(findings)} style findings in {args.spec.name}")
+    return 0
 
 
 def _check_book_rules(
@@ -1010,19 +1042,38 @@ def _make_sounds(root: Path) -> int:
     return 0
 
 
+def _delivered(root: Path, audio: AudioSettings, voice, *, native_speed: bool = False):
+    """A voice that also reads a line's markers and speed (ADR 0025, amendment 1)."""
+    return DeliverySpeechSynth(
+        voice,
+        root / "cache" / "tts_delivery",
+        audio.delivery,
+        audio.mix.sample_rate,
+        native_speed=native_speed,
+    )
+
+
+def _qwen_voice(root: Path, voice: QwenVoiceSettings) -> QwenSpeechSynth:
+    return QwenSpeechSynth(root, root / "cache" / "tts_qwen", voice, root / "work" / "voice")
+
+
 def _generated_voice(root: Path, audio: AudioSettings):
     """The narrator voice that `config/audio.toml` names. Kokoro `af_heart` is the fallback."""
+    native_speed = False
     if audio.voice.engine == "custom":
         custom = load_custom_voice(root / "config" / "voice_custom.toml")
-        return ChatterboxSpeechSynth(
+        voice = ChatterboxSpeechSynth(
             root, root / "cache" / "tts_custom", custom, root / "work" / "voice"
         )
-    if audio.voice.engine == "qwen":
+    elif audio.voice.engine == "qwen":
         qwen, _design = load_qwen_settings(root / "config" / "voice_qwen.toml")
-        return QwenSpeechSynth(root, root / "cache" / "tts_qwen", qwen, root / "work" / "voice")
-    return KokoroSpeechSynth(
-        root / "input" / "models" / "kokoro", root / "cache" / "tts", audio.voice
-    )
+        voice = _qwen_voice(root, qwen)
+    else:
+        voice = KokoroSpeechSynth(
+            root / "input" / "models" / "kokoro", root / "cache" / "tts", audio.voice
+        )
+        native_speed = True  # Kokoro reads a line's own speed itself
+    return _delivered(root, audio, voice, native_speed=native_speed)
 
 
 def _stem_folder(root: Path, stems: StemSettings, slug: str) -> Path:
@@ -1117,7 +1168,10 @@ def _voice_narrate(args: argparse.Namespace) -> int:
     lines = read_lines(
         (args.lines or root / "config" / "voice_audition.txt").read_text(encoding="utf-8")
     )
-    synth = QwenSpeechSynth(root, root / "cache" / "tts_qwen", qwen, root / "work" / "voice")
+    if args.variation:
+        audio = replace(audio, delivery=replace(audio.delivery, variation=True))
+    lines = [spoken_line(line, f"line {number}") for number, line in enumerate(lines, start=1)]
+    synth = _delivered(root, audio, _qwen_voice(root, qwen))
     try:
         files = narrate(
             synth,
@@ -1291,6 +1345,8 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         _write_fair_play(root, book, spec, plan, folder, args.draft)
     if mode == CASE_MODE:
         _warn_repetition(root, book, spec, plan, spec_text)
+        for finding in _style_findings(root, spec_text):
+            print(f"warning: style: {finding}", file=sys.stderr)
     look, theme = dressing or (None, load_theme(root / "config" / "themes" / f"{theme_name}.toml"))
     pov_art, pov_still = None, None
     if facts is not None:
@@ -1380,7 +1436,7 @@ def _release(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
             args.review_anyway,
             load_themed_case(root, book, spec, settings),
             settings.pov_cold_open,
-            load_audio_settings(root / "config" / "audio.toml").voice.engine == "custom",
+            load_audio_settings(root / "config" / "audio.toml").voice.engine,
         )
     )
     for check in result.checks:

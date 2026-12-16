@@ -41,6 +41,7 @@ class ReleaseFacts:
     thumbnail_names: tuple[str, ...]  # default, background test, badge test
     cloned_voice: bool = False  # the narrator is a cloned voice (the custom engine)
     realistic_art: bool = False  # the owner flagged the art as realistic
+    synthetic_voice: bool = False  # the narrator is a realistic designed voice (engine qwen)
 
 
 def packaging_text(packaging: Packaging, facts: ReleaseFacts) -> str:
@@ -102,8 +103,10 @@ AI_USE_SOURCE = (
 
 def ai_use_answer(facts: ReleaseFacts) -> str:
     """A draft only. The owner gives the final answer in YouTube. It turns to "Yes: check" when
-    the episode uses a cloned voice or art that the owner flagged as realistic."""
-    return "Yes: check" if facts.cloned_voice or facts.realistic_art else "No (draft)"
+    the episode uses a cloned voice, a realistic synthetic voice or art that the owner flagged as
+    realistic."""
+    flagged = facts.cloned_voice or facts.synthetic_voice or facts.realistic_art
+    return "Yes: check" if flagged else "No (draft)"
 
 
 def _ai_use_lines(facts: ReleaseFacts) -> list[str]:
@@ -111,6 +114,7 @@ def _ai_use_lines(facts: ReleaseFacts) -> list[str]:
         reason
         for reason, applies in (
             ("a cloned voice", facts.cloned_voice),
+            ("a realistic synthetic voice", facts.synthetic_voice),
             ("art flagged realistic", facts.realistic_art),
         )
         if applies

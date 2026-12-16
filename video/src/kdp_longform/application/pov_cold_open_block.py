@@ -56,7 +56,7 @@ def read_pov_cold_open(reader: ObjectReader, mystery: Mystery) -> PovColdOpenCho
         if not MIN_WORDS <= count <= MAX_WORDS:
             raise PackError(f"{item.path}.text", f"has {count} words, not 2 to 8: {text!r}")
         lines.append((beat, text))
-    detective = read_line(block, "detective_line")
+    detective = read_line(block, "detective_line", styled=True)
     block.finish()
     choice = PovColdOpenChoice(tuple(lines), detective)
     texts = choice.texts()

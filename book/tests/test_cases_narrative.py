@@ -87,7 +87,9 @@ def test_the_pack_picks_the_prompt_version(world):
     session, book = world
     narrative = book.story_pack == "cruise.v3"
     prompt = case_prompt(session, book, FINALE, TOTAL)
-    assert prompt.template_id == ("cases-finale.v2" if narrative else "cases-finale.v1")
+    assert prompt.template_id == (
+        "cases-finale.v2+voice-style.v1" if narrative else "cases-finale.v1+voice-style.v1"
+    )
     assert ("prologue" in prompt.text) is narrative
     assert book.author not in prompt.text
 
@@ -96,7 +98,7 @@ def test_the_mystery_prompt_carries_the_arc_and_the_closed_tag_list(v3):
     session, book = v3
     save_finale(v3)
     prompt = case_prompt(session, book, MYSTERY, TOTAL)
-    assert prompt.template_id == "cases-mystery.v2"
+    assert prompt.template_id == "cases-mystery.v2+voice-style.v1"
     for expected in ("Inspector Rose", "has a feeling about the trip", "at most 140 characters"):
         assert expected in prompt.text
     assert "kitchen, books, dance" in prompt.text and "rope, blade, bottle" in prompt.text
@@ -112,7 +114,7 @@ def test_a_narrative_case_saves_as_llm_with_its_fields(v3):
     event = session.exec(
         select(ProvenanceEvent).where(ProvenanceEvent.content_item_id == mystery.id)
     ).one()
-    assert (event.source, event.template_id) == ("llm", "cases-mystery.v2")
+    assert (event.source, event.template_id) == ("llm", "cases-mystery.v2+voice-style.v1")
 
 
 def test_a_v1_reply_is_refused_for_a_narrative_pack(v3):

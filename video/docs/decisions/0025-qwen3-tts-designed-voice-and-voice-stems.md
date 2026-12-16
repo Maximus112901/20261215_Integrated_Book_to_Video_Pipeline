@@ -91,3 +91,18 @@ Checked on 2026-12-16 with `uv pip install --dry-run` in a scratch environment, 
 | O2 | The designed voice is good enough to be the narrator, and the owner picks one. | Listening check | **Owner** |
 | O3 | A recorded stem sounds right beside generated lines (level, pace, gap). | Listening check | **Owner** |
 | O4 | Answer to YouTube's AI-use question, and any upload. | At upload | **Owner** |
+
+## Amendment 1: humanized delivery (2026-12-16, Run F item 6)
+
+- **Size:** Slice. No new model, dependency or stored format. ffmpeg's `rubberband` filter does the stretch.
+- **Why:** `0.6B-Base` takes no style instruction, and only Kokoro read `Line.speed`. So delivery is done to the audio after the voice makes it.
+
+1. A spoken spec line may hold `*emphasis*`, `{pause 300}`, `{slow}` and `{fast}` ([voice guide](../../../docs/voice-style.md#delivery-markers-video-only)). Another brace or asterisk is refused when the spec is read. The line's text, its line ID and its captions hold no marker.
+2. `DeliverySpeechSynth` wraps every generated voice. A line with no marker, no own speed and no variation goes to the voice unchanged, so its old cache key stays. Any other line is spoken in pieces, then stretched, made louder, trimmed at the joins and joined with its pauses. Its length is measured from the result.
+3. `config/audio.toml` `[delivery]` holds the bounds. `variation` is off. When on, speed, pitch and marked pauses change by an amount that comes from the line's text, so a plan never changes between runs. "Pauses inside a line" means the marked pauses: the tool adds no new pause.
+4. `Line.speed` now works for `custom` and `qwen`. Kokoro still reads it itself. A recorded stem is never changed.
+5. Delivered clips are cached in `cache/tts_delivery/`.
+
+**Not supported:** how natural the pieces sound. A voice that speaks a single word alone can sound cut. Only the owner's listening check judges it.
+
+**Female profile (Run F item 5):** `warm-storyteller-f1` was designed with "adult woman" in the prompt and seed 7. The owner has not picked a voice.

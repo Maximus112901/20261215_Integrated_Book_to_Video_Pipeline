@@ -11,6 +11,7 @@ from pack_contract.book import Book
 from pack_contract.errors import PackError
 from pack_contract.strict_json import ObjectReader, loads_strict
 
+from kdp_longform.domain.delivery_markers import MarkerError, has_markers, marked_line
 from kdp_longform.domain.episode import ActSpec, EpisodeSpec, RoundSpec
 from kdp_longform.domain.narration import Line
 from kdp_longform.domain.round_plan import LEVELS
@@ -70,15 +71,28 @@ def parse_episode_spec(text: str, book: Book, *, allow_placeholders: bool = Fals
 def read_line(
     reader: ObjectReader, key: str, *, styled: bool = False, limit: int = MAX_LINE_LENGTH
 ) -> str:
-    """A line of new text. With `styled`, it may also be an object with `text` and the markers
-    `speed` and `pause_after_ms`, which then give a `Line`. A plain string stays a plain string,
-    so a spec without markers reads as it always did."""
+    """A line of new text. With `styled` it is spoken: it may hold inline markers, or be an object
+    with `text`, `speed` and `pause_after_ms`, which give a `Line`. A plain string with no marker
+    stays a plain string, so a spec without markers reads as it always did."""
     if styled and reader.is_object(key):
         return _read_styled_line(reader.object(key), limit)
     value = reader.text(key)
     if len(value) > limit:
         raise PackError(f"{reader.path}.{key}", f"must be at most {limit} characters")
-    return value
+    return spoken_line(value, f"{reader.path}.{key}") if styled else value
+
+
+def spoken_line(value: str, where: str) -> str:
+    """A spoken line with its inline markers read (domain/delivery_markers.py). A line with no
+    marker stays a plain string."""
+    return _marked(value, where) if has_markers(value) else value
+
+
+def _marked(raw: str, where: str, speed: float | None = None, pause_after_ms: int = 0) -> Line:
+    try:
+        return marked_line(raw, speed, pause_after_ms)
+    except MarkerError as error:
+        raise PackError(where, str(error)) from error
 
 
 def _read_styled_line(item: ObjectReader, limit: int) -> Line:
@@ -96,7 +110,7 @@ def _read_styled_line(item: ObjectReader, limit: int) -> Line:
         else 0
     )
     item.finish()
-    return Line(text, speed, pause)
+    return _marked(text, f"{item.path}.text", speed, pause)
 
 
 def _parse_acts(reader: ObjectReader, book: Book) -> tuple[ActSpec, ...]:

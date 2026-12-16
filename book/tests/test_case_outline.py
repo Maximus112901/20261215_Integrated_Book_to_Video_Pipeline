@@ -145,7 +145,7 @@ def test_each_mystery_gets_its_part_of_the_outline(world):
     with world() as session:
         _save(session, 0, outline_finale_reply())
         prompt = case_prompt(session, _book(session), 2, TOTAL)
-    assert prompt.template_id == "cases-mystery.v4"
+    assert prompt.template_id == "cases-mystery.v4+voice-style.v1"
     assert "logbook" in prompt.text and "It must be exactly the setting" in prompt.text
     assert "- setting: Rome\n" in prompt.text
     assert "1. Another torn page turns up in Lisbon.\n" in prompt.text
