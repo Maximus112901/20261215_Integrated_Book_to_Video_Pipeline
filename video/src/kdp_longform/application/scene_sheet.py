@@ -17,6 +17,7 @@ from kdp_longform.application.case_planner import (
 )
 from kdp_longform.application.chapters import format_timestamp
 from kdp_longform.application.episode_spec import spoken_line
+from kdp_longform.application.scene_changes import segment_scenes
 from kdp_longform.application.scenes import Scene
 from kdp_longform.domain.episode_plan import EpisodePlan
 from kdp_longform.domain.line_id import line_id
@@ -60,7 +61,11 @@ def scene_keys(data: Mapping, scenes: Sequence[Scene], plan: EpisodePlan) -> lis
     rounds = data.get("rounds", [])
     breaks = data.get("breaks", [])
     hunch = data.get("hunch", {})
-    pov = _scenes_with_pov(scenes, plan)
+    pov = {
+        scene.number
+        for scene, segment in zip(segment_scenes(plan, scenes), plan.segments, strict=True)
+        if segment.kind == "pov_cold_open"
+    }
     puzzle = 0  # the number in the video of the last puzzle scene
     found = []
     for scene in scenes:
@@ -95,15 +100,6 @@ def scene_keys(data: Mapping, scenes: Sequence[Scene], plan: EpisodePlan) -> lis
         if scene.number == len(scenes):
             keys += CLOSING_KEYS
         found.append(keys)
-    return found
-
-
-def _scenes_with_pov(scenes: Sequence[Scene], plan: EpisodePlan) -> set[int]:
-    elapsed, found = 0, set()
-    for segment in plan.segments:
-        if segment.kind == "pov_cold_open":
-            found |= {scene.number for scene in scenes if scene.holds(elapsed / plan.fps)}
-        elapsed += segment.frames
     return found
 
 

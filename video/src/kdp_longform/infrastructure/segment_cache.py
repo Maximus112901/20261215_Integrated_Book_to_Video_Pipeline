@@ -23,6 +23,7 @@ import pack_contract
 import kdp_longform
 from kdp_longform.domain.art import CharacterRig
 from kdp_longform.domain.episode_plan import SegmentSpec
+from kdp_longform.infrastructure.kokoro_synth import file_sha256
 
 KEY_VERSION = 1
 # Fields of the renderer that cannot change a pixel: where temp files go, and how ffmpeg and
@@ -35,17 +36,12 @@ class Uncacheable(ValueError):
     pass
 
 
-def file_digest(path: Path) -> str:
-    with path.open("rb") as handle:
-        return hashlib.file_digest(handle, "sha256").hexdigest()
-
-
 def folder_digest(folder: Path) -> str:
     """Names and bytes of every file under `folder`, without Python's own caches."""
     total = hashlib.sha256()
     for path in sorted(folder.rglob("*")):
         if path.is_file() and "__pycache__" not in path.parts:
-            total.update(f"{path.relative_to(folder).as_posix()}\0{file_digest(path)}\n".encode())
+            total.update(f"{path.relative_to(folder).as_posix()}\0{file_sha256(path)}\n".encode())
     return total.hexdigest()
 
 
@@ -112,7 +108,7 @@ class Fingerprint:
         except (OSError, ValueError):
             return None
         if path not in self._files:
-            self._files[path] = file_digest(path)
+            self._files[path] = file_sha256(path)
         return self._files[path]
 
 
@@ -164,7 +160,7 @@ def toolchain(
 
 
 def _optional_digest(path: Path) -> str:
-    return file_digest(path) if path.is_file() else ""
+    return file_sha256(path) if path.is_file() else ""
 
 
 class SegmentCache:
@@ -203,7 +199,7 @@ class SegmentCache:
             shutil.copyfile(clip, target)
         except (OSError, UnicodeDecodeError):
             return False
-        if file_digest(target) != expected:
+        if file_sha256(target) != expected:
             target.unlink()
             return False
         return True
@@ -213,7 +209,7 @@ class SegmentCache:
         temporary = self.folder / f"{key}.{os.getpid()}.tmp"
         try:
             self.folder.mkdir(parents=True, exist_ok=True)
-            digest = file_digest(clip)
+            digest = file_sha256(clip)
             shutil.copyfile(clip, temporary)
             os.replace(temporary, self.folder / f"{key}.mp4")
             temporary.write_text(digest, encoding="ascii")

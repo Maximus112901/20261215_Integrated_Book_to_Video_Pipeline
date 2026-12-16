@@ -58,8 +58,9 @@ def scene_report(
     line_audio: dict = {}
     shared, pov_sound = "silent", ""
     if sound:
-        line_audio = {text: fingerprint.describe(path) for text, path in sound.speech.items()}
-        line_audio = {text: json.dumps(found) for text, found in line_audio.items()}
+        line_audio = {
+            text: json.dumps(fingerprint.describe(path)) for text, path in sound.speech.items()
+        }
         everywhere = replace(sound, speech={}, cold_open_wav=None)
         shared = json.dumps(fingerprint.describe(everywhere))
         if sound.cold_open_wav:

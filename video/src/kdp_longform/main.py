@@ -1401,7 +1401,7 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         pov_still=pov_still,
         fresh=args.fresh,
     )
-    print(f"wrote {result.video} ({result.segment_seconds:.1f} s of parallel render)")
+    print(f"wrote {result.video} ({result.clips.seconds:.1f} s of clip render)")
     if result.sound is not None and sound is not None:
         _print_loudness(result.sound, sound.settings)
     print(f"wrote {result.chapters}")
@@ -1420,8 +1420,7 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
             encoding="utf-8",
         )
         print(f"wrote {sheet}")
-    stats = result.clips
-    for line in scene_report(scene_folder, plan, stats.keys, stats.rendered, sound):
+    for line in scene_report(scene_folder, plan, result.clips.keys, result.clips.rendered, sound):
         print(line)
     _print_art_report(art_build)
     return 0

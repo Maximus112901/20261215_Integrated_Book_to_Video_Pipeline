@@ -51,14 +51,13 @@ class RenderStats:
 class EpisodeResult:
     video: Path
     chapters: Path
-    segment_seconds: float  # wall time of the parallel segment render
+    clips: RenderStats
     slots: int
     sound: SoundResult | None = None
     script: Path | None = None
     rounds: Path | None = None
     description: Path | None = None
     tags: Path | None = None
-    clips: RenderStats | None = None
 
 
 def episode_folders(
@@ -141,14 +140,13 @@ def render_episode(
     return EpisodeResult(
         video,
         chapters,
-        stats.seconds,
+        stats,
         slots,
         sound_result,
         script,
         rounds,
         description,
         tags,
-        stats,
     )
 
 
