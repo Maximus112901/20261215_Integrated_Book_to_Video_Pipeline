@@ -82,7 +82,7 @@ def script_checks(
         _repeats(said, earlier, rules),
         _culprit(said, spec, mystery),
         _beat_names(spec, mystery),
-        _hunch(spec, mystery, rules),
+        _hunch(said, spec, mystery, rules),
         _timed(spec, rules),
         *_hook(spec, plan, rules),
         _board_time(plan, rules),
@@ -204,7 +204,7 @@ def _beat_names(spec: CaseEpisodeSpec, mystery: Mystery) -> Check:
     return _check("Beats match the book clues and the board", fails)
 
 
-def _hunch(spec: CaseEpisodeSpec, mystery: Mystery, rules: ScriptRules) -> Check:
+def _hunch(said: list[str], spec: CaseEpisodeSpec, mystery: Mystery, rules: ScriptRules) -> Check:
     """An innocent hunch must still be open at the act break, and should die as late as it can."""
     name = "Hunch survives"
     hunch = spec.hunch
@@ -220,7 +220,9 @@ def _hunch(spec: CaseEpisodeSpec, mystery: Mystery, rules: ScriptRules) -> Check
     later = latest_cleared(mystery)
     if clearing_clue(mystery, later) > cleared:
         warns.append(f"{later} stays open longer than {hunch.suspect}")
-    elif cleared < min(rules.relay_hunch_puzzles, len(mystery.clues)):
+    elif cleared < min(rules.relay_hunch_puzzles, len(mystery.clues)) and (
+        sum(line.casefold().startswith(HUNCH_LABEL) for line in said) < 2
+    ):
         warns.append(f"cleared at puzzle {cleared + 1}: add a second 'My hunch:' line at the turn")
     return _check(name, (), warns)
 

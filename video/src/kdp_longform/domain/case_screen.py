@@ -27,6 +27,10 @@ class CaseScreenPlan:
     clues: tuple[BoardClue, ...] = ()
     first_new_clue: int = 0  # clues before this one are on the board from the start
     highlight_new: bool = False  # the new clues stand out, as after a puzzle
+    # A board that goes back to clues (an act break, a reveal step). The fair play check counts
+    # only the boards that follow a puzzle.
+    recap: bool = False
+    lit_clues: tuple[int, ...] = ()  # when set, exactly these clues stand out
     board_rows: int = 0  # clues of the whole mystery, so a clue keeps its place on every board
     answer: tuple[tuple[str, str], ...] = ()  # solution: (label, name)
     # Item cards on a board (ADR 0010): one tag and one unlock per item, in the item list order.

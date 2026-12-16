@@ -284,6 +284,8 @@ def plan_case_episode(
         highlight: bool = False,
         texts: Sequence[str] = (),
         aside: str = "",
+        recap: bool = False,
+        lit: tuple[int, ...] = (),
     ) -> None:
         screen(
             CaseScreenPlan(
@@ -297,6 +299,8 @@ def plan_case_episode(
                 clues=clues[:shown],
                 first_new_clue=first_new,
                 highlight_new=highlight,
+                recap=recap,
+                lit_clues=lit,
                 board_rows=len(clues),
                 item_tags=mystery.item_tags,
                 item_unlocks=item_unlocks,
@@ -498,6 +502,7 @@ def plan_case_episode(
         character_scene,
         promo,
         speak,
+        lambda sound: effect(sound, now()),
         voiceover.speech_s if voiceover else None,
         voiceover.settings.lead_s if voiceover else 0.0,
         voiceover.settings.tail_s if voiceover else 0.0,
@@ -664,6 +669,7 @@ def plan_case_episode(
                     index,
                     True,
                     texts=check.lines,
+                    recap=True,
                 )
         if number == until_puzzle:
             return _assemble(segments, chapters, fps, cues, sounds)
@@ -716,6 +722,7 @@ def plan_case_episode(
                 herring,
                 True,
                 texts=(line,),
+                recap=True,
             )
         clue_of_fact = [i for i, clue in enumerate(mystery.clues) for _ in clue.facts()]
         for number, (line, step) in enumerate(zip(choice.steps, mystery.steps, strict=True), 1):
@@ -728,6 +735,7 @@ def plan_case_episode(
                 used[0],
                 True,
                 texts=(line,),
+                recap=True,
             )
 
     chapter(BOARD_TITLE)

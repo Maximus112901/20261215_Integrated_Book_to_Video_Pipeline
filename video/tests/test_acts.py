@@ -15,7 +15,15 @@ from kdp_longform.application.acts_draft import acts_draft
 from kdp_longform.application.case_drafter import draft_case_episode
 from kdp_longform.application.case_planner import Voiceover, plan_case_episode
 from kdp_longform.application.case_spec import parse_case_spec
-from kdp_longform.application.release_qa import FAIL, PASS, WARN
+from kdp_longform.application.episode_outputs import round_list
+from kdp_longform.application.fair_play_report import fair_play_checks
+from kdp_longform.application.release_qa import (
+    FAIL,
+    PASS,
+    WARN,
+    runtime_check,
+    with_runtime_band,
+)
 from kdp_longform.application.script_lint import script_checks
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.domain.deduction import reveal_order
@@ -27,6 +35,7 @@ from kdp_longform.infrastructure.config import (
     load_case_episode,
     load_case_profile,
 )
+from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.script_files import load_script_rules
 from kdp_longform.main import main
 
@@ -140,7 +149,7 @@ def _set_evidence(index, value):
         (lambda raw: raw["acts"]["opening"].__setitem__(0, "Dead " * 13), "Hook first line"),
         (
             lambda raw: raw["acts"].__setitem__(
-                "contract", [f"{n} " + "so " * 60 for n in ("One", "Two", "Three")]
+                "contract", [f"{ordinal} " + "so " * 60 for ordinal in ("One", "Two", "Three")]
             ),
             "Promise, proof, plan, persona",
         ),
@@ -201,6 +210,31 @@ def test_the_hunch_must_outlive_the_act_break(
     raw = copy.deepcopy(sample)
     raw["hunch"] = {"suspect": suspect, "after_puzzle": after_puzzle}
     assert _checks(book, build, rules, raw)["Hunch survives"].status == status
+
+
+def test_a_render_passes_the_fair_play_board_check(book, build):
+    spec, plan = build(json.loads((FIXTURES / "case-004-acts.json").read_text(encoding="utf-8")))
+    rules = load_release_settings(ROOT / "config" / "release.toml").qa
+    checks = fair_play_checks(book.story.mysteries[0], round_list(plan), rules)
+    assert [check for check in checks if check.status == FAIL] == []
+
+
+def test_the_reveal_keeps_every_clue_on_the_board(book, build, sample):
+    _spec, plan = build(sample)
+    count = len(book.story.mysteries[0].clues)
+    boards = [segment.round_plan for segment in plan.segments if segment.kind == "case_screen"]
+    steps = [screen for screen in boards if screen.kind == "board" and screen.lit_clues]
+    assert len(steps) == len(sample["acts"]["reveal"])
+    assert all(len(screen.clues) == count for screen in steps)
+
+
+def test_an_acts_video_is_released_against_its_own_length_band():
+    rules = load_release_settings(ROOT / "config" / "release.toml").qa
+    screens = load_case_episode(PROFILE)
+    band = with_runtime_band(rules, screens.acts_length_min_s, screens.acts_length_max_s)
+    seventeen_minutes = 17 * 60
+    assert runtime_check(seventeen_minutes, rules).status == FAIL
+    assert runtime_check(seventeen_minutes, band).status == PASS
 
 
 def test_an_episode_must_differ_from_the_one_before(book, build, rules, sample):

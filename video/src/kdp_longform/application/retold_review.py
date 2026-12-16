@@ -23,6 +23,8 @@ def review_text(spec: CaseEpisodeSpec, mystery: Mystery, puzzles: list[Puzzle]) 
         "retelling.",
     ]
     for key, source in sources.items():
+        if spec.acts is not None and key not in spec.retold:  # an acts video never says it
+            continue
         if key not in spec.retold:
             blocks += [
                 "",

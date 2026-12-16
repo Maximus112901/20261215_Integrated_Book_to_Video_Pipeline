@@ -187,12 +187,10 @@ def leap_check(book: Book, spec: CaseEpisodeSpec) -> Check:
     leaps = []
     for index, (fact, choice) in enumerate(zip(mystery.clues, spec.rounds, strict=False), 1):
         beat = mystery.beats[index - 1] if mystery.beats else ""
-        spoken = " ".join(
-            [
-                spec.retold.get(f"{BEAT_RETOLD_PREFIX}{index}", beat),
-                *map(str, choice.lines.values()),
-            ]
-        )
+        told = spec.retold.get(f"{BEAT_RETOLD_PREFIX}{index}", beat)
+        # An acts video says its evidence lines in place of the case note.
+        notes = choice.evidence or (told,)
+        spoken = " ".join(map(str, (*notes, *choice.lines.values())))
         unsaid = [name for name in fact.names if not says_name(spoken, name)]
         if unsaid:
             leaps.append(f"clue {index} shows {', '.join(unsaid)} but never says it")

@@ -5,6 +5,7 @@ checks that need a person (a watch-through, the thumbnail on a phone) are a chec
 the report, because code cannot judge them.
 """
 
+import dataclasses
 import difflib
 import re
 from dataclasses import dataclass
@@ -48,6 +49,11 @@ def _check(name: str, ok: bool, detail: str) -> Check:
 
 def has_fail(checks: list[Check]) -> bool:
     return any(check.status == FAIL for check in checks)
+
+
+def with_runtime_band(rules: QaSettings, min_s: float, max_s: float) -> QaSettings:
+    """The release checks of a structure whose length band differs from `release.toml`."""
+    return dataclasses.replace(rules, min_runtime_s=min_s, max_runtime_s=max_s)
 
 
 def runtime_check(duration_s: float, rules: QaSettings) -> Check:

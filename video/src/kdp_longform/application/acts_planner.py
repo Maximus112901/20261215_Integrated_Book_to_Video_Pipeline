@@ -26,6 +26,7 @@ class ScreenKit:
     character_scene: Callable[..., bool]
     promo: Callable[..., None]
     speak: Callable[..., float]
+    sound: Callable[[str], float]  # plays at the start of the next screen; a spoken word's length
     speech_s: Callable[[str], float] | None  # None: a silent plan
     lead_s: float
     tail_s: float
@@ -120,10 +121,12 @@ def plan_ending(
             f"{port} · step {number} of {len(steps)}",
             screens.update_s,
             screens.update_build_s,
-            used[-1] + 1,
-            used[0],
+            count,  # every clue stays on the board, and nothing on it is new
+            count,
             True,
             texts=(line,),
+            recap=True,
+            lit=used,
         )
 
     kit.chapter("Solution")
@@ -180,13 +183,14 @@ def _plan_vote(
     """The countdown to name a suspect. The solution line ends with it."""
     kit.chapter(title)
     duration_s = screens.acts_vote_s
-    asked_s = kit.speak((spec.lines["who"],))
+    word_s = kit.sound(PAGE)
+    asked_s = word_s + kit.speak((spec.lines["who"],), word_s)
+    duration_s = max(duration_s, asked_s)
     closing = spec.lines.get("solution", "")
     if kit.speech_s is not None and closing:
         closing_s = kit.lead_s + kit.speech_s(closing) + kit.tail_s
         duration_s = max(duration_s, asked_s + closing_s)
         kit.speak((closing,), duration_s - closing_s)
     kit.screen(
-        CaseScreenPlan("hint", title, mystery.port, duration_s, text=" · ".join(mystery.suspects)),
-        sound=PAGE,
+        CaseScreenPlan("hint", title, mystery.port, duration_s, text=" · ".join(mystery.suspects))
     )

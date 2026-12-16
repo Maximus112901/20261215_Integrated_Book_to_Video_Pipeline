@@ -6,7 +6,7 @@ shape of the spec changes here.
 
 import json
 
-from pack_contract.story import Mystery
+from pack_contract.story import Mystery, says_name
 
 from kdp_longform.application.acts_block import STRUCTURE, UNUSED_LINES
 from kdp_longform.application.episode_spec import PLACEHOLDER_PREFIX
@@ -37,6 +37,8 @@ def acts_draft(themed_text: str, mystery: Mystery) -> str:
     lines.pop("hint_2", None)
     lines["outro"] = "Case closed. Mind how you go, detective."
     steps = reveal_order(mystery)
+    names = (*mystery.suspects, *mystery.places, *mystery.items)
+    said = ", ".join(name for name in names if says_name(mystery.reveal or "", name))
     act_break = positions[min(DRAFT_BOARD_CHECK_AFTER, len(positions)) - 1]
     document.update(
         structure=STRUCTURE,
@@ -63,7 +65,8 @@ def acts_draft(themed_text: str, mystery: Mystery) -> str:
             "your_turn": [_todo("the board is full")],
             "reveal": [_todo(f"deduction: {' '.join(step.deduction)}") for step in steps],
         },
-        # The parser refuses a retelling that drops a name, so the placeholder carries the text.
-        retold={"reveal": _todo(f"retell in first person: {mystery.reveal}")},
+        # The parser refuses a retelling that drops a name, so the placeholder names them. The
+        # whole pack text could be longer than a retelling may be.
+        retold={"reveal": _todo(f"retell the pack reveal in first person, with: {said}")},
     )
     return json.dumps(document, indent=2, ensure_ascii=False) + "\n"

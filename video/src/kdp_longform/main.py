@@ -62,7 +62,7 @@ from kdp_longform.application.pov_cold_open_block import read_cold_open_only
 from kdp_longform.application.printed_grid_cap import check_printed_cap
 from kdp_longform.application.quiz_drafter import draft_episode
 from kdp_longform.application.quiz_planner import act_title, plan_episode
-from kdp_longform.application.release_qa import FAIL, Check
+from kdp_longform.application.release_qa import FAIL, Check, with_runtime_band
 from kdp_longform.application.render_scheduler import RenderError
 from kdp_longform.application.repetition_guard import repetition_findings, spec_lines
 from kdp_longform.application.retold_review import review_text
@@ -1564,12 +1564,17 @@ def _release(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     spec = parse_case_spec(
         spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
     )
+    rules = load_release_settings(root / "config" / "release.toml")
+    if spec.acts is not None:
+        screens = _case_profile(root)[1]
+        band = (screens.acts_length_min_s, screens.acts_length_max_s)
+        rules = replace(rules, qa=with_runtime_band(rules.qa, *band))
     result = release_episode(
         ReleaseInputs(
             root,
             book,
             spec,
-            load_release_settings(root / "config" / "release.toml"),
+            rules,
             settings.chapters,
             load_upload_settings(root / "config" / "upload.toml"),
             _art(root, book, settings, False).art,

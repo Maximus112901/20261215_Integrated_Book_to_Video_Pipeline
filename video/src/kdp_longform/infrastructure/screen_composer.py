@@ -765,7 +765,7 @@ class ScreenComposer(StagePainter):
             new = i - plan.first_new_clue
             if new >= 0 and state.appeared[new] <= 0:
                 continue
-            latest = plan.highlight_new and new >= 0
+            latest = i in plan.lit_clues if plan.lit_clues else plan.highlight_new and new >= 0
             self._draw_text_block(draw, f"clue{i}", "accent" if latest else "text")
 
     def _shown(self, index: int, state: CaseScreenState) -> bool:

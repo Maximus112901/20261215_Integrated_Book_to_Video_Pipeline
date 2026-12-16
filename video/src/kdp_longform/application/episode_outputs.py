@@ -151,7 +151,12 @@ def round_list(plan: EpisodePlan) -> list[dict]:
                     "caption": item.text,
                 }
             )
-        elif isinstance(item, CaseScreenPlan) and item.kind == "board" and item.highlight_new:
+        elif (
+            isinstance(item, CaseScreenPlan)
+            and item.kind == "board"
+            and item.highlight_new
+            and not item.recap
+        ):
             entries.append(
                 {"type": "board_update", "start_s": round(start_s, 3), "clues": len(item.clues)}
             )
