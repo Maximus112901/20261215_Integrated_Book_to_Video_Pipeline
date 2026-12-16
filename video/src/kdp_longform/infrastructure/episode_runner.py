@@ -14,6 +14,7 @@ from kdp_longform.application.captions import srt_text
 from kdp_longform.application.chapters import chapters_text
 from kdp_longform.application.episode_outputs import music_block, round_list_text, script_text
 from kdp_longform.application.render_scheduler import RenderJob, run_jobs
+from kdp_longform.application.scenes import scenes_of
 from kdp_longform.application.upload_text import (
     Listing,
     UploadSettings,
@@ -33,6 +34,7 @@ from kdp_longform.infrastructure.audio_pipeline import (
 )
 from kdp_longform.infrastructure.cold_open_page import ColdOpenArt
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
+from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, clear_scenes, write_scenes
 from kdp_longform.infrastructure.segment_cache import SegmentCache, Uncacheable, toolchain
 from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir
@@ -96,6 +98,7 @@ def render_episode(
     out, work = episode_folders(root, book_slug, episode_id, draft, draft_folder)
     video = out / "video.mp4"
     silent = work / "silent.mp4" if sound else video
+    clear_scenes(out / SCENE_FOLDER)
     stats = render_video(
         plan.segments,
         silent,
@@ -120,6 +123,7 @@ def render_episode(
     rounds.write_text(round_list_text(plan), encoding="utf-8")
     if plan.cues:  # the `release` command uploads these as the video's own captions
         (out / "captions.en.srt").write_text(srt_text(plan.cues), encoding="utf-8")
+    write_scenes(video, scenes_of(plan), out / SCENE_FOLDER, settings.stage, settings.render)
     credits = ""
     if sound:
         credits = music_block(credit_texts(sound.settings, audio_dir(root), plan))

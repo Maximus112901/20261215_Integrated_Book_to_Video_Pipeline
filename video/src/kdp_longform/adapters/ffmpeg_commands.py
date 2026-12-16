@@ -73,6 +73,31 @@ def first_frame_png_args(source: Path, output: Path, ffmpeg: str = "ffmpeg") -> 
     ]  # fmt: skip
 
 
+def cut_scene_args(
+    stage: StageSettings,
+    render: RenderSettings,
+    video: Path,
+    output: Path,
+    first_frame: int,
+    frames: int,
+    ffmpeg: str = "ffmpeg",
+) -> list[str]:
+    """Cut a span of the finished video, picture and sound. It encodes again, because a stream
+    copy can only start on a keyframe. The seek is half a frame early, so no rounding can drop
+    the first frame."""
+    start = max(0.0, (first_frame - 0.5) / stage.fps)
+    return [
+        ffmpeg, "-y", "-hide_banner", "-loglevel", "error",
+        "-ss", f"{start:.6f}", "-i", str(video),
+        "-t", f"{frames / stage.fps:.6f}", "-frames:v", str(frames),
+        "-c:v", "libx264", "-preset", render.x264_preset, "-crf", str(render.x264_crf),
+        "-pix_fmt", "yuv420p",
+        "-c:a", "aac", "-b:a", "192k",
+        "-movflags", "+faststart",
+        str(output),
+    ]  # fmt: skip
+
+
 def concat_list_text(clips: Sequence[Path]) -> str:
     """The concat demuxer list. Forward slashes and escaped quotes keep Windows paths safe."""
     lines = []
