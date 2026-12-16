@@ -73,3 +73,9 @@ A second review of the script asked for these. It is judgment, and nothing was r
 | `acts_vote_s` | 15 s (was 10 s) | 10 s from the vote question to the next line |
 
 The case 2 script also retells the whole book solution on the solution screen, so the viewer hears the deduction twice.
+
+## Amendment 3 (2026-12-17): review fixes before the merge
+
+- A board that goes back to clues (an act break, a reveal step) is a recap. The fair play check counts only the boards after a puzzle.
+- A reveal step keeps every clue on the board and highlights the ones that it uses.
+- `release` checks an acts video against the acts length band, not the band of `release.toml`.
