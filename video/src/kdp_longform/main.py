@@ -164,7 +164,7 @@ from kdp_longform.infrastructure.qwen_synth import QwenSpeechSynth
 from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
 from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
-from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, SHEET_NAME
+from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, SHEET_NAME, scene_report
 from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
@@ -1420,6 +1420,9 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
             encoding="utf-8",
         )
         print(f"wrote {sheet}")
+    stats = result.clips
+    for line in scene_report(scene_folder, plan, stats.keys, stats.rendered, sound):
+        print(line)
     _print_art_report(art_build)
     return 0
 

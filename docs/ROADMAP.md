@@ -209,7 +209,7 @@ Owner request (2026-12-16): render scenes separately, join them quickly, review 
 1. [x] **Scene cache** (built 2026-12-16, [ADR 0026](../video/docs/decisions/0026-scene-clip-cache-key.md)). Keep each rendered clip in `video/cache/segments/`. Its key covers the segment plan, settings, theme, look, art and font bytes, and a hash of the renderer code. The segment index is not in the key. An unchanged clip is not rendered again. A doubtful case renders again. Write an ADR for the key.
 2. [x] **Scene review files** (built 2026-12-16). Write `output/<slug>/<episode>/scenes/NN-<title>.mp4`, cut from the final video at the chapter times, so each has its sound.
 3. [x] **Scene sheet** (built 2026-12-16). Write `scenes.md` beside them: scene number, time, spoken lines with line IDs, and the spec keys that change that scene.
-4. [ ] **Scene edit loop** in the `video-flow` skill. The owner names a scene and the change. The agent edits the spec and runs `generate --draft`. The report lists the scenes that changed. A final render still needs a new spec approval.
+4. [x] **Scene edit loop** (built 2026-12-16) in the `video-flow` skill. The owner names a scene and the change. The agent edits the spec and runs `generate --draft`. The report lists the scenes that changed. A final render still needs a new spec approval.
 - Exit, with a real episode draft: a second render with no change renders 0 clips. A change to one hint line renders only that scene's clips. The cached final video matches a clean render in length, chapters and sampled frames.
 
 ### Run C: print and publish

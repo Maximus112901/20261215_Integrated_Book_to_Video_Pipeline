@@ -25,6 +25,20 @@ Input: $ARGUMENTS. The owner gives creative picks and comments. You do the rest.
 
 Choose defaults for small choices. List them in the report. Do not ask.
 
+## Scene edit loop
+
+Use it when the owner comments on a video that has a draft or a render, such as "scene 22, make the hint shorter".
+
+1. Run `generate <spec> --draft` if the draft has no `scenes/` folder. It is in `output/<slug>/<episode>/draft/scenes/`.
+2. Give the owner links to the scene files and `scenes.md`. Ask which scenes to edit.
+3. For each named scene, read its section in `scenes.md`. It names the spec keys and the spoken lines.
+4. Edit only those keys. Pack text stays on screen: change what is said with a `retold` key, and only there.
+5. Run `generate <spec> --draft` again. It renders only the clips that the change touches.
+6. Report its `scenes changed` line and link each changed scene file. If a scene that the owner did not name changed, say why.
+7. A final render still needs a new spec approval. The owner runs `approve`.
+
+Never pass `--fresh` to save doubt about one scene. Pass it only when a clip looks wrong, and report that as a cache fault.
+
 ## 3. Stop only here
 
 1. A creative pick that the owner has not made. Ask once, with your recommended answer first.
