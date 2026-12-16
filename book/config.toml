@@ -19,6 +19,17 @@ margin_in = 0.5
 [kdp.fonts]
 min_pt = 7
 
+# The pre-flight panel (B5). It only warns or reports; it blocks no build.
+# Line width and grey fill: KDP "Save Your Manuscript File" (topic G202145060), accessed
+# 2026-12-16. KDP calls the 10% grey fill a recommendation.
+# Blank pages: KDP "Fix Paperback and Hardcover Formatting Issues" (topic G201834260), accessed
+# 2026-12-16. The 2018 Manuscript Guide PDF says 2 and not 4; the live page is used.
+[kdp.preflight]
+min_line_pt = 0.75
+min_gray_fill = 0.10
+max_blank_run = 4  # at the beginning or in the middle
+max_blank_run_end = 10
+
 # Source: KDP "Create a Paperback Cover", accessed 2026-11-18.
 [kdp.spine_factor_in_per_page]
 white = 0.002252
@@ -179,6 +190,11 @@ research_max_vocabulary = 150
 # author and any "@" are always refused. Keep owner details out of this tracked file if you can:
 # leave it empty and rely on those two checks, or add only a short account name.
 research_forbidden_terms = []
+# Listing wording the pre-flight panel warns about (FR-52). KDP "Save Your Manuscript File"
+# (accessed 2026-12-16) says no language may imply a bundled set. The words themselves are our own
+# cautious lists, not lists that KDP prints.
+bundle_words = ["box set", "boxed set", "bundle", "disc set", "multi-pack"]
+claim_words = ["#1", "number one", "award-winning", "bestselling", "guaranteed", "official", "clinically proven", "prevents dementia", "cures"]
 trademark_file = "puzzlebook/assets/blocklists/trademarks.txt"
 profanity_file = "puzzlebook/assets/blocklists/profanity.txt"
 

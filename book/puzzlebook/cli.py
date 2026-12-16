@@ -4,6 +4,7 @@ import argparse
 import json
 import sys
 from datetime import UTC, date, datetime
+from functools import partial
 from pathlib import Path
 
 from sqlmodel import Session, select
@@ -20,6 +21,7 @@ from puzzlebook.compliance import (
     render_disclosure,
     similarity_warnings,
 )
+from puzzlebook.compliance.preflight import FAIL, preflight, record_previewer_approval
 from puzzlebook.config import (
     DEFAULT_CONFIG_PATH,
     Config,
@@ -40,6 +42,7 @@ from puzzlebook.content import (
     check_brief,
     check_case_reply,
     check_case_scene_reply,
+    check_concept_reply,
     check_illustration_reply,
     check_listing_copy_reply,
     check_reply,
@@ -54,11 +57,13 @@ from puzzlebook.content import (
     record_cover_design,
     render_subthemes_prompt,
     research_brief_prompt,
+    research_concept_prompt,
     research_snapshot_prompt,
     research_themes_prompt,
     save_brief,
     save_case_reply,
     save_case_scene_reply,
+    save_concept_reply,
     save_illustration_reply,
     save_listing_copy_reply,
     save_reply,
@@ -78,6 +83,7 @@ from puzzlebook.core.cover_pdf import PALETTES, TEMPLATES, render_cover
 from puzzlebook.core.db import open_db
 from puzzlebook.core.layout import POINTS_PER_INCH, effective_solutions_per_page, max_puzzles
 from puzzlebook.core.models import Book, Niche
+from puzzlebook.core.pdf import large_print_beat_problem
 from puzzlebook.design import (
     CoverDesign,
     DesignError,
@@ -122,6 +128,15 @@ from puzzlebook.research import (
     save_snapshot,
     stored_snapshots,
     stored_theme_files,
+)
+from puzzlebook.research.concepts import (
+    APPROVED,
+    DROPPED,
+    PUBLISHED,
+    approved_concept,
+    set_status,
+    start_production,
+    stored_concepts,
 )
 from puzzlebook.stage import book_stage
 from puzzlebook.video_pack import VideoPacks, write_video_pack
@@ -194,6 +209,9 @@ def _parser() -> argparse.ArgumentParser:
     new.add_argument("--size", type=int, default=15, help="Grid size")
     new.add_argument("--human-only", action="store_true", help="No prompts, no pasted replies")
     new.add_argument("--niche", help="A keyword already stored by `research import`")
+    new.add_argument(
+        "--concept", help="Id of an approved concept (needed for a book in your own database)"
+    )
     new.add_argument("--trim", help="A trim key from config.toml [layout.trims], e.g. 8.5x11")
     new.add_argument(
         "--large-print",
@@ -215,6 +233,21 @@ def _parser() -> argparse.ArgumentParser:
         "--keyword", required=True
     )
     kinds.add_parser("themes", help="Read screenshots of the book charts")
+    kinds.add_parser("concept", help="Research one book concept").add_argument(
+        "--niche", required=True
+    )
+    concept = research_steps.add_parser(
+        "concept", help="Store a book concept from claude.ai, set its status, or list them"
+    )
+    action = concept.add_mutually_exclusive_group()
+    action.add_argument("--file", help="Reply file, or - for stdin")
+    action.add_argument(
+        "--status", choices=(APPROVED, PUBLISHED, DROPPED), help="New status of --id"
+    )
+    concept.add_argument("--id", help="Concept id (with --status)")
+    concept.add_argument("--chatbot", help="Who wrote the reply (needed to save)")
+    concept.add_argument("--check", action="store_true", help="Check only, save nothing")
+    concept.add_argument("--folder", type=Path, help="Research folder; defaults to research")
     themes = research_steps.add_parser(
         "themes", help="Check a themes reply from claude.ai and store it"
     )
@@ -278,6 +311,15 @@ def _parser() -> argparse.ArgumentParser:
 
     status = book_command("status", "Show the book's stage and the one command that comes next")
     status.add_argument("--out", type=Path, help="Export folder to check; defaults to out/<slug>")
+    checks = book_command("preflight", "Check the export before you upload it (warns only)")
+    checks.add_argument("--out", type=Path, help="Export folder to check; defaults to out/<slug>")
+    approved = book_command(
+        "previewer-approved",
+        "Owner only: record that KDP's Print Previewer passed the exported files",
+    )
+    approved.add_argument(
+        "--out", type=Path, help="Export folder that was checked; defaults to out/<slug>"
+    )
     brief = book_command(
         "research-brief",
         "Show the research brief, or check and save one from a JSON file (ADR 0013, 0016)",
@@ -621,6 +663,24 @@ def _print_status(session: Session, book: Book, config: Config, folder: Path, ro
     print(f"Next: {stage.next_step}")
 
 
+def _preflight_command(args, config: Config, book: Book, folder: Path, root: Path) -> int:
+    if args.command == "previewer-approved":
+        # The owner's word. A pipe or an agent shell has no terminal, so it cannot record it.
+        if not (sys.stdin.isatty() and sys.stdout.isatty()):
+            raise ValueError("previewer-approved needs an interactive terminal: run it yourself")
+        answer = input(f"Did KDP's Print Previewer pass the files in {folder}? (yes/no) ")
+        if answer.strip().lower() != "yes":
+            print("Nothing recorded.")
+            return 1
+        path = record_previewer_approval(root, book.slug, folder, date.today())
+        print(f"Recorded in {path}")
+        return 0
+    found = preflight(root, book.slug, folder, config)
+    for check in found:
+        print(f"{check.status:5} {check.name}: {check.detail}")
+    return 1 if any(check.status == FAIL for check in found) else 0
+
+
 def _print_video_packs(packs: VideoPacks, folder: Path, root: Path) -> None:
     if packs.cover_cause:
         print(
@@ -849,7 +909,17 @@ def _case_command(
         )
     if args.command == "check-cases":
         check = check_case_reply(
-            session, book, args.part, raw, total, min_pt, rules, screens, args.revise, real_names
+            session,
+            book,
+            args.part,
+            raw,
+            total,
+            min_pt,
+            rules,
+            screens,
+            args.revise,
+            real_names,
+            partial(large_print_beat_problem, config=config),
         )
         for problem in check.errors:
             print(f"Problem: {problem}")
@@ -867,6 +937,7 @@ def _case_command(
         screens,
         args.revise,
         real_names,
+        partial(large_print_beat_problem, config=config),
     )
     for problem in result.errors:
         print(f"Problem: {problem}")
@@ -1040,6 +1111,8 @@ def _research_prompt_command(args, config: Config, session: Session) -> int:
     """Prints the prompt and nothing else, so it can be piped to the clipboard."""
     if args.prompt_kind == "snapshot":
         prompt = research_snapshot_prompt(args.keyword, config.research)
+    elif args.prompt_kind == "concept":
+        prompt = research_concept_prompt(args.niche, config.content)
     elif args.prompt_kind == "themes":
         prompt = research_themes_prompt(config.content, config.research)
     else:
@@ -1068,6 +1141,48 @@ def _themes_command(args, config: Config, root: Path) -> int:
     )
     print(f"Saved {count} theme entries to {path}")
     return 0
+
+
+def _concept_command(args, config: Config, root: Path) -> int:
+    folder = (args.folder or root / "research") / "concepts"
+    if args.status:
+        if not args.id:
+            raise ValueError("--status needs --id")
+        # Approval starts a book, so it is the owner's: a pipe or an agent shell has no terminal.
+        if args.status == APPROVED and not (sys.stdin.isatty() and sys.stdout.isatty()):
+            raise ValueError("Approving a concept needs an interactive terminal: run it yourself")
+        record = set_status(folder, args.id, args.status)
+        print(f"{record.concept.id}: {record.status}")
+        return 0
+    if not args.file:
+        for record in stored_concepts(folder):
+            book = f" (book {record.book_slug})" if record.book_slug else ""
+            print(f"{record.concept.id}  {record.status}{book}  {record.concept.title}")
+        return 0
+    raw = _read_reply(args.file)
+    screens = load_screens(root, config.content)
+    concept, problems = check_concept_reply(raw, folder, config.content, screens)
+    for problem in problems:
+        print(f"Problem: {problem}")
+    if problems:
+        print(f"Nothing saved: {len(problems)} problems")
+        return 1
+    if args.check:
+        print(f"Checked: concept {concept.id!r} passes")
+        return 0
+    if not args.chatbot:
+        raise ValueError("--chatbot is needed to save a concept: say who wrote the reply")
+    path = save_concept_reply(folder, raw, args.chatbot, concept.niche, config.content, screens)
+    print(
+        f"Saved {path} as proposed. You approve it with: research concept --id {concept.id} "
+        "--status approved"
+    )
+    return 0
+
+
+def _is_own_database(path: Path, config: Config) -> bool:
+    """A `--db` elsewhere is a scratch book (tests, the run-app skill), which needs no concept."""
+    return path.resolve() == (DEFAULT_CONFIG_PATH.parent / config.storage.database).resolve()
 
 
 def _pairs_command(args, config: Config, root: Path) -> int:
@@ -1100,6 +1215,8 @@ def _research_command(args, config: Config, session: Session, root: Path) -> int
         return _research_prompt_command(args, config, session)
     if args.research_command == "themes":
         return _themes_command(args, config, root)
+    if args.research_command == "concept":
+        return _concept_command(args, config, root)
     if args.research_command == "pairs":
         return _pairs_command(args, config, root)
     if args.research_command == "charts":
@@ -1260,6 +1377,11 @@ def _book_command(args, config: Config, session: Session) -> int:
     if args.command == "new-book":
         # Looked up before the book is made, so an unknown keyword creates nothing.
         niche = find_niche(session, args.niche) if args.niche else None
+        root = DEFAULT_CONFIG_PATH.parent
+        concepts = root / "research" / "concepts"
+        own = _is_own_database(args.db or root / config.storage.database, config)
+        # Checked before the book is made, so a refused concept creates nothing.
+        concept = approved_concept(concepts, args.concept) if own or args.concept else None
         create_book(
             session,
             config,
@@ -1277,6 +1399,8 @@ def _book_command(args, config: Config, session: Session) -> int:
             trim=args.trim,
             large_print=args.large_print,
         )
+        if concept:
+            start_production(concepts, concept, args.slug)
         notes = [
             note
             for note, on in (
@@ -1348,6 +1472,9 @@ def _book_command(args, config: Config, session: Session) -> int:
         return 0 if not result.errors else 1
     elif args.command == "status":
         _print_status(session, book, config, args.out or root / "out" / book.slug, root)
+    elif args.command in {"preflight", "previewer-approved"}:
+        folder = args.out or root / "out" / book.slug
+        return _preflight_command(args, config, book, folder, root)
     elif args.command == "research-brief":
         return _brief_command(args, session, book, rules, screens)
     elif args.command in {"subthemes-prompt", "check-subthemes", "save-subthemes"}:

@@ -53,6 +53,7 @@ from puzzlebook.core.story_pages import (
     draw_prologue_scene,
     draw_reveals,
     draw_verdict,
+    fit_beat,
     puzzle_note,
 )
 from puzzlebook.core.story_shape import mystery_of
@@ -178,6 +179,20 @@ def _draw_howto_page(canvas, geometry, plan: list[PlannedPage]) -> None:
     )
     y = _paragraph(canvas, "Circle each word as you find it.", geometry, y)
     _paragraph(canvas, f"Solutions start on page {first_solutions}.", geometry, y)
+
+
+def large_print_beat_problem(text: str, config: Config) -> str | None:
+    """Why a beat cannot print on this large print book's page, or None (ADR 0035)."""
+    layout = config.layout
+    if layout.type_floor is None:  # not a large print book; its build keeps its own check
+        return None
+    register_fonts(config)
+    width_in = layout.trim_width_in - layout.gutter_margin_in - layout.outside_margin_in
+    try:
+        fit_beat(text, width_in * POINTS_PER_INCH, layout.type_scale)
+    except ValueError as error:
+        return str(error)
+    return None
 
 
 def _draw_puzzle_page(

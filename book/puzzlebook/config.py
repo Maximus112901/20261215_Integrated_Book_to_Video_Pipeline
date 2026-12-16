@@ -33,6 +33,13 @@ class CoverRules(_Frozen):
     barcode_margin_in: float
 
 
+class PreflightRules(_Frozen):
+    min_line_pt: float = Field(gt=0)
+    min_gray_fill: float = Field(gt=0, lt=1)
+    max_blank_run: int = Field(gt=0)
+    max_blank_run_end: int = Field(gt=0)
+
+
 class ListingRules(_Frozen):
     title_subtitle_max_chars: int
     keyword_count: int
@@ -56,6 +63,7 @@ class KdpRules(_Frozen):
     fonts: FontRule
     spine_factor_in_per_page: SpineFactors
     cover: CoverRules
+    preflight: PreflightRules
     listing: ListingRules
     quota: QuotaRules
 
@@ -237,6 +245,9 @@ class ContentRules(_Frozen):
     research_min_vocabulary: int
     research_max_vocabulary: int
     research_forbidden_terms: list[str]
+    # Listing wording the pre-flight panel warns about (FR-52).
+    bundle_words: list[str]
+    claim_words: list[str]
     # Both relative to the folder holding config.toml.
     trademark_file: str
     profanity_file: str

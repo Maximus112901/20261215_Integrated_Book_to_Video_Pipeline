@@ -26,6 +26,7 @@ from puzzlebook.compliance import (
     publish_state,
     similarity_warnings,
 )
+from puzzlebook.compliance.preflight import Check, preflight
 from puzzlebook.config import DEFAULT_CONFIG_PATH, Config
 from puzzlebook.content import (
     book_prompt,
@@ -69,6 +70,7 @@ from puzzlebook.export import (
 )
 from puzzlebook.listing import ListingInputs, upload_steps
 from puzzlebook.puzzles.base import REGISTRY
+from puzzlebook.research.concepts import approved_concept, start_production
 from puzzlebook.web.guard import install_guard
 
 WEB_DIR = Path(__file__).resolve().parent
@@ -89,9 +91,24 @@ def _words(text: str) -> list[str]:
     return [word.strip() for word in _WORDS.split(text) if word.strip()]
 
 
+def _preflight_panel(root: Path, slug: str, folder: Path, config: Config) -> list:
+    """The checks on the last export; empty before there is one (book B5)."""
+    if not (folder / "book.json").is_file():
+        return []
+    try:
+        return preflight(root, slug, folder, config)
+    except ValueError as error:
+        return [Check("warn", "Pre-flight", str(error))]
+
+
 def create_app(
     config: Config, database: Path, out_root: Path, root: Path = DEFAULT_CONFIG_PATH.parent
 ) -> FastAPI:
+    # A book in the owner's own database starts from an approved concept; a scratch one need not.
+    own_database = (
+        database.resolve() == (DEFAULT_CONFIG_PATH.parent / config.storage.database).resolve()
+    )
+    concepts = root / "research" / "concepts"
     app = FastAPI(title="Puzzle Book Factory", docs_url=None, redoc_url=None, openapi_url=None)
     install_guard(app)
     app.mount("/static", StaticFiles(directory=WEB_DIR / "static"), name="static")
@@ -185,6 +202,7 @@ def create_app(
             "last_chatbot": last_chatbot(session),
             "publish": publish_state(session, book, config.kdp.quota),
             "similar": similarity_warnings(session, book, config.similarity),
+            "preflight": _preflight_panel(root, book.slug, files, book_cfg),
             "form": {},
             **panels,
         }
@@ -215,6 +233,7 @@ def create_app(
         puzzles: Annotated[str, Form()] = "60",
         size: Annotated[str, Form()] = "15",
         human_only: Annotated[str, Form()] = "",
+        concept: Annotated[str, Form()] = "",
     ):
         form = {
             "slug": slug,
@@ -225,6 +244,7 @@ def create_app(
             "puzzles": puzzles,
             "size": size,
             "human_only": human_only,
+            "concept": concept,
         }
 
         def again(message: str):
@@ -240,6 +260,11 @@ def create_app(
         except ValueError:
             return again("Seed, puzzle count and grid size must be whole numbers.")
         try:
+            record = (
+                approved_concept(concepts, concept.strip() or None)
+                if own_database or concept.strip()
+                else None
+            )
             book = create_book(
                 session,
                 config,
@@ -256,6 +281,8 @@ def create_app(
             )
         except ValueError as error:
             return again(str(error))
+        if record:
+            start_production(concepts, record, book.slug)
         return RedirectResponse(f"/books/{book.slug}", status_code=303)
 
     @app.get("/books/{slug}")

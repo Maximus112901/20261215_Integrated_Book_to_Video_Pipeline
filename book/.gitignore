@@ -10,6 +10,9 @@ out/
 *.sqlite3
 session_log/
 
+# The owner's record that KDP's Previewer passed an export (B5); local, like the database
+previewer-approvals/
+
 # Review copies from `preview` (ADR 0025); emptied by hand
 previews/
 

@@ -28,6 +28,8 @@
     <small class="help">The niche, in a few words, for example "Camping". The prompts use it.</small></label>
   <label>Number of puzzles <input name="puzzles" value="{{ form.get('puzzles', '60') }}" required inputmode="numeric">
     <small class="help">Sets the page count: the smallest even number of pages that holds them. 60 puzzles give 80 pages.</small></label>
+  <label>Approved concept id <input name="concept" value="{{ form.get('concept', '') }}">
+    <small class="help">A book starts from an approved concept. List them with <code>research concept</code>.</small></label>
   <label class="check"><input type="checkbox" name="human_only" value="1" {% if form.get('human_only') %}checked{% endif %}>
     <span>Human-only: no prompt and no pasted model reply, so the book can stay outside "AI-generated".
     <small class="help">You type every word list yourself. There is no way to switch it later.</small></span></label>

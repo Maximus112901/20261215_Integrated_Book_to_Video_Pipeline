@@ -239,6 +239,21 @@
     </div>
   </section>
 
+  <section id="preflight">
+    <h2>Pre-flight checks on the export</h2>
+    {% if preflight %}
+    <table>
+      {% for check in preflight %}
+      <tr><td>{{ check.status }}</td><td>{{ check.name }}</td><td>{{ check.detail }}</td></tr>
+      {% endfor %}
+    </table>
+    <p class="muted">A warning blocks nothing. KDP's Print Previewer is the real test. After it passes, run
+      <code>uv run python -m puzzlebook.cli previewer-approved --book {{ book.slug }}</code> yourself.</p>
+    {% else %}
+    <p class="muted">Export the six files first.</p>
+    {% endif %}
+  </section>
+
   <section id="disclosure">
     <h2>KDP AI-disclosure (from the provenance log)</h2>
     <p class="help">Worked out from the record of where each list came from, never from memory. Use these answers when KDP asks about AI-generated content.</p>

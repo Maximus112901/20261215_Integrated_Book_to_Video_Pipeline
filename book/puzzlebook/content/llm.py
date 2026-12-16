@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -86,6 +87,13 @@ from puzzlebook.design.companion import (
     load_companion,
 )
 from puzzlebook.puzzles.base import ContentSpec
+from puzzlebook.research.concepts import (
+    PROPOSED,
+    Concept,
+    ConceptFile,
+    duplicate_problems,
+    write_concept,
+)
 from puzzlebook.research.snapshot import Snapshot, check_snapshot
 from puzzlebook.research.themes import (
     THEMES_SCHEMA,
@@ -885,6 +893,84 @@ def save_themes_reply(
     return write_theme_file(folder, record), len(reply.themes)
 
 
+# --- Book concepts from claude.ai. Same door: strict JSON, nothing repaired. ---
+
+RESEARCH_CONCEPT_TEMPLATE = "research-concept.v1"
+MAX_NICHE_CHARS = 100
+
+
+def research_concept_prompt(niche: str, rules: ContentRules) -> RenderedPrompt:
+    niche = " ".join(niche.split())
+    if not niche or len(niche) > MAX_NICHE_CHARS or not niche.isprintable():
+        raise ValueError(f"The niche must be one line of 1-{MAX_NICHE_CHARS} characters")
+    folded = niche.casefold()
+    terms = [term.strip().casefold() for term in rules.research_forbidden_terms]
+    if "@" in niche or any(term and term in folded for term in terms):
+        raise ValueError("The niche holds an owner detail; a prompt holds none")
+    return _research_prompt(RESEARCH_CONCEPT_TEMPLATE, niche=niche)
+
+
+def check_concept_reply(
+    raw: str,
+    folder: Path,
+    rules: ContentRules,
+    screens: list[Screen] | None = None,
+    today: date | None = None,
+) -> tuple[Concept | None, list[str]]:
+    """Return (the concept, problems). It is usable only when there are no problems."""
+    concept, problem = _load_reply(raw, Concept, rules)
+    if problem:
+        return None, [problem]
+    today = today or date.today()
+    problems = []
+    for number, finding in enumerate(concept.findings, start=1):
+        if (finding.url is None) != (finding.accessed is None):
+            problems.append(f"finding {number}: give both url and accessed, or neither")
+        elif finding.label == "observed" and finding.url is None:
+            problems.append(f"finding {number}: an observed finding needs a url and a date")
+        if finding.accessed:
+            problems += [
+                f"finding {number}: {found}"
+                for found in date_problems(finding.accessed, today, "accessed")
+            ]
+    # The title may be printed, so its words pass the same screens as list words.
+    for word in re.findall(r"[A-Za-z]+", concept.title):
+        for screen in screens or []:
+            if reason := screen(to_entry(word)):
+                problems.append(f"title word {word!r} {reason}")
+    problems += duplicate_problems(folder, concept)
+    return concept, problems
+
+
+def save_concept_reply(
+    folder: Path,
+    raw: str,
+    writer_name: str,
+    niche: str,
+    rules: ContentRules,
+    screens: list[Screen] | None = None,
+    today: date | None = None,
+) -> Path:
+    """A concept is planning text and is never printed, so its file is its record and no database
+    event is written. It is saved as proposed: only the owner approves it."""
+    writer = _chatbot_name(writer_name)
+    concept, problems = check_concept_reply(raw, folder, rules, screens, today)
+    if problems:
+        raise ValueError("; ".join(problems))
+    prompt = research_concept_prompt(niche or concept.niche, rules)
+    record = ConceptFile(
+        status=PROPOSED,
+        book_slug=None,
+        writer=writer,
+        template_id=prompt.template_id,
+        template_hash=prompt.template_hash,
+        prompt_hash=prompt.prompt_hash,
+        reply_hash=_sha256(raw.strip()),
+        concept=concept,
+    )
+    return write_concept(folder, record)
+
+
 # --- Case content (ADR 0019). Same door, same rules: strict JSON, nothing repaired. ---
 
 CASE_STYLE = "voice-style.v1"  # added to every case prompt
@@ -1154,6 +1240,7 @@ def check_case_reply(
     screens: list[Screen] | None = None,
     revise: bool = False,
     real_names: list[RealName] | None = None,
+    beat_problem: Callable[[str], str | None] | None = None,
 ) -> CaseCheck:
     """Everything save_case_reply does except writing. Also what the dry-run command shows.
     `revise` must be set on purpose: it is the only way to save a part a second time (ADR 0037)."""
@@ -1195,6 +1282,11 @@ def check_case_reply(
         )
         problems = mystery_problems(reply, context)
         value = mystery_value(reply)
+        if beat_problem:
+            # Room on the page, checked now so that the build does not fail later.
+            problems += [
+                found for beat in value.get("beats") or [] if (found := beat_problem(beat))
+            ]
     # The owner's list is the last word, so a reply is checked against it whatever else passed.
     problems += real_name_problems(value, real_names or [])
     return CaseCheck(prompt, None if problems else value, problems)
@@ -1227,12 +1319,23 @@ def save_case_reply(
     screens: list[Screen] | None = None,
     revise: bool = False,
     real_names: list[RealName] | None = None,
+    beat_problem: Callable[[str], str | None] | None = None,
 ) -> CaseSaveResult:
     """The case and its source="llm" event are written in one transaction, like a word list.
     A revision is a new item with a new event; the earlier item and its event stay in the log."""
     writer = _chatbot_name(writer_name)
     check = check_case_reply(
-        session, book, part, raw, total_puzzles, min_font_pt, rules, screens, revise, real_names
+        session,
+        book,
+        part,
+        raw,
+        total_puzzles,
+        min_font_pt,
+        rules,
+        screens,
+        revise,
+        real_names,
+        beat_problem,
     )
     if check.value is None:
         return CaseSaveResult(None, check.errors)

@@ -120,8 +120,16 @@ To test an idea, capture three keywords the usual way: the combined phrase C, an
 
 - Candidate pairs come from Step 0 (Discover) or from the autocomplete phrases already captured. Both are search phrases or tags, not book content, so they need no provenance. The owner chooses; do not pick the niche for them.
 - Report the columns as printed. **Parent proof** is the weaker parent's demand; **Combo gap** is how open C looks; **Opening** (shown, not scored) is how weak C's page 1 is; **Traction** low means C is untested, not bad; **Crowding** is C's results over the smaller parent's and is not scored. Like the main score, this orders ideas and predicts no sales.
-- Once a book is chosen: `new-book --niche "<C>"` or `set-book --niche "<C>"` (see the `content` skill).
+- Once a book is chosen (from an approved concept, below): `new-book --niche "<C>"` or `set-book --niche "<C>"` (see the `content` skill).
 - Never copy the top book's title, cover or positioning. A copy of a best seller is what the owner's sources say gets blocked.
+
+## Concept handoff (only an approved concept starts a book)
+
+1. Give the owner the text of `research prompt concept --niche "<niche>"`. They run it in claude.ai with web search on.
+2. Write the reply to a scratch file exactly as sent. Run `research concept --file <reply> --check`.
+3. Save it with `--chatbot "claude.ai (<model the owner names>)"`. It is stored as `research/concepts/<id>.json`, status `proposed`.
+4. Show the owner the concept. Give them `research concept --id <id> --status approved` to run themselves. Never edit a concept file and never run that command for them.
+5. `new-book --concept <id>` then sets it `in production`. Later: `--status published` or `dropped`.
 
 ## Scratch checks
 

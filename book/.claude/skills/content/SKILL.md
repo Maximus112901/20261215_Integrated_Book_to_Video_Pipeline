@@ -51,7 +51,7 @@ Run `status --book <slug>` and do what its `Next:` line says; run it again after
 Ask the owner for anything missing: theme (the niche), title, author, puzzle count. Pick a seed and say which. Skip if the book exists (`status` answers).
 
 ```powershell
-uv run python -m puzzlebook.cli new-book --slug <slug> --title "<title>" --author "<author>" --theme "<theme>" --seed <n> --puzzles <count> [--niche "<keyword>"]
+uv run python -m puzzlebook.cli new-book --slug <slug> --title "<title>" --author "<author>" --theme "<theme>" --seed <n> --puzzles <count> --concept <id> [--niche "<keyword>"]
 ```
 
 `--niche` records which researched niche the book came from; the keyword must already be in `research report` (the `research` skill), or the command refuses and creates nothing. `set-book --niche` links an existing book (not once it is submitted). When the niche is a **combination** of two topics (for example "murder mystery" + "word search"), `status` names both parents. Then name **both** topics in `--theme`, and in step 1 search and gather vocabulary for **each** parent, not only the combined phrase. A book is a combination because its content joins the two topics, not because the title says so. Never copy a rival's title, cover or wording to get the angle.
