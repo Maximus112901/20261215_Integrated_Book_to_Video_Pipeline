@@ -42,7 +42,7 @@ from kdp_longform.application.case_planner import (
 from kdp_longform.application.case_round import find_mystery, plan_case_round
 from kdp_longform.application.case_spec import MODE as CASE_MODE
 from kdp_longform.application.case_spec import PROFILE as CASE_PROFILE
-from kdp_longform.application.case_spec import parse_case_spec
+from kdp_longform.application.case_spec import parse_case_spec, retold_sources
 from kdp_longform.application.case_theme import parse_theme, theme_for_book
 from kdp_longform.application.case_variety import book_checks
 from kdp_longform.application.cold_open_facts import parse_cold_open_facts, sheet_name
@@ -60,6 +60,8 @@ from kdp_longform.application.release_qa import FAIL
 from kdp_longform.application.render_scheduler import RenderError
 from kdp_longform.application.repetition_guard import repetition_findings, spec_lines
 from kdp_longform.application.retold_review import review_text
+from kdp_longform.application.scene_sheet import sheet_text
+from kdp_longform.application.scenes import scenes_of
 from kdp_longform.application.spec_header import read_spec_header
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.application.still_round import find_puzzle, plan_still_round
@@ -162,6 +164,7 @@ from kdp_longform.infrastructure.qwen_synth import QwenSpeechSynth
 from kdp_longform.infrastructure.release_config import load_release_settings
 from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_episode
 from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
+from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, SHEET_NAME
 from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
@@ -1407,6 +1410,16 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     for extra in (result.description, result.tags):
         if extra:
             print(f"wrote {extra}")
+    scene_folder = result.video.parent / SCENE_FOLDER
+    print(f"wrote {len(plan.chapters)} scene files in {scene_folder}")
+    if mode == CASE_MODE:
+        mystery_of_sheet, puzzles = find_mystery(book, spec.mystery)
+        sheet = scene_folder / SHEET_NAME
+        sheet.write_text(
+            sheet_text(spec_text, plan, scenes_of(plan), retold_sources(mystery_of_sheet, puzzles)),
+            encoding="utf-8",
+        )
+        print(f"wrote {sheet}")
     _print_art_report(art_build)
     return 0
 
