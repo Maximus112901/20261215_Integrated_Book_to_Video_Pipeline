@@ -1,0 +1,44 @@
+# The script rules of the acts structure (ADR 0027). `script`, `approve` and `generate` read them.
+# A FAIL blocks approval and a final render. A WARN is for your eye.
+
+banned = [
+    "sharp eyes now",
+    "the clock won't wait for us",
+    "let's dive in",
+    "without further ado",
+    "welcome back",
+    "smash that like",
+    "in this video",
+    "today we're going to",
+    "guys",
+    "buckle up",
+    "you won't believe",
+    "spoiler alert",
+    "as i said before",
+]
+sign_off = "Case closed. Mind how you go, detective."
+
+sentence_warn_words = 22
+sentence_fail_words = 28
+line_sentences = 2
+reveal_line_sentences = 3
+short_line_words = 3
+short_lines_per_act = 3
+
+hook_first_words = 12
+# The first line states a stake when it is a question or holds one of these words. WARN, because
+# a first line may set the scene and leave the stake to the second.
+stake_words = ["dead", "died", "dies", "death", "killed", "killer", "body", "murder", "lying", "missing"]
+promise_by_s = 15.0
+beats_by_s = 45.0
+board_by_s = 70.0
+
+words_min = 2
+words_max = 5
+timer_min_s = 10
+timer_max_s = 16
+
+repeat_words = 6          # a sentence this long must not be said twice
+same_sentences_max = 3    # with each of the last two episodes
+opener_words = 4          # a slot opens differently from the last two episodes
+same_card_share = 0.5     # of the shape card's choices

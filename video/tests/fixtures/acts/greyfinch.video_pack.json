@@ -1,0 +1,1780 @@
+{
+ "assets": {
+  "case_art": [
+   {
+    "licence": "assets/LICENCES.toml",
+    "path": "assets/case-1.svg",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "cover_art": {
+   "licence": "assets/LICENCES.toml",
+   "path": "assets/cover.svg",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "cover_pdf": {
+   "licence": "assets/LICENCES.toml",
+   "path": "out/synthetic-case/cover.pdf",
+   "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+ },
+ "book": {
+  "difficulty": "easy",
+  "grid_size": 15,
+  "seed": 7,
+  "slug": "ghost_dog_murder_mystery_word_search",
+  "theme": "Fixture",
+  "title": "Ghost Dog Murder Mystery Word Search"
+ },
+ "format_version": 2,
+ "puzzles": [
+  {
+   "clue": "Nothing happened in the Lamp Room.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p1-print",
+     "placements": [
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "LIGHTHOUSE"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "BRICKWORK"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 14,
+       "word": "IRONSTEPS"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "WHITEWASH"
+      },
+      {
+       "col": 4,
+       "dc": 0,
+       "dr": 1,
+       "row": 3,
+       "word": "CLIMBING"
+      },
+      {
+       "col": 2,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "HANDRAIL"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 8,
+       "word": "PORTHOLE"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 11,
+       "word": "STAIRWAY"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 10,
+       "word": "LANDING"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 4,
+       "word": "ASCENT"
+      },
+      {
+       "col": 9,
+       "dc": 1,
+       "dr": 0,
+       "row": 6,
+       "word": "SPIRAL"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 0,
+       "row": 4,
+       "word": "SUMMIT"
+      },
+      {
+       "col": 5,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "DIZZY"
+      },
+      {
+       "col": 10,
+       "dc": 1,
+       "dr": 0,
+       "row": 9,
+       "word": "TOWER"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 7,
+       "word": "ECHO"
+      }
+     ],
+     "rows": [
+      "NOTHINGHAPPENED",
+      "INTLIGHTHOUSEHE",
+      "LWHAMPROOMNVKGV",
+      "UHACCGFHFCYSSAJ",
+      "AINULONNSUMMITE",
+      "STDHIDOWNXHCDAG",
+      "CERUMIYONSPIRAL",
+      "EWAYBZSECHOBMYP",
+      "NAIKIZPORTHOLEF",
+      "TSLTNYMCXBTOWER",
+      "XHXCGWXLANDINGI",
+      "LXEESCUSTAIRWAY",
+      "NVZIBRICKWORKRZ",
+      "RTSTIQQKXAVINCR",
+      "VAIRONSTEPSNYTT"
+     ],
+     "seed": 16907748566722810497,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "LAMP TRIMMER",
+   "mystery": 1,
+   "position": 1,
+   "subtheme": "The Lighthouse Stairs",
+   "type": "casefile",
+   "words": [
+    "ASCENT",
+    "BRICKWORK",
+    "CLIMBING",
+    "DIZZY",
+    "ECHO",
+    "HANDRAIL",
+    "IRON STEPS",
+    "LAMP TRIMMER",
+    "LANDING",
+    "LIGHTHOUSE",
+    "PORTHOLE",
+    "SPIRAL",
+    "STAIRWAY",
+    "SUMMIT",
+    "TOWER",
+    "WHITEWASH"
+   ]
+  },
+  {
+   "clue": "Nothing happened in the Signal Gallery.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p2-print",
+     "placements": [
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 1,
+       "row": 3,
+       "word": "WINDOWPANE"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 1,
+       "row": 5,
+       "word": "REFLECTOR"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 1,
+       "row": 0,
+       "word": "KEROSENE"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 1,
+       "row": 7,
+       "word": "LAMPROOM"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 5,
+       "word": "LIGHTING"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 1,
+       "row": 2,
+       "word": "RADIANCE"
+      },
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "ROTATION"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 1,
+       "row": 0,
+       "word": "GLAZING"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 1,
+       "row": 1,
+       "word": "POLISH"
+      },
+      {
+       "col": 9,
+       "dc": 1,
+       "dr": 1,
+       "row": 3,
+       "word": "BRASS"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 1,
+       "row": 0,
+       "word": "FLAME"
+      },
+      {
+       "col": 9,
+       "dc": 1,
+       "dr": 1,
+       "row": 2,
+       "word": "GLEAM"
+      },
+      {
+       "col": 10,
+       "dc": 1,
+       "dr": 1,
+       "row": 7,
+       "word": "PRISM"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 7,
+       "word": "LENS"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 1,
+       "row": 5,
+       "word": "WICK"
+      }
+     ],
+     "rows": [
+      "NOTHFKINGGHAPPE",
+      "NEDIPLENTLHESIG",
+      "NARLGOARAGALLER",
+      "YUUASWLMOBLZKVB",
+      "IQDGDHIIESREIVB",
+      "OLZBWIRNSXEAANX",
+      "VTIGMIAEDHBNSMG",
+      "LPTGLYCNFOPUESJ",
+      "EIMZHADKCLWRXYM",
+      "NMRHBTMJBEEPIOQ",
+      "SBNGFNIPCEDCAST",
+      "OZXWXTFNRDILTNM",
+      "ROTATIONGOQNZOE",
+      "ZXRAXQWPXLOHVIR",
+      "OXSLPCJSKYOMFVP"
+     ],
+     "seed": 16182909776881178559,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "FERRY PILOT",
+   "mystery": 1,
+   "position": 2,
+   "subtheme": "Lantern Room Glow",
+   "type": "casefile",
+   "words": [
+    "BRASS",
+    "FERRY PILOT",
+    "FLAME",
+    "GLAZING",
+    "GLEAM",
+    "KEROSENE",
+    "LAMP ROOM",
+    "LENS",
+    "LIGHTING",
+    "POLISH",
+    "PRISM",
+    "RADIANCE",
+    "REFLECTOR",
+    "ROTATION",
+    "WICK",
+    "WINDOWPANE"
+   ]
+  },
+  {
+   "clue": "The Weather Watcher carried the Gutting Knife.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p3-print",
+     "placements": [
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 4,
+       "word": "SHIPWRECK"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "CAUTION"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "DRIZZLE"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 1,
+       "word": "FOGHORN"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 3,
+       "word": "MARINER"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 1,
+       "row": 5,
+       "word": "BELLOW"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "DANGER"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 8,
+       "word": "RUMBLE"
+      },
+      {
+       "col": 10,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "VESSEL"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 1,
+       "row": 10,
+       "word": "BLAST"
+      },
+      {
+       "col": 12,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "SHOAL"
+      },
+      {
+       "col": 2,
+       "dc": 0,
+       "dr": 1,
+       "row": 8,
+       "word": "SIREN"
+      },
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 1,
+       "row": 9,
+       "word": "HAZE"
+      },
+      {
+       "col": 13,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "MURK"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "REEF"
+      }
+     ],
+     "rows": [
+      "THEWECAUTIONATH",
+      "EFDANGERRWATCHE",
+      "DROCARRIEDVTSHE",
+      "RGUGTMARINERHTI",
+      "ISNGHKNIFESHOLI",
+      "ZQHYDOYWBNSPAQI",
+      "ZBKIYFRFBEEVLMR",
+      "LMQEPZLNFALZOUE",
+      "EASFUWDRUMBLERE",
+      "HUIHCERISHUJOKF",
+      "BYRXABQECGWVUWY",
+      "MGEKDZLBCFLQAYN",
+      "IDNDXMEAJKDHLEG",
+      "AMUHHRUWSCCLQVB",
+      "FUDSGCUIATWAPCW"
+     ],
+     "seed": 17125538945077842609,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "WEATHER WATCHER",
+   "mystery": 1,
+   "position": 3,
+   "subtheme": "Foghorn Warnings",
+   "type": "casefile",
+   "words": [
+    "BELLOW",
+    "BLAST",
+    "CAUTION",
+    "DANGER",
+    "DRIZZLE",
+    "FOGHORN",
+    "HAZE",
+    "MARINER",
+    "MURK",
+    "REEF",
+    "RUMBLE",
+    "SHIPWRECK",
+    "SHOAL",
+    "SIREN",
+    "VESSEL",
+    "WEATHER WATCHER"
+   ]
+  },
+  {
+   "clue": "The Young Apprentice was not in the Boat Shed.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p4-print",
+     "placements": [
+      {
+       "col": 3,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "BAROMETER"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 4,
+       "word": "PAPERWORK"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "CALENDAR"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 3,
+       "word": "SPYGLASS"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 1,
+       "row": 6,
+       "word": "BLOTTER"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 5,
+       "word": "COMPASS"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "JOURNAL"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "LOGBOOK"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 1,
+       "row": 5,
+       "word": "RECORDS"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 2,
+       "word": "WRITING"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 3,
+       "word": "DRAWER"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 4,
+       "word": "KEEPER"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "LEDGER"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "ENTRY"
+      },
+      {
+       "col": 10,
+       "dc": 1,
+       "dr": 1,
+       "row": 7,
+       "word": "QUILL"
+      }
+     ],
+     "rows": [
+      "JTHEYOLEDGERUNG",
+      "OAPPRENCALENDAR",
+      "UTWRITINGICEWAE",
+      "RSSNODRAWERTINN",
+      "NKPTHPAPERWORKT",
+      "AEEYRBOCOMPASSR",
+      "LEABGETSBHEDCVY",
+      "EPIAYLCOSLQHREP",
+      "SESRHHAOMUOUPYZ",
+      "TRXOKXESRNXTIPI",
+      "TWHMPIWWSDFLTLB",
+      "OPFEXCLHZSSWXEL",
+      "EDWTZLOGBOOKHHR",
+      "OFMEFREXKEKOEXN",
+      "PJVRRKGJVHXTCNP"
+     ],
+     "seed": 17796363520872720788,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "LAMP ROOM",
+   "mystery": 1,
+   "position": 4,
+   "subtheme": "The Keeper's Log Desk",
+   "type": "casefile",
+   "words": [
+    "BAROMETER",
+    "BLOTTER",
+    "CALENDAR",
+    "COMPASS",
+    "DRAWER",
+    "ENTRY",
+    "JOURNAL",
+    "KEEPER",
+    "LAMP ROOM",
+    "LEDGER",
+    "LOGBOOK",
+    "PAPERWORK",
+    "QUILL",
+    "RECORDS",
+    "SPYGLASS",
+    "WRITING"
+   ]
+  },
+  {
+   "clue": "The Lamp Trimmer was in the Oil Store.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p5-print",
+     "placements": [
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 1,
+       "row": 2,
+       "word": "HERMITCRAB"
+      },
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "PERIWINKLE"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "DRIFTWOOD"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 3,
+       "word": "FOOTPRINT"
+      },
+      {
+       "col": 10,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "BARNACLE"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 4,
+       "word": "SEASHELL"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "STARFISH"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "TIDEPOOL"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 2,
+       "word": "ANEMONE"
+      },
+      {
+       "col": 12,
+       "dc": 0,
+       "dr": 1,
+       "row": 1,
+       "word": "SEAWEED"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "LIMPET"
+      },
+      {
+       "col": 11,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "MUSSEL"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "PEBBLE"
+      },
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 0,
+       "row": 2,
+       "word": "RIPPLE"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 0,
+       "row": 14,
+       "word": "URCHIN"
+      }
+     ],
+     "rows": [
+      "THELADRIFTWOODP",
+      "MTIDEPOOLPTRSIE",
+      "HAMRIPPLEMEMERB",
+      "FENWASINTHEUAOB",
+      "OSREILSTORESWTL",
+      "OEGMMOAKZBBSEVE",
+      "TAMRIOYRZCAEEHA",
+      "PSJLFTNJVBRLDKO",
+      "RHPSDGCEDLNLYYY",
+      "IENWZWARKTAFWFX",
+      "NLRNNSOKAPCSAIW",
+      "TLZRAYFDJBLODHK",
+      "PERIWINKLEEVDSQ",
+      "PLIMPETSTARFISH",
+      "YURCHINPOSNUCKG"
+     ],
+     "seed": 8325055794170618632,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "OIL STORE",
+   "mystery": 1,
+   "position": 5,
+   "subtheme": "Tide Pool Clues",
+   "type": "casefile",
+   "words": [
+    "ANEMONE",
+    "BARNACLE",
+    "DRIFTWOOD",
+    "FOOTPRINT",
+    "HERMIT CRAB",
+    "LIMPET",
+    "MUSSEL",
+    "OIL STORE",
+    "PEBBLE",
+    "PERIWINKLE",
+    "RIPPLE",
+    "SEASHELL",
+    "SEAWEED",
+    "STARFISH",
+    "TIDE POOL",
+    "URCHIN"
+   ]
+  },
+  {
+   "clue": "The Ferry Pilot was not in the Boat Shed.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p6-print",
+     "placements": [
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 0,
+       "row": 10,
+       "word": "LIGHTNING"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "DOWNPOUR"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 11,
+       "word": "GALOSHES"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 7,
+       "word": "RAINCOAT"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 5,
+       "word": "RATTLING"
+      },
+      {
+       "col": 2,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "HOWLING"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 8,
+       "word": "SHUTTER"
+      },
+      {
+       "col": 4,
+       "dc": 0,
+       "dr": 1,
+       "row": 1,
+       "word": "TEMPEST"
+      },
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "THUNDER"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "BOARDS"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "HAMMER"
+      },
+      {
+       "col": 9,
+       "dc": 1,
+       "dr": 0,
+       "row": 6,
+       "word": "SQUALL"
+      },
+      {
+       "col": 5,
+       "dc": 0,
+       "dr": 1,
+       "row": 3,
+       "word": "GUSTS"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 3,
+       "word": "NAILS"
+      },
+      {
+       "col": 11,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "GALE"
+      }
+     ],
+     "rows": [
+      "THEFBOARDSERRYP",
+      "ILOTTWASNOTGALE",
+      "INTHEEBOATSHEDU",
+      "NFJIMGJLLHJZRMD",
+      "ADGGPUBGEYDSPRZ",
+      "IFHXESRATTLINGZ",
+      "LHOCSTCLTSQUALL",
+      "SAWSTSYULXRCSIR",
+      "BMLRWKSHUTTEREA",
+      "EMIPKWRHDNKQSWI",
+      "ZENLIGHTNINGGRN",
+      "URGSTLGALOSHESC",
+      "THUNDERJHQESYWO",
+      "HLDOWNPOURBCDXA",
+      "GFOZRYRDFKEOCZT"
+     ],
+     "seed": 1562259050907399099,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "WINDING STAIR",
+   "mystery": 1,
+   "position": 6,
+   "subtheme": "Storm Shutters",
+   "type": "casefile",
+   "words": [
+    "BOARDS",
+    "DOWNPOUR",
+    "GALE",
+    "GALOSHES",
+    "GUSTS",
+    "HAMMER",
+    "HOWLING",
+    "LIGHTNING",
+    "NAILS",
+    "RAINCOAT",
+    "RATTLING",
+    "SHUTTER",
+    "SQUALL",
+    "TEMPEST",
+    "THUNDER",
+    "WINDING STAIR"
+   ]
+  },
+  {
+   "clue": "Nothing happened in the Oil Store.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p7-print",
+     "placements": [
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 3,
+       "word": "GREASECAN"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 0,
+       "row": 8,
+       "word": "WORKBENCH"
+      },
+      {
+       "col": 2,
+       "dc": 0,
+       "dr": 1,
+       "row": 7,
+       "word": "ROPECOIL"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 2,
+       "word": "TOOLSHED"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "HATCHET"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 0,
+       "row": 6,
+       "word": "OILSKIN"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "SAWDUST"
+      },
+      {
+       "col": 13,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "HAWSER"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 1,
+       "word": "PLIERS"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 0,
+       "row": 10,
+       "word": "SPLICE"
+      },
+      {
+       "col": 9,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "TACKLE"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 0,
+       "row": 7,
+       "word": "WRENCH"
+      },
+      {
+       "col": 3,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "CRATE"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 3,
+       "word": "TWINE"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 4,
+       "word": "HOOK"
+      }
+     ],
+     "rows": [
+      "NOTHINGHATACKLE",
+      "PPPENEDSAWDUSTI",
+      "NLTHETOOLSHEDHO",
+      "TIGREASECANILAS",
+      "WEHOOKTOREJZPWN",
+      "IRHOJXTWOOQCBSH",
+      "NSACOWOILSKINEA",
+      "EYRRWRENCHBMRRT",
+      "BJOAWORKBENCHPC",
+      "LPPTYFOILKHNAYH",
+      "BZEEOZUVSPLICEE",
+      "EBCLMFGBDVMKPJT",
+      "WLOGJRRTWHJCORT",
+      "HUIAKJJVKTLJZSN",
+      "TOLNPWJFBVESKMS"
+     ],
+     "seed": 7135624286014236584,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "SIGNAL GALLERY",
+   "mystery": 1,
+   "position": 7,
+   "subtheme": "Rope and Pulley Shed",
+   "type": "casefile",
+   "words": [
+    "CRATE",
+    "GREASE CAN",
+    "HATCHET",
+    "HAWSER",
+    "HOOK",
+    "OILSKIN",
+    "PLIERS",
+    "ROPE COIL",
+    "SAWDUST",
+    "SIGNAL GALLERY",
+    "SPLICE",
+    "TACKLE",
+    "TOOLSHED",
+    "TWINE",
+    "WORKBENCH",
+    "WRENCH"
+   ]
+  },
+  {
+   "clue": "The Supply Clerk is innocent.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p8-print",
+     "placements": [
+      {
+       "col": 4,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "CLIFFSIDE"
+      },
+      {
+       "col": 6,
+       "dc": 1,
+       "dr": 1,
+       "row": 1,
+       "word": "CORMORANT"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 0,
+       "word": "OVERCAST"
+      },
+      {
+       "col": 8,
+       "dc": 0,
+       "dr": 1,
+       "row": 5,
+       "word": "WINGSPAN"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 0,
+       "row": 11,
+       "word": "HORIZON"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 1,
+       "row": 1,
+       "word": "NESTING"
+      },
+      {
+       "col": 10,
+       "dc": 0,
+       "dr": 1,
+       "row": 8,
+       "word": "SEAGULL"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "SOARING"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 0,
+       "row": 3,
+       "word": "BREEZE"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "CLOUDS"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 14,
+       "word": "GANNET"
+      },
+      {
+       "col": 9,
+       "dc": 0,
+       "dr": 1,
+       "row": 7,
+       "word": "PLOVER"
+      },
+      {
+       "col": 12,
+       "dc": 0,
+       "dr": 1,
+       "row": 9,
+       "word": "PUFFIN"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 1,
+       "row": 1,
+       "word": "SQUAWK"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 9,
+       "word": "TERN"
+      }
+     ],
+     "rows": [
+      "THOVERCASTESUPS",
+      "PLYCLNCESRKISIO",
+      "CNNOCEEONQTAWTA",
+      "LBREEZESRVULKAR",
+      "OMGQPDXQTMIAUBI",
+      "UVFWCFJHWIORWGN",
+      "DYRCLAYMIENRVKG",
+      "SUTNIJXZNPNGAEL",
+      "RLBUFYZLGLSXZNQ",
+      "BGCZFPFFSOECPPT",
+      "BNYGSLXPPVAJUHE",
+      "QHORIZONAEGGFHR",
+      "RGDGDSFRNRUQFMN",
+      "FLFTEHDSKOLRILW",
+      "XUGANNETPRLDNGF"
+     ],
+     "seed": 17352452496451128742,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "MOORING ROPE",
+   "mystery": 1,
+   "position": 8,
+   "subtheme": "Gulls and Grey Skies",
+   "type": "casefile",
+   "words": [
+    "BREEZE",
+    "CLIFFSIDE",
+    "CLOUDS",
+    "CORMORANT",
+    "GANNET",
+    "HORIZON",
+    "MOORING ROPE",
+    "NESTING",
+    "OVERCAST",
+    "PLOVER",
+    "PUFFIN",
+    "SEAGULL",
+    "SOARING",
+    "SQUAWK",
+    "TERN",
+    "WINGSPAN"
+   ]
+  },
+  {
+   "clue": "Nothing happened in the Winding Stair.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p9-print",
+     "placements": [
+      {
+       "col": 10,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "GANGPLANK"
+      },
+      {
+       "col": 5,
+       "dc": 1,
+       "dr": 0,
+       "row": 5,
+       "word": "SHORELINE"
+      },
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 1,
+       "row": 6,
+       "word": "FERRYMAN"
+      },
+      {
+       "col": 3,
+       "dc": 1,
+       "dr": 0,
+       "row": 1,
+       "word": "LIFEBELT"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 3,
+       "word": "MOORING"
+      },
+      {
+       "col": 1,
+       "dc": 1,
+       "dr": 1,
+       "row": 6,
+       "word": "ROWBOAT"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 8,
+       "word": "ANCHOR"
+      },
+      {
+       "col": 11,
+       "dc": 0,
+       "dr": 1,
+       "row": 8,
+       "word": "DINGHY"
+      },
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 1,
+       "row": 4,
+       "word": "PADDLE"
+      },
+      {
+       "col": 2,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "PILING"
+      },
+      {
+       "col": 0,
+       "dc": 0,
+       "dr": 1,
+       "row": 10,
+       "word": "JETTY"
+      },
+      {
+       "col": 2,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "BUOY"
+      },
+      {
+       "col": 7,
+       "dc": 0,
+       "dr": 1,
+       "row": 4,
+       "word": "DOCK"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "OARS"
+      },
+      {
+       "col": 12,
+       "dc": 0,
+       "dr": 1,
+       "row": 10,
+       "word": "PIER"
+      }
+     ],
+     "rows": [
+      "NOBTHINGHAPPENO",
+      "EDULIFEBELTINTA",
+      "HEOWINDINGSTAIR",
+      "RMYXEQHKKMVZSOS",
+      "PVOZKNTDMQFVUCR",
+      "BABODSHORELINEJ",
+      "GRDFRMPCVUGZHLP",
+      "ZQODEIJKHGATCAI",
+      "YALWLRNRKSNDXAU",
+      "BNFDBERGGNGIYGL",
+      "JCNPAOUYZDPNPTH",
+      "EHPQXSASMDLGIFA",
+      "TOYKDYQTTAAHETG",
+      "TRPILINGNNNYRRW",
+      "YRCEAXPPULKTXYH"
+     ],
+     "seed": 11517491059644670331,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "HEAVY WRENCH",
+   "mystery": 1,
+   "position": 9,
+   "subtheme": "The Boat Landing",
+   "type": "casefile",
+   "words": [
+    "ANCHOR",
+    "BUOY",
+    "DINGHY",
+    "DOCK",
+    "FERRYMAN",
+    "GANGPLANK",
+    "HEAVY WRENCH",
+    "JETTY",
+    "LIFEBELT",
+    "MOORING",
+    "OARS",
+    "PADDLE",
+    "PIER",
+    "PILING",
+    "ROWBOAT",
+    "SHORELINE"
+   ]
+  },
+  {
+   "clue": "The Supply Clerk was not in the Boat Shed.",
+   "grids": [
+    {
+     "difficulty": "medium",
+     "grid_id": "p10-print",
+     "placements": [
+      {
+       "col": 11,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "SAFEPASSAGE"
+      },
+      {
+       "col": 1,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "COASTLINE"
+      },
+      {
+       "col": 5,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "NIGHTFALL"
+      },
+      {
+       "col": 0,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "BREAKERS"
+      },
+      {
+       "col": 4,
+       "dc": 1,
+       "dr": 0,
+       "row": 14,
+       "word": "HEADLAND"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 1,
+       "row": 0,
+       "word": "SWEEPING"
+      },
+      {
+       "col": 8,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "WATCHFUL"
+      },
+      {
+       "col": 7,
+       "dc": 1,
+       "dr": 0,
+       "row": 11,
+       "word": "DISTANT"
+      },
+      {
+       "col": 4,
+       "dc": 0,
+       "dr": 1,
+       "row": 6,
+       "word": "GUIDING"
+      },
+      {
+       "col": 14,
+       "dc": 0,
+       "dr": 1,
+       "row": 0,
+       "word": "SHINING"
+      },
+      {
+       "col": 3,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "BEACON"
+      },
+      {
+       "col": 6,
+       "dc": 0,
+       "dr": 1,
+       "row": 1,
+       "word": "HARBOR"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 0,
+       "row": 13,
+       "word": "VIGIL"
+      },
+      {
+       "col": 8,
+       "dc": 1,
+       "dr": 0,
+       "row": 12,
+       "word": "WAVES"
+      },
+      {
+       "col": 7,
+       "dc": 0,
+       "dr": 1,
+       "row": 2,
+       "word": "MIST"
+      }
+     ],
+     "rows": [
+      "THESUPPSLYCSLES",
+      "RKWASNHOWTIANTH",
+      "HCEBBNAMWEOFATI",
+      "SOHEEIRIADEEKXN",
+      "HADARGBSTEMPSOI",
+      "WSOCBHOTCRGAIWN",
+      "XTFOGTRQHUYSDNG",
+      "WLSNUFMJFEUSRSG",
+      "FIWYIABMUBDAYJR",
+      "HNUSDLAOLBJGCJB",
+      "OEIUILQQNLEEPUU",
+      "TUOUNFPDISTANTS",
+      "VOENGEVIWAVESEH",
+      "BREAKERSVIGILNQ",
+      "ZZXOHEADLANDEOH"
+     ],
+     "seed": 10912669431090790323,
+     "size": 15,
+     "source": "print"
+    }
+   ],
+   "missing_word": "CLOCK WEIGHT",
+   "mystery": 1,
+   "position": 10,
+   "subtheme": "Beacon in the Mist",
+   "type": "casefile",
+   "words": [
+    "BEACON",
+    "BREAKERS",
+    "CLOCK WEIGHT",
+    "COASTLINE",
+    "DISTANT",
+    "GUIDING",
+    "HARBOR",
+    "HEADLAND",
+    "MIST",
+    "NIGHTFALL",
+    "SAFE PASSAGE",
+    "SHINING",
+    "SWEEPING",
+    "VIGIL",
+    "WATCHFUL",
+    "WAVES"
+   ]
+  }
+ ],
+ "skipped": [],
+ "story": {
+  "cases": [
+   {
+    "position": 1,
+    "subtheme": "Mystery 2",
+    "value": {
+     "beats": [
+      "The glass in the Lamp Room is cold and undisturbed.",
+      "Spray has sealed the door of the Signal Gallery since noon.",
+      "Someone saw the Weather Watcher slip the Gutting Knife into a coat.",
+      "The Young Apprentice never left a wet mark near the Boat Shed.",
+      "The Lamp Trimmer's smudges are all over the Oil Store.",
+      "The Ferry Pilot would not go near the Boat Shed in that sea.",
+      "Nothing in the Oil Store has been knocked over or moved.",
+      "The Supply Clerk was counting crates in front of a witness.",
+      "Dust on the Winding Stair shows no struggle.",
+      "The Supply Clerk's boots are dry, so the Boat Shed is ruled out for them."
+     ],
+     "clues": [
+      {
+       "fact": "not_scene",
+       "names": [
+        "Lamp Room"
+       ]
+      },
+      {
+       "fact": "not_scene",
+       "names": [
+        "Signal Gallery"
+       ]
+      },
+      {
+       "fact": "carried",
+       "names": [
+        "Weather Watcher",
+        "Gutting Knife"
+       ]
+      },
+      {
+       "fact": "not_at",
+       "names": [
+        "Young Apprentice",
+        "Boat Shed"
+       ]
+      },
+      {
+       "fact": "at",
+       "names": [
+        "Lamp Trimmer",
+        "Oil Store"
+       ]
+      },
+      {
+       "fact": "not_at",
+       "names": [
+        "Ferry Pilot",
+        "Boat Shed"
+       ]
+      },
+      {
+       "fact": "not_scene",
+       "names": [
+        "Oil Store"
+       ]
+      },
+      {
+       "fact": "not_culprit",
+       "names": [
+        "Supply Clerk"
+       ]
+      },
+      {
+       "fact": "not_scene",
+       "names": [
+        "Winding Stair"
+       ]
+      },
+      {
+       "fact": "not_at",
+       "names": [
+        "Supply Clerk",
+        "Boat Shed"
+       ]
+      }
+     ],
+     "hints": [
+      "Find the one place left after the quiet ones are crossed out.",
+      "Ask which people the clues keep away from that place.",
+      "The Weather Watcher did it in the Boat Shed with the Gutting Knife."
+     ],
+     "item_tags": [
+      "plain",
+      "rope",
+      "tool",
+      "plain",
+      "blade"
+     ],
+     "items": [
+      "Boat Hook",
+      "Mooring Rope",
+      "Heavy Wrench",
+      "Clock Weight",
+      "Gutting Knife"
+     ],
+     "missing_words": [
+      "LAMP TRIMMER",
+      "FERRY PILOT",
+      "WEATHER WATCHER",
+      "LAMP ROOM",
+      "OIL STORE",
+      "WINDING STAIR",
+      "SIGNAL GALLERY",
+      "MOORING ROPE",
+      "HEAVY WRENCH",
+      "CLOCK WEIGHT"
+     ],
+     "opening": "A storm pins five people on Greyfinch rock, and the great light stands dark. By dawn the visiting lamp inspector is dead. Detective Auburn Curls climbs the wet steps while the pale dog trots ahead, stopping at doors as if it knows the way.",
+     "place_tags": [
+      "plain",
+      "plain",
+      "water",
+      "plain",
+      "plain"
+     ],
+     "places": [
+      "Lamp Room",
+      "Oil Store",
+      "Boat Shed",
+      "Winding Stair",
+      "Signal Gallery"
+     ],
+     "port": "Greyfinch Lighthouse",
+     "reveal": "Four places stayed quiet, so it happened in the Boat Shed. The apprentice, pilot and clerk were not there, and the trimmer was among the oil cans. That leaves the Weather Watcher, with the Gutting Knife. Then Auburn opens an old log. It tells of a pale dog and a woman named Nora who once waited here for the morning boat.",
+     "solution": {
+      "culprit": "Weather Watcher",
+      "item": "Gutting Knife",
+      "place": "Boat Shed"
+     },
+     "suspects": [
+      "Lamp Trimmer",
+      "Ferry Pilot",
+      "Young Apprentice",
+      "Weather Watcher",
+      "Supply Clerk"
+     ]
+    }
+   }
+  ],
+  "pack": "haunted.v1",
+  "finale": {
+   "position": 0,
+   "subtheme": "Finale",
+   "value": {
+    "phrase": "NEVER SHOWN"
+   }
+  }
+ }
+}

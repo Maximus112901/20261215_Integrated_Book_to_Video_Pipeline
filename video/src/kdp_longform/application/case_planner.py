@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pack_contract.book import Book
 from pack_contract.story import FACT_SLOTS
 
+from kdp_longform.application.acts_planner import ScreenKit, plan_ending, plan_opening
 from kdp_longform.application.case_break import odd_one_out_index
 from kdp_longform.application.case_round import find_mystery, plan_case_round
 from kdp_longform.application.chapters import check_chapters
@@ -202,7 +203,8 @@ def plan_case_episode(
     mystery, puzzles = find_mystery(book, spec.mystery)
     names = (mystery.suspects, mystery.places, mystery.items)
     clues = board_clues(mystery.clues, [puzzle.case.clue for puzzle in puzzles])
-    item_unlocks = tuple(mystery.unlock_clue(item) for item in mystery.items)
+    # The acts structure shows every item from the first board (ADR 0027).
+    item_unlocks = tuple(None if spec.acts else mystery.unlock_clue(item) for item in mystery.items)
     port = mystery.port
     fps = settings.stage.fps
     cold = _pov_cold_open_plan(spec, mystery, pov_facts, settings)
@@ -419,7 +421,7 @@ def plan_case_episode(
         for i in range(1, int(timings.spotlight_tick_s) + 1):
             effect(CLOCK, begin + answer_at - i, tuple(cues))
 
-    def clue_scene(index: int, note: str, said: str, pose, motif: bool) -> None:
+    def clue_scene(index: int, note: str, said: Sequence[str], pose, motif: bool) -> None:
         """The case note over the puzzle's backdrop, with what the clue names."""
         puzzle = puzzles[index]
         fact = mystery.clues[index]
@@ -440,9 +442,9 @@ def plan_case_episode(
                 crop="full" if moved else pose.crop,
             )
         speaking = None
-        if voiceover is not None and said:
+        if voiceover is not None and any(said):
             start_s = voiceover.settings.lead_s
-            speaking = (start_s, start_s + voiceover.speech_s(said))
+            speaking = (start_s, start_s + sum(voiceover.speech_s(line) for line in said if line))
         screen(
             CaseScreenPlan(
                 "clue",
@@ -457,7 +459,7 @@ def plan_case_episode(
                 motif=motif,
                 speaking=speaking,
             ),
-            (said,),
+            said,
         )
 
     def reading(text: str, minimum_s: float) -> float:
@@ -486,7 +488,17 @@ def plan_case_episode(
             sound,
         )
 
-    chapter("Opening")
+    kit = ScreenKit(
+        chapter,
+        screen,
+        board,
+        character_scene,
+        promo,
+        speak,
+        voiceover.speech_s if voiceover else None,
+        voiceover.settings.lead_s if voiceover else 0.0,
+        voiceover.settings.tail_s if voiceover else 0.0,
+    )
     promise_line = spec.lines.get("cold_open", "")
     # With a `discovery` line the video opens on the crime scene. The promise then joins the
     # roadmap speech, as it does after a POV cold open. The parser refuses both together.
@@ -507,72 +519,78 @@ def plan_case_episode(
             )
         )
 
-    if cold is not None:  # the crime as the killer lived it, then the welcome (ADR 0023)
-        pov_segment(cold, cold.duration_s, "Cold open")
-    elif discovery:  # the crime scene comes first, with the detective's accident (Run E item 3)
-        story_opening("The crime scene", (told("opening", mystery.opening or ""), discovery), PAGE)
-    elif promise_line:  # the question comes first, with every suspect on screen (ADR 0020)
-        screen(
-            CaseScreenPlan(
-                "opening",
-                port,
-                "The case",
-                screens.opening_cards_s,
-                build_s=screens.opening_cards_s / 2,
-                appear_s=screens.opening_cards_s / 2 / max(1, len(mystery.suspects)),
-                lead=COLD_OPEN_QUESTION,
-                text=promise_line,
-                names=(mystery.suspects,),
-            ),
-            (promise_line,),
-            PAGE,
-        )
-    intro = spec.lines.get("intro", "")
-    intro_said = scenes and character_scene(
-        intro, opening_side if themed else "", enters=themed, card=port if themed else ""
-    )
-    # With a POV cold open the detective's first line heads the roadmap speech, as the brief's
-    # sting hands over to him. The promise follows the welcome and his line.
-    promise = promise_line if cold is not None or discovery else ""
-    detective_line = cold.detective_line if cold is not None else ""
-    proof, roadmap = spec.lines.get("proof", ""), spec.lines.get("plan", "")
-    if proof or roadmap:  # promise (the cold open), proof and plan come first (ADR 0021)
-        strip = _roadmap(spec, screens)
-        screen(
-            CaseScreenPlan(
-                "roadmap",
-                ROADMAP_TITLE,
-                port,
-                screens.roadmap_s,
-                build_s=screens.roadmap_s / 2,
-                appear_s=screens.roadmap_s / 2 / len(strip),
-                icons=tuple(icon for icon, _ in strip),
-                options=tuple(label for _, label in strip),
-            ),
-            (detective_line, "" if intro_said else intro, promise, proof, roadmap),
-            PAGE,
-        )
-        intro_said, promise, detective_line = True, "", ""
-    if cold is None and not discovery:
-        # The hook is a headline over the story and in the description. It is not spoken: it
-        # sums up the story that the narrator tells next (ADR 0021).
-        story_opening(
-            "The case", ("" if intro_said else intro, told("opening", mystery.opening or ""))
-        )
-        board(port, screens.board_s, screens.board_build_s, 0, 0)
+    if spec.acts is not None:
+        plan_opening(kit, spec, mystery, screens)
     else:
-        # The cold open or the crime scene showed the case, so there is no second story screen
-        # (ADR 0023). The empty board
-        # pins the beat-7 still as its first card: the case starts from what the viewer just saw.
-        # `texts` carries whatever the roadmap did not take (a spec with no proof/plan lines).
-        board(
-            port,
-            screens.board_s,
-            screens.board_build_s,
-            0,
-            0,
-            texts=(detective_line, "" if intro_said else intro, promise),
+        chapter("Opening")
+        if cold is not None:  # the crime as the killer lived it, then the welcome (ADR 0023)
+            pov_segment(cold, cold.duration_s, "Cold open")
+        elif discovery:  # the crime scene comes first, with the detective's accident (Run E item 3)
+            story_opening(
+                "The crime scene", (told("opening", mystery.opening or ""), discovery), PAGE
+            )
+        elif promise_line:  # the question comes first, with every suspect on screen (ADR 0020)
+            screen(
+                CaseScreenPlan(
+                    "opening",
+                    port,
+                    "The case",
+                    screens.opening_cards_s,
+                    build_s=screens.opening_cards_s / 2,
+                    appear_s=screens.opening_cards_s / 2 / max(1, len(mystery.suspects)),
+                    lead=COLD_OPEN_QUESTION,
+                    text=promise_line,
+                    names=(mystery.suspects,),
+                ),
+                (promise_line,),
+                PAGE,
+            )
+        intro = spec.lines.get("intro", "")
+        intro_said = scenes and character_scene(
+            intro, opening_side if themed else "", enters=themed, card=port if themed else ""
         )
+        # With a POV cold open the detective's first line heads the roadmap speech, as the brief's
+        # sting hands over to him. The promise follows the welcome and his line.
+        promise = promise_line if cold is not None or discovery else ""
+        detective_line = cold.detective_line if cold is not None else ""
+        proof, roadmap = spec.lines.get("proof", ""), spec.lines.get("plan", "")
+        if proof or roadmap:  # promise (the cold open), proof and plan come first (ADR 0021)
+            strip = _roadmap(spec, screens)
+            screen(
+                CaseScreenPlan(
+                    "roadmap",
+                    ROADMAP_TITLE,
+                    port,
+                    screens.roadmap_s,
+                    build_s=screens.roadmap_s / 2,
+                    appear_s=screens.roadmap_s / 2 / len(strip),
+                    icons=tuple(icon for icon, _ in strip),
+                    options=tuple(label for _, label in strip),
+                ),
+                (detective_line, "" if intro_said else intro, promise, proof, roadmap),
+                PAGE,
+            )
+            intro_said, promise, detective_line = True, "", ""
+        if cold is None and not discovery:
+            # The hook is a headline over the story and in the description. It is not spoken: it
+            # sums up the story that the narrator tells next (ADR 0021).
+            story_opening(
+                "The case", ("" if intro_said else intro, told("opening", mystery.opening or ""))
+            )
+            board(port, screens.board_s, screens.board_build_s, 0, 0)
+        else:
+            # The cold open or the crime scene showed the case, so there is no second story screen
+            # (ADR 0023). The empty board pins
+            # the beat-7 still as its first card, so the case starts from what the viewer saw.
+            # `texts` carries whatever the roadmap did not take (a spec with no proof/plan lines).
+            board(
+                port,
+                screens.board_s,
+                screens.board_build_s,
+                0,
+                0,
+                texts=(detective_line, "" if intro_said else intro, promise),
+            )
     teaser = spec.lines.get("teaser_book", "")
     poses = pose_sequence(_expressions(spec, mystery, puzzles), spec.seed)
     with_motif = motif_puzzles(len(spec.rounds), spec.seed)
@@ -587,15 +605,16 @@ def plan_case_episode(
             timings,
             spotlights=[spotlight.word for spotlight in choice.spotlights],
             leftover_guess=choice.leftover_guess,
+            countdown_s=choice.timer_s,
         )
         first_line = len(cues)
         note = round_plan.note
-        said_note = told(f"{BEAT_RETOLD_PREFIX}{number}", note)
+        said_note = choice.evidence or (told(f"{BEAT_RETOLD_PREFIX}{number}", note),)
         if themed:  # the note moves out of the round into its own scene
             round_plan = dataclasses.replace(round_plan, note="", note_s=0.0)
         if voiceover is not None:
             round_plan = _voice_round(
-                round_plan, choice, number, voiceover, speak, "" if themed else said_note
+                round_plan, choice, number, voiceover, speak, () if themed else said_note
             )
         narration = tuple(cues[first_line:])
         for event in _round_sounds(round_plan, now(), settings.timer.low_time_s, timings):
@@ -621,9 +640,42 @@ def plan_case_episode(
             if item.after_puzzle == choice.puzzle:
                 runners = {"odd_one_out": odd_one_out, "coordinate": coordinate}
                 runners.get(item.type, game)(item, index)
+        for check in spec.acts.checks if spec.acts else ():
+            if check.after_puzzle == choice.puzzle:
+                board(
+                    f"{port} · the case so far",
+                    screens.update_s,
+                    screens.update_build_s,
+                    number,
+                    index,
+                    True,
+                    texts=check.lines,
+                )
         if number == until_puzzle:
             return _assemble(segments, chapters, fps, cues, sounds)
     backdrop = 0
+    if spec.acts is not None:
+        plan_ending(
+            kit,
+            spec,
+            mystery,
+            screens,
+            titles={
+                "who": WHO_TITLE,
+                "reveal": REVEAL_TITLE,
+                "mention": MENTION_TITLE,
+                "end": END_TITLE,
+            },
+            promote=promote,
+            scenes=scenes,
+            facts=facts,
+            outro_side=SIDES[(spec.seed + 1) % len(SIDES)] if themed else "",
+            mention_s=settings.art.mention_s,
+            end_screen_s=settings.art.end_screen_s,
+        )
+        result = _assemble(segments, chapters, fps, cues, sounds)
+        check_chapters(result.chapters, result.duration_s, settings.chapters)
+        return result
 
     def reveal_steps(choice: RevealChoice) -> None:
         """Explain the found words, clear the herring suspects, then walk the pack's steps in
@@ -904,7 +956,7 @@ def _voice_round(
     number: int,
     voiceover: Voiceover,
     speak: Callable[[Sequence[str], float], float],
-    note: str,
+    note: Sequence[str],
 ) -> CaseRoundPlan:
     """Place the round's lines and stretch the steps that hold text. A free solve window never
     stretches, so a line that does not fit in it is an error that names the line."""
@@ -922,7 +974,7 @@ def _voice_round(
         and (plan.guess_start_s + speak((guess,), plan.guess_start_s) > plan.clue_start_s + 1e-9)
     ):
         raise PlanError(f"puzzle {number}: the guess line does not fit in the guess window")
-    note_s = max(plan.note_s, speak((note,), plan.note_start_s))
+    note_s = max(plan.note_s, speak(note, plan.note_start_s))
     return dataclasses.replace(plan, note_s=note_s)
 
 

@@ -12,6 +12,7 @@ from pack_contract.errors import PackError
 from pack_contract.story import Mystery, says_name
 from pack_contract.strict_json import ObjectReader, loads_strict
 
+from kdp_longform.application.acts_block import check_acts_rounds, read_acts, read_lines
 from kdp_longform.application.case_break import odd_one_out_index
 from kdp_longform.application.case_round import find_mystery
 from kdp_longform.application.episode_spec import (
@@ -54,6 +55,8 @@ MAX_RETOLD_LENGTH = 600
 MAX_REVEAL_LINE_LENGTH = 300
 # A caption shows over the scene for a few seconds, so it must be short (ADR 0023).
 MAX_CAPTION_LENGTH = 70
+# A countdown longer than this leaves the picture waiting.
+MAX_TIMER_S = 60
 # A made_for_kids video has no comment prompt (CLAUDE.md, audience rule).
 COMMENT_PROMPT = re.compile(r"\bcomment", re.IGNORECASE)
 
@@ -99,6 +102,8 @@ def parse_case_spec(
         )
     pov_cold_open = read_pov_cold_open(reader, found)
     reveal = _read_reveal(reader, found)
+    acts = read_acts(reader, found, puzzles)
+    check_acts_rounds(acts, rounds, host_lines, retold, pov_cold_open, reveal)
     moments = _read_moments(reader, book, found, host_lines, moment_rules)
     reader.finish()
     if pov_cold_open is not None and "discovery" in host_lines:
@@ -127,6 +132,7 @@ def parse_case_spec(
         pov_cold_open=pov_cold_open,
         reveal=reveal,
         moments=moments,
+        acts=acts,
     )
     if audience == "made_for_kids":
         for line in spec.all_lines():
@@ -157,8 +163,16 @@ def _parse_rounds(
             # The nudge is said halfway through a free solve. A spotlight round has none.
             raise PackError(f"{lines.path}.nudge", "a round with spotlights has no nudge line")
         scene = _read_scene(item, detective)
+        evidence = read_lines(item, "evidence", 1, 3) if item.has("evidence") else ()
+        timer_s = item.integer("timer_s", minimum=1) if item.has("timer_s") else 0
+        if timer_s > MAX_TIMER_S:
+            raise PackError(f"{item.path}.timer_s", f"must be at most {MAX_TIMER_S}")
         item.finish()
-        rounds.append(CaseRoundChoice(position, grid_id, spoken, spotlights, leftover, scene))
+        rounds.append(
+            CaseRoundChoice(
+                position, grid_id, spoken, spotlights, leftover, scene, evidence, timer_s
+            )
+        )
     wanted = [puzzle.position for puzzle in puzzles]
     given = [choice.puzzle for choice in rounds]
     if given != wanted:

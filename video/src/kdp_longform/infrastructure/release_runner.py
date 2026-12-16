@@ -151,16 +151,18 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
         qa.board_check(rounds),
         qa.book_link_check(description, link),
     ]
-    checks += opening_checks(
-        spec.lines,
-        spec.all_lines(),
-        rounds,
-        games=len(spec.breaks),
-        suspects=len(mystery.suspects),
-        mystery_nouns=rules.title.mystery_nouns,
-        rules=rules.qa,
-        cold_open=spec.pov_cold_open is not None,
-    )
+    # An acts spec has its own hook lines, which the script lint checked before approval.
+    if spec.acts is None:
+        checks += opening_checks(
+            spec.lines,
+            spec.all_lines(),
+            rounds,
+            games=len(spec.breaks),
+            suspects=len(mystery.suspects),
+            mystery_nouns=rules.title.mystery_nouns,
+            rules=rules.qa,
+            cold_open=spec.pov_cold_open is not None,
+        )
     extra_checklist: tuple[str, ...] = ()
     if spec.pov_cold_open is not None:
         if inputs.cold_open is None:

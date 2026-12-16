@@ -136,8 +136,11 @@ def plan_case_timeline(
     solve_s: float,
     spotlight_words: Sequence[str] = (),
     leftover_guess: bool = False,
+    countdown_s: float = 0.0,
 ) -> CaseRoundPlan:
-    """Raises `ValueError` for a word with no placement or cells that do not spell the clue, and
+    """`countdown_s` above 0 replaces the profile's countdown of every spotlight.
+
+    Raises `ValueError` for a word with no placement or cells that do not spell the clue, and
     `PackError` for a spotlight word that is not a placed word. A spotlight replaces `solve_s`."""
     by_display = {placement.display: placement for placement in grid.placements}
     targets = []
@@ -159,7 +162,7 @@ def plan_case_timeline(
             Spotlight(
                 chosen,
                 timings.spotlight_prompt_s,
-                timings.spotlight_countdown_s,
+                countdown_s or timings.spotlight_countdown_s,
                 timings.spotlight_reveal_s,
                 timings.spotlight_tick_s,
             )

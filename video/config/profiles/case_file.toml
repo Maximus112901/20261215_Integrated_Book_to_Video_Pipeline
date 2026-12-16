@@ -83,3 +83,7 @@ game_after_puzzles = [2, 5, 7, 10]
 game_build_s = 2.0
 game_answer_s = 10.0
 game_reveal_s = 5.0
+# The acts structure (ADR 0027): the vote countdown, and the length band of its videos.
+acts_vote_s = 10.0
+acts_length_min_s = 960.0
+acts_length_max_s = 1440.0

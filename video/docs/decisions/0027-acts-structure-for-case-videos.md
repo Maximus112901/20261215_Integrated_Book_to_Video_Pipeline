@@ -1,0 +1,46 @@
+# ADR 0027: A second case video structure, "acts", with its own script rules
+
+- **Status:** Built (2026-12-16) behind the spec key `structure`. The owner approved the plan. The owner has not accepted the structure as the default.
+- **Size:** Slice. The new spec keys are optional, so no stored file needs a migration.
+
+## Context
+
+The average view duration was 1:21 on videos of about 24 minutes (owner's figure). A case video repeated one block 10 times, and the case stayed off screen for about 20 minutes. The owner gave a new structure and line rules, designed with claude.ai.
+
+## Decision
+
+A spec with `"structure": "acts"` plays this order: hook, empty case, suspects and places, puzzles with an evidence beat each, act breaks, the viewer's turn, hints, vote, reveal, solution, close. A spec without the key plays as before (ADR 0012, ADR 0021).
+
+| Part | Where |
+|---|---|
+| Spec keys: `structure`, `shape`, `acts`, per round `evidence` and `timer_s` | `application/acts_block.py` |
+| Opening and ending. The puzzle rounds stay in `case_planner` | `application/acts_planner.py` |
+| Reveal order from the clue facts. A format 7 pack's own `steps` win | `domain/deduction.py` |
+| Script rules, shape card | `application/script_lint.py`, `application/shape_card.py`, `config/script_lint.toml` |
+| `script <spec>`, `plan --structure acts` | `main.py` |
+
+- `script` writes `shape-card.md`, `script.txt` and `lint.md` to `output/<slug>/<episode>/script/`. It renders nothing and calls no voice.
+- A FAIL blocks `approve` and a final `generate` of an acts spec.
+- An acts spec uses only the printed grid.
+- Every screen is an existing screen. All item cards are open from the first board.
+- `release` skips the ADR 0021 opening check for an acts spec. The lint covers the hook.
+
+## Alternatives considered
+
+| Option | For | Against |
+|---|---|---|
+| Chosen: a second structure behind a key | Old specs and approvals stay valid | Two orders to keep |
+| Replace the old structure | One planner | Voids every approved spec before the new one is tried |
+| Reveal lines only, no derived order | Less code | The board could show a step that its clues do not give |
+| Wait for a format 7 pack | The pack states the order | The case 2 book is published, its mystery has no motive or window, and the case is marked `made` |
+
+## What the sources do not establish
+
+No paper or standard supports this order, the timings or the word counts. They are the owner's design and are untested on viewers.
+
+## Consequences
+
+- The lint checks names, counts, order and timing. It cannot find an invented detail in free text. The owner still reads the script.
+- "Stake" is a word list, so it is a WARN.
+- A voice line's real length differs from the estimate that `script` uses.
+- Two video screens of the design do not exist: the book page, and portraits with the suspect text. A later screen plan covers them.

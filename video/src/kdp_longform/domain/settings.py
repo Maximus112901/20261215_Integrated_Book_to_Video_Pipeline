@@ -381,6 +381,10 @@ class CaseEpisodeSettings:
     game_build_s: float  # the question and cards appear
     game_answer_s: float  # the countdown
     game_reveal_s: float  # the answer shows, at least this long
+    # The acts structure (ADR 0027).
+    acts_vote_s: float  # countdown before the reveal
+    acts_length_min_s: float
+    acts_length_max_s: float
 
 
 @dataclass(frozen=True)

@@ -32,6 +32,7 @@ def plan_case_round(
     solve_s: float | None = None,
     spotlights: Sequence[str] = (),
     leftover_guess: bool = False,
+    countdown_s: float = 0.0,
 ) -> CaseRoundPlan:
     """`solve_s` replaces the profile's timer. It exists for short test renders. Spotlight words
     replace the free solve, and a word that the grid does not place is a `PackError`."""
@@ -62,4 +63,5 @@ def plan_case_round(
         solve_s=solve_s,
         spotlight_words=spotlights,
         leftover_guess=leftover_guess,
+        countdown_s=countdown_s,
     )

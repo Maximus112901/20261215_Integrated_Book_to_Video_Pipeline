@@ -30,6 +30,7 @@ from kdp_longform.adapters.filesystem_episode import (
     write_approval,
     write_new_spec,
 )
+from kdp_longform.application.acts_draft import acts_draft
 from kdp_longform.application.approval import approval_record, require_approval
 from kdp_longform.application.approval_content import content_digest
 from kdp_longform.application.case_drafter import draft_case_episode
@@ -47,8 +48,13 @@ from kdp_longform.application.case_theme import parse_theme, theme_for_book
 from kdp_longform.application.case_variety import book_checks
 from kdp_longform.application.cold_open_facts import parse_cold_open_facts, sheet_name
 from kdp_longform.application.cold_open_notes import cold_open_text, fair_play_lines
-from kdp_longform.application.episode_outputs import cold_open_scene, round_list
-from kdp_longform.application.episode_spec import AUDIENCES, parse_episode_spec, spoken_line
+from kdp_longform.application.episode_outputs import cold_open_scene, round_list, script_text
+from kdp_longform.application.episode_spec import (
+    AUDIENCES,
+    count_placeholders,
+    parse_episode_spec,
+    spoken_line,
+)
 from kdp_longform.application.fair_play_report import fair_play_checks, fair_play_text
 from kdp_longform.application.import_book import decode_packs, import_book
 from kdp_longform.application.packaging import earlier_rows
@@ -56,12 +62,14 @@ from kdp_longform.application.pov_cold_open_block import read_cold_open_only
 from kdp_longform.application.printed_grid_cap import check_printed_cap
 from kdp_longform.application.quiz_drafter import draft_episode
 from kdp_longform.application.quiz_planner import act_title, plan_episode
-from kdp_longform.application.release_qa import FAIL
+from kdp_longform.application.release_qa import FAIL, Check
 from kdp_longform.application.render_scheduler import RenderError
 from kdp_longform.application.repetition_guard import repetition_findings, spec_lines
 from kdp_longform.application.retold_review import review_text
 from kdp_longform.application.scene_sheet import sheet_text
 from kdp_longform.application.scenes import scenes_of
+from kdp_longform.application.script_lint import script_checks
+from kdp_longform.application.shape_card import card_text, shape_card
 from kdp_longform.application.spec_header import read_spec_header
 from kdp_longform.application.speech import estimated_speech_s
 from kdp_longform.application.still_round import find_puzzle, plan_still_round
@@ -82,6 +90,7 @@ from kdp_longform.domain.cold_open_timeline import (
     pov_length_s,
     sound_cues,
 )
+from kdp_longform.domain.deduction import reveal_order
 from kdp_longform.domain.episode_plan import EpisodePlan, round_parts
 from kdp_longform.domain.errors import PlanError
 from kdp_longform.domain.layout import (
@@ -165,6 +174,7 @@ from kdp_longform.infrastructure.release_runner import ReleaseInputs, release_ep
 from kdp_longform.infrastructure.repetition_files import load_repetition_rules, read_earlier
 from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, SHEET_NAME, scene_report
 from kdp_longform.infrastructure.scene_still import render_scene_still
+from kdp_longform.infrastructure.script_files import load_script_rules
 from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
 from kdp_longform.infrastructure.sound_maker import make_sounds
@@ -295,6 +305,17 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="case file: plan the length as `generate --no-art` renders it",
     )
+
+    plan.add_argument(
+        "--structure",
+        choices=("acts",),
+        help="case file: draft the acts structure (ADR 0027) with TODO: lines",
+    )
+    script = commands.add_parser(
+        "script",
+        help="write the shape card, script and lint results of an acts spec, with no render",
+    )
+    script.add_argument("spec", type=Path, help="path to the episode spec JSON")
 
     theme = commands.add_parser(
         "theme", help="choose a case's look and write cases/<case>/theme.json"
@@ -432,6 +453,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             return _voice_audition(args.root)
         if args.command == "voice-stems":
             return _voice_stems_list(args, grid_sizes)
+        if args.command == "script":
+            return _script(args, grid_sizes)
         if args.command == "style-lint":
             return _style_lint(args)
         if args.command == "voice-design":
@@ -587,7 +610,16 @@ def _plan_case(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         filmed=book_theme.video_mysteries if book_theme else (),
         game_history=[row["mini_games"].split(";") for row in history if row["mini_games"]],
     )
-    path = write_new_spec(root, book.slug, episode_id, draft.text)
+    text = draft.text
+    if args.structure == "acts":
+        if not themed:
+            raise PlanError("the acts structure needs a themed case: run `theme` first")
+        text = acts_draft(text, find_mystery(book, args.mystery)[0])
+        spec = parse_case_spec(text, book, allow_placeholders=True)
+        path = write_new_spec(root, book.slug, episode_id, text)
+        _print_drafted(path, count_placeholders((spec.title, *spec.all_lines())))
+        return 0
+    path = write_new_spec(root, book.slug, episode_id, text)
     for choice in draft.spec.rounds:
         print(f"  puzzle {choice.puzzle}: {choice.grid_id}")
     seconds = draft.plan.duration_s
@@ -663,6 +695,94 @@ def _style_findings(root: Path, spec_text: str) -> list[str]:
     """What in the spec's own lines sounds written and not spoken (docs/voice-style.md)."""
     rules = load_style_rules(root / "config" / "style.toml")
     return style_findings(spec_lines(json.loads(spec_text)), rules)
+
+
+def _script_report(
+    root: Path,
+    book: Book,
+    spec: CaseEpisodeSpec,
+    spec_text: str,
+    settings: VideoSettings,
+) -> tuple[EpisodePlan, list[Check]]:
+    """An acts spec as planned with estimated speech, and its script checks (ADR 0027)."""
+    art = _art(root, book, settings, False).art
+    themed = has_theme(root, load_theme_config(root), book, spec.mystery)
+    plan = plan_case_episode(
+        spec,
+        book,
+        *_case_profile(root),
+        settings,
+        _estimated_voiceover(_audio_settings(root)),
+        promote=bool(art and art.cover),
+        scenes=bool(art and art.rig),
+        themed=themed,
+    )
+    history = earlier_rows(release_rows(root), book.slug, spec.episode_id)
+    # An earlier video of this same case is the one being replaced, not a neighbour of it.
+    earlier = [
+        (item.label, item.spec)
+        for item in read_earlier(root, history)
+        if (item.spec.get("book_slug"), item.spec.get("mystery")) != (book.slug, spec.mystery)
+    ]
+    checks = script_checks(
+        spec,
+        json.loads(spec_text),
+        find_mystery(book, spec.mystery)[0],
+        plan,
+        earlier,
+        load_script_rules(root / "config" / "script_lint.toml"),
+    )
+    if themed:
+        book_theme = theme_for_book(load_theme_config(root).themes.books[book.slug], book)
+        said = [spec.hook, *(cue.text for cue in plan.cues)]
+        checks += book_checks(book, spec, book_theme, history, said)
+    return plan, checks
+
+
+def _require_script(checks: list[Check]) -> None:
+    failed = [check for check in checks if check.status == FAIL]
+    for check in failed:
+        print(f"FAIL {check.name}: {check.detail}", file=sys.stderr)
+    if failed:
+        raise PlanError("fix the script rules above first (`script <spec>` lists them all)")
+
+
+def _script(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
+    root: Path = args.root
+    spec_text, mode, slug = read_spec_header(read_spec(args.spec))
+    if mode != CASE_MODE:
+        raise PackError("spec", "only a case file video has a script")
+    book = load_imported_book(root, slug, grid_sizes)
+    spec = parse_case_spec(spec_text, book)
+    if spec.acts is None:
+        raise PackError("spec", "`script` reads an acts spec (structure: acts)")
+    settings = load_video_settings(root / "config" / "video.toml")
+    plan, checks = _script_report(root, book, spec, spec_text, settings)
+    mystery = find_mystery(book, spec.mystery)[0]
+    out = root / "output" / slug / spec.episode_id / "script"
+    out.mkdir(parents=True, exist_ok=True)
+    order = [" ".join(step.deduction) for step in reveal_order(mystery)]
+    card = card_text(
+        shape_card(json.loads(spec_text)), spec.episode_id, plan.duration_s / 60, order
+    )
+    rows = [f"- **{check.status}** {check.name}: {check.detail}" for check in checks]
+    files = {
+        "shape-card.md": card,
+        "script.txt": script_text(plan),
+        "lint.md": "\n".join([f"# Script checks: {spec.episode_id}", "", *rows]) + "\n",
+    }
+    for name, text in files.items():
+        (out / name).write_text(text, encoding="utf-8", newline="\n")
+        print(f"wrote {out / name}")
+    screens = _case_profile(root)[1]
+    minutes = plan.duration_s / 60
+    print(f"about {minutes:.1f} min (estimated speech)")
+    if not screens.acts_length_min_s <= plan.duration_s <= screens.acts_length_max_s:
+        print("warning: the video is outside the acts length band", file=sys.stderr)
+    for check in checks:
+        if check.status != "PASS":
+            print(f"{check.status} {check.name}: {check.detail}")
+    return 1 if any(check.status == FAIL for check in checks) else 0
 
 
 def _style_lint(args: argparse.Namespace) -> int:
@@ -1274,8 +1394,13 @@ def _approve(spec_path: Path, root: Path, grid_sizes: frozenset[int]) -> int:
     # Approval records that the owner read these exact bytes, and the book content they use.
     # `generate` parses and validates.
     raw = read_spec(spec_path)
-    spec_text, _mode, slug = read_spec_header(raw)
-    digest = content_digest(spec_text, load_imported_book(root, slug, grid_sizes))
+    spec_text, mode, slug = read_spec_header(raw)
+    book = load_imported_book(root, slug, grid_sizes)
+    if mode == CASE_MODE and json.loads(spec_text).get("structure") == "acts":
+        settings = load_video_settings(root / "config" / "video.toml")
+        spec = parse_case_spec(spec_text, book)
+        _require_script(_script_report(root, book, spec, spec_text, settings)[1])
+    digest = content_digest(spec_text, book)
     record = approval_record(raw, datetime.date.today().isoformat(), digest)
     print(f"approved {spec_path.name}: wrote {write_approval(spec_path, record).name}")
     return 0
@@ -1319,6 +1444,8 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         facts = _pov_facts(root, book, spec)
         if dressing:
             teaser = _check_book_rules(root, book, spec, settings, promote, args.draft, facts)
+        if spec.acts is not None and not args.draft:
+            _require_script(_script_report(root, book, spec, spec_text, settings)[1])
         sound, voiceover = (
             (None, None)
             if args.silent

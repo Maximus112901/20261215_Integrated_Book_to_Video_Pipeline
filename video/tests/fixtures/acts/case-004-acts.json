@@ -1,0 +1,445 @@
+{
+  "format_version": 1,
+  "mode": "case_file",
+  "book_slug": "ghost_dog_murder_mystery_word_search",
+  "episode_id": "case-004-acts",
+  "profile": "case_file",
+  "audience": "general",
+  "style_id": "ghost_dog",
+  "seed": 0,
+  "mystery": 1,
+  "structure": "acts",
+  "title": "Ghost Dog Murder Mystery Word Search: Who Darkened Greyfinch Light?",
+  "hook": "The great light is dark, and the lamp inspector is dead.",
+  "shape": {
+    "hook_form": "storm-shelter-stairs",
+    "turn_type": "hunch-cleared-by-witness",
+    "call_style": "plain",
+    "evidence_styles": [
+      "inspection",
+      "inspection",
+      "tip",
+      "search",
+      "trace",
+      "overheard",
+      "inspection",
+      "witness",
+      "inspection",
+      "inspection"
+    ]
+  },
+  "acts": {
+    "opening": [
+      "I only climbed these stairs to get out of the storm.",
+      "Then the pale dog stopped at a door. By dawn, the visiting lamp inspector was dead."
+    ],
+    "promise": "Five people on this rock, and one of them is lying. Can you name them before I do?",
+    "persona": "I'm Auburn Curls. In a fog, I trust boots before words.",
+    "contract": [
+      "Every clue lands on this board.",
+      "Every grid you'll see comes straight out of this book.",
+      "Find the words, collect the clues, and name your suspect before I name mine."
+    ],
+    "meet": [
+      "Five suspects. The Young Apprentice. The Lamp Trimmer. The Ferry Pilot. The Supply Clerk. The Weather Watcher.",
+      "Five places. The Lamp Room, the Signal Gallery, the Boat Shed, the Oil Store and the Winding Stair.",
+      "And five things one of them could have carried.",
+      "A storm has pinned them all here. First, the stairs."
+    ],
+    "checks": [
+      {
+        "after_puzzle": 2,
+        "lines": [
+          "Two places are quiet already.",
+          "My hunch: the Supply Clerk. A clerk does love things tidy.",
+          "Let's see if the fog agrees."
+        ]
+      }
+    ],
+    "your_turn": [
+      "The board is full. One last test before you decide.",
+      "That last clue cleared a suspect. Which one?",
+      "The Supply Clerk. My own suspect, saved by a pair of dry boots."
+    ],
+    "reveal": [
+      "Four quiet places. The Lamp Room, the Signal Gallery, the Oil Store, the Winding Stair. That leaves the Boat Shed.",
+      "The Young Apprentice left no wet marks. The Ferry Pilot would not go near it. The Supply Clerk's boots were dry.",
+      "The Lamp Trimmer was among the oil cans.",
+      "That leaves the Weather Watcher, and the Gutting Knife in that coat."
+    ]
+  },
+  "rounds": [
+    {
+      "puzzle": 1,
+      "grid_id": "p1-print",
+      "timer_s": 12,
+      "lines": {
+        "intro": "Short and steep.",
+        "reveal": "All those steps. Someone should sue the architect."
+      },
+      "evidence": [
+        "The Lamp Room first. I touch the glass, and it is cold and undisturbed."
+      ],
+      "spotlights": [
+        {
+          "word": "BRICKWORK",
+          "lines": {
+            "prompt": "Find brickwork."
+          }
+        },
+        {
+          "word": "SUMMIT",
+          "lines": {
+            "prompt": "Find summit."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 2,
+      "grid_id": "p2-print",
+      "timer_s": 14,
+      "lines": {
+        "intro": "Now the glass itself."
+      },
+      "evidence": [
+        "The Signal Gallery door is sealed by spray. Shut since noon."
+      ],
+      "spotlights": [
+        {
+          "word": "FLAME",
+          "lines": {
+            "prompt": "Find flame."
+          }
+        },
+        {
+          "word": "LENS",
+          "lines": {
+            "prompt": "Find lens."
+          }
+        },
+        {
+          "word": "ROTATION",
+          "lines": {
+            "prompt": "Find rotation."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 3,
+      "grid_id": "p3-print",
+      "timer_s": 12,
+      "lines": {
+        "intro": "Listen for the loud ones."
+      },
+      "evidence": [
+        "A tip comes in. Someone saw the Weather Watcher slip the Gutting Knife into a coat.",
+        "My note: a knife in a coat is not yet a crime scene."
+      ],
+      "spotlights": [
+        {
+          "word": "BLAST",
+          "lines": {
+            "prompt": "Find blast."
+          }
+        },
+        {
+          "word": "DANGER",
+          "lines": {
+            "prompt": "Find danger."
+          }
+        },
+        {
+          "word": "MURK",
+          "lines": {
+            "prompt": "Find murk."
+          }
+        },
+        {
+          "word": "SHIPWRECK",
+          "lines": {
+            "prompt": "Find shipwreck."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 4,
+      "grid_id": "p4-print",
+      "timer_s": 14,
+      "lines": {
+        "intro": "Paperwork, my favourite hiding place."
+      },
+      "evidence": [
+        "I look for wet marks from the Young Apprentice near the Boat Shed. There are none."
+      ],
+      "spotlights": [
+        {
+          "word": "LOGBOOK",
+          "lines": {
+            "prompt": "Find logbook."
+          }
+        },
+        {
+          "word": "PAPERWORK",
+          "lines": {
+            "prompt": "Find paperwork."
+          }
+        },
+        {
+          "word": "SPYGLASS",
+          "lines": {
+            "prompt": "Find spyglass."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 5,
+      "grid_id": "p5-print",
+      "timer_s": 14,
+      "lines": {
+        "intro": "The tide leaves things behind."
+      },
+      "evidence": [
+        "The smudges of the Lamp Trimmer are all over the Oil Store."
+      ],
+      "spotlights": [
+        {
+          "word": "ANEMONE",
+          "lines": {
+            "prompt": "Find anemone."
+          }
+        },
+        {
+          "word": "MUSSEL",
+          "lines": {
+            "prompt": "Find mussel."
+          }
+        },
+        {
+          "word": "FOOTPRINT",
+          "lines": {
+            "prompt": "Find footprint."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 6,
+      "grid_id": "p6-print",
+      "timer_s": 14,
+      "lines": {
+        "intro": "Something is rattling."
+      },
+      "evidence": [
+        "The Ferry Pilot would not go near the Boat Shed in that sea."
+      ],
+      "spotlights": [
+        {
+          "word": "GUSTS",
+          "lines": {
+            "prompt": "Find gusts."
+          }
+        },
+        {
+          "word": "RAINCOAT",
+          "lines": {
+            "prompt": "Find raincoat."
+          }
+        },
+        {
+          "word": "SHUTTER",
+          "lines": {
+            "prompt": "Find shutter."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 7,
+      "grid_id": "p7-print",
+      "timer_s": 14,
+      "lines": {
+        "intro": "Pull on the loose end with me."
+      },
+      "evidence": [
+        "I check the Oil Store, and nothing has been knocked over or moved."
+      ],
+      "spotlights": [
+        {
+          "word": "CRATE",
+          "lines": {
+            "prompt": "Find crate."
+          }
+        },
+        {
+          "word": "HAWSER",
+          "lines": {
+            "prompt": "Find hawser."
+          }
+        },
+        {
+          "word": "SAWDUST",
+          "lines": {
+            "prompt": "Find sawdust."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 8,
+      "grid_id": "p8-print",
+      "timer_s": 10,
+      "lines": {
+        "intro": "Four birds, no time.",
+        "reveal": "Even the birds look guilty."
+      },
+      "evidence": [
+        "I have a witness who watched the Supply Clerk counting crates.",
+        "Where? Nobody says. My hunch is wobbling."
+      ],
+      "spotlights": [
+        {
+          "word": "CORMORANT",
+          "lines": {
+            "prompt": "Find cormorant."
+          }
+        },
+        {
+          "word": "GANNET",
+          "lines": {
+            "prompt": "Find gannet."
+          }
+        },
+        {
+          "word": "SEAGULL",
+          "lines": {
+            "prompt": "Find seagull."
+          }
+        },
+        {
+          "word": "TERN",
+          "lines": {
+            "prompt": "Find tern."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 9,
+      "grid_id": "p9-print",
+      "timer_s": 12,
+      "lines": {
+        "intro": "All ashore."
+      },
+      "evidence": [
+        "I study the dust on the Winding Stair, and it shows no struggle."
+      ],
+      "spotlights": [
+        {
+          "word": "DOCK",
+          "lines": {
+            "prompt": "Find dock."
+          }
+        },
+        {
+          "word": "GANGPLANK",
+          "lines": {
+            "prompt": "Find gangplank."
+          }
+        },
+        {
+          "word": "PILING",
+          "lines": {
+            "prompt": "Find piling."
+          }
+        }
+      ]
+    },
+    {
+      "puzzle": 10,
+      "grid_id": "p10-print",
+      "timer_s": 10,
+      "lines": {
+        "intro": "Last grid. Make it count."
+      },
+      "evidence": [
+        "The boots of the Supply Clerk are dry, so I rule out the Boat Shed for them."
+      ],
+      "spotlights": [
+        {
+          "word": "HARBOR",
+          "lines": {
+            "prompt": "Find harbor."
+          }
+        },
+        {
+          "word": "MIST",
+          "lines": {
+            "prompt": "Find mist."
+          }
+        },
+        {
+          "word": "SWEEPING",
+          "lines": {
+            "prompt": "Find sweeping."
+          }
+        },
+        {
+          "word": "VIGIL",
+          "lines": {
+            "prompt": "Find vigil."
+          }
+        }
+      ]
+    }
+  ],
+  "breaks": [
+    {
+      "type": "spot_difference",
+      "after_puzzle": 2,
+      "word": "WICK",
+      "lines": {
+        "prompt": "Two copies of one corner. Four letters have changed. Spell them.",
+        "reveal": "Wick. Something to light our way."
+      }
+    },
+    {
+      "type": "missing_letters",
+      "after_puzzle": 5,
+      "word": "STARFISH",
+      "lines": {
+        "prompt": "A tide pool word has lost some letters. Put them back.",
+        "reveal": "Starfish. It can grow an arm back, which is more than most alibis can."
+      }
+    },
+    {
+      "type": "scrambled",
+      "after_puzzle": 7,
+      "word": "TACKLE",
+      "lines": {
+        "prompt": "The sea has jumbled a word from the shed. Set it straight.",
+        "reveal": "Tackle."
+      }
+    }
+  ],
+  "hunch": {
+    "suspect": "Supply Clerk",
+    "after_puzzle": 2
+  },
+  "lines": {
+    "hint_1": "Stuck? Here is a push, and only a small one. Cross out every quiet place, and see which is left.",
+    "hint_2": "Still nothing? Ask which people the clues keep away from that place.",
+    "who": "Pencils down. Who did it? Say it in the comments before I do.",
+    "solution": "Hold that thought. Someone is about to be very unhappy.",
+    "teaser_book": "The next case is waiting in the book. Three cases appear only there.",
+    "teaser_close": "Three more cases are waiting in the book, and they never appear on this channel.",
+    "verdict": "I had the Supply Clerk down for it. Strike that from the record.",
+    "outro": "Case closed. Mind how you go, detective."
+  },
+  "retold": {
+    "reveal": "The Weather Watcher did it, in the Boat Shed, with the Gutting Knife. Then I open an old log. It tells of a pale dog and a woman named Nora who once waited here for the morning boat."
+  }
+}

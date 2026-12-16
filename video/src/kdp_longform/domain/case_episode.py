@@ -144,6 +144,54 @@ class CaseRoundChoice:
     # The unused cells light up, then the viewer guesses the sentence before it shows.
     leftover_guess: bool = False
     scene: SceneChoice | None = None  # None: the planner chooses
+    # The acts structure only (ADR 0027): the lines said after the clue, and the seconds per word.
+    evidence: tuple[str, ...] = ()
+    timer_s: int = 0  # 0: the profile's countdown
+
+
+@dataclass(frozen=True)
+class BoardCheck:
+    """An act break or a turn: the board after one puzzle, with the detective's lines."""
+
+    after_puzzle: int
+    lines: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class ShapeCard:
+    """The choices of one episode that cannot be read from the rest of the spec (ADR 0027)."""
+
+    hook_form: str
+    turn_type: str
+    call_style: str
+    evidence_styles: tuple[str, ...]  # one per puzzle
+
+
+@dataclass(frozen=True)
+class ActsScript:
+    """The lines of the acts structure that no other key of a spec holds (ADR 0027)."""
+
+    opening: tuple[str, ...]  # the hook: what the detective walked into
+    promise: str
+    persona: str
+    contract: tuple[str, ...]  # proof and plan, said over the empty case
+    meet: tuple[str, ...]  # suspects, places and items
+    checks: tuple[BoardCheck, ...]
+    your_turn: tuple[str, ...]
+    reveal: tuple[str, ...]  # one line per step of `domain.deduction.reveal_order`
+    shape: ShapeCard
+
+    def texts(self) -> tuple[str, ...]:
+        return (
+            *self.opening,
+            self.promise,
+            self.persona,
+            *self.contract,
+            *self.meet,
+            *(line for check in self.checks for line in check.lines),
+            *self.your_turn,
+            *self.reveal,
+        )
 
 
 @dataclass(frozen=True)
@@ -169,6 +217,7 @@ class CaseEpisodeSpec:
     pov_cold_open: PovColdOpenChoice | None = None  # the killer's POV cold open (ADR 0023)
     reveal: RevealChoice | None = None  # None: the solution screen follows the vote at once
     moments: tuple[Moment, ...] = ()  # dynamic scenes (ADR 0011)
+    acts: ActsScript | None = None  # None: the structure of ADR 0012
 
     def all_lines(self) -> list[str]:
         """Every piece of new text, on screen or spoken."""
@@ -189,4 +238,6 @@ class CaseEpisodeSpec:
             *self.retold.values(),
             *(self.pov_cold_open.texts() if self.pov_cold_open else ()),
             *(self.reveal.texts() if self.reveal else ()),
+            *(self.acts.texts() if self.acts else ()),
+            *(line for choice in self.rounds for line in choice.evidence),
         ]

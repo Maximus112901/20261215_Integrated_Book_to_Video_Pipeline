@@ -14,7 +14,7 @@ from kdp_longform.domain.delivery_markers import plain_words
 # Entries of `rounds.json` that are still screens: they draw no puzzle and no moving scene.
 STILL_TYPES = ("roadmap", "case_board", "solution", "cold_open_caption")
 # Spec keys whose value is a line of new text, or an object that holds lines.
-_LINE_KEYS = ("hook", "lines", "retold", "reveal", "sound_words")
+_LINE_KEYS = ("hook", "lines", "retold", "reveal", "sound_words", "acts")
 
 
 @dataclass(frozen=True)
@@ -55,6 +55,7 @@ def spec_lines(spec: dict) -> list[str]:
     found = [text for key in _LINE_KEYS for text in _strings(spec.get(key, ""))]
     for choice in spec.get("rounds", []):
         found += _strings(choice.get("lines", {}))
+        found += _strings(choice.get("evidence", []))
         for spotlight in choice.get("spotlights", []):
             found += _strings(spotlight.get("lines", {}))
     for item in spec.get("breaks", []):

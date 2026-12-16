@@ -25,6 +25,25 @@ Use these words exactly, in every video. Viewers learn them.
 
 A spec rejects the same line twice. So line 2 follows the puzzle number and name: "Puzzle one, Stage Door at Midnight. Sharp eyes now. The clock won't wait for us."
 
+## The acts structure ([ADR 0027](../docs/decisions/0027-acts-structure-for-case-videos.md))
+
+A spec with `"structure": "acts"` does not use signature lines 1 and 2 above. It keeps line 3 as its `lines.solution` if you want it, and line 4 is fixed. The limits are in [script_lint.toml](script_lint.toml).
+
+- **Voice:** first person, present tense in the case. Warm, dry, a little vain, quick to admit a wrong guess. Never mean about a suspect. Say "we", "you" and "I". Many viewers are older: use plain words and no slang.
+- **Persona:** one new line per episode, tied to the setting. Never reuse one.
+- **Hunch or note:** one per act, labelled "My hunch:" or "My note:". It is never a clue.
+- **Humor:** at most one dry joke per act, never about the victim.
+- **Timers:** only "Find <word>.", and at most one tease per puzzle.
+- **Beats:** where the detective is, what is found or heard, what it clears. Say only what the book clue says.
+- **Slots:** open each one differently from the last two episodes. Pick from these, or write a new one.
+
+| Slot | Openings |
+|---|---|
+| Puzzle intro | "Short and steep." / "Now for the ..." / "Listen for ..." / "Something is ..." / "Pull on ... with me." / silence |
+| Evidence opener | "I touch ..." / "I check ..." / "A tip comes in." / "I have a witness ..." / "I look for ..." / "I study ..." |
+| Bridge | "All those ..." / "Even the ..." / "That took ..." / "Not bad." / "Keep that in mind." / silence |
+| Hint opener | "Stuck?" / "Still nothing?" / "Here is a push." / "Try this." / "One way in:" / "Start with ..." |
+
 ## Proof line
 
 The fixed idea: **every clue you need is on screen, and every puzzle comes from a real book.** Say it in new words in each video, in `lines.proof`. Never state a guess rate or a fail rate. No data supports one.
