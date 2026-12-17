@@ -13,6 +13,7 @@ from pydantic import BaseModel
 from reportlab.lib.utils import simpleSplit
 
 from puzzlebook.puzzles.base import BODY_FONT, ContentSpec, Puzzle, Rect, register
+from puzzlebook.puzzles.framed import FrameText, draw_framed, framed_side
 from puzzlebook.puzzles.wordsearch import (
     DIRECTIONS_BY_DIFFICULTY,
     WORD_SEARCH,
@@ -30,6 +31,9 @@ PUZZLE_CAPTION = (
     "Hidden clue: {count} letters. Read the cells no word uses, row by row, left to right."
 )
 SOLUTION_CAPTION = "Missing word: {word}. Clue: {clue}"
+# Shorter on the large print page, so the bar stays one line and the grid stays large.
+FRAMED_CAPTION = "Hidden clue, {count} letters: read the unused cells by rows."
+FRAMED_LEGEND = "Found words are shaded. Circles spell the clue."
 
 
 class CaseFileParams(WordSearchParams):
@@ -86,6 +90,14 @@ def reads_anywhere(rows: list[str], word: str) -> bool:
                 ):
                     return True
     return False
+
+
+def _frame_text(data: dict) -> FrameText:
+    return FrameText(
+        caption=FRAMED_CAPTION.format(count=len(data["clue_cells"])),
+        answer=SOLUTION_CAPTION.format(word=data["missing_word"], clue=data["clue"]),
+        legend=FRAMED_LEGEND,
+    )
 
 
 class CaseFile:
@@ -163,6 +175,9 @@ class CaseFile:
                 f"Caption would be {params.caption_pt:g} pt, under {params.min_font_pt} pt"
             )
         data = puzzle.data
+        if params.framed:
+            draw_framed(canvas, puzzle, params, box, solution, _frame_text(data))
+            return
         text = (
             SOLUTION_CAPTION.format(word=data["missing_word"], clue=data["clue"])
             if solution
@@ -201,6 +216,9 @@ class CaseFile:
                 grid_left + (col + 0.5) * cell, grid_top - (row + 0.5) * cell, cell * 0.45
             )
         canvas.restoreState()
+
+    def framed_side(self, puzzle: Puzzle, box: Rect) -> float:
+        return framed_side(puzzle, CaseFileParams(**puzzle.params), box, _frame_text(puzzle.data))
 
 
 CASE_FILE = register(CaseFile())

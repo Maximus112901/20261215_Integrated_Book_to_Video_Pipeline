@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from puzzlebook.puzzles.base import BODY_FONT, ContentSpec, Puzzle, Rect, register
+from puzzlebook.puzzles.framed import FrameText, draw_framed, framed_side
 
 DIRECTIONS_BY_DIFFICULTY: dict[str, list[tuple[int, int]]] = {
     "easy": [(0, 1), (1, 0)],
@@ -34,6 +35,10 @@ class WordSearchParams(BaseModel):
     # Also from the pipeline (the book's type scale), so large print can raise it (ADR 0035).
     list_font_pt: float = 11.0
     max_attempts: int = 200
+    # The large print page (puzzles/framed.py). The pipeline sets all three.
+    framed: bool = False
+    list_title: str = ""
+    grid_pt: float | None = None
 
 
 def _fits(grid, word, row, col, d_row, d_col) -> bool:
@@ -128,6 +133,9 @@ class WordSearch:
 
     def render(self, puzzle: Puzzle, canvas, box: Rect, solution: bool) -> None:
         params = WordSearchParams(**puzzle.params)
+        if params.framed:
+            draw_framed(canvas, puzzle, params, box, solution)
+            return
         grid = puzzle.data["grid"]
         size = len(grid)
         words = puzzle.data["words"]
@@ -181,6 +189,9 @@ class WordSearch:
                 canvas.drawString(
                     box.x + col * column_width, list_top - row * (params.list_font_pt + 4), word
                 )
+
+    def framed_side(self, puzzle: Puzzle, box: Rect) -> float:
+        return framed_side(puzzle, WordSearchParams(**puzzle.params), box, FrameText())
 
 
 WORD_SEARCH = register(WordSearch())

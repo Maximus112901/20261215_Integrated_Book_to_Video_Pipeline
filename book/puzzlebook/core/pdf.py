@@ -41,7 +41,10 @@ from puzzlebook.core.scene.svg_art import VectorArt
 from puzzlebook.core.seeds import ornament_seed
 from puzzlebook.core.story_pages import (
     beat_band_height,
+    beat_card_height,
+    beat_card_text_width,
     draw_beat,
+    draw_beat_card,
     draw_case_board,
     draw_confession,
     draw_finale,
@@ -55,6 +58,7 @@ from puzzlebook.core.story_pages import (
     draw_verdict,
     fit_beat,
     puzzle_note,
+    short_puzzle_note,
 )
 from puzzlebook.core.story_shape import mystery_of
 from puzzlebook.core.text_art import (
@@ -73,6 +77,8 @@ FONT_DIR = ASSETS_DIR / "fonts"
 SOLUTION_LABEL_GAP_PT = 4  # room under a solution label, below the grid
 DIVIDER_SHARE = 0.6  # a divider spans this share of the text width
 SOLUTION_COLUMNS = 2
+FRAMED_HEAD_GAP_PT = 16  # under the heading of a large print puzzle or solution page
+FRAMED_CARD_GAP_PT = 8
 SOLUTION_GAP_PT = 18
 TITLE_ICON_PT = 56  # magnifier on a story book's title and closing pages
 
@@ -189,7 +195,8 @@ def large_print_beat_problem(text: str, config: Config) -> str | None:
     register_fonts(config)
     width_in = layout.trim_width_in - layout.gutter_margin_in - layout.outside_margin_in
     try:
-        fit_beat(text, width_in * POINTS_PER_INCH, layout.type_scale)
+        width = beat_card_text_width(width_in * POINTS_PER_INCH)
+        fit_beat(text, width, layout.type_scale)
     except ValueError as error:
         return str(error)
     return None
@@ -233,6 +240,85 @@ def _draw_puzzle_page(
     box = Rect(content.x, content.y, content.width, content.height - header)
     plugin.render(puzzle, canvas, box, False)
     return box
+
+
+def _titled(puzzle: Puzzle, subtheme: str, **extra) -> Puzzle:
+    """The puzzle with what the large print page adds to its parameters."""
+    return puzzle.model_copy(update={"params": {**puzzle.params, "list_title": subtheme, **extra}})
+
+
+def _framed_header(geometry: PageGeometry, beats: list[str] | None) -> tuple[float, float]:
+    """The heights of the story card and of everything above the plugin's box."""
+    scale = geometry.scale
+    header = scale.heading_pt + FRAMED_HEAD_GAP_PT
+    card = beat_card_height(beats, geometry.content.width, scale) if beats else 0.0
+    if card:
+        header += card + FRAMED_CARD_GAP_PT
+    return card, header
+
+
+def _framed_box(geometry: PageGeometry, header: float) -> Rect:
+    content = geometry.content
+    return Rect(content.x, content.y, content.width, content.height - header)
+
+
+def _grid_side(
+    plugin,
+    puzzles: list[Puzzle],
+    group: range,
+    book: BookSpec,
+    geometry: PageGeometry,
+    beats: list[str] | None,
+) -> float:
+    """The largest grid that fits every puzzle page of `group` (one mystery, or the whole book
+    when there is no story), so those pages match."""
+    box = _framed_box(geometry, _framed_header(geometry, beats)[1])
+    return min(
+        plugin.framed_side(_titled(puzzles[i], book.puzzles[i].subtheme), box) for i in group
+    )
+
+
+def _draw_framed_puzzle_page(
+    canvas,
+    plugin,
+    puzzle: Puzzle,
+    index: int,
+    book: BookSpec,
+    geometry: PageGeometry,
+    side: float,
+    beats: list[str] | None,
+    beat: str | None,
+) -> None:
+    """The large print puzzle page, with its grid `side` points wide."""
+    content = geometry.content
+    scale = geometry.scale
+    baseline = content.y + content.height - scale.heading_pt
+    card, header = _framed_header(geometry, beats)
+    if book.story:
+        draw_tab_heading(canvas, geometry, f"Puzzle {index + 1}", size=scale.heading_pt)
+        canvas.setFont(BODY_FONT, scale.note_pt)
+        note = short_puzzle_note(*book.story.boxes[index])
+        canvas.drawRightString(content.x + content.width, baseline, note)
+    else:
+        _draw_heading_page(canvas, geometry, f"Puzzle {index + 1}")
+    if beat:
+        card_top = baseline - FRAMED_HEAD_GAP_PT
+        draw_beat_card(canvas, beat, content.x, card_top, content.width, card, scale)
+    titled = _titled(puzzle, book.puzzles[index].subtheme, grid_pt=side)
+    plugin.render(titled, canvas, _framed_box(geometry, header), False)
+
+
+def _draw_framed_solution_page(
+    canvas, plugin, puzzle: Puzzle, index: int, geometry: PageGeometry, tabbed: bool
+) -> None:
+    heading = geometry.scale.heading_pt
+    text = f"Solution: Puzzle {index + 1}"
+    if tabbed:
+        draw_tab_heading(canvas, geometry, text, size=heading)
+    else:
+        _draw_heading_page(canvas, geometry, text)
+    box = _framed_box(geometry, heading + FRAMED_HEAD_GAP_PT)
+    plugin.render(puzzle, canvas, box, True)
 
 
 def _below_text(plugin, puzzle: Puzzle, box: Rect, geometry: PageGeometry) -> Rect:
@@ -333,11 +419,14 @@ def render_interior(
     total = len(plan)
     ornaments = pick_ornaments(Random(ornament_seed(book.seed)))
     story = book.story
+    # A large print word search has its own page design; `generate_puzzles` sets `framed`.
+    framed = bool(puzzles) and bool(puzzles[0].params.get("framed"))
     style = (
         SceneStyle(book.scene_theme, book.seed, config.kdp.bleed_in * POINTS_PER_INCH)
         if story
         else None
     )
+    grid_sides: dict[int, float] = {}  # by a group's first puzzle (large print only)
     first_page = {}  # page kind -> its first page number, for "starts on page N" lines
     for page in plan:
         first_page.setdefault(page.kind, page.number)
@@ -367,13 +456,16 @@ def render_interior(
             case "puzzle":
                 index = page.puzzle_indexes[0]
                 note = puzzle_note(*story.boxes[index]) if story else None
-                beat = None
+                beat = beats = None
+                group = range(len(puzzles))
                 located = mystery_of(story, index) if story else None
                 if located:
                     number, mystery = located
                     offset = index - mystery.first_puzzle
+                    end = mystery.first_puzzle + mystery.puzzle_count
+                    group = range(mystery.first_puzzle, end)
                     if mystery.beats:
-                        beat = mystery.beats[offset]
+                        beats, beat = mystery.beats, mystery.beats[offset]
                     if mystery.puzzle_tags:
                         # An unknown tag is skipped: a pack may name art this build does not have.
                         featured = [
@@ -384,18 +476,28 @@ def render_interior(
                         motif = port_motif(style.theme, style.book_seed, number)
                         if motif:
                             featured.append(motif)
-                box = _draw_puzzle_page(
-                    canvas,
-                    plugin,
-                    puzzles[index],
-                    index + 1,
-                    book.puzzles[index].subtheme,
-                    geometry,
-                    note,
-                    tabbed=story is not None,
-                    beat=beat,
-                )
-                if style:
+                if framed:
+                    if group.start not in grid_sides:
+                        grid_sides[group.start] = _grid_side(
+                            plugin, puzzles, group, book, geometry, beats
+                        )
+                    side = grid_sides[group.start]
+                    _draw_framed_puzzle_page(
+                        canvas, plugin, puzzles[index], index, book, geometry, side, beats, beat
+                    )
+                else:
+                    box = _draw_puzzle_page(
+                        canvas,
+                        plugin,
+                        puzzles[index],
+                        index + 1,
+                        book.puzzles[index].subtheme,
+                        geometry,
+                        note,
+                        tabbed=story is not None,
+                        beat=beat,
+                    )
+                if style and not framed:
                     _underline_subtheme(
                         canvas,
                         geometry,
@@ -457,6 +559,11 @@ def render_interior(
                 reserved, roomy = draw_hints(canvas, geometry, story, page.mysteries), True
             case "confession":
                 reserved, roomy = draw_confession(canvas, geometry, story), True
+            case "solutions" if framed and per_page == 1:
+                index = page.puzzle_indexes[0]
+                tabbed = story is not None
+                puzzle = puzzles[index]
+                _draw_framed_solution_page(canvas, plugin, puzzle, index, geometry, tabbed)
             case "solutions":
                 _draw_solutions_page(
                     canvas, plugin, puzzles, page.puzzle_indexes, geometry, per_page

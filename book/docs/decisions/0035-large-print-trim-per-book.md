@@ -49,3 +49,12 @@ Gaps: no KDP page defines large print or gives a large print font size. No page 
 - **Listing:** the KDP print settings table has a "Large print" row. For a large print book it names the floor as our own choice. `book.json` records the trim.
 - **Not done:** the first real theme, the owner's look at the pages, a print or Print Previewer check, and the `research` run on "large print mystery word search".
 
+## Amendment 1 (2026-12-17): the large print word search page
+The owner picked version A, "case file", from three sample versions.
+
+- **Scope:** large print books only, plain word search and case file. Other books keep their bytes.
+- **Page:** heading, story card, framed square grid, and a boxed word list of the grid's width. The list title holds the sub-theme.
+- **Grid size:** the largest that fits. All puzzle pages of one mystery share it, or all pages of a book with no story. It replaces the fixed four-line story band.
+- **Wording:** the case file page shortens the hidden clue line to "read the unused cells by rows" and the final puzzle note to "clue letter k goes in box b".
+- **Solutions:** one page each, with the same frame and a "Solution: Puzzle n" heading.
+- **Code:** `puzzles/framed.py` draws it. The pipeline sets the `framed` parameter, as it sets the point sizes.

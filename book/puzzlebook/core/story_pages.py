@@ -35,6 +35,7 @@ ICON_PT = 64  # spot icon at the foot of the how-to and final puzzle pages
 DEFAULT_WORDING = StoryWording()
 BEAT_LEADING = 1.25
 BEAT_GAP_PT = 4
+BEAT_CARD_PAD_PT = 12  # inside the large print story card, each side
 PICTURE_MAX_PT = 216  # a case picture's longest side, 3 in
 PICTURE_MIN_PT = 108  # below this the page is refused: too small to read as a picture
 PICTURE_GAP_PT = 12
@@ -42,6 +43,11 @@ PICTURE_GAP_PT = 12
 SCENE_MAX_WIDTH_PT = 360  # 5 in
 SCENE_MAX_HEIGHT_PT = 270  # 3.75 in
 SCENE_MIN_WIDTH_PT = 252  # 3.5 in; below this the page is refused
+
+
+def short_puzzle_note(letter_position: int, box: int) -> str:
+    """The large print page's note, short enough to sit beside the heading."""
+    return f"Final puzzle: clue letter {letter_position} goes in box {box}"
 
 
 def puzzle_note(letter_position: int, box: int) -> str:
@@ -133,6 +139,33 @@ def draw_beat(
     y = top - size
     for line in lines:
         canvas.drawString(left, y, line)
+        y -= size * BEAT_LEADING
+
+
+def beat_card_text_width(width: float) -> float:
+    """The width a beat wraps at on a card `width` wide. The reply check uses it too."""
+    return width - 2 * BEAT_CARD_PAD_PT
+
+
+def beat_card_height(beats: list[str], width: float, scale: TypeScale) -> float:
+    """Room for the longest of a mystery's beats, so its puzzle grids keep one size."""
+    lines = max(len(fit_beat(beat, beat_card_text_width(width), scale)[1]) for beat in beats)
+    return lines * scale.beat_sizes_pt[0] * BEAT_LEADING + BEAT_CARD_PAD_PT
+
+
+def draw_beat_card(
+    canvas, text: str, left: float, top: float, width: float, height: float, scale: TypeScale
+) -> None:
+    """The beat centred on a grey card of a given height (the large print page)."""
+    size, lines = fit_beat(text, beat_card_text_width(width), scale)
+    canvas.saveState()
+    canvas.setFillGray(0.88)
+    canvas.roundRect(left, top - height, width, height, 8, stroke=1, fill=1)
+    canvas.restoreState()
+    canvas.setFont(BODY_FONT, size)
+    y = top - (height - len(lines) * size * BEAT_LEADING) / 2 - size
+    for line in lines:
+        canvas.drawCentredString(left + width / 2, y, line)
         y -= size * BEAT_LEADING
 
 

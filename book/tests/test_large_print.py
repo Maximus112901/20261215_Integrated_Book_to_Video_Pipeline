@@ -158,6 +158,18 @@ def test_the_floor_canvas_refuses_reading_text_under_the_floor_but_not_a_page_nu
     canvas.drawString(0, 0, "   ")  # blank text prints nothing, so it has no size to refuse
 
 
+def letter_size(page) -> float:
+    """The size of the grid letters: the only text drawn one character at a time."""
+    sizes = []
+
+    def visit(text, cm, tm, font_dict, font_size):
+        if len(text.strip()) == 1 and text.strip().isalpha():
+            sizes.append(font_size)
+
+    page.extract_text(visitor_text=visit)
+    return max(sizes)
+
+
 def smallest_sizes(path) -> dict[int, float]:
     """The smallest printed size on each page, leaving out the page number itself."""
     reader = PdfReader(path)
@@ -271,6 +283,16 @@ def test_a_large_print_story_book_gives_hints_their_own_pages_and_keeps_the_floo
     for page in plan_pages(20, 1, data.page_count, data.story):
         floor = SMALL_FLOOR if page.kind == "copyright" else READING_FLOOR
         assert sizes[page.number] >= floor - 0.01, (page.kind, sizes[page.number])
+    # The framed grid: every puzzle page of one mystery prints its letters at one size.
+    for mystery in data.story.mysteries:
+        grids = {
+            round(letter_size(reader.pages[page.number - 1]), 2)
+            for page in plan_pages(20, 1, data.page_count, data.story)
+            if page.kind == "puzzle"
+            and mystery.first_puzzle <= page.puzzle_indexes[0]
+            and page.puzzle_indexes[0] < mystery.first_puzzle + mystery.puzzle_count
+        }
+        assert len(grids) == 1 and grids.pop() >= READING_FLOOR
     thinnest = min(page.min_line_pt for page in read_pdf(path) if page.min_line_pt is not None)
     assert thinnest >= CONFIG.kdp.preflight.min_line_pt - 0.01
     assert saved_items(session, book.id) and saved_cases(session, book.id)

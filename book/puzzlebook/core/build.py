@@ -38,6 +38,8 @@ def generate_puzzles(book: BookSpec, config: Config) -> list[Puzzle]:
     for name, size in (("list_font_pt", scale.list_pt), ("caption_pt", scale.caption_pt)):
         if name in fields:
             params_data[name] = size
+    if "framed" in fields and layout.type_floor:  # the large print page design
+        params_data["framed"] = True
     params = plugin.params_model(**params_data)
     puzzles = []
     for index, content in enumerate(book.puzzles):
