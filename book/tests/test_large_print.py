@@ -25,7 +25,7 @@ from puzzlebook.cli import main
 from puzzlebook.compliance.pdf_facts import read_pdf
 from puzzlebook.config import Config, load_config
 from puzzlebook.content import book_spec, saved_cases, saved_items
-from puzzlebook.core.books import book_config, create_book
+from puzzlebook.core.books import book_config, book_content_spec, create_book
 from puzzlebook.core.build import build_interior
 from puzzlebook.core.cover import cover_geometry
 from puzzlebook.core.db import open_db
@@ -270,7 +270,8 @@ def test_a_large_print_story_book_gives_hints_their_own_pages_and_keeps_the_floo
     session, book, folder = story_book
     assert book.large_print and book.trim == "8.5x11"
     config = book_config(CONFIG, book)
-    data = book_spec(session, book, WORDSEARCH.content_spec, RULES, [], config)
+    spec = book_content_spec(CONFIG, book, WORDSEARCH.content_spec)
+    data = book_spec(session, book, spec, RULES, [], config)
     assert data.story.hints_per_page == 1  # one case a page, so the page count follows
     kinds = [page.kind for page in plan_pages(20, 1, data.page_count, data.story)]
     assert kinds.count("hints") == 2 and kinds.count("solutions") == 20
@@ -314,6 +315,13 @@ def test_the_print_settings_say_large_print_and_name_the_floor_as_our_own_choice
 
 REPLY = Path(__file__).parent / "fixtures" / "replies" / "valid.txt"
 NEW_BOOK = ["new-book", "--slug", "garden", "--title", "Garden Word Search", "--author", "A"]
+
+
+def test_only_a_large_print_book_takes_fewer_words_a_puzzle(session):
+    big = create_book(session, CONFIG, **GOOD, large_print=True)
+    plain = create_book(session, CONFIG, **{**GOOD, "slug": "small"})
+    assert book_content_spec(CONFIG, big, WORDSEARCH.content_spec).per_puzzle == 12
+    assert book_content_spec(CONFIG, plain, WORDSEARCH.content_spec).per_puzzle == 15
 
 
 def test_new_book_takes_large_print_and_status_names_the_trim(tmp_path, capsys):

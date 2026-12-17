@@ -12,8 +12,11 @@ from briefs import add_brief
 from sqlmodel import Session, select
 
 from puzzlebook.cli import main
+from puzzlebook.config import load_config
+from puzzlebook.core.books import book_content_spec
 from puzzlebook.core.db import open_db
 from puzzlebook.core.models import Book, ContentItem
+from puzzlebook.puzzles.base import REGISTRY
 from tests import story_spike as spike
 from tests.demo_words import word_lists
 
@@ -34,6 +37,8 @@ def make_book(tmp_path: Path, *extra: str, puzzles: int = 20) -> Path:
     with Session(engine) as session:
         book = session.exec(select(Book).where(Book.slug == "cruise")).one()
         add_brief(session, book)
+        # A large print book takes fewer words a puzzle (ADR 0035).
+        count = book_content_spec(load_config(), book, REGISTRY["wordsearch"].content_spec)
         for number, words in enumerate(word_lists(puzzles), start=1):
             session.add(
                 ContentItem(
@@ -41,7 +46,7 @@ def make_book(tmp_path: Path, *extra: str, puzzles: int = 20) -> Path:
                     position=number,
                     subtheme=f"Camp {number}",
                     subtheme_key=f"camp {number}",
-                    value=words,
+                    value=words[: count.per_puzzle],
                 )
             )
         session.commit()

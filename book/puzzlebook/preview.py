@@ -16,7 +16,7 @@ from sqlmodel import Session, select
 from puzzlebook.compliance import Answer, book_disclosure
 from puzzlebook.config import DEFAULT_CONFIG_PATH, Config
 from puzzlebook.content import book_spec, load_screens
-from puzzlebook.core.books import book_config
+from puzzlebook.core.books import book_config, book_content_spec
 from puzzlebook.core.db import open_db
 from puzzlebook.core.layout import effective_solutions_per_page
 from puzzlebook.core.migrations import copy_database
@@ -157,6 +157,7 @@ def preview_book(
         with Session(engine) as session:
             book = session.exec(select(Book).where(Book.slug == slug)).one()
             config = book_config(config, book)  # the book's trim and type scale (ADR 0035)
+            spec = book_content_spec(config, book, plugin.content_spec)
             if pack_art and not (
                 book.story_pack and pack_art_folder(book.story_pack, pack_art).is_dir()
             ):
@@ -172,9 +173,7 @@ def preview_book(
             if book.story_pack:
                 # Loaded before any export, so art that fails the gate stops here.
                 write_opted_in_root(art_root, root, slug, case_art)
-                data = book_spec(
-                    session, book, plugin.content_spec, config.content, screens, config
-                )
+                data = book_spec(session, book, spec, config.content, screens, config)
                 art = interior_art_for(art_root, book, data, pack_art)
 
             def export(scratch: Path, folder: Path) -> tuple[Path, tuple[str, ...]]:
@@ -182,7 +181,7 @@ def preview_book(
                     session,
                     book,
                     config,
-                    plugin.content_spec,
+                    spec,
                     config.content,
                     screens,
                     effective_solutions_per_page(config, plugin.solutions_per_page),

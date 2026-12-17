@@ -682,11 +682,15 @@ def _badge(box: Rect) -> dict:
     return {"box": _box(box), "count_pt": box.width * 0.40, "what_pt": box.width * 0.13}
 
 
-def _pill_texts(book: BookSpec, kinds: list[str]) -> list[str]:
+def _pill_texts(book: BookSpec, kinds: list[str], config: Config) -> list[str]:
     """The words of the extra stickers, taken from the built book and never typed in."""
     from puzzlebook.puzzles import REGISTRY  # importing the package registers every plugin
 
+    # Only a large print book has a type floor, so the sticker cannot claim what is not built.
+    if "large-print" in kinds and config.layout.type_floor is None:
+        raise ValueError('The "large-print" badge needs a large print book')
     words = {
+        "large-print": "Large Print",
         "format": REGISTRY[book.type_id].name if book.type_id in REGISTRY else None,
         "solutions": "Solutions Included",
     }
@@ -789,7 +793,7 @@ def _pop_layout(
     badge = Rect(badge_x, badge_y, badge_pt, badge_pt)
     # Extra stickers (B3). card-top: in the gap between the card and the ribbon. stack: over the
     # card's lower edge, which the author line below leaves free.
-    pill_texts = _pill_texts(book, list(design.settings.badges)) if design else []
+    pill_texts = _pill_texts(book, list(design.settings.badges), config) if design else []
     if arrangement == "card-top":
         card_top = stage.y + stage.height
         pill_region = Rect(

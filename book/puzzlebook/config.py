@@ -136,6 +136,7 @@ class LargePrintRules(_Frozen):
     floor_pt: float = Field(gt=0)  # least size of any reading text run
     small_floor_pt: float = Field(gt=0)  # least size of the page number and copyright line
     solutions_per_page: int = Field(gt=0)
+    words_per_puzzle: int = Field(gt=0)
     scale: TypeScale
 
     @model_validator(mode="after")
@@ -171,6 +172,7 @@ class LayoutChoices(_Frozen):
     type_scale: TypeScale = DEFAULT_SCALE
     type_floor: TypeFloor | None = None
     solutions_per_page: int | None = None  # replaces the plugin's count when set
+    words_per_puzzle: int | None = None  # the same, for the plugin's words per puzzle
 
 
 class SimilarityRules(_Frozen):
@@ -313,6 +315,7 @@ class Config(_Frozen):
                 type_scale=rules.scale,
                 type_floor=TypeFloor(reading_pt=rules.floor_pt, small_pt=rules.small_floor_pt),
                 solutions_per_page=rules.solutions_per_page,
+                words_per_puzzle=rules.words_per_puzzle,
             )
         return self.model_copy(update={"layout": layout.model_copy(update=changes)})
 

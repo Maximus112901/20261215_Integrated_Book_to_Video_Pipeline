@@ -58,3 +58,7 @@ The owner picked version A, "case file", from three sample versions.
 - **Wording:** the case file page shortens the hidden clue line to "read the unused cells by rows" and the final puzzle note to "clue letter k goes in box b".
 - **Solutions:** one page each, with the same frame and a "Solution: Puzzle n" heading.
 - **Code:** `puzzles/framed.py` draws it. The pipeline sets the `framed` parameter, as it sets the point sizes.
+
+## Amendment 2 (2026-12-17): words per puzzle and the cover sticker
+- **Words:** a large print book takes `layout.large_print.words_per_puzzle` words a puzzle (12), in place of the plugin's 15 (owner's choice). Other books are unchanged. The grid size stays the book's own `--size`.
+- **Sticker:** a pop cover takes `badges = ["large-print"]`. The build refuses it on a book that is not large print.

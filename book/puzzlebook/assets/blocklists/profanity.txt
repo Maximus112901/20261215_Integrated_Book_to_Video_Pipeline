@@ -2,3 +2,5 @@
 #   word    block this word as well
 #   -word   allow a word the library flags (for example "-hell" if it suits your book)
 # Empty to start; add lines as you meet words you want to change.
+# Murder mysteries are the subject of these books (2026-12-17).
+-murder

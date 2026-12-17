@@ -133,8 +133,9 @@ class DesignSettings(BaseModel):
     title_zone: float = Field(default=0.42, ge=0.30, le=0.50)
     badge: Literal["right", "left", "none"] = "right"
     # Pop only (Run D, B3): extra stickers beside the count badge. Their words come from the built
-    # book: the puzzle type's name, and "Solutions Included" (every built book has solution pages).
-    badges: list[Literal["format", "solutions"]] = []
+    # book: the puzzle type's name, "Solutions Included" (every built book has solution pages), and
+    # "Large Print", which the build refuses on a book that is not large print (ADR 0035).
+    badges: list[Literal["large-print", "format", "solutions"]] = []
     author_ground: bool = False  # a field-colour strip under the author line, over the art
 
     @model_validator(mode="after")

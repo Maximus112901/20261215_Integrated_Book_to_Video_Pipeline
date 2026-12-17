@@ -139,6 +139,9 @@ trim = "8.5x11"
 floor_pt = 16
 small_floor_pt = 12  # page number and copyright line
 solutions_per_page = 1  # four per page would give about 11 pt letters
+# Words in each puzzle grid (a case file page also lists the one missing word). Fewer than the 15 of
+# other books, for a shorter list and a 14 x 14 grid (owner, 2026-12-17). Our own choice.
+words_per_puzzle = 12
 
 [layout.large_print.scale]
 heading_pt = 24

@@ -1,0 +1,67 @@
+# Victorian Christmas house party pack (ADR 0009, root ADR 0010). Drafted by Claude Code, so its
+# wording counts as AI-written. Based on cruise.v5 with four suspects, one house as the setting and
+# the case title in the port slot. It names no series character: a pack with [rich] cannot yet have
+# one, so the detective's name comes from the finale reply.
+# Never edit this file once a book uses it: make wintermere.v2.toml instead.
+id = "wintermere.v1"
+authored_by = "llm"
+board_size = 4
+puzzles_per_mystery = 10
+setting = "a snowbound Victorian country house, Wintermere Hall in the Yorkshire Dales, at Christmas 1893"
+
+[labels]
+suspect = "guest or member of staff"
+place = "room or spot at the hall"
+item = "item or weapon"
+port = "case title"
+
+[rich]
+motive = "reason to do it, one or two words (Jealousy, Debt, Revenge)"
+window = "stretch of the day or night, one or two words (Supper, Midnight)"
+method = "way an item was used, one or two words (Poisoning, Hiding)"
+max_clue_letters = 48
+min_steps = 2
+
+# Short on purpose: a clue of two facts must fit the free cells of a grid.
+[clues]
+at = "The {0} was in the {1}."
+not_at = "The {0} was not in the {1}."
+carried = "The {0} carried the {1}."
+not_carried = "The {0} did not carry the {1}."
+not_scene = "Nothing happened in the {0}."
+not_weapon = "The {0} was not used."
+not_culprit = "The {0} is innocent."
+motive = "The {0} had the motive {1}."
+not_motive = "The {0} lacked the motive {1}."
+in_window = "The {0} was free at {1}."
+not_in_window = "The {0} was busy at {1}."
+method = "The {0} was used for {1}."
+not_method = "The {0} was not used for {1}."
+not_crime_window = "Nothing happened at {0}."
+
+[prologue]
+mode = "panels"
+traits = ["tall", "short", "broad", "slim", "hat", "cane", "bag", "umbrella", "left_hand", "long_coat"]
+max_traits_per_suspect = 3
+prose_chars = 1500
+min_panels = 4
+max_panels = 6
+panel_chars = 110
+
+[narrative]
+place_tags = ["plain", "kitchen", "books", "dance", "cards", "stage"]
+item_tags = ["plain", "rope", "blade", "bottle", "tool", "jewel", "key", "candle", "trophy"]
+
+[pages]
+howto_heading = "Welcome to Wintermere Hall"
+howto_lines = [
+    "Each case has four suspects, four places and four items, and also four motives, times and methods. The case board lists them all.",
+    "In every puzzle, find the words in the list. One word in the list is not in the grid. It is a name from the case board.",
+    "The letters that no word uses spell a clue. Read them row by row, from left to right.",
+    "Use the clues to cross names off the case board. When one name is left in each list, write it on the verdict page.",
+    "Every puzzle also gives you one letter and a box number for the final puzzle.",
+]
+hints_heading = "Hints by Candlelight"
+listing_settings = "Cases"
+ending_figure = "The figure in the prologue was the {figure}. The {detail} fits these suspects: {fits}."
+ending_ruled_out = "The {detail} rules out these suspects: {names}."

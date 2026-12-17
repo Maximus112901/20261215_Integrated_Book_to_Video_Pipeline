@@ -77,7 +77,13 @@ from puzzlebook.content import (
     words_at_limit,
 )
 from puzzlebook.content.real_names import load_real_names, real_names_path
-from puzzlebook.core.books import book_config, create_book, link_niche, update_book_details
+from puzzlebook.core.books import (
+    book_config,
+    book_content_spec,
+    create_book,
+    link_niche,
+    update_book_details,
+)
 from puzzlebook.core.cover import cover_geometry
 from puzzlebook.core.cover_pdf import PALETTES, TEMPLATES, render_cover
 from puzzlebook.core.db import open_db
@@ -1415,7 +1421,7 @@ def _book_command(args, config: Config, session: Session) -> int:
 
     book = _find_book(session, args.book)
     config = book_config(config, book)  # the book's trim and type scale (ADR 0035)
-    spec = REGISTRY["wordsearch"].content_spec
+    spec = book_content_spec(config, book, REGISTRY["wordsearch"].content_spec)
     rules = config.content
     root = DEFAULT_CONFIG_PATH.parent
     screens = load_screens(root, rules)

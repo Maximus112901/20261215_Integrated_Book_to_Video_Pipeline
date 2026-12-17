@@ -10,12 +10,14 @@ from pypdf import PdfReader
 from puzzlebook.config import load_config
 from puzzlebook.core.cover import cover_geometry
 from puzzlebook.core.cover_pdf import PALETTES, _front_region
+from puzzlebook.core.models import BookSpec
 from puzzlebook.design import DesignError, pop_subtitle, render_html_cover, template_ids
 from puzzlebook.design.cover_html import (
     POP_EXTRUDE_STEP_IN,
     POP_EXTRUDE_STEPS,
     POP_RAYS,
     POP_SUBTITLE_MAX_PT,
+    _pill_texts,
     _pop_regions,
     _sunburst,
     _upright_fit_box,
@@ -325,6 +327,14 @@ def test_extra_badges_hold_words_from_the_built_book_in_both_layouts(tmp_path):
         assert boxes[0].x + boxes[0].width <= boxes[1].x
 
 
+def test_the_large_print_sticker_needs_a_large_print_book(tmp_path):
+    book = BookSpec(title="T", author="A", seed=1, page_count=12, puzzles=[])
+    large = load_config().for_book(None, True)
+    assert _pill_texts(book, ["large-print"], large) == ["LARGE PRINT"]
+    with pytest.raises(ValueError, match="needs a large print book"):
+        _pill_texts(book, ["large-print"], load_config())
+
+
 def test_no_badges_key_means_no_extra_stickers(tmp_path):
     layout_data = _pop_title(load_design(_with_keys(tmp_path, "")))
     assert layout_data["pills"] == []
@@ -341,7 +351,7 @@ def test_badges_need_the_pop_template(tmp_path):
 def test_badges_that_cannot_fit_are_refused(tmp_path, monkeypatch):
     from puzzlebook.design import cover_html
 
-    monkeypatch.setattr(cover_html, "_pill_texts", lambda book, kinds: ["WORD " * 30])
+    monkeypatch.setattr(cover_html, "_pill_texts", lambda book, kinds, config: ["WORD " * 30])
     design = load_design(_with_keys(tmp_path, 'badges = ["format"]\n'))
     with pytest.raises(ValueError, match="do not fit"):
         _pop_title(design, subtitle="Cozy puzzles")

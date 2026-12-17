@@ -47,6 +47,7 @@ from puzzlebook.content import (
 )
 from puzzlebook.core.books import (
     book_config,
+    book_content_spec,
     book_fill,
     create_book,
     resize_book,
@@ -118,6 +119,9 @@ def create_app(
     spec = plugin.content_spec
     rules = config.content
     screens = load_screens(root, rules)
+
+    def spec_for(book: Book):
+        return book_content_spec(config, book, spec)
 
     def get_session():
         with Session(engine) as session:
@@ -196,7 +200,7 @@ def create_app(
             },
             "cover_choices": cover_choices(book),
             "palettes": sorted(PALETTES),
-            "spec": spec,
+            "spec": spec_for(book),
             "max_names": rules.max_names_per_prompt,
             "max_lists": rules.max_lists_per_prompt,
             "last_chatbot": last_chatbot(session),
@@ -333,12 +337,14 @@ def create_app(
             if action == "prompt":
                 at_limit = words_at_limit(saved_items(session, book.id), rules)
                 reference = brief_reference(session, book)
-                prompt = book_prompt(book, names, spec, rules, at_limit, reference)
+                prompt = book_prompt(book, names, spec_for(book), rules, at_limit, reference)
                 return book_page(request, session, book, form=form, prompt=prompt)
             if action == "check":
-                check = check_reply(session, book, names, reply, spec, rules, screens)
+                check = check_reply(session, book, names, reply, spec_for(book), rules, screens)
                 return book_page(request, session, book, form=form, check=check)
-            result = save_reply(session, book, names, reply, chatbot, spec, rules, screens)
+            result = save_reply(
+                session, book, names, reply, chatbot, spec_for(book), rules, screens
+            )
         except ValueError as error:  # includes HumanOnlyBook; shown beside the form, not hidden
             return book_page(request, session, book, form=form, content_error=str(error))
         if result.follow_up:
@@ -411,7 +417,7 @@ def create_app(
     ):
         book = find_book(session, slug)
         try:
-            save_typed_list(session, book, subtheme, _words(words), spec, rules, screens)
+            save_typed_list(session, book, subtheme, _words(words), spec_for(book), rules, screens)
         except ValueError as error:
             form = {"typed_subtheme": subtheme, "typed_words": words}
             return book_page(request, session, book, form=form, typed_error=str(error))
@@ -429,7 +435,7 @@ def create_app(
         if position not in {item.position for item in saved_items(session, book.id)}:
             raise HTTPException(status_code=404, detail="No such list")
         try:
-            edit_list(session, book, position, _words(words), spec, rules, screens)
+            edit_list(session, book, position, _words(words), spec_for(book), rules, screens)
         except ValueError as error:
             return book_page(
                 request, session, book, edit_error=(position, str(error)), edit_text=words
@@ -441,7 +447,7 @@ def create_app(
         book = find_book(session, slug)
         try:
             book_cfg = book_config(config, book)
-            data = book_spec(session, book, spec, rules, screens, book_cfg)
+            data = book_spec(session, book, spec_for(book), rules, screens, book_cfg)
             art = interior_art_for(root, book, data)
             target = out_root / book.slug / "interior.pdf"
             path = build_book_interior(session, book, data, book_cfg, target, art)
@@ -480,7 +486,7 @@ def create_app(
                 session,
                 book,
                 book_cfg,
-                spec,
+                spec_for(book),
                 rules,
                 screens,
                 per_page(book_cfg),

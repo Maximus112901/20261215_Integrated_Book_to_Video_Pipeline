@@ -5,6 +5,7 @@ The slug becomes a folder name under out/, so it is limited to characters that c
 
 import re
 import unicodedata
+from dataclasses import replace
 
 from sqlmodel import Session, select
 
@@ -131,6 +132,12 @@ def book_config(config: Config, book: Book) -> Config:
     Every place that builds or measures a book calls this once and passes the result on, so no
     reader of `config.layout` needs to know about trims."""
     return config.for_book(book.trim, book.large_print)
+
+
+def book_content_spec(config: Config, book: Book, spec):
+    """A plugin's content spec with this book's words per puzzle (ADR 0035)."""
+    count = book_config(config, book).layout.words_per_puzzle
+    return spec if count is None else replace(spec, per_puzzle=count)
 
 
 def link_niche(session: Session, book: Book, niche_id: int) -> Book:
