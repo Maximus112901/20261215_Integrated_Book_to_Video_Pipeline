@@ -1,0 +1,114 @@
+{
+ "status": "in production",
+ "book_slug": "wintermere-christmas-mystery",
+ "writer": "claude.ai",
+ "template_id": "research-concept.v1",
+ "template_hash": "e1a62dd6906271e7598cd1ce3df40bf3d4858289f247aea8af1d911bd965b92b",
+ "prompt_hash": "bbf7b72b19d7fd6ab0dc59c856651b696a30ca56de57f52939bcbb3a55c68703",
+ "reply_hash": "eb3d0e26691a788571ef1b577873cdcee1090e1886651b78ffb8009acf9ad4c7",
+ "concept": {
+  "schema_version": 1,
+  "id": "wintermere-large-print-christmas-whodunit",
+  "title": "Large Print Victorian Christmas Murder Mystery Word Search",
+  "niche": "victorian christmas murder mystery word search",
+  "findings": [
+   {
+    "statement": "Cranberry Creek 'Murder at the Christmas Market' (Adams Media, Oct 20 2026) is a 128-page trade paperback with 50 holiday word searches; readers use the word searches to uncover clues and name the killer. List price $21.00. The page shows one press review and no star ratings.",
+    "label": "observed",
+    "url": "https://www.simonandschuster.ca/books/Murder-at-the-Christmas-Market-Book-5/Rosie-A-Point/A-Cranberry-Creek-Word-Search-Mystery/9781507226797",
+    "accessed": "2026-12-17"
+   },
+   {
+    "statement": "Book 1 of the same series (Murder Among the Stacks) is listed as 128 pages, 9 x 6 in, Adams Media 2025, and the series runs to 5 books. The page shows a Goodreads average of about 3.5 and no written reviews. The synopsis there does not say how puzzles tie to the plot.",
+    "label": "observed",
+    "url": "https://www.abebooks.com/Murder-Among-Stacks-Solve-Puzzles-Plot/32348264503/bd",
+    "accessed": "2026-12-17"
+   },
+   {
+    "statement": "A Christmas murder mystery puzzle product on Etsy ('Murder in a Pear Tree', 1930s country house, Twelve Days of Christmas) is a 65-page printable PDF with 62 puzzles, only 25 of them word searches. It shows 4.9/5 from 8 ratings and 82 seller sales, at a sale price of $5.03. A sibling listing is a Krampus-themed Christmas mystery of the same kind.",
+    "label": "observed",
+    "url": "https://www.etsy.com/listing/4615874408",
+    "accessed": "2026-12-17"
+   },
+   {
+    "statement": "A generic large print Christmas word search paperback (100 puzzles, 122 pages, 2017) is listed at $12.51 on a marketplace page with 0 ratings and 0 reviews for the book itself. The seller's 16,265 reviews are the seller's, not the book's.",
+    "label": "observed",
+    "url": "https://www.walmart.com/ip/970896260",
+    "accessed": "2026-12-17"
+   },
+   {
+    "statement": "In the pages I opened, the Christmas mystery word search books are cozy modern small-town stories or printable downloads. None was Victorian, none was marked large print, and none had a recurring detective across several cases.",
+    "label": "interpretation",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "The one Christmas word-search mystery from a traditional publisher that I opened is priced at $21.00 for 128 pages. That suggests buyers of this niche accept prices well above generic word-search books, so $13.99 for ~170 large print pages is not out of range. I did not verify what buyers actually pay on Amazon.",
+    "label": "interpretation",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "Buyer voice: I could not read written buyer reviews from any open page. The Etsy rating (4.9 from 8) and the Goodreads average (~3.5) are the only buyer signals I saw, so I have no quotes on what buyers praise or complain about.",
+    "label": "interpretation",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "Amazon pages (rank, reviews, large print Christmas mystery titles) could not be read in this session, so Amazon sales rank and review text for this niche are unmeasured.",
+    "label": "interpretation",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "Seniors who like large print puzzles also like cozy mysteries, and would prefer a story that is easy to follow with one clear choice at the end over a dense logic puzzle.",
+    "label": "hypothesis",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "A recurring detective stranded in a snowbound house gives buyers a reason to buy the next case or book in a series and gives the video channel a repeatable character.",
+    "label": "hypothesis",
+    "url": null,
+    "accessed": null
+   }
+  ],
+  "audience": "Adults 60+ who like cozy mysteries and large print word searches, and the relatives who buy gifts for them. Secondary: mystery fans who want a winter evergreen puzzle book.",
+  "selling_point": "One continuous Victorian Christmas house party you can solve in large print: six short cases, a recurring detective, and a word search in every puzzle that gives you a real clue.",
+  "mystery_direction": "Wintermere Hall, Yorkshire Dales, 20-31 December 1893, snowed in. Eight guests and four staff, all new original names. Recurring detective Detective Auburn Curls, who stumbles onto each crime scene as a stranded guest. Six cozy, no-gore cases: The Poisoned Wassail Bowl; The Missing Christmas Rose Diamond; The Silent Carol; Footprints in the Fresh Snow; The Locked Study on Boxing Day; The Twelfth Night Unmasking, whose finale ties one clue from each earlier case. Each case ends with one culprit choice from four suspects (A-D), with page-jump endings.",
+  "patterns": [
+   "Word searches that are the clue mechanism, not decoration (seen in the Cranberry Creek series).",
+   "A series with a numbered book and a seasonal hook in the title (Cranberry Creek: Book 5, Christmas Market).",
+   "Mixed puzzle types and a final accusation page in the cheaper printable products (Etsy listing: 62 puzzles, 25 word searches, accusation page, certificate).",
+   "Short books of about 128 pages, with 50 puzzles, from the traditional publisher."
+  ],
+  "puzzle_formats": [
+   "word search with leftover or marked words that reveal evidence",
+   "alibi check grid (max 4x4)",
+   "timeline ordering",
+   "evidence matching",
+   "suspect elimination",
+   "case board page that tracks clues found",
+   "suspect lineup A-D as culprit page"
+  ],
+  "visual_direction": "Cover: no detective and no person or silhouette. Show a snowbound Victorian hall lit from within, one glowing window, a holly wreath on the door and falling snow; holly green, claret, candle gold, snow white, high contrast; huge serif title that reads at thumbnail size; no year. Interior: one illustrated scene per puzzle, black on white grids with thick lines. Video: the same scenes animated with pans and zooms, case board built clue by clue.",
+  "book_format": "8.5x11 paperback, about 170 pages, large print (letters 18 pt+, story text 16 pt+ serif), grids 12x12 to 14x14 with 10-12 words, six cases x 10 puzzles, answer key at the back, $13.99.",
+  "video_format": "Long form narrated play-along (20-25 min) per case using the book's own grids; start with Case 4 and Case 1. Cartoon detective, case board built clue by clue, culprit vote in comments.",
+  "differentiation": "In the pages I opened, a buyer got a modern small-town cozy (128 pages, standard print, $21) or a printable download, but not a Victorian setting, large print, or a recurring detective across several cases. Here the buyer gets large print readable without glasses fuss, a Victorian snowbound Christmas house, six cases with one accusation each, and a finale that pays off one clue from every earlier case. It also comes with matching free videos of the cases.",
+  "feasibility": "Easy: story text, cast sheet, word search grids with leftover-word clues (scriptable and checkable), page layout at large print sizes, suspect lineups. Medium: 12 consistent characters across 60 scenes with reusable layered assets for animation. Hard: 60 illustrated vector scenes that each show a specific story moment; verifying that each case has exactly one provable culprit and that each logic puzzle has exactly one solution; the finale that threads one clue from each of five earlier cases without breaking fair play; keeping 6 cases from feeling repetitive; narrating and animating 6 videos on a single person's time. Large print makes pages heavier, so about 170 pages needs cost checking against KDP print costs.",
+  "risks": [
+   "Christmas 2026 gift sales will be missed; the book is an evergreen winter book that must be pushed from October 2027, and sales may be seasonal.",
+   "Competitor with a traditional publisher, Adams Media, runs a five-book word-search mystery series, including a Christmas title from October 2026.",
+   "Demand for the exact combination (large print + Victorian + Christmas + mystery) is unmeasured; I could not read Amazon ranks or review text.",
+   "The Victorian setting may have narrow appeal outside mystery fans; a small ad test is the only way to learn it.",
+   "A repeated structure across six cases can look formulaic or trip repetitive-content checks for the videos.",
+   "None of the owner's earlier mystery books has sold yet, so there is no proof their cover and listing approach works."
+  ],
+  "open_questions": [
+   "Can you share Amazon sales rank or review text for two or three large print or Christmas mystery word search titles (from Keepa, a tracker or a manual copy), so the demand claim can be checked?",
+   "Is $13.99 acceptable if KDP print cost for ~170 large print pages leaves a thinner royalty than expected, or should the page count come down?",
+   "Do you want the video to time every word in each grid, or only 3-5 words per puzzle?",
+   "Is a launch in January with an October 2027 push acceptable, or do you want a faster listing without ads?"
+  ]
+ }
+}
