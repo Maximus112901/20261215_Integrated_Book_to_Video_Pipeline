@@ -1,0 +1,22 @@
+# Wintermere cover: snowbound hall and wassail bowl (ADR 0020).
+template = "pop"
+style = "flat"
+title_font = "bebas-neue"
+subtitle = "6 Snowbound Whodunit Cases at Wintermere Hall: Find the Words, Crack the Clues, Pick the Culprit"
+art = "art.svg"
+layout = "card-top"
+type_tracking = "tight"
+rays = false
+title_emphasis = "Murder Mystery"
+badges = ["large-print"]
+art_palette = [
+    "#801C33", "#F8F4ED", "#F7B84A", "#E1A337", "#CE8D26", "#5D1022", "#CFDFDF", "#FBCA64",
+    "#FCDC9F", "#DE7A22", "#B56A2B", "#A4642A", "#CB3F34", "#133321", "#82634A", "#4A311C",
+    "#B6C4BA", "#1E4D31",
+]
+
+[colours]
+background = "#1E4D31"
+accent = "#7D1F35"
+text = "#F7F5EE"
+on_accent = "#F7F5EE"

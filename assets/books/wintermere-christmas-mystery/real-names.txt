@@ -1,0 +1,36 @@
+# Draft by Claude Code from the claude.ai resemblance check of 2026-12-17. Not the list until the
+# owner copies it. Claude Code did not open the sources. UNSURE entries, "none found" lines,
+# combinations of ordinary words and the book's own names are left out.
+# Format: NAME | KIND | STATUS | SOURCE URL
+#
+# Real cases and people, 1893-1894
+Ardlamont | case | CONFIRMED | https://en.wikipedia.org/wiki/Ardlamont_mystery
+Monson | person | CONFIRMED | https://oldbritishnews.com/murder/?p=4091
+Augusta Dawes | person | CONFIRMED | https://www.jack-the-ripper-tour.com/generalnews/the-kensington-murder-1894/
+# A real place with a similar name
+Winterfell | place | CONFIRMED | https://www.uniquehomestays.com/weddings/uk/cumbria/windermere/winterfell/enquire
+# Other books: titles, places, detectives and authors
+A Midwinter Murder | fictional | CONFIRMED | https://www.netgalley.com/catalog/book/495152
+Eleanor Swift | fictional | CONFIRMED | https://www.netgalley.com/catalog/book/495152
+Auldwyke | fictional | CONFIRMED | https://www.netgalley.com/catalog/book/495152
+Verity Bright | person | CONFIRMED | https://www.netgalley.com/catalog/book/495152
+Murder Most Festive | fictional | CONFIRMED | https://www.penguin.co.uk/books/1119984/murder-most-festive.html
+Westbury Manor | fictional | CONFIRMED | https://www.penguin.co.uk/books/1119984/murder-most-festive.html
+Ada Moncrieff | person | CONFIRMED | https://www.penguin.co.uk/books/1119984/murder-most-festive.html
+Blackfern | fictional | CONFIRMED | https://www.fantasticfiction.com/b/claire-bessey/blackfern-hall-christmas-murder.htm
+Claire Bessey | person | CONFIRMED | https://www.fantasticfiction.com/b/claire-bessey/blackfern-hall-christmas-murder.htm
+The Christmas Tree Murders | fictional | CONFIRMED | https://www.penguin.co.uk/books/481597/the-christmas-tree-murders-by-lumsden-katie/9781405997348
+Katie Lumsden | person | CONFIRMED | https://www.penguin.co.uk/books/481597/the-christmas-tree-murders-by-lumsden-katie/9781405997348
+A Christmas Homecoming | fictional | CONFIRMED | https://www.headline.co.uk/titles/anne-perry-2/a-christmas-homecoming-christmas-novella-9/9780755376957
+Anne Perry | person | CONFIRMED | https://www.headline.co.uk/titles/anne-perry-2/a-christmas-homecoming-christmas-novella-9/9780755376957
+Poirot | fictional | CONFIRMED | https://en.wikipedia.org/wiki/Hercule_Poirot%27s_Christmas
+Agatha Christie | person | CONFIRMED | https://en.wikipedia.org/wiki/Hercule_Poirot%27s_Christmas
+Charlotte Holmes | fictional | CONFIRMED | https://www.penguinrandomhouse.com/series/LSS/the-lady-sherlock-series
+Lady Sherlock | fictional | CONFIRMED | https://www.penguinrandomhouse.com/series/LSS/the-lady-sherlock-series
+Sherry Thomas | person | CONFIRMED | https://www.penguinrandomhouse.com/series/LSS/the-lady-sherlock-series
+Loveday Brooke | fictional | CONFIRMED | https://daily.jstor.org/meet-loveday-brooke-lady-detective
+Pirkis | person | CONFIRMED | https://daily.jstor.org/meet-loveday-brooke-lady-detective
+# Brands
+Van Cleef | brand | CONFIRMED | https://www.vancleefarpels.com/in/en/collections/jewelry/flora/rose-de-noel.html
+Rose de Noel | brand | CONFIRMED | https://www.vancleefarpels.com/in/en/collections/jewelry/flora/rose-de-noel.html
+Rose de Noël | brand | CONFIRMED | https://www.vancleefarpels.com/in/en/collections/jewelry/flora/rose-de-noel.html

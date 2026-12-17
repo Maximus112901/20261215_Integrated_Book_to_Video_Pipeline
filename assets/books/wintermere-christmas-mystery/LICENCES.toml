@@ -1,0 +1,52 @@
+[[asset]]
+file = "art.svg"
+source = "Drafted by a local model, polished by the owner in Gemini in two rounds, traced by Claude Code. Hand edit before tracing: the snow outside a rounded mound was painted as background."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "manor and bowl"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1201
+prompt = "Minimal flat vector illustration poster, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no gradients, no shading, no text, no letters, no numbers, no people. Limited palette: deep claret red, warm candle gold, snow white. Plain solid flat dark holly green background filling all the empty space. A wide Victorian country manor house with a deep claret red facade, three steep snow white gables and a few large glowing candle gold windows, on a smooth mound of snow. In front, low and well below the windows, a big candle gold footed punch bowl with two thick white steam plumes. A single tipped over candlestick lies in the snow beside the bowl. Large, simple, centred shapes with clear space between them, readable as a tiny thumbnail."
+reference = "manor-and-bowl.png"
+tracer = "tools/image_art/trace_polished.py with trace.toml, vtracer 0.6.15"
+scope = "composition"
+
+[asset.part.polish]
+tool = "Gemini Apps"
+run_by = "owner"
+image = "manor-and-bowl-gemini2.png"
+prompt = """
+Round 1 (four drafts attached, result manor-and-bowl-gemini.png):
+
+I attached four draft illustrations, in the order A1, A2, A3, A4. They are for the front cover of a large print Victorian Christmas murder mystery word search book. Choose the one that will read best as a small thumbnail. Reply with its label, then generate one polished version of it.
+
+Keep the same composition: a snowbound manor with lit windows, a footed punch bowl in front, and one fallen candlestick.
+
+Changes:
+- Redraw the fallen object so it is unmistakably a candlestick: a round dish base, a finger loop and a short candle. It must not look like a bottle, vial, tube or key.
+- Make the steam two slim plumes that do not cover the windows or door.
+- Ground the bowl and candlestick on the snow, so neither floats on the background.
+- Make the bowl larger and give its rim and foot a clear, elegant shape.
+
+Style: flat vector illustration made of solid colour blocks. No outlines, no gradients, no shading, no texture, no people, no text, letters or numbers. Use only holly green #1E4D31 for a completely plain background, claret #7D1F35 with one darker claret, candle gold #F2B84B with one darker gold, and snow white #F7F5EE. Square picture. Leave a margin of plain background on all sides.
+
+Round 2 (manor-and-bowl-gemini.png attached):
+
+Add much more detail to this illustration so it looks rich and festive and stands out on a book cover. Keep the same composition, the same manor, punch bowl and fallen candlestick, and the same candlestick shape.
+
+Add:
+- A wreath with a bow on the door, and garlands of holly and red berries under the windows.
+- Snow ledges on the windowsills, icicles under the gables, and a second chimney with a curl of smoke.
+- Two snow-covered fir trees, one on each side of the manor.
+- Decorative bands on the punch bowl, orange slices and cinnamon sticks in it, and holly sprigs around its foot.
+- A few large snowflakes in the sky.
+
+Make each detail big and simple enough to see in a small thumbnail. Keep flat vector style made of solid colour blocks: no outlines, gradients, shading or texture. No people, animals, text, letters or numbers. Do not add keys, bottles, vials, jars, boots, footprints or cloaks.
+
+Use only the colours already in the picture, plus one dark green for the firs and holly. Keep the background completely plain holly green, with the snow as a rounded mound and green all around it, including below. Square picture.
+"""
+terms_url = "https://policies.google.com/terms"
+terms_accessed = 2026-12-15

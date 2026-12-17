@@ -1,0 +1,89 @@
+[[asset]]
+file = "case-1.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter. The white steam was then filled mid grey."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1302
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a footed punch bowl with a wide rim, two curls of steam rising, a ladle resting inside, centred on a plain solid bright green background"
+reference = "case-1.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-2.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter. One stray light grey shape in the lid was then filled mid grey."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-2"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1313
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an open jewellery case with a raised lid and an empty cushioned inside, centred on a plain solid bright green background"
+reference = "case-2.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-3.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-3"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1323
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an open hymn book with blank pages and a ribbon bookmark, centred on a plain solid bright green background"
+reference = "case-3.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-5.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-5"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1342
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a feather quill pen standing in a round inkwell, centred on a plain solid bright green background"
+reference = "case-5.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-4.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-4"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an upright post box seen at an angle, its hinged front door swung wide open to one side, two plain white envelopes leaning inside the dark opening, centred on a plain solid bright green background"
+reference = "case-4.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+
+[[asset]]
+file = "case-6.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "case-6"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 1411
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a tall empty glass bell jar dome, white glass with a light grey edge and a small round knob, standing on a low dark round wooden base, centred on a plain solid bright green background"
+reference = "case-6.png"
+tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"

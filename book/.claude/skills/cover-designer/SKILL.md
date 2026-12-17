@@ -124,7 +124,7 @@ The series detective's art is in `assets/characters/auburn-curls/` (ADR 0029): a
 
 ## Badges beside the count (pop only)
 
-`badges = ["format", "solutions"]` in `design.toml` adds small stickers beside the count badge. The words come from the built book: the puzzle type's name, and "Solutions Included" (every built book has solution pages). Never type a count, a page number or a claim into a sticker. `card-top` puts them in the gap between the card and the ribbon. `stack` puts them over the card's lower edge. The build refuses a row that cannot reach the minimum type size. At 160 px the stickers do not read, so the title and the art must carry the thumbnail. A design with no `badges` key prints exactly as before.
+`badges = ["format", "solutions"]` in `design.toml` adds small stickers beside the count badge. The words come from the built book: the puzzle type's name, and "Solutions Included" (every built book has solution pages). `"large-print"` adds "Large Print". Put it first on a large print book; the build refuses it on any other book. Never type a count, a page number or a claim into a sticker. `card-top` puts them in the gap between the card and the ribbon. `stack` puts them over the card's lower edge. The build refuses a row that cannot reach the minimum type size. At 160 px the stickers do not read, so the title and the art must carry the thumbnail. A design with no `badges` key prints exactly as before.
 
 ## Polish in Gemini (cover and thumbnail only)
 
@@ -132,7 +132,7 @@ After a local draft, the owner may polish it in Gemini (Nano Banana) by hand. Th
 
 1. Open the tool's terms page. Record its address and the access date.
 2. The owner runs the polish prompt and returns the picture. Save it in `reference/`.
-3. Trace the polished picture to vectors, so the cover stays vector art.
+3. Trace the polished picture to vectors, so the cover stays vector art. For a detailed flat picture, use `tools/image_art/trace_polished.py`, which keeps the picture's own colours.
 4. Add `[asset.part.polish]` under the part: `tool`, `run_by = "owner"`, `image`, `prompt`, `terms_url`, `terms_accessed`. The build refuses a missing image, a non-https address, and a polish on a scene, character or companion part.
 5. Compare the polished picture with the local one. Check that the likeness, the shapes and the words held. At most 2 polish rounds for each picture. The owner signs the likeness record.
 
