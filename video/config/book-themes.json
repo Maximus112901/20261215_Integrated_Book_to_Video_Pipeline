@@ -15,6 +15,13 @@
       },
       "spare": ["slate_amber", "charcoal_copper", "navy_teal"]
     },
+    "wintermere": {
+      "motif": "",
+      "mist": false,
+      "case_notes": false,
+      "settings": { "manor": "forest_brass", "school": "wine_gold", "castle": "slate_amber" },
+      "spare": ["pine_frost", "navy_teal"]
+    },
     "cruise": {
       "motif": "",
       "mist": false,
@@ -49,6 +56,12 @@
       "case_prefix": "historical",
       "max_video_cases": 3,
       "video_mysteries": []
+    },
+    "wintermere-christmas-mystery": {
+      "family": "wintermere",
+      "case_prefix": "wintermere",
+      "max_video_cases": 3,
+      "video_mysteries": [1, 2, 3]
     }
   },
   "settings": {

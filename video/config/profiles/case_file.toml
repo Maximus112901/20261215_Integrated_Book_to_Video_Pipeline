@@ -4,7 +4,7 @@
 [round]
 establish_s = 4.0
 # Solve timer by cells per side of the video grid.
-solve_s = { 12 = 60.0, 13 = 60.0, 15 = 90.0, 17 = 90.0 }
+solve_s = { 12 = 60.0, 13 = 60.0, 14 = 75.0, 15 = 90.0, 17 = 90.0 }
 reveal_per_word_s = 1.5
 sweep_s = 1.0
 missing_s = 4.0
