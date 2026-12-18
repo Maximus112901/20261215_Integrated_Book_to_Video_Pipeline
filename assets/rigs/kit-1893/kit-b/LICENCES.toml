@@ -1,0 +1,498 @@
+# A rig's licence records (ADR 0036, ADR 0040). Art for video packs and new scenes.
+
+[[asset]]
+file = "character_full.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+# Only the owner adds this record, after their own search for look-alike characters:
+# [asset.likeness]
+# checked_on = YYYY-MM-DD
+# checked_by = "owner"
+# compared_with = "<what was searched and compared>"
+# result = "unlike"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "owner"
+compared_with = "Claude looked at the four assembled figures and their pose sheets. No logo, text, real person, landmark, known artwork or trade dress seen. One web search for flat cartoon Victorian suspect characters with this look showed no matching character set. No reverse image search was run: Claude cannot run one. Prepared by Claude Code, approved by the owner by question and answer (ADR 0003)."
+result = "unlike"
+
+
+[[asset]]
+file = "arm_left.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "arm_right.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "brows_angry.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "brows_neutral.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "brows_raised.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "brows_sad.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "brows_skew.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "eyes_closed.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "eyes_narrow.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "eyes_open.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "eyes_wide.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "foot_left.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "foot_right.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "forearm_left.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "forearm_right.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hair_back.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "hand_left_fist.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hand_left_open.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hand_left_point.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hand_right_fist.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hand_right_open.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "hand_right_point.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "head.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"
+
+[[asset]]
+file = "leg_lower_left.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "leg_lower_right.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "leg_upper_left.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "leg_upper_right.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_closed.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_frown.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_open.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_side.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_smile.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_sneer.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "mouth_wide.svg"
+source = "Claude drew this part by hand in the anchor colours (ADR 0040)"
+licence = "claude-drawn"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset]]
+file = "torso.svg"
+source = "FLUX.2 klein 4B in local ComfyUI, traced to vector by colour anchors and cut into rig parts on 2026-12-19; infill and joints drawn by Claude"
+licence = "model-traced"
+commercial_use = true
+video_use = true
+video_use_basis = "Apache-2.0 as tagged and stated on the FLUX.2-klein-4B model card (REFERENCES [118]). The card also names Self-Hosted Commercial License Terms and a Usage Policy that it does not reconcile with the tag. The owner chose on 2026-12-07 to rest new rig art on the Apache-2.0 tag."
+likeness_of = "character_full.svg"
+
+[[asset.part]]
+name = "m_flat_kit-1893_kitb_s1"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "rig-pose.png"
+tracer = "colour anchors (colour), vtracer 0.6.15, split with split_rig.py (shapely)"
+character = "kit-b"

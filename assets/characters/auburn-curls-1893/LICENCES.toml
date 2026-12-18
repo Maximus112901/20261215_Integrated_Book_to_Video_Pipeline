@@ -1,0 +1,31 @@
+# The series character's art (ADR 0029). The master needs an [asset.likeness] record
+# that only the owner adds. Put it directly after the master's [[asset.part]] table.
+# After your own search, remove the leading "# " and fill in the record:
+# [asset.likeness]
+# checked_on = YYYY-MM-DD
+# checked_by = "owner"
+# compared_with = "<saved pages and your own search words>"
+# result = "unlike"
+
+[[asset]]
+file = "master.svg"
+source = "FLUX.2 klein 4B in local ComfyUI with our auburn-curls master picture as the reference image, traced to vector (ADR 0029); face, glasses, bag and coat details redrawn and edges smoothed by Claude"
+licence = "model-traced"
+commercial_use = true
+
+[[asset.part]]
+name = "master"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "master.png"
+tracer = "tools/image_art/trace_character.py colour, vtracer 0.6.15"
+character = "auburn-curls-1893"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "owner"
+compared_with = "Claude compared the redraw with the picked draft picture, and looked at the full figure and the pose sheet. Same character as the signed auburn-curls master, in a floor-length coat with puffed sleeves. No logo, text, real person, landmark, known artwork or trade dress seen. One web search for a cartoon 1890s woman detective with this look showed no matching character. No reverse image search was run: Claude cannot run one. Prepared by Claude Code, approved by the owner by question and answer (ADR 0003)."
+result = "unlike"
+

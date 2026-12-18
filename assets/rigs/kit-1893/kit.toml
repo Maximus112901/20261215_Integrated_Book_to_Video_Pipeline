@@ -1,0 +1,88 @@
+# The 1893 suspect kit (ADR 0040, 0041): figures, groups, top colours and the grey of every colour.
+figures = ["kit-a", "kit-b", "kit-c", "kit-d"]
+
+[groups]
+female = ["kit-b", "kit-d"]
+male = ["kit-a", "kit-c"]
+
+[colours.blue.kit-a]
+"#683D22" = "#1F4E8C"
+"#794E30" = "#3E6AA8"
+
+[colours.blue.kit-b]
+"#086E77" = "#1F4E8C"
+"#064954" = "#1A4278"
+
+[colours.blue.kit-c]
+"#AB3F00" = "#1F4E8C"
+
+[colours.blue.kit-d]
+"#C8A005" = "#1F4E8C"
+"#A88605" = "#1A4278"
+
+[colours.green.kit-a]
+"#683D22" = "#3B7A3F"
+"#794E30" = "#56945A"
+
+[colours.green.kit-b]
+"#086E77" = "#3B7A3F"
+"#064954" = "#326836"
+
+[colours.green.kit-c]
+"#AB3F00" = "#3B7A3F"
+
+[colours.green.kit-d]
+"#C8A005" = "#3B7A3F"
+"#A88605" = "#326836"
+
+[greys]
+"#010101" = "#000000"
+"#030102" = "#000000"
+"#030201" = "#000000"
+"#033825" = "#949494"
+"#050101" = "#000000"
+"#064954" = "#595959"
+"#086E77" = "#949494"
+"#091646" = "#595959"
+"#1A4278" = "#595959"
+"#1F242C" = "#000000"
+"#1F4E8C" = "#595959"
+"#326836" = "#595959"
+"#3B7A3F" = "#949494"
+"#3E6AA8" = "#949494"
+"#4A2B17" = "#000000"
+"#4E1E03" = "#595959"
+"#56945A" = "#C7C7C7"
+"#5A2C0D" = "#595959"
+"#683D22" = "#595959"
+"#794E30" = "#949494"
+"#7A0C14" = "#595959"
+"#8F8F96" = "#949494"
+"#A88605" = "#949494"
+"#AB3F00" = "#949494"
+"#ABAFA9" = "#949494"
+"#B96A52" = "#949494"
+"#C8A005" = "#C7C7C7"
+"#D8D8DE" = "#C7C7C7"
+"#D9685A" = "#949494"
+"#D9806A" = "#949494"
+"#E4E4EA" = "#C7C7C7"
+"#F0AE7E" = "#C7C7C7"
+"#F1E9D3" = "#E5E5E5"
+"#F4AE80" = "#C7C7C7"
+"#F4BFA0" = "#C7C7C7"
+"#F6B48E" = "#C7C7C7"
+"#FCFBFB" = "#FFFFFF"
+"#FCFCFB" = "#FFFFFF"
+"#FDC998" = "#E5E5E5"
+"#FDF5D9" = "#E5E5E5"
+"#FECCA0" = "#E5E5E5"
+"#FEDDBB" = "#E5E5E5"
+"#FFCFB0" = "#E5E5E5"
+"#FFFFFF" = "#FFFFFF"
+
+[skin]
+kit-a = ["#FDC998", "#F0AE7E"]
+kit-b = ["#FEDDBB", "#F4BFA0"]
+kit-c = ["#FECCA0", "#F4AE80"]
+kit-d = ["#FFCFB0", "#F6B48E"]

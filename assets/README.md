@@ -6,7 +6,7 @@ The one home of every asset that the book and the video share ([ADR 0008](../doc
 |---|---|
 | `fonts/` | Fonts of both pipelines, with `fonts.toml` and the licence texts |
 | `characters/<id>/` | Series character masters |
-| `rigs/<id>/`, `rigs/kit/` | Rigs, the suspect kit and the dog rigs |
+| `rigs/<id>/`, `rigs/kit/`, `rigs/kit-1893/` | Rigs, the suspect kit and the dog rigs |
 | `interior_art/<pack id>/` | Story pack art |
 | `styles/<name>/` | Style references for the outside image model |
 | `thumbnail_references/` | Style references that the owner uploads to Gemini. No licence record, because nothing ships from it |

@@ -65,7 +65,7 @@ Anything else in the folder stops the build. All the hard limits above apply.
 
 ## Case scenes (ADR 0029)
 
-A whole 4:3 scene with the series character under a mystery's opening text, 3.5 to 5.0 in wide. It replaces that mystery's case picture: a mystery with both files stops the build. Only a book on a pack with a character (`eras.v2`, `eras.v3`, `haunted.v1`) takes scenes, and only a book that started after ADR 0029. **Never move a saved book to such a pack, and never opt in a published or submitted book.**
+A whole 4:3 scene with the series character under a mystery's opening text, 3.5 to 5.0 in wide. It replaces that mystery's case picture: a mystery with both files stops the build. Only a book on a pack with a character (`eras.v2`, `eras.v3`, `haunted.v1`, `wintermere.v2`) takes scenes. A saved book moves only to a pack that adds a character and changes nothing else, and only before submission (`set-story` checks this, ADR 0029 amendment 2). **Never opt in a published or submitted book.**
 
 The folder is the case picture folder, with `scene-<n>.svg` files beside `case-<n>.svg`. A scene entry needs a part with `scope = "scene"` and `character`, and an `[asset.likeness]` record. Claude signs that record with `sign_scene.py` after the check in step 9 (ADR 0030). The owner may sign it by hand. **Never write `checked_by = "owner"`, never edit a record by hand, and never sign a character master or a cover.**
 
@@ -79,7 +79,7 @@ The folder is the case picture folder, with `scene-<n>.svg` files beside `case-<
 8. **Stage:** `stage_art.py --kind scene --character <id> --jobs <jobs.json> --traced <folder> --to <candidates> <n>=<job>`. It writes the likeness form as comments. Copy in every installed picture you want to keep, with its entry and reference.
 9. **Likeness check and record,** one scene at a time, after any hand fix:
    1. Read the draft PNG, and the trace at its printed width.
-   2. Compare the scene with the character master. Only our character may appear as a person. With a companion, compare it with its master too: one companion, no other animal, and it does not point at, hold or look at the culprit, place or item.
+   2. Compare the scene with the character master, and in a posed scene each suspect with its kit figure. Only our character and our own kit figures may appear as people. With a companion, compare it with its master too: one companion, no other animal, and it does not point at, hold or look at the culprit, place or item.
    3. Look for logos, text, known characters, real landmarks, famous artworks and trade dress.
    4. Run one web search on the scene's description. The query holds no owner data.
 
@@ -104,7 +104,7 @@ The kit in `assets/rigs/kit/` is a few posable figures whose heads and bodies sw
 1. Write the limits before the first picture. Build every file in a candidates folder.
 2. **Stop for the owner** with the pose sheets and the kit sheet. Install only after approval.
 3. The owner signs `[sheet.likeness]` of the kit and the record on a changed full figure. **Never write or edit either.**
-4. A posed scene comes from `pose_scene.py`. All suspects take one pose and one expression. Then follow "Case scenes" from step 7 (spoiler read) on, with the likeness check and `sign_scene.py`. A book with a companion takes no posed scene.
+4. A posed scene comes from `pose_scene.py`. All suspects take one pose and one expression. A period book uses its own kit: `pose_scene.py ... --kit assets/rigs/kit-1893`. Then follow "Case scenes" from step 7 (spoiler read) on, with the likeness check and `sign_scene.py`. A book with a companion takes no posed scene.
 
 ## Companion rig and case backgrounds (ADR 0042)
 

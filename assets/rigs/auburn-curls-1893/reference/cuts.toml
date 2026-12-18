@@ -1,0 +1,386 @@
+scale = 1
+
+[parts.hair_back]
+
+[[parts.hair_back.cut]]
+polygon = [[420, 200], [630, 200], [630, 406], [420, 406]]
+fills = ["#84290A"]
+
+[parts.torso]
+
+[[parts.torso.under]]
+fill = "#7B329E"
+polygon = [[390, 551], [412, 530], [412, 588], [397, 570]]
+
+[[parts.torso.under]]
+fill = "#7B329E"
+polygon = [[648, 540], [615, 522], [615, 590], [628, 580], [635, 556], [641, 549]]
+
+[[parts.torso.cut]]
+polygon = [[200, 326], [880, 326], [880, 1356], [200, 1356]]
+fills = ["#7B329E", "#521F66", "#D9C7A3", "#4A220C", "#5C0F1E", "#E0AC47", "#FEDBBF", "#F8BE9C", "#6B2408"]
+skip = [{ polygon = [[420, 100], [600, 100], [600, 326], [420, 326]] }, { polygon = [[420, 320], [473, 320], [473, 362], [420, 362]], fills = ["#FEDBBF", "#F8BE9C"] }, { polygon = [[548, 320], [600, 320], [600, 362], [548, 362]], fills = ["#FEDBBF", "#F8BE9C"] }, { polygon = [[280, 522], [393, 556], [396, 600], [392, 661], [200, 549], [200, 522]] }, { polygon = [[752, 522], [634, 544], [630, 600], [630, 667], [818, 557], [818, 522]] }, { polygon = [[200, 549], [392, 661], [378, 690], [300, 740], [240, 800], [200, 880], [60, 880], [60, 549]] }, { polygon = [[630, 667], [818, 557], [1000, 557], [1000, 880], [790, 880], [790, 780], [730, 735], [690, 712], [650, 698]] }]
+
+[parts.arm_right]
+limb = { from = "shoulder_right", fill = "#7B329E", to = "elbow_right", drawn = true }
+
+[[parts.arm_right.cut]]
+polygon = [[280, 522], [393, 556], [396, 600], [392, 661], [200, 549], [200, 522]]
+fills = ["#7B329E", "#521F66"]
+
+[parts.forearm_right]
+limb = { from = "elbow_right", fill = "#7B329E", to = "wrist_right", flat = true, drawn = true }
+
+[[parts.forearm_right.cut]]
+polygon = [[200, 549], [392, 661], [378, 690], [300, 740], [240, 800], [200, 880], [60, 880], [60, 549]]
+fills = ["#7B329E", "#521F66"]
+
+[parts.arm_left]
+limb = { from = "shoulder_left", fill = "#7B329E", to = "elbow_left", drawn = true }
+
+[[parts.arm_left.cut]]
+polygon = [[752, 522], [634, 544], [630, 600], [630, 667], [818, 557], [818, 522]]
+fills = ["#7B329E", "#521F66"]
+
+[parts.forearm_left]
+limb = { from = "elbow_left", fill = "#7B329E", to = "wrist_left", flat = true, drawn = true }
+
+[[parts.forearm_left.cut]]
+polygon = [[630, 667], [818, 557], [1000, 557], [1000, 880], [790, 880], [790, 780], [730, 735], [690, 712], [650, 698]]
+fills = ["#7B329E", "#521F66"]
+
+[parts.head]
+
+[[parts.head.cut]]
+polygon = [[320, 60], [700, 60], [700, 480], [577, 480], [577, 330], [543, 330], [534, 348], [488, 348], [479, 330], [446, 330], [446, 480], [320, 455]]
+fills = ["#84290A", "#FEDBBF", "#F8BE9C", "#6B2408", "#DA816B", "#7A0C14", "#5C0F1E", "#14090B", "#FFFFFF", "#B3312A"]
+skip = [{ polygon = [[476, 280], [548, 280], [548, 308], [476, 308]], fills = ["#7A0C14", "#5C0F1E", "#14090B", "#DA816B", "#84290A", "#6B2408", "#B3312A"] }, { polygon = [[432, 182], [590, 182], [590, 208], [432, 208]], fills = ["#5C0F1E", "#6B2408", "#7A0C14", "#14090B"] }, { polygon = [[412, 208], [614, 208], [614, 276], [412, 276]], fills = ["#5C0F1E", "#7A0C14"] }, { polygon = [[436, 214], [568, 214], [568, 252], [436, 252]], fills = ["#FFFFFF", "#14090B"] }, { polygon = [[478, 282], [542, 282], [542, 306], [478, 306]], fills = ["#B3312A"] }]
+
+[parts.eyes_open]
+
+[[parts.eyes_open.cut]]
+polygon = [[436, 214], [568, 214], [568, 252], [436, 252]]
+fills = ["#14090B"]
+
+[parts.glasses]
+
+[[parts.glasses.cut]]
+polygon = [[412, 208], [614, 208], [614, 276], [412, 276]]
+fills = ["#5C0F1E", "#7A0C14"]
+
+[parts.mouth_closed]
+
+[[parts.mouth_closed.cut]]
+polygon = [[478, 282], [542, 282], [542, 306], [478, 306]]
+fills = ["#B3312A"]
+
+[parts.eyes_closed]
+
+[[parts.eyes_closed.over]]
+fill = "#14090B"
+line = [[450, 233], [467, 242], [484, 233]]
+width = 5
+
+[[parts.eyes_closed.over]]
+fill = "#14090B"
+line = [[536, 233], [553, 242], [570, 233]]
+width = 5
+
+[parts.mouth_open]
+
+[[parts.mouth_open.over]]
+fill = "#7A0C14"
+ellipse = [510, 296, 15, 10]
+
+[[parts.mouth_open.over]]
+fill = "#DA816B"
+ellipse = [510, 301, 9, 4]
+
+[parts.mouth_wide]
+
+[[parts.mouth_wide.over]]
+fill = "#7A0C14"
+polygon = [[484, 289], [536, 289], [530, 303], [510, 310], [490, 303]]
+
+[[parts.mouth_wide.over]]
+fill = "#FFFFFF"
+polygon = [[488, 290], [532, 290], [530, 296], [490, 296]]
+
+[parts.brows_neutral]
+
+[[parts.brows_neutral.cut]]
+polygon = [[432, 182], [590, 182], [590, 208], [432, 208]]
+fills = ["#5C0F1E", "#6B2408", "#7A0C14", "#14090B"]
+as = "#6B2408"
+
+[parts.brows_raised]
+
+[[parts.brows_raised.over]]
+fill = "#6B2408"
+line = [[446, 192], [465, 183], [485, 189]]
+width = 7
+
+[[parts.brows_raised.over]]
+fill = "#6B2408"
+line = [[535, 189], [555, 183], [574, 192]]
+width = 7
+
+[parts.brows_angry]
+
+[[parts.brows_angry.over]]
+fill = "#6B2408"
+line = [[445, 188], [485, 205]]
+width = 7
+
+[[parts.brows_angry.over]]
+fill = "#6B2408"
+line = [[535, 205], [575, 188]]
+width = 7
+
+[parts.brows_sad]
+
+[[parts.brows_sad.over]]
+fill = "#6B2408"
+line = [[446, 203], [485, 187]]
+width = 7
+
+[[parts.brows_sad.over]]
+fill = "#6B2408"
+line = [[535, 187], [574, 203]]
+width = 7
+
+[parts.brows_skew]
+
+[[parts.brows_skew.over]]
+fill = "#6B2408"
+line = [[446, 189], [466, 182], [486, 190]]
+width = 7
+
+[[parts.brows_skew.over]]
+fill = "#6B2408"
+line = [[534, 203], [574, 200]]
+width = 7
+
+[parts.eyes_wide]
+
+[[parts.eyes_wide.over]]
+fill = "#FFFFFF"
+ellipse = [467, 234, 17, 15]
+
+[[parts.eyes_wide.over]]
+fill = "#14090B"
+ellipse = [467, 235, 8, 8]
+
+[parts.eyes_narrow]
+
+[[parts.eyes_narrow.over]]
+fill = "#14090B"
+ellipse = [467, 238, 9, 5]
+
+[[parts.eyes_narrow.over]]
+fill = "#14090B"
+line = [[450, 231], [484, 231]]
+width = 5
+
+[[parts.eyes_wide.over]]
+fill = "#FFFFFF"
+ellipse = [553, 234, 17, 15]
+
+[[parts.eyes_wide.over]]
+fill = "#14090B"
+ellipse = [553, 235, 8, 8]
+
+[[parts.eyes_narrow.over]]
+fill = "#14090B"
+ellipse = [553, 238, 9, 5]
+
+[[parts.eyes_narrow.over]]
+fill = "#14090B"
+line = [[536, 231], [570, 231]]
+width = 5
+
+[parts.mouth_smile]
+
+[[parts.mouth_smile.over]]
+fill = "#7A0C14"
+polygon = [[480, 287], [510, 292], [540, 287], [530, 304], [510, 310], [490, 304]]
+
+[[parts.mouth_smile.over]]
+fill = "#FFFFFF"
+polygon = [[486, 289], [510, 294], [534, 289], [529, 297], [510, 301], [491, 297]]
+
+[parts.mouth_frown]
+
+[[parts.mouth_frown.over]]
+fill = "#B3312A"
+line = [[489, 303], [498, 295], [510, 292], [522, 295], [531, 303]]
+width = 7
+
+[parts.mouth_sneer]
+
+[[parts.mouth_sneer.over]]
+fill = "#7A0C14"
+polygon = [[486, 300], [496, 293], [512, 293], [536, 282], [533, 297], [516, 303], [500, 304]]
+
+[[parts.mouth_sneer.over]]
+fill = "#FFFFFF"
+polygon = [[510, 295], [532, 286], [531, 292], [511, 299]]
+
+[parts.mouth_side]
+
+[[parts.mouth_side.over]]
+fill = "#B3312A"
+line = [[503, 298], [532, 293]]
+width = 7
+
+[parts.hand_right_open]
+limb = { from = "wrist_right", fill = "#5C0F1E", toward = [105, 822], tuck = true }
+
+[[parts.hand_right_open.cut]]
+polygon = [[200, 549], [392, 661], [378, 690], [300, 740], [240, 800], [200, 880], [60, 880], [60, 549]]
+fills = ["#5C0F1E"]
+
+[parts.hand_right_fist]
+limb = { from = "wrist_right", fill = "#5C0F1E", toward = [105, 822], tuck = true }
+
+[[parts.hand_right_fist.over]]
+fill = "#5C0F1E"
+polygon = [[187.6, 702.7], [224.2, 739.6], [201.6, 767.8], [159.2, 725.3]]
+
+[[parts.hand_right_fist.over]]
+fill = "#5C0F1E"
+ellipse = [167.6, 759.2, 34, 34]
+
+[[parts.hand_right_fist.over]]
+fill = "#5C0F1E"
+line = [[157.8, 726.7], [137.9, 743.7]]
+width = 22
+
+[parts.hand_right_point]
+limb = { from = "wrist_right", fill = "#5C0F1E", toward = [105, 822], tuck = true }
+
+[[parts.hand_right_point.over]]
+fill = "#5C0F1E"
+polygon = [[187.6, 702.7], [224.2, 739.6], [201.6, 767.8], [159.2, 725.3]]
+
+[[parts.hand_right_point.over]]
+fill = "#5C0F1E"
+ellipse = [174.8, 752.2, 29, 29]
+
+[[parts.hand_right_point.over]]
+fill = "#5C0F1E"
+line = [[180.4, 763.5], [129.3, 814.3]]
+width = 18
+
+[[parts.hand_right_point.over]]
+fill = "#5C0F1E"
+line = [[167.8, 728.1], [140.9, 738.0]]
+width = 17
+
+[parts.hand_left_open]
+limb = { from = "wrist_left", fill = "#5C0F1E", toward = [928, 822], tuck = true }
+
+[[parts.hand_left_open.cut]]
+polygon = [[630, 667], [818, 557], [1000, 557], [1000, 880], [790, 880], [790, 780], [730, 735], [690, 712], [650, 698]]
+fills = ["#5C0F1E"]
+
+[parts.hand_left_fist]
+limb = { from = "wrist_left", fill = "#5C0F1E", toward = [928, 822], tuck = true }
+
+[[parts.hand_left_fist.over]]
+fill = "#5C0F1E"
+polygon = [[808.6, 739.1], [845.8, 702.8], [873.9, 725.8], [830.8, 767.7]]
+
+[[parts.hand_left_fist.over]]
+fill = "#5C0F1E"
+ellipse = [864.9, 759.6, 34, 34]
+
+[[parts.hand_left_fist.over]]
+fill = "#5C0F1E"
+line = [[875.2, 727.2], [894.9, 744.5]]
+width = 22
+
+[parts.hand_left_point]
+limb = { from = "wrist_left", fill = "#5C0F1E", toward = [928, 822], tuck = true }
+
+[[parts.hand_left_point.over]]
+fill = "#5C0F1E"
+polygon = [[808.6, 739.1], [845.8, 702.8], [873.9, 725.8], [830.8, 767.7]]
+
+[[parts.hand_left_point.over]]
+fill = "#5C0F1E"
+ellipse = [857.9, 752.5, 29, 29]
+
+[[parts.hand_left_point.over]]
+fill = "#5C0F1E"
+line = [[869.3, 747.0], [919.6, 798.5]]
+width = 18
+
+[[parts.hand_left_point.over]]
+fill = "#5C0F1E"
+line = [[833.9, 759.3], [843.4, 786.3]]
+width = 17
+
+[parts.leg_upper_right]
+
+[[parts.leg_upper_right.under]]
+fill = "#3C3944"
+polygon = [[448, 1020], [492, 1020], [492, 1215], [448, 1215]]
+
+[parts.leg_lower_right]
+
+[[parts.leg_lower_right.under]]
+fill = "#3C3944"
+polygon = [[448, 1200], [492, 1200], [492, 1340], [448, 1340]]
+
+[parts.leg_upper_left]
+
+[[parts.leg_upper_left.under]]
+fill = "#3C3944"
+polygon = [[532, 1020], [576, 1020], [576, 1215], [532, 1215]]
+
+[parts.leg_lower_left]
+
+[[parts.leg_lower_left.under]]
+fill = "#3C3944"
+polygon = [[532, 1200], [576, 1200], [576, 1340], [532, 1340]]
+
+[parts.foot_right]
+
+[[parts.foot_right.cut]]
+polygon = [[380, 1346], [520, 1346], [520, 1500], [380, 1500]]
+fills = ["#4A220C", "#5C0F1E"]
+
+[parts.foot_left]
+
+[[parts.foot_left.cut]]
+polygon = [[520, 1346], [660, 1346], [660, 1500], [520, 1500]]
+fills = ["#4A220C", "#5C0F1E"]
+
+[joints.shoulder_right]
+at = [350, 530]
+radius = 32
+
+[joints.shoulder_left]
+at = [682, 525]
+radius = 32
+
+[joints.elbow_right]
+at = [312, 615]
+toward = [196, 731]
+fills = ["#7B329E", "#521F66"]
+
+[joints.elbow_left]
+at = [725, 612]
+toward = [837, 731]
+fills = ["#7B329E", "#521F66"]
+
+[joints.wrist_right]
+at = [196, 731]
+toward = [312, 615]
+fills = ["#7B329E", "#521F66"]
+
+[joints.wrist_left]
+at = [837, 731]
+toward = [725, 612]
+fills = ["#7B329E", "#521F66"]

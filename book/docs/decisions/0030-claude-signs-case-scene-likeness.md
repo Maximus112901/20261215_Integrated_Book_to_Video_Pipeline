@@ -38,3 +38,7 @@ Gaps:
 - [1] states no human review of images as a requirement, and does not say how to verify rights.
 - [96] states no guidance on whether an AI output infringes. Its linked reports were not opened for this record.
 - [94] and [95] were read as abstracts only. The four-step check is our own judgement.
+
+## Amendment 1: posed scenes with kit figures (2026-12-19)
+
+A posed scene (ADR 0040) may show suspects from a suspect kit beside the character. Step 2 of the fixed check then reads: compare each figure with the character master or with its kit figure. Only our character and our own kit figures may appear as people. The rest of the check, the records that need the owner and the disclosure do not change.
