@@ -178,9 +178,9 @@ class StoryPack(BaseModel):
     def _rich_needs_narrative(self) -> "StoryPack":
         if self.rich and self.narrative is None:
             raise ValueError("a pack with [rich] needs a [narrative] section")
-        if self.rich and (self.outline or self.character):
-            # The v5 prompt has no outline or character part yet. Add them in a later Slice.
-            raise ValueError("a pack with [rich] cannot yet have a character or an outline")
+        if self.rich and self.outline:
+            # The rich prompts have no outline part yet. Add it in a later Slice.
+            raise ValueError("a pack with [rich] cannot yet have an outline")
         return self
 
     @model_validator(mode="after")

@@ -115,3 +115,14 @@ Gaps:
 - The 240-character, 3.5 in, 10% black and L* 7 figures are our own judgement.
 - One character, three settings, one judge. Other casts, crowds, other characters in a scene and action poses were not tried.
 - Thin lines were not measured against KDP's 0.75 point minimum. Nothing was printed or checked in the Print Previewer.
+
+## Amendment 2: a period variant, rich packs and a saved book (2026-12-19)
+
+**Context.** Wintermere is set in 1893 and uses a rich pack. It was saved, not submitted, before any scene. The owner asked for the series detective in its case scenes, in 1893 dress, beside the suspects.
+
+**Decision.**
+- A period variant is a new character id (`auburn-curls-1893`) with its own rig. `auburn-curls` does not change, so earlier books and videos build as before.
+- A pack with `[rich]` may name a character. Its mystery prompts are `cases-mystery.v7`, or `v8` with `[prologue]`: v5 and v6 plus the sentence that v3 added to v2. A rich pack still takes no `[outline]`.
+- `set-story` moves a book with saved cases only when the new pack differs from the old one in its id and an added `character`, and the book has no publish event. This replaces "A saved book is never moved to such a pack" for that one case. A submitted book is never moved.
+
+**Trade-off.** The saved cases of such a book were written from prompts that did not describe the character. The owner reads the scenes against the text.

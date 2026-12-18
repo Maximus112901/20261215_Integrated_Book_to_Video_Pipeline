@@ -980,9 +980,13 @@ FINALE = 0  # the position of the finale item; the mysteries are 1, 2, ...
 def case_template_id(pack: StoryPack, part: int) -> str:
     """v2 prompts only for a pack with [narrative], v3 when it also names a series character,
     v4 when it also has [outline] (ADR 0021, ADR 0029, ADR 0031). A mystery of a pack with [rich]
-    takes v5 (ADR 0009). Any other pack keeps v1."""
+    takes v5, or v6 with [prologue] (ADR 0009); with a character too, v7 and v8 (ADR 0029,
+    amendment 2). Any other pack keeps v1."""
     if pack.rich and part != FINALE:
-        version = "v6" if pack.prologue else "v5"
+        if pack.character:
+            version = "v8" if pack.prologue else "v7"
+        else:
+            version = "v6" if pack.prologue else "v5"
     elif pack.outline:
         version = "v4"
     elif pack.character:
