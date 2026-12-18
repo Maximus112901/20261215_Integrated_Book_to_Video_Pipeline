@@ -2,7 +2,6 @@
 template = "pop"
 style = "flat"
 title_font = "bebas-neue"
-subtitle = "6 Snowbound Whodunit Cases at Wintermere Hall: Find the Words, Crack the Clues, Pick the Culprit"
 art = "art.svg"
 layout = "card-top"
 type_tracking = "tight"

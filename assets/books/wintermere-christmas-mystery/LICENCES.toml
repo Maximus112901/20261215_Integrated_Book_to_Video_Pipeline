@@ -50,3 +50,10 @@ Use only the colours already in the picture, plus one dark green for the firs an
 """
 terms_url = "https://policies.google.com/terms"
 terms_accessed = 2026-12-15
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "owner"
+compared_with = "Prepared by Claude. Claude looked at the traced art beside the first local-model draft and the owner's Gemini polish (version 2). The art shows a generic gabled manor, fir trees, snowflakes, a punch bowl and a candlestick. It shows no person, face, animal, text, logo or trademark. Claude saw no resemblance to a known character, real building, brand or book cover that it can name. Claude did not run a reverse image search and no other tool checked the art. Prepared by Claude Code, approved by the owner by question and answer (ADR 0003)."
+result = "unlike"
+
