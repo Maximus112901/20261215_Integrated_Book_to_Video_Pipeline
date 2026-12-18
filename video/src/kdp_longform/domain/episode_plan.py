@@ -8,6 +8,7 @@ from kdp_longform.domain.case_screen import CaseScreenPlan
 from kdp_longform.domain.character_scene import CharacterScenePlan
 from kdp_longform.domain.cold_open_plan import PovColdOpenPlan
 from kdp_longform.domain.coordinate_round import CoordinateRoundPlan
+from kdp_longform.domain.moment import Moment
 from kdp_longform.domain.narration import Cue, SoundEvent
 from kdp_longform.domain.round_plan import RoundPlan
 
@@ -17,8 +18,8 @@ class SegmentSpec:
     """One clip. `kind` says which drawing code makes it. Duration is a whole number of frames."""
 
     index: int
-    # "bumper", "round", "case_round", "coordinate_round", "case_screen", "character_scene"
-    # or "pov_cold_open"
+    # "bumper", "round", "case_round", "coordinate_round", "case_screen", "character_scene",
+    # "pov_cold_open" or "moment"
     kind: str
     frames: int
     title: str
@@ -29,6 +30,7 @@ class SegmentSpec:
     art_index: int = 0  # which scene of the book's art this segment draws, when there is art
     backdrop: int = 0  # which backdrop of the case: 0 the opening, else the video puzzle number
     pov_cold_open: PovColdOpenPlan | None = None  # for kind "pov_cold_open" (ADR 0023)
+    moment: Moment | None = None  # for kind "moment" (ADR 0011)
 
 
 def whole_frames(seconds: float, fps: int) -> int:

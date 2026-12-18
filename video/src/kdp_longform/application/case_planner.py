@@ -9,7 +9,6 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 from pack_contract.book import Book
-from pack_contract.story import FACT_SLOTS
 
 from kdp_longform.application.acts_planner import ScreenKit, plan_ending, plan_opening
 from kdp_longform.application.case_break import odd_one_out_index
@@ -17,7 +16,7 @@ from kdp_longform.application.case_round import find_mystery, plan_case_round
 from kdp_longform.application.chapters import check_chapters
 from kdp_longform.application.mini_games import build_game
 from kdp_longform.application.speech import SpeechClip, SpeechSynth
-from kdp_longform.domain.case_board import board_clues
+from kdp_longform.domain.case_board import board_clues, clue_subjects
 from kdp_longform.domain.case_episode import (
     BEAT_RETOLD_PREFIX,
     BreakChoice,
@@ -96,12 +95,17 @@ ODD_SUBTITLE = "Which word is not in the puzzle you just solved?"
 SHOWN_HINTS = 2  # the third hint states the answer and heads the solution
 
 
+PLAYED_BEATS = ("opening", "discovery")
+
+
 @dataclass(frozen=True)
 class Voiceover:
     """Narration for the planner: where lines sit, and how long each line takes to say."""
 
     settings: NarrationSettings
     speech_s: Callable[[str], float]  # measured clip length, or an estimate for `plan`
+    # A dry run only collects the lines. Its lengths are zero, so it cannot judge the chapters.
+    dry: bool = False
 
 
 def spoken_texts(
@@ -124,7 +128,7 @@ def spoken_texts(
         timings,
         screens,
         settings,
-        Voiceover(narration, lambda text: 0.0),
+        Voiceover(narration, lambda text: 0.0, dry=True),
         promote=promote,
         until_puzzle=until_puzzle,
         themed=themed,
@@ -200,6 +204,12 @@ def plan_case_episode(
     narration. The chapter rules do not apply to it, and the caller never renders it as final."""
     if until_puzzle is not None and not 1 <= until_puzzle <= len(spec.rounds):
         raise PlanError(f"the video has puzzles 1 to {len(spec.rounds)}, not {until_puzzle}")
+    for item in spec.moments:  # never drop a moment without a word
+        if spec.acts is None or item.beat not in PLAYED_BEATS:
+            raise PlanError(
+                f"moment {item.moment_id}: only the beats {', '.join(PLAYED_BEATS)} of the acts "
+                "structure play a moment"
+            )
     mystery, puzzles = find_mystery(book, spec.mystery)
     names = (mystery.suspects, mystery.places, mystery.items)
     clues = board_clues(mystery.clues, [puzzle.case.clue for puzzle in puzzles])
@@ -332,6 +342,29 @@ def plan_case_episode(
         )
         return bool(said_s)
 
+    def moments(beat: str) -> None:
+        """Each moment of `beat` is one segment, and its lines are said over it."""
+        for item in spec.moments:
+            if item.beat != beat:
+                continue
+            said_s = speak(tuple(spec.lines[key] for key in item.lines))
+            if said_s > item.seconds:
+                raise PlanError(
+                    f"moment {item.moment_id}: its lines last {said_s:.1f} s, "
+                    f"longer than its {item.seconds:g} s of shots"
+                )
+            segments.append(
+                SegmentSpec(
+                    len(segments),
+                    "moment",
+                    whole_frames(item.seconds, fps),
+                    "Scene",
+                    art_index=mystery.number - 1,
+                    backdrop=backdrop,
+                    moment=item,
+                )
+            )
+
     def odd_one_out(item: BreakChoice, puzzle_index: int) -> None:
         """Four words, a clock, then the odd one. The prompt must end before the clock does."""
         puzzle = puzzles[puzzle_index]
@@ -429,7 +462,7 @@ def plan_case_episode(
         """The case note over the puzzle's backdrop, with what the clue names."""
         puzzle = puzzles[index]
         fact = mystery.clues[index]
-        subjects = tuple(zip(FACT_SLOTS[fact.kind], fact.names, strict=False))
+        subjects = clue_subjects(fact)
         tags = tuple(
             mystery.item_tags[mystery.items.index(name)] if mystery.item_tags else "plain"
             for slot, name in subjects
@@ -506,6 +539,7 @@ def plan_case_episode(
         voiceover.speech_s if voiceover else None,
         voiceover.settings.lead_s if voiceover else 0.0,
         voiceover.settings.tail_s if voiceover else 0.0,
+        moments,
     )
     promise_line = spec.lines.get("cold_open", "")
     # With a `discovery` line the video opens on the crime scene. The promise then joins the
@@ -694,7 +728,8 @@ def plan_case_episode(
             end_screen_s=settings.art.end_screen_s,
         )
         result = _assemble(segments, chapters, fps, cues, sounds)
-        check_chapters(result.chapters, result.duration_s, settings.chapters)
+        if voiceover is None or not voiceover.dry:
+            check_chapters(result.chapters, result.duration_s, settings.chapters)
         return result
 
     def reveal_steps(choice: RevealChoice) -> None:
@@ -863,7 +898,8 @@ def plan_case_episode(
     if promote:
         promo("end", END_TITLE, settings.art.end_screen_s)
     result = _assemble(segments, chapters, fps, cues, sounds)
-    check_chapters(result.chapters, result.duration_s, settings.chapters)
+    if voiceover is None or not voiceover.dry:
+        check_chapters(result.chapters, result.duration_s, settings.chapters)
     return result
 
 

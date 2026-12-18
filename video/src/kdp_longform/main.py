@@ -160,6 +160,7 @@ from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
 from kdp_longform.infrastructure.kokoro_synth import KokoroSpeechSynth, file_sha256
 from kdp_longform.infrastructure.licensed_files import AssetLicenceError, LicensedFolder
 from kdp_longform.infrastructure.moment_files import load_moment_rules
+from kdp_longform.infrastructure.moment_stage import MomentStage
 from kdp_longform.infrastructure.motion_check import (
     changed_shares,
     motion_pairs,
@@ -340,6 +341,11 @@ def build_parser() -> argparse.ArgumentParser:
     generate.add_argument("--no-art", action="store_true", help="draw no book art")
     generate.add_argument(
         "--fresh", action="store_true", help="render every clip again, not from cache/segments/"
+    )
+    generate.add_argument(
+        "--placeholder-plates",
+        action="store_true",
+        help="with --draft, draw code-made plates that name themselves in place of assets/plates/",
     )
     generate.add_argument(
         "--until-puzzle",
@@ -1411,6 +1417,8 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     until: int | None = args.until_puzzle
     if until is not None and not args.draft:
         raise PackError("--until-puzzle", "a short video is only a draft: add --draft")
+    if args.placeholder_plates and not args.draft:
+        raise PackError("--placeholder-plates", "placeholder plates are only for a draft")
     raw = read_spec(args.spec)
     spec_text, mode, slug = read_spec_header(raw)
     book = load_imported_book(root, slug, grid_sizes)
@@ -1481,7 +1489,10 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         mystery_for_pov, _puzzles = find_mystery(book, spec.mystery)
         pov_art = _cold_open_art(root, book, mystery_for_pov, facts, settings, art)
         pov_still = _pov_still(root, book, spec, facts, settings, art)
-    _check_segments(plan, attribution_badge(book), settings, theme, root, art, look, pov_still)
+    moments = _moment_stage(root, spec, args.placeholder_plates) if mode == CASE_MODE else None
+    _check_segments(
+        plan, attribution_badge(book), settings, theme, root, art, look, pov_still, moments
+    )
     # Quiz videos get no description or tags (no new work for that mode).
     listing, upload = None, None
     if mode == CASE_MODE:
@@ -1522,6 +1533,7 @@ def _generate(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
         pov_art=pov_art,
         pov_still=pov_still,
         fresh=args.fresh,
+        moments=moments,
     )
     print(f"wrote {result.video} ({result.clips.seconds:.1f} s of clip render)")
     if result.sound is not None and sound is not None:
@@ -1651,6 +1663,18 @@ def _write_fair_play(
         raise PlanError("fix the fair-play checks above before the final render")
 
 
+def _moment_stage(root: Path, spec: CaseEpisodeSpec, placeholders: bool) -> MomentStage | None:
+    """None for a spec with no moments, so such a render keeps its clip cache keys."""
+    if not spec.moments:
+        return None
+    return MomentStage(
+        project_root(root),
+        load_moment_rules(root / "config" / "moments.toml"),
+        load_art_approvals(root / "config" / "art-approvals.toml"),
+        placeholders,
+    )
+
+
 def _art(root: Path, book: Book, settings: VideoSettings, off: bool) -> ArtBuild:
     """Clear and rasterise the book's art. `--no-art` and a config switch both turn it off."""
     if off:
@@ -1685,6 +1709,7 @@ def _check_segments(
     art: ArtSet | None = None,
     look: CaseLook | None = None,
     pov_still: Path | None = None,
+    moments: MomentStage | None = None,
 ) -> None:
     """Build each composer once, so a missing font or long text fails before any worker starts."""
     fonts = FontRegistry(fonts_dir(root))
@@ -1706,7 +1731,17 @@ def _check_segments(
         ).check()
     for segment in plan.segments:
         if segment.kind != "character_scene" and segment.start_frame == 0:
-            frame_source(segment, badge, settings, theme, fonts, art, look, pov_still=pov_still)
+            frame_source(
+                segment,
+                badge,
+                settings,
+                theme,
+                fonts,
+                art,
+                look,
+                pov_still=pov_still,
+                moments=moments,
+            )
 
 
 def _print_warnings(warnings: Sequence[str]) -> None:

@@ -10,7 +10,7 @@ import string
 
 from pack_contract.book import Grid, Puzzle
 from pack_contract.errors import PackError
-from pack_contract.story import FACT_SLOTS, Mystery, gives_away
+from pack_contract.story import RICH_FACT_SLOTS, Mystery, gives_away
 
 from kdp_longform.domain.mini_game import GamePlan
 
@@ -27,7 +27,7 @@ def clue_answer(kind: str, mystery: Mystery, index: int) -> str:
     fact = mystery.clues[index]
     if kind == "lineup":
         return fact.names[0] if fact.kind == "not_culprit" else ""
-    pairs = zip(FACT_SLOTS[fact.kind], fact.names, strict=False)
+    pairs = zip(RICH_FACT_SLOTS[fact.kind], fact.names, strict=False)
     return next((name for slot, name in pairs if slot == "place"), "")
 
 

@@ -68,3 +68,12 @@ The rules that bind this design:
 - Synthetic placeholder plates are drawn by code and name themselves in every frame.
 - The shot-pattern check in the repetition guard compares angle and camera path, not the room.
 - Not built: the planner hook that turns a moment into a segment of an episode, and a rig actor in the draft (the draft uses silhouette actors). A missing plate file is refused at render, not at parse.
+
+## Added (2026-12-19): the planner hook and the detective actor
+
+- A moment of beat `opening` or `discovery` is one segment of an acts video. Other beats, and specs without `structure: acts`, are refused.
+- A moment's `narration_lines` are said over it. A line longer than its shots is refused. In an acts spec, `lines.discovery` is allowed when a moment says it.
+- A `detective` actor is the book's cleared rig, drawn with `figure_composer.draw_figure`. A `silhouette` actor is unchanged.
+- The moment frame carries the attribution badge on a panel.
+- `generate --draft --placeholder-plates` draws the code-made plates. A final render refuses the flag.
+- A plate name is `<room>-<angle>`. The room takes underscores, not hyphens: `great_hall-wide`.

@@ -42,6 +42,7 @@ class LicensedPlates:
     def __init__(self, root: Path, approvals: frozenset[tuple[str, str]] = frozenset()) -> None:
         self.folder = root / PLATE_FOLDER
         self.approvals = approvals
+        self.pictures: dict[str, Image.Image] = {}  # one check and one read for each plate
         record = self.folder / "LICENCES.toml"
         try:
             with record.open("rb") as handle:
@@ -51,6 +52,11 @@ class LicensedPlates:
         self.entries = {entry.get("path"): entry for entry in entries}
 
     def image(self, plate: str) -> Image.Image:
+        if plate not in self.pictures:
+            self.pictures[plate] = self._checked(plate)
+        return self.pictures[plate]
+
+    def _checked(self, plate: str) -> Image.Image:
         name = f"{plate}.png"
         entry = self.entries.get(name)
         if entry is None:

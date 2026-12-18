@@ -33,6 +33,7 @@ from kdp_longform.infrastructure.coordinate_composer import CoordinateRoundCompo
 from kdp_longform.infrastructure.fonts import FontRegistry
 from kdp_longform.infrastructure.game_composer import GameComposer
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
+from kdp_longform.infrastructure.moment_stage import MomentStage, moment_frames
 from kdp_longform.infrastructure.pillow_composer import RoundComposer
 from kdp_longform.infrastructure.screen_composer import ScreenComposer
 
@@ -55,12 +56,27 @@ def frame_source(
     art: ArtSet | None = None,
     look: CaseLook | None = None,
     pov_still: Path | None = None,
+    moments: MomentStage | None = None,
 ) -> Callable[[int], Image.Image]:
     """The segment's frames by index. Building it also checks its fonts and its text.
 
     A masked or unmasked POV segment is a HyperFrames clip, never drawn here: this returns its
     beat-7 still, which is what a still check or a segment still should show of it anyway."""
     painter = ArtPainter(art, settings, segment.art_index) if art else None
+    if segment.kind == "moment":
+        if moments is None or segment.moment is None:
+            raise RuntimeError("a moment segment needs its moment and the moment stage")
+        return moment_frames(
+            segment.moment,
+            moments,
+            badge_text,
+            settings,
+            theme,
+            fonts,
+            build_screen_layout(settings, bool(art and art.cover)),
+            art.rig if art else None,
+            painter,
+        )
     if segment.kind == "bumper":
         return BumperComposer(
             segment.title, segment.text, segment.frames, settings, theme, fonts, painter
@@ -131,6 +147,7 @@ class PillowSegmentRenderer:
     look: CaseLook | None = None
     pov_art: ColdOpenArt | None = None  # the rigs, room and fonts of a POV cold open (ADR 0023)
     pov_still: Path | None = None  # its beat-7 still PNG, for the flash, the caption and boards
+    moments: MomentStage | None = None  # the plates and rules of the moment scenes (ADR 0011)
 
     def render(self, job: RenderJob) -> Path:
         segment: SegmentSpec = job.payload
@@ -150,6 +167,7 @@ class PillowSegmentRenderer:
             self.art,
             self.look,
             pov_still=self.pov_still,
+            moments=self.moments,
         )
         return self._pillow_clip(job, segment, make_frame)
 

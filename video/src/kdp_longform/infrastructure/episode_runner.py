@@ -34,6 +34,7 @@ from kdp_longform.infrastructure.audio_pipeline import (
 )
 from kdp_longform.infrastructure.cold_open_page import ColdOpenArt
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
+from kdp_longform.infrastructure.moment_stage import MomentStage
 from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, clear_scenes, write_scenes
 from kdp_longform.infrastructure.segment_cache import SegmentCache, Uncacheable, toolchain
 from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, is_clue_segment
@@ -93,6 +94,7 @@ def render_episode(
     pov_art: ColdOpenArt | None = None,
     pov_still: Path | None = None,
     fresh: bool = False,
+    moments: MomentStage | None = None,
 ) -> EpisodeResult:
     out, work = episode_folders(root, book_slug, episode_id, draft, draft_folder)
     video = out / "video.mp4"
@@ -112,6 +114,7 @@ def render_episode(
         pov_art=pov_art,
         pov_still=pov_still,
         fresh=fresh,
+        moments=moments,
     )
     out.mkdir(parents=True, exist_ok=True)  # with sound, the render wrote only to work/
     sound_result = add_sound(plan, sound, silent, video, work) if sound else None
@@ -165,6 +168,7 @@ def render_video(
     pov_art: ColdOpenArt | None = None,
     pov_still: Path | None = None,
     fresh: bool = False,
+    moments: MomentStage | None = None,
 ) -> RenderStats:
     """Render the segments that the cache does not hold, and join all of them into `video`.
     With `fresh`, render every segment again and keep the new clips (ADR 0026)."""
@@ -186,6 +190,7 @@ def render_video(
         look=look,
         pov_art=pov_art,
         pov_still=pov_still,
+        moments=moments,
     )
     homes = [
         root / settings.character.hyperframes_home,

@@ -59,7 +59,7 @@ pause_ellipsis_s = 0.5
 [mix]
 # Kokoro writes 24 kHz. The mix runs at that rate and ffmpeg resamples once for the output.
 sample_rate = 24000
-voice_db = 0.0
+voice_db = -1.0
 # Beds play in turn and each crossfades into the next, so 24 min never repeats one loop.
 bed_files = ["silent_partner_calm.wav", "calm_ambient_music.wav"]
 bed_db = -30.0

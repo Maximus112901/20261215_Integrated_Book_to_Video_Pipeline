@@ -30,6 +30,7 @@ class ScreenKit:
     speech_s: Callable[[str], float] | None  # None: a silent plan
     lead_s: float
     tail_s: float
+    moments: Callable[[str], None]  # plays the spec's moments of one beat (ADR 0011)
 
 
 def plan_opening(
@@ -38,6 +39,7 @@ def plan_opening(
     """The hook over the crime scene, then the case board with every name."""
     acts = spec.acts
     kit.chapter("Opening")
+    kit.moments("opening")
     kit.screen(
         CaseScreenPlan(
             "opening",
@@ -53,6 +55,7 @@ def plan_opening(
         (*acts.opening, acts.promise, acts.persona),
         PAGE,
     )
+    kit.moments("discovery")
     kit.chapter("Case board")
     kit.board(
         mystery.port,

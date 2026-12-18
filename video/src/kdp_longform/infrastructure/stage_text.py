@@ -127,6 +127,10 @@ class StagePainter:
         lines.append(current)
         return lines
 
+    def paint_badge(self, draw: ImageDraw.ImageDraw) -> None:
+        self.drawn_text.clear()
+        self._draw_badge(draw)
+
     def paint_badge_cover(self, image: Image.Image, t: float) -> None:
         """The bobbing cover thumbnail, drawn on each frame after the cached layers."""
         if self.art is not None and self.art.has_cover:

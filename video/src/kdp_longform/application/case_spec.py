@@ -103,8 +103,11 @@ def parse_case_spec(
     pov_cold_open = read_pov_cold_open(reader, found)
     reveal = _read_reveal(reader, found)
     acts = read_acts(reader, found, puzzles)
-    check_acts_rounds(acts, rounds, host_lines, retold, pov_cold_open, reveal)
     moments = _read_moments(reader, book, found, host_lines, moment_rules)
+    # A line that a moment says is said, so the acts structure does not refuse it as unused.
+    in_moments = {key for moment in moments for key in moment.lines}
+    screen_lines = {key: line for key, line in host_lines.items() if key not in in_moments}
+    check_acts_rounds(acts, rounds, screen_lines, retold, pov_cold_open, reveal)
     reader.finish()
     if pov_cold_open is not None and "discovery" in host_lines:
         # The cold open is the opening. A discovery line would open a second time.

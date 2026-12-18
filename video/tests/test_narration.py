@@ -476,6 +476,7 @@ def test_the_mixer_places_clips_and_ducks_the_bed(tmp_path):
     mix = replace(
         load_audio_settings(AUDIO).mix,
         sample_rate=rate,
+        voice_db=0.0,
         bed_db=0.0,
         duck_db=-20.0,
         attack_s=0.1,
