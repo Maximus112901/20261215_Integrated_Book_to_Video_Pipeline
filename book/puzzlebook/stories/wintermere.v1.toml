@@ -6,6 +6,7 @@
 id = "wintermere.v1"
 authored_by = "llm"
 board_size = 4
+full_board = true
 puzzles_per_mystery = 10
 setting = "a snowbound Victorian country house, Wintermere Hall in the Yorkshire Dales, at Christmas 1893"
 

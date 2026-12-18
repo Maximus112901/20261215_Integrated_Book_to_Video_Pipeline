@@ -163,6 +163,9 @@ class StoryPack(BaseModel):
     companion: CompanionRules | None = None
     # The richer board and the second fact of a clue (ADR 0009). None keeps the base grammar.
     rich: RichRules | None = None
+    # Print the motives, times and methods on the case board and the verdict page too. Off keeps
+    # the three lists every earlier book was printed with.
+    full_board: bool = False
     # The silhouette prologue of each case (root ADR 0010). None means no prologue.
     prologue: PrologueRules | None = None
 
@@ -178,6 +181,12 @@ class StoryPack(BaseModel):
         if self.rich and (self.outline or self.character):
             # The v5 prompt has no outline or character part yet. Add them in a later Slice.
             raise ValueError("a pack with [rich] cannot yet have a character or an outline")
+        return self
+
+    @model_validator(mode="after")
+    def _a_full_board_needs_the_rich_lists(self) -> "StoryPack":
+        if self.full_board and self.rich is None:
+            raise ValueError("a pack with full_board needs a [rich] section")
         return self
 
     @model_validator(mode="after")

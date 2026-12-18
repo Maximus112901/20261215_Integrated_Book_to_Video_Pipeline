@@ -27,6 +27,12 @@ def _prologue_of(value: dict) -> StoryPrologue | None:
     return StoryPrologue(**{key: stored[key] for key in keys if key in stored})
 
 
+def _extra_lists(value: dict) -> list[tuple[str, list[str]]]:
+    """The motives, times and methods of a stored mystery, under their printed headings."""
+    headings = (("Motives", "motives"), ("Times", "windows"), ("Methods", "methods"))
+    return [(heading, value[key]) for heading, key in headings]
+
+
 def _puzzle_tags(value: dict) -> list[list[str]] | None:
     """The prop tags each clue calls for: its place and item names' tags, never the 'plain' tag.
     Suspects have no tag, so a clue naming only a suspect gets none."""
@@ -100,6 +106,7 @@ def story_content(
                 suspects=value["suspects"],
                 places=value["places"],
                 items=value["items"],
+                extra_lists=_extra_lists(value) if pack.full_board else [],
                 hints=value["hints"],
                 first_puzzle=first,
                 puzzle_count=per_mystery,

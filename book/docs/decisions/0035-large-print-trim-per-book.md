@@ -62,3 +62,7 @@ The owner picked version A, "case file", from three sample versions.
 ## Amendment 2 (2026-12-17): words per puzzle and the cover sticker
 - **Words:** a large print book takes `layout.large_print.words_per_puzzle` words a puzzle (12), in place of the plugin's 15 (owner's choice). Other books are unchanged. The grid size stays the book's own `--size`.
 - **Sticker:** a pop cover takes `badges = ["large-print"]`. The build refuses it on a book that is not large print.
+
+## Amendment 3 (2026-12-19): a full case board
+
+A rich pack can set `full_board = true`. The case board then prints the motives, times and methods in a second column, and the verdict page asks for all six answers. Only `wintermere.v1` sets it. Its how-to page says the board lists all six, and the board printed three. `cruise.v4` and `cruise.v5` are also rich and still print three, so that books built with them do not change.

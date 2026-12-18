@@ -6,6 +6,8 @@ Nothing is clipped: a page that would overflow raises, because a cut-off hint is
 refused build.
 """
 
+from dataclasses import replace
+
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
@@ -371,24 +373,41 @@ def draw_case_board(
     y = _wrapped(canvas, geometry, wording.board_intro, y)
     body = geometry.scale.body_pt
     tick = geometry.scale.label_pt + 1  # the side of the box beside a name
-    for label, names in (
-        ("Suspects", mystery.suspects),
-        ("Places", mystery.places),
-        ("Items", mystery.items),
-    ):
-        y = _wrapped(
-            canvas, geometry, label, y - 4, size=geometry.scale.subheading_pt, font=BOLD_FONT
-        )
-        for name in names:
-            if y < geometry.content.y:
-                raise ValueError("The case board does not have room for every name")
-            canvas.rect(geometry.content.x, y - 1, tick, tick)
-            canvas.setFont(BODY_FONT, body)
-            canvas.drawString(geometry.content.x + tick + 8, y, name)
-            y -= body * 1.6
-        y -= 6
+    base = [("Suspects", mystery.suspects), ("Places", mystery.places), ("Items", mystery.items)]
+    columns = [base, mystery.extra_lists] if mystery.extra_lists else [base]
+    width = geometry.content.width / len(columns)
+    top, bottom = y, y
+    for column, lists in enumerate(columns):
+        left = geometry.content.x + column * width
+        area = Rect(left, geometry.content.y, width, geometry.content.height)
+        narrowed = replace(geometry, content=area)
+        y = top
+        for label, names in lists:
+            size = geometry.scale.subheading_pt
+            y = _wrapped(canvas, narrowed, label, y - 4, size=size, font=BOLD_FONT)
+            for name in names:
+                if y < geometry.content.y:
+                    raise ValueError("The case board does not have room for every name")
+                canvas.rect(left, y - 1, tick, tick)
+                canvas.setFont(BODY_FONT, body)
+                canvas.drawString(left + tick + 8, y, name)
+                y -= body * 1.6
+            y -= 6
+        bottom = min(bottom, y)
+    y = bottom
     stamp = _stamp_below(canvas, geometry, "CONFIDENTIAL", y)
     return [_body_used(geometry, y), stamp]
+
+
+def _extra_answers(mystery: StoryMystery) -> list[str]:
+    """The singular of each extra board heading: what the verdict page asks for as well."""
+    return [heading.removesuffix("s") for heading, _ in mystery.extra_lists]
+
+
+def _verdict_asks(mystery: StoryMystery) -> str:
+    extra = [f"the {answer.lower()}" for answer in _extra_answers(mystery)]
+    asks = ["the culprit", "the place", "the item", *extra]
+    return f"{', '.join(asks[:-1])} and {asks[-1]}"
 
 
 def draw_verdict(
@@ -404,7 +423,7 @@ def draw_verdict(
     y = _wrapped(
         canvas,
         geometry,
-        f"Write the culprit, the place and the item. Stuck? The hints start on page {hints_page}.",
+        f"Write {_verdict_asks(mystery)}. Stuck? The hints start on page {hints_page}.",
         y,
     )
     if mystery.prologue:
@@ -415,7 +434,7 @@ def draw_verdict(
     # The line starts after the widest label, which is wider in larger type.
     line_start = left + max(70, stringWidth("Puzzle 000", BODY_FONT, body) + 8)
     row_gap = max(LOG_LINE_PT, body * 1.6)
-    for label in ("Culprit", "Place", "Item"):
+    for label in ("Culprit", "Place", "Item", *_extra_answers(mystery)):
         canvas.setFont(BOLD_FONT, body)
         canvas.drawString(left, y, label)
         canvas.line(line_start, y - 2, right, y - 2)

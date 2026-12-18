@@ -134,6 +134,8 @@ class StoryMystery(BaseModel):
     suspects: list[str]
     places: list[str]
     items: list[str]
+    # Further (heading, names) lists of a full board: motives, times, methods. Empty otherwise.
+    extra_lists: list[tuple[str, list[str]]] = []
     hints: list[str]  # a nudge, a strong hint, the answer
     first_puzzle: int  # book-wide, 0-based
     puzzle_count: int
