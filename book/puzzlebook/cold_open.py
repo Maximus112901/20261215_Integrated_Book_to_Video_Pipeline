@@ -175,7 +175,9 @@ def _solution_problems(sheet: Sheet, value: dict, number: int) -> list[str]:
     for name, key in (("VICTIM", "victim"), ("TIME", "time")):
         if printed.get(key) and sheet.values.get(name) and sheet.values[name] != printed[key]:
             problems.append(f"{name} must match the printed prologue, {printed[key]}")
+    # The printed prologue's victim counts as told: the sheet must repeat it word for word.
     told = " ".join(value.get(key) or "" for key in ("opening", "reveal"))
+    told = f"{told} {printed.get('victim') or ''}"
     if victim and not victim.endswith(ADDED) and not _mentions(told, _ARTICLE.sub("", victim)):
         problems.append("VICTIM is not in the case's opening or reveal; mark it (added)")
     if kind == FAKE_OUT and _mentions(sheet.values.get("REACTION_PLAN", ""), solution["item"]):
@@ -233,8 +235,13 @@ def sheet_problems(text: str, value: dict, number: int) -> list[str]:
     sheet, problems = parse_sheet(text)
     problems += _solution_problems(sheet, value, number)
     problems += _silhouette_problems(sheet, value)
-    for found, what in ((_PRONOUNS, "a gendered pronoun"), (_PRODUCTION, "a production word")):
-        words = sorted({match.group(0).lower() for match in found.finditer(text)})
+    # A case's own names are facts, not production words: a room may be the "Music Room".
+    unnamed = text
+    for name in (*value.get("places", []), *value.get("items", [])):
+        unnamed = re.sub(rf"\b{re.escape(name)}\b", "", unnamed, flags=re.IGNORECASE)
+    checks = ((_PRONOUNS, text, "a gendered pronoun"), (_PRODUCTION, unnamed, "a production word"))
+    for found, searched, what in checks:
+        words = sorted({match.group(0).lower() for match in found.finditer(searched)})
         if words:
             problems.append(f"the sheet holds {what}: {', '.join(words)}")
     return problems

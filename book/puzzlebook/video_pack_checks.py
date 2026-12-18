@@ -35,7 +35,8 @@ _BOARD_LISTS = {
 _SOLUTION_SLOTS = {"culprit": "suspects", "place": "places", "item": "items"}
 # The richer board of ADR 0009 (format 7): its answer keys and the lists they come from.
 _RICH_SOLUTION_SLOTS = {"motive": "motives", "window": "windows", "method": "methods"}
-# Facts that rule a name out, so they can never name part of the answer.
+# Facts that rule out. One name: it can never be part of the answer. A pair ("the Tonic was not
+# warmed"): one half may be the answer, but not both, or the fact denies the answer.
 _RULING_OUT = (
     "not_culprit",
     "not_weapon",
@@ -345,7 +346,7 @@ def _fact_problems(label: str, value: dict, fact: dict, sentence: str) -> list[s
         # Exact and as whole words: "Cook" inside "Cookbook" does not name the Cook.
         if not re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence):
             problems.append(f"{label}: the clue sentence does not name {name!r}")
-    if kind in _RULING_OUT and set(names) & set(value.get("solution", {}).values()):
+    if kind in _RULING_OUT and set(names) <= set(value.get("solution", {}).values()):
         problems.append(f"{label}: a {kind} fact names the solution")
     return problems
 
