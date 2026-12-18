@@ -1,89 +1,335 @@
 [[asset]]
-file = "case-1.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter. The white steam was then filled mid grey."
+file = "scene-1.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-1"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1302
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a footed punch bowl with a wide rim, two curls of steam rising, a ladle resting inside, centred on a plain solid bright green background"
-reference = "case-1.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-1-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-c"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7222
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian man of 1893 with short curly black hair, a rust orange waistcoat over a white shirt with a high stiff collar and a dark tie, navy blue trousers and brown ankle boots, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-1-kit-c.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-1-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-1-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-b"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-1-kit-b.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
 
 [[asset]]
-file = "case-2.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter. One stray light grey shape in the lid was then filled mid grey."
+file = "scene-2.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-2"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1313
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an open jewellery case with a raised lid and an empty cushioned inside, centred on a plain solid bright green background"
-reference = "case-2.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-2-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-2-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-2-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-b"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-2-kit-b.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-c"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7222
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian man of 1893 with short curly black hair, a rust orange waistcoat over a white shirt with a high stiff collar and a dark tie, navy blue trousers and brown ankle boots, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-2-kit-c.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
 
 [[asset]]
-file = "case-3.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+file = "scene-3.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-3"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1323
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an open hymn book with blank pages and a ribbon bookmark, centred on a plain solid bright green background"
-reference = "case-3.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-3-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-3-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-b"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-3-kit-b.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-3-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
 
 [[asset]]
-file = "case-5.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+file = "scene-4.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-5"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1342
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a feather quill pen standing in a round inkwell, centred on a plain solid bright green background"
-reference = "case-5.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-4-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-c"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7222
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian man of 1893 with short curly black hair, a rust orange waistcoat over a white shirt with a high stiff collar and a dark tie, navy blue trousers and brown ankle boots, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-4-kit-c.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-4-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-4-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
 
 [[asset]]
-file = "case-4.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+file = "scene-5.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-4"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1404
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: an upright post box seen at an angle, its hinged front door swung wide open to one side, two plain white envelopes leaning inside the dark opening, centred on a plain solid bright green background"
-reference = "case-4.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-5-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-5-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-c"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7222
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian man of 1893 with short curly black hair, a rust orange waistcoat over a white shirt with a high stiff collar and a dark tie, navy blue trousers and brown ankle boots, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-5-kit-c.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-b"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-5-kit-b.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-5-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
 
 [[asset]]
-file = "case-6.svg"
-source = "FLUX.2 klein 4B in local ComfyUI, traced to vector (ADR 0023, ADR 0024) Fills edited by hand: each of black, dark grey and mid grey moved one step lighter."
+file = "scene-6.svg"
+source = "Composed by pose_scene.py from posed rigs over a background that Claude drew"
 licence = "model-traced"
 commercial_use = true
 
 [[asset.part]]
-name = "case-6"
+name = "auburn-curls-1893"
 model = "FLUX.2 klein 4B fp8"
 model_licence = "Apache-2.0"
-seed = 1411
-prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no text, only black, dark grey, mid grey and white, strong light and dark contrast, large simple shapes, a single object: a tall empty glass bell jar dome, white glass with a light grey edge and a small round knob, standing on a low dark round wooden base, centred on a plain solid bright green background"
-reference = "case-6.png"
-tracer = "tools/image_art/trace.py --grey, vtracer 0.6.15"
+seed = 4404
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, on a plain solid bright green background. The same woman as in the reference image, with the same curly auburn hair, thin burgundy glasses, dark burgundy gloves and brown cross-body bag. She has a clearly drawn face. Change her outfit: her purple coat now reaches all the way down to the ground as a full bell shaped Victorian skirt that completely hides her legs, no tights, no trousers, only the toes of her boots show under the hem. The sleeves are puffed at the shoulder and tight at the forearm. She stands facing the viewer with both arms straight and held away from her body, hands open and empty."
+reference = "scene-6-auburn-curls-1893.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+scope = "scene"
+character = "auburn-curls-1893"
+
+[[asset.part]]
+name = "kit-b"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7211
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian woman of 1893 with black hair pinned up in a high bun, a teal floor length dress with a high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of black shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-6-kit-b.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-c"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7222
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: a young Victorian man of 1893 with short curly black hair, a rust orange waistcoat over a white shirt with a high stiff collar and a dark tie, navy blue trousers and brown ankle boots, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-6-kit-c.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-d"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7231
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian woman of 1893 with white hair tied in a high bun, a mustard yellow floor length dress with a white lace high collar, puffed upper sleeves, a narrow waist and a wide bell skirt that reaches the ground, only the toes of brown shoes showing, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, centred on a plain solid bright green background"
+reference = "scene-6-kit-d.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[[asset.part]]
+name = "kit-a"
+model = "FLUX.2 klein 4B fp8"
+model_licence = "Apache-2.0"
+seed = 7203
+prompt = "Minimal flat vector illustration, shapes defined only by solid colour blocks with crisp edges, absolutely no outlines, no line art, no strokes, no borders, no gradients, no shading, no shadow, no text, a single object: an older Victorian gentleman of 1893 with short grey hair and a grey moustache, a brown frock coat with long tails over a cream waistcoat, a tall white wing collar and dark cravat, dark green trousers and black shoes, with a clearly drawn face, standing facing the viewer in a neutral A-pose: both arms straight and held well away from the body so that no arm touches the clothes, hands open and empty, mouth closed, eyes open looking straight ahead, full body from head to shoes, legs slightly apart with a gap between them, centred on a plain solid bright green background"
+reference = "scene-6-kit-a.png"
+tracer = "posed from the rig by pose_scene.py (ADR 0040)"
+
+[asset.likeness]
+checked_on = 2026-12-19
+checked_by = "claude"
+compared_with = "Claude read each scene at about print size. Each shows only the signed auburn-curls-1893 figure and figures of the signed kit-1893, over shapes that Claude drew. No companion. No logo, text, real person, landmark, famous artwork or trade dress seen. No item, place or hint from the case solution was drawn. One web search for each scene's description showed no matching picture. No reverse image search was run: Claude cannot run one."
+result = "unlike"
