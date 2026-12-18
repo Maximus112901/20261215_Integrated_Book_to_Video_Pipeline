@@ -1,0 +1,50 @@
+# Notes for the video of case 3. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "video"  # "video", "book_only" or "made" (the video exists)
+setting = "The Silent Carol"
+rooms = ["Music Room", "Chapel", "Schoolroom", "Passage"]  # 3 to 5
+mood = ""
+era = "December 1893, an English country house"
+motif = ""  # anything that returns from scene to scene
+kit = "kit-1893"  # the suspects' dress: blank for modern, "kit-1893" for 1893
+
+[[suspect]]
+name = "Niece"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-b"
+head = "kit-b"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Singer"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-d"
+head = "kit-b"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Vicar"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-a"
+head = "kit-a"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Housekeeper"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-d"
+head = "kit-d"
+colour = ""  # blank for the colours as drawn

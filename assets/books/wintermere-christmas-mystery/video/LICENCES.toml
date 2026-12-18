@@ -1,0 +1,26 @@
+# Video records of this book (ADR 0042). Not part of the printed book or its export hashes.
+# An agent writes an [[approval]] only to record one that the owner stated.
+
+[[approval]]
+picture = "scene-1.svg"
+sha256 = "3d6e13f11d0056d9d13142d9a7cfd69393aaa3452ff0ebf9fcc8fac38232264b"
+video_use = true
+video_use_basis = "The owner approved the Wintermere case 1 to 3 scenes for video use on 2026-12-19. The model licence behind the trace is Apache-2.0 as tagged on the FLUX.2-klein-4B card (REFERENCES [139]), which says nothing on who owns outputs or on video use."
+approved_by = "owner"
+approved_on = 2026-12-19
+
+[[approval]]
+picture = "scene-2.svg"
+sha256 = "b529c77565b3eeccd0f3c670b4593e8a44736c10bfa74f1e85c5fd96aea12593"
+video_use = true
+video_use_basis = "The owner approved the Wintermere case 1 to 3 scenes for video use on 2026-12-19. The model licence behind the trace is Apache-2.0 as tagged on the FLUX.2-klein-4B card (REFERENCES [139]), which says nothing on who owns outputs or on video use."
+approved_by = "owner"
+approved_on = 2026-12-19
+
+[[approval]]
+picture = "scene-3.svg"
+sha256 = "53e2433bb9841d5348b528d3ef4d68444e40ed39a6443c7c79fbc283d33725c8"
+video_use = true
+video_use_basis = "The owner approved the Wintermere case 1 to 3 scenes for video use on 2026-12-19. The model licence behind the trace is Apache-2.0 as tagged on the FLUX.2-klein-4B card (REFERENCES [139]), which says nothing on who owns outputs or on video use."
+approved_by = "owner"
+approved_on = 2026-12-19
