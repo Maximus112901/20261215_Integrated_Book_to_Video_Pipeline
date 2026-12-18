@@ -15,7 +15,8 @@ from puzzlebook.compliance.publishing import latest_publish
 from puzzlebook.config import Config
 from puzzlebook.core.models import Book
 from puzzlebook.design.character import series_line
-from puzzlebook.design.kit import load_kit, suspect, suspect_asset
+from puzzlebook.design.kit import KIT_NAME, load_kit, suspect, suspect_asset
+from puzzlebook.design.rig import RIGS_DIR
 from puzzlebook.design.video_art import approval_problem, load_background, video_folder
 from puzzlebook.story import load_pack
 from puzzlebook.video_pack import (
@@ -44,9 +45,13 @@ def _figures_are_current(recorded: list[dict], story_pack: str | None) -> bool:
     suspects = [entry for entry in entries if entry["role"] == "suspect"]
     fresh = character_assets(story_pack) or []
     if suspects:
-        kit = load_kit()
+        # The part paths say which kit: assets/rigs/<kit>/<figure>/<file>.
+        name = suspects[0]["parts"][0]["path"].split("/")[2]
+        if name not in (KIT_NAME, f"{KIT_NAME}-1893"):
+            return False
+        kit = load_kit(RIGS_DIR / name)
         fresh += [
-            suspect_asset(kit, number, entry["name"], suspect(kit, **entry["kit"]))
+            suspect_asset(kit, number, entry["name"], suspect(kit, **entry["kit"]), name)
             for number, entry in enumerate(suspects, 1)
         ]
     return entries == json.loads(json.dumps(fresh))

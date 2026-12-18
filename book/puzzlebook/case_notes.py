@@ -54,11 +54,13 @@ class CaseNotes(BaseModel):
     mood: Text = ""
     era: Text = ""
     motif: Text = ""
+    # The kit the figures come from: blank or "kit" for modern dress, "kit-1893" for period dress.
+    kit: Literal["", "kit", "kit-1893"] = ""
     suspect: list[SuspectNotes]
 
     def filled(self) -> dict:
         """The notes as a pack holds them: the mark and every blank field left out."""
-        notes = self.model_dump(exclude={"use", "suspect"})
+        notes = self.model_dump(exclude={"use", "kit", "suspect"})
         notes["rooms"] = [room for room in self.rooms if room]
         notes["suspects"] = [
             {key: value for key, value in suspect.model_dump().items() if value}
@@ -137,6 +139,7 @@ def render_notes(number: int, value: dict) -> str:
         'mood = ""',
         'era = ""',
         'motif = ""  # anything that returns from scene to scene',
+        'kit = ""  # the suspects\' dress: blank for modern, "kit-1893" for 1893',
     ]
     for name in value.get("suspects", []):
         lines += ["", "[[suspect]]", f"name = {_toml(name)}"]

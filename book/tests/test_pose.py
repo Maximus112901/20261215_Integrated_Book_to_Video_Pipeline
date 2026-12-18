@@ -257,9 +257,23 @@ def test_only_the_files_the_command_writes_belong_to_a_case():
 
 def test_a_figure_that_no_longer_matches_its_files_makes_the_pack_stale(tmp_path, monkeypatch):
     kit = load_kit(build_kit(tmp_path))
-    monkeypatch.setattr(video_status, "load_kit", lambda: kit)
+    monkeypatch.setattr(video_status, "load_kit", lambda folder=None: kit)
     entry = suspect_asset(kit, 1, "Cook", suspect(kit, "kit-one", "kit-two", "blue"))
     recorded = json.loads(json.dumps(entry | {"sheet": {}}))
     assert video_status._figures_are_current([recorded], None)
     recorded["poses"][0]["turns"]["arm_left"] = 99
     assert not video_status._figures_are_current([recorded], None)
+
+
+def test_the_kit_key_picks_the_period_kit_and_the_shown_paths_follow(tmp_path):
+    folder = build_kit(tmp_path)
+    chosen = {"body": "kit-one", "head": "kit-two"}
+    notes = _notes(suspects=[chosen, chosen])
+    modern = suspect_figures(notes, folder)[0][0]
+    assert modern["parts"][0]["path"].startswith("assets/rigs/kit/")
+    notes.kit = "kit-1893"
+    entry = suspect_figures(notes, folder)[0][0]
+    assert entry["parts"][0]["path"].startswith("assets/rigs/kit-1893/")
+    assert "kit" not in notes.filled()  # it says where to read, and the pack takes no new key
+    with pytest.raises(ValueError, match="kit"):
+        CaseNotes.model_validate({"suspect": [], "kit": "kit-1920"})

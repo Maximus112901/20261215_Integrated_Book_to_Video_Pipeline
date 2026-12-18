@@ -38,7 +38,6 @@ from puzzlebook.design.rig import (
 
 KIT_NAME = "kit"
 KIT_DIR = RIGS_DIR / KIT_NAME
-SHOWN_KIT_DIR = f"{SHOWN_RIGS_DIR}/{KIT_NAME}"
 KIT_FILE = "kit.toml"
 PLAIN = "plain"  # the colours as drawn
 GROUPS = ("female", "male")
@@ -253,14 +252,16 @@ def suspect(kit: Kit, body: str, head: str, colour: str = PLAIN) -> Suspect:
     return Suspect(body, head, colour, sources, pieces, kit.figures[body].spec.viewbox)
 
 
-def suspect_asset(kit: Kit, number: int, name: str, chosen: Suspect) -> dict:
+def suspect_asset(
+    kit: Kit, number: int, name: str, chosen: Suspect, kit_name: str = KIT_NAME
+) -> dict:
     """The `assets.characters[]` entry of one suspect: parts of two kit figures. The video project
     applies `recolour` to a part's fills."""
     mapping = recolour(kit, chosen.body, chosen.head, chosen.colour)
     parts = []
     for part_name in sorted(chosen.pieces, key=lambda part: (chosen.pieces[part].z, part)):
         source = chosen.sources[part_name]
-        entry = part_entry(kit.figures[source], part_name, SHOWN_KIT_DIR)
+        entry = part_entry(kit.figures[source], part_name, f"{SHOWN_RIGS_DIR}/{kit_name}")
         recoloured = bool(mapping) and not is_head_part(chosen.pieces, part_name)
         parts.append(entry | ({"recolour": dict(mapping)} if recoloured else {}))
     box = [plain_number(value) for value in chosen.view_box]

@@ -43,7 +43,7 @@ from puzzlebook.design import load_design
 from puzzlebook.design.character import series_line
 from puzzlebook.design.companion import MASTER_ART, companion_folder
 from puzzlebook.design.design_folder import INTERIOR_FOLDER, LICENCES_FILE
-from puzzlebook.design.kit import Suspect, load_kit, suspect, suspect_asset
+from puzzlebook.design.kit import KIT_NAME, Suspect, load_kit, suspect, suspect_asset
 from puzzlebook.design.pose import (
     SHEET_HEIGHT,
     SHEET_WIDTH,
@@ -321,11 +321,12 @@ def suspect_figures(notes: CaseNotes, kit_dir: Path | None = None) -> list[tuple
     chosen = notes.figures()
     if not chosen:
         return []
-    kit = load_kit(kit_dir)
+    name = notes.kit or KIT_NAME
+    kit = load_kit(kit_dir or RIGS_DIR / name)
     found = []
     for number, one in enumerate(chosen, 1):
         figure = suspect(kit, one.body, one.head, one.colour)
-        found.append((suspect_asset(kit, number, one.name, figure), figure))
+        found.append((suspect_asset(kit, number, one.name, figure, name), figure))
     return found
 
 
@@ -652,6 +653,11 @@ def _case_packs(
             try:
                 value = case["story"]["cases"][0]["value"]
                 sheet = load_sheet(sheet_path(root, slug, number), value, number)
+                # The saved prologue is the book's page. The sheet carries it to the video side,
+                # and the pack format has no key for it. A new dict: `value` is shared.
+                case["story"]["cases"][0]["value"] = {
+                    key: item for key, item in value.items() if key != "prologue"
+                }
                 pictures.append((pack_folder / pack_name(number), sheet))
                 for entry in case["assets"]["case_art"]:
                     name = f"case-{number:03}.png"
