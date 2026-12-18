@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "book_slug": "wintermere-christmas-mystery",
+  "mystery": 3,
+  "setting_type": "school",
+  "palette": "wine_gold",
+  "frame_style": "wood",
+  "motif": "",
+  "opening_props": [
+    "bookshelf",
+    "window",
+    "desk"
+  ],
+  "puzzle_props": [
+    [
+      "window",
+      "desk",
+      "bookshelf"
+    ],
+    [
+      "musicstand",
+      "desk",
+      "bookshelf"
+    ],
+    [
+      "bookshelf",
+      "window",
+      "desk"
+    ],
+    [
+      "arch",
+      "window",
+      "desk"
+    ],
+    [
+      "musicstand",
+      "desk",
+      "bookshelf"
+    ],
+    [
+      "bookshelf",
+      "window",
+      "desk"
+    ],
+    [
+      "window",
+      "desk",
+      "bookshelf"
+    ],
+    [
+      "desk",
+      "bookshelf",
+      "window"
+    ],
+    [
+      "bookshelf",
+      "window",
+      "desk"
+    ],
+    [
+      "door",
+      "window",
+      "desk"
+    ]
+  ],
+  "suspect_props": {
+    "Niece": "none",
+    "Singer": "none",
+    "Vicar": "none",
+    "Housekeeper": "keys"
+  }
+}

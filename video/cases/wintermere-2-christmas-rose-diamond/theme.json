@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "book_slug": "wintermere-christmas-mystery",
+  "mystery": 2,
+  "setting_type": "manor",
+  "palette": "forest_brass",
+  "frame_style": "wood",
+  "motif": "",
+  "opening_props": [
+    "window",
+    "bookshelf",
+    "lamp"
+  ],
+  "puzzle_props": [
+    [
+      "bookshelf",
+      "lamp",
+      "window"
+    ],
+    [
+      "mirror",
+      "lamp",
+      "window"
+    ],
+    [
+      "window",
+      "bookshelf",
+      "lamp"
+    ],
+    [
+      "bookshelf",
+      "lamp",
+      "window"
+    ],
+    [
+      "lamp",
+      "window",
+      "bookshelf"
+    ],
+    [
+      "window",
+      "bookshelf",
+      "lamp"
+    ],
+    [
+      "bookshelf",
+      "lamp",
+      "window"
+    ],
+    [
+      "lamp",
+      "window",
+      "bookshelf"
+    ],
+    [
+      "window",
+      "bookshelf",
+      "lamp"
+    ],
+    [
+      "bookshelf",
+      "lamp",
+      "window"
+    ]
+  ],
+  "suspect_props": {
+    "Banker": "none",
+    "Niece": "none",
+    "Maid": "apron",
+    "Painter": "brush"
+  }
+}
