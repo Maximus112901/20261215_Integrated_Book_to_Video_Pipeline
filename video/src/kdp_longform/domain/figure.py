@@ -32,6 +32,7 @@ def figure_parts(
     expression: str | None = None,
     *,
     blend: float = 1.0,
+    from_pose: str = "stand",
     picks: Mapping[str, str] | None = None,
     lift: float = 0.0,
     extra_turns: Mapping[str, float] | None = None,
@@ -40,13 +41,13 @@ def figure_parts(
 
     The dog has no expressions, so it is drawn with `expression` None.
 
-    `blend` below 1 stands between the "stand" pose and `pose`. `picks` swaps parts on top of
-    the face, such as a talking mouth. A pick the figure does not have is left out. `lift` moves
-    the head and the arms down by that many viewbox units. `extra_turns` adds degrees to single
-    parts, such as the tail of a sitting dog.
+    `blend` below 1 stands between `from_pose` and `pose`, and a little above 1 overshoots.
+    `picks` swaps parts on top of the face, such as a talking mouth. A pick the figure does not
+    have is left out. `lift` moves the head and the arms down by that many viewbox units.
+    `extra_turns` adds degrees to single parts, such as the tail of a sitting dog.
     """
     target = character.pose(pose)
-    base = character.pose("stand") if blend < 1 else target
+    base = character.pose(from_pose) if blend != 1 else target
     # Hands and draw order change halfway through a gesture.
     chosen = target if blend >= 0.5 else base
     swaps = dict(chosen.swaps)

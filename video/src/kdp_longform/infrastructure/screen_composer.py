@@ -367,8 +367,11 @@ class ScreenComposer(StagePainter):
         box = Rect(lead_box.x - 24, lead_box.y - 8, lead_box.w + 48, bottom - lead_box.y + 24)
         self.scenery.panel(image, box, self.color("panel"))
 
-    def frame(self, t: float) -> Image.Image:
+    def frame(self, t: float, moving: bool = True) -> Image.Image:
+        """With `moving` False, the frame holds only what a story page cuts into layers
+        (ADR 0028): no bar and no idle motion, which the page draws itself."""
         state = screen_state_at(self.plan, t)
+        idle = t if moving else 0.0
         hint = self.plan.kind == "hint"
         odd = self.plan.kind == "odd_one_out"
         seconds = math.ceil(state.remaining_s) if hint else 0
@@ -390,7 +393,7 @@ class ScreenComposer(StagePainter):
             self._last = (key, content)
         image = self._last[1].copy()
         if self._hook_art:
-            image = self.art.hook_frame(t, self.plan.duration_s, self.plan.kind == "outro")
+            image = self.art.hook_frame(idle, self.plan.duration_s, self.plan.kind == "outro")
             image.paste(self._last[1], (0, 0), self._scrim)
         draw = ImageDraw.Draw(image)
         if self.plan.kind == "board":
@@ -400,11 +403,13 @@ class ScreenComposer(StagePainter):
         if self._cards:
             self._paint_icons(image, state, sharp)
         if self.scenery is not None:
-            self._paint_faces(image, state, t)
+            self._paint_faces(image, state, idle)
         if self.plan.kind in PROMO_KINDS:
-            self.art.paint_cover(image, self.layout.cover, t)
+            self.art.paint_cover(image, self.layout.cover, idle)
         if self.plan.kind == "end":
-            self._draw_slot_frames(draw, t)
+            self._draw_slot_frames(draw, idle)
+        if not moving:
+            return image
         low = hint and state.remaining_s <= self.settings.timer.low_time_s
         # No minimum width: a bar that stops shrinking near the end would freeze the picture.
         self._draw_bar(

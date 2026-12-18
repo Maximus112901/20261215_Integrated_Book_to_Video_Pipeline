@@ -303,9 +303,16 @@ def test_an_approval_never_overrides_a_refusal(tmp_path):
         ArtLicences(tmp_path, approvals(tmp_path, asset)).check_case_video(asset)
 
 
-def test_the_stored_approvals_name_the_two_scenes_only():
+def test_the_stored_approvals_name_the_two_scenes_and_the_plates_only():
     stored = load_art_approvals(Path(__file__).parents[1] / "config" / "art-approvals.toml")
-    assert sorted(path.rsplit("/", 1)[1] for path, _ in stored) == ["scene-1.svg", "scene-2.svg"]
+    plates = [  # the owner approved these on 2026-12-19 (batch plates-001)
+        f"{room}-{angle}.png"
+        for room in ("dressing_room", "great_hall", "music_room")
+        for angle in ("close", "medium", "wide")
+    ] + ["wintermere_exterior-medium.png", "wintermere_exterior-wide.png"]
+    assert sorted(path.rsplit("/", 1)[1] for path, _ in stored) == sorted(
+        [*plates, "scene-1.svg", "scene-2.svg"]
+    )
 
 
 # ----- equal treatment of suspects --------------------------------------------------------------

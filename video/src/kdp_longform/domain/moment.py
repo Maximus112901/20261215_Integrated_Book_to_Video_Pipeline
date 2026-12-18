@@ -18,6 +18,7 @@ EFFECTS = (
     "lamp_swing",
     "shadow_cross",
     "vignette",
+    "snow",
 )
 # The planner's story beats a moment may fill.
 BEATS = ("opening", "discovery", "clue", "lineup", "reveal", "solution")

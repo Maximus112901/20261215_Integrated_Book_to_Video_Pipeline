@@ -69,7 +69,7 @@ class GameComposer(StagePainter):
         at = (box.x + (box.w - font.getlength(text)) / 2, box.y)
         self.drawn_text.append(self._record(name, draw, at, text, font, box, fill=color))
 
-    def frame(self, t: float) -> Image.Image:
+    def frame(self, t: float, moving: bool = True) -> Image.Image:
         state = screen_state_at(self.plan, t)
         revealed = t >= self.plan.answer_at_s
         seconds = 0 if revealed else math.ceil(self.plan.answer_at_s - t)
@@ -79,7 +79,9 @@ class GameComposer(StagePainter):
             self._last = ((seconds, revealed), content)
         image = self._last[1].copy()
         if self.game.kind == "lineup" and self.scenery is not None:
-            self._paint_suspects(image, t, revealed)
+            self._paint_suspects(image, t if moving else 0.0, revealed)
+        if not moving:
+            return image
         draw = ImageDraw.Draw(image)
         low = not revealed and seconds <= self.settings.timer.low_time_s
         share = state.remaining_s / self.plan.duration_s

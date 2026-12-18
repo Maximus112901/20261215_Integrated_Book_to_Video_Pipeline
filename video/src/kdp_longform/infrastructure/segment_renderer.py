@@ -33,9 +33,11 @@ from kdp_longform.infrastructure.coordinate_composer import CoordinateRoundCompo
 from kdp_longform.infrastructure.fonts import FontRegistry
 from kdp_longform.infrastructure.game_composer import GameComposer
 from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
+from kdp_longform.infrastructure.moment_page import write_moment_project
 from kdp_longform.infrastructure.moment_stage import MomentStage, moment_frames
 from kdp_longform.infrastructure.pillow_composer import RoundComposer
 from kdp_longform.infrastructure.screen_composer import ScreenComposer
+from kdp_longform.infrastructure.story_page import write_story_project
 
 
 def is_clue_segment(segment: SegmentSpec) -> bool:
@@ -44,6 +46,36 @@ def is_clue_segment(segment: SegmentSpec) -> bool:
         segment.kind == "case_screen"
         and segment.round_plan is not None
         and segment.round_plan.kind == "clue"
+    )
+
+
+def _has_gsap(runner: HyperFramesRunner | None) -> bool:
+    """Without the install, a moment or a story screen is drawn by Pillow. A real render checks
+    the install first and fails (`main._check_segments`), so only tests take that path."""
+    return runner is not None and runner.gsap.is_file()
+
+
+def is_story_segment(segment: SegmentSpec) -> bool:
+    """A story screen on the HyperFrames engine (ADR 0028). The spot-the-difference game shows
+    grid cells, so it stays on Pillow, as every puzzle round does."""
+    plan = segment.round_plan
+    return (
+        segment.kind == "case_screen"
+        and plan is not None
+        and plan.kind not in ("clue", "pov_caption")
+        and not (plan.game is not None and plan.game.rows)
+    )
+
+
+def uses_hyperframes(segment: SegmentSpec, has_look: bool) -> bool:
+    """A segment whose clip HyperFrames draws, so it costs the capture workers. A case without a
+    theme has no look, and Pillow draws its story screens."""
+    if segment.kind == "pov_cold_open":
+        return segment.pov_cold_open is not None and segment.pov_cold_open.mode != FLASH
+    return (
+        segment.kind in ("character_scene", "moment")
+        or is_clue_segment(segment)
+        or (has_look and is_story_segment(segment))
     )
 
 
@@ -81,8 +113,6 @@ def frame_source(
         return BumperComposer(
             segment.title, segment.text, segment.frames, settings, theme, fonts, painter
         ).frame
-    scenery = CaseScenery(look, segment.backdrop, settings.case_look) if look else None
-    extra = {"scenery": scenery} if scenery else {}
     screen_layout = build_screen_layout(settings, bool(art and art.cover))
     if segment.kind == "pov_cold_open" and segment.pov_cold_open is not None:
         flash = PovFlashComposer(
@@ -113,6 +143,27 @@ def frame_source(
             art=painter,
         )
         return lambda index: caption.frame((segment.start_frame + index) / settings.stage.fps)
+    composer = segment_composer(
+        segment, badge_text, settings, theme, fonts, art, painter, look, pov_still
+    )
+    fps = settings.stage.fps
+    return lambda index: composer.frame((segment.start_frame + index) / fps)
+
+
+def segment_composer(
+    segment: SegmentSpec,
+    badge_text: str,
+    settings: VideoSettings,
+    theme: ThemeSkin,
+    fonts: FontRegistry,
+    art: ArtSet | None,
+    painter: ArtPainter | None,
+    look: CaseLook | None,
+    pov_still: Path | None,
+):
+    """The composer of a round or a case screen. A story page cuts its layers from it too."""
+    scenery = CaseScenery(look, segment.backdrop, settings.case_look) if look else None
+    extra = {"scenery": scenery} if scenery else {}
     if segment.kind == "case_screen":
         screens = {
             "clue": ClueSceneComposer,
@@ -121,17 +172,13 @@ def frame_source(
         kind = screens.get(segment.round_plan.kind, ScreenComposer)
         if kind is ScreenComposer and pov_still is not None:
             extra["pov_still"] = pov_still
-        layout = screen_layout
+        layout = build_screen_layout(settings, bool(art and art.cover))
     else:
         kind = {"case_round": CaseRoundComposer, "coordinate_round": CoordinateRoundComposer}.get(
             segment.kind, RoundComposer
         )
         layout = build_layout(settings, bool(art and art.scenes))
-    composer = kind(
-        segment.round_plan, badge_text, settings, theme, fonts, layout, painter, **extra
-    )
-    fps = settings.stage.fps
-    return lambda index: composer.frame((segment.start_frame + index) / fps)
+    return kind(segment.round_plan, badge_text, settings, theme, fonts, layout, painter, **extra)
 
 
 @dataclass(frozen=True)
@@ -157,6 +204,10 @@ class PillowSegmentRenderer:
             return self._render_pov(job, segment)
         if is_clue_segment(segment) and self.look is not None and self.hyperframes is not None:
             return self._render_clue(job, segment)
+        if segment.kind == "moment" and _has_gsap(self.hyperframes):
+            return self._render_moment(job, segment)
+        if is_story_segment(segment) and self.look is not None and _has_gsap(self.hyperframes):
+            return self._render_story(job, segment)
         fonts = FontRegistry(self.font_folder)
         make_frame = frame_source(
             segment,
@@ -246,6 +297,62 @@ class PillowSegmentRenderer:
             badge_text=self.badge_text,
             gsap=self.hyperframes.gsap,
             cover=Path(self.art.cover.source) if self.art and self.art.cover else None,
+        )
+        self._finish_clip(job, segment, raw)
+        return self.work_folder / f"{job.key}.mp4"
+
+    def _render_story(self, job: RenderJob, segment: SegmentSpec) -> Path:
+        """HyperFrames moves the layers that the screen's composer draws (ADR 0028)."""
+        assert self.look is not None and self.hyperframes is not None
+        project = self.work_folder / f"{job.key}_page"
+        raw = self.work_folder / f"{job.key}_raw.mp4"
+        layout = build_screen_layout(self.settings, bool(self.art and self.art.cover))
+        composer = segment_composer(
+            segment,
+            self.badge_text,
+            self.settings,
+            self.theme,
+            FontRegistry(self.font_folder),
+            self.art,
+            ArtPainter(self.art, self.settings, segment.art_index) if self.art else None,
+            self.look,
+            self.pov_still,
+        )
+        write_story_project(
+            project,
+            composer,
+            segment.round_plan,
+            frames=segment.frames,
+            first_frame=segment.start_frame,  # a long screen is cut into parts that must join
+            settings=self.settings,
+            theme=self.theme,
+            layout=layout,
+            gsap=self.hyperframes.gsap,
+            seed=self.settings.character.seed,
+        )
+        self._finish_clip(job, segment, raw)
+        return self.work_folder / f"{job.key}.mp4"
+
+    def _render_moment(self, job: RenderJob, segment: SegmentSpec) -> Path:
+        """HyperFrames draws one moment (ADR 0028)."""
+        if segment.moment is None or self.moments is None:
+            raise RuntimeError("a moment segment needs its moment and the moment stage")
+        project = self.work_folder / f"{job.key}_page"
+        raw = self.work_folder / f"{job.key}_raw.mp4"
+        write_moment_project(
+            project,
+            segment.moment,
+            frames=segment.frames,
+            stage=self.moments,
+            badge_text=self.badge_text,
+            settings=self.settings,
+            theme=self.theme,
+            fonts=FontRegistry(self.font_folder),
+            layout=build_screen_layout(self.settings, bool(self.art and self.art.cover)),
+            rig=self.art.rig if self.art else None,
+            art=ArtPainter(self.art, self.settings, segment.art_index) if self.art else None,
+            gsap=self.hyperframes.gsap,
+            accent=self.theme.colors["accent"],
         )
         self._finish_clip(job, segment, raw)
         return self.work_folder / f"{job.key}.mp4"

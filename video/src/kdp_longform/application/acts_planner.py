@@ -114,6 +114,7 @@ def plan_ending(
             f"{port} · the words you found",
             screens.update_s,
             text=found,
+            flourish=True,
         ),
         sound=PAGE,
     )
@@ -148,6 +149,7 @@ def plan_ending(
             lead=mystery.hints[-1],
             text=mystery.reveal,
             answer=answer,
+            flourish=True,
         ),
         (spec.retold["reveal"],),
         CHIME,
@@ -195,5 +197,12 @@ def _plan_vote(
         duration_s = max(duration_s, asked_s + closing_s)
         kit.speak((closing,), duration_s - closing_s)
     kit.screen(
-        CaseScreenPlan("hint", title, mystery.port, duration_s, text=" · ".join(mystery.suspects))
+        CaseScreenPlan(
+            "hint",
+            title,
+            mystery.port,
+            duration_s,
+            text=" · ".join(mystery.suspects),
+            flourish=True,
+        )
     )

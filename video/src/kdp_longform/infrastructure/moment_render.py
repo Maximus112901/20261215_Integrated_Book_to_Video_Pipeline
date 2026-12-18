@@ -128,6 +128,15 @@ def _effect(
         for _ in range(round(90 * intensity)):
             x, y = rng.random() * width, (rng.random() + t / moment.seconds * 3) % 1 * height
             pen.line((x, y, x - 6, y + 26), fill=(200, 215, 235, 120), width=1)
+    elif name == "snow":
+        for _ in range(round(140 * intensity)):
+            x, y, fall = rng.random(), rng.random(), rng.choice((1, 2))
+            px = (x + 0.015 * math.sin(phase * fall + y * 9)) % 1 * width
+            py = (y + t / moment.seconds * fall) % 1 * height
+            radius = 1.5 + rng.random() * 2.5
+            pen.ellipse(
+                (px - radius, py - radius, px + radius, py + radius), fill=(245, 248, 255, 190)
+            )
     elif name == "smoke":
         for _ in range(round(8 * intensity)):
             x, y = rng.random(), rng.random()

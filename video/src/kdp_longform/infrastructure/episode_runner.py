@@ -23,7 +23,6 @@ from kdp_longform.application.upload_text import (
 )
 from kdp_longform.domain.art import ArtSet
 from kdp_longform.domain.case_look import CaseLook
-from kdp_longform.domain.cold_open_plan import FLASH
 from kdp_longform.domain.episode_plan import EpisodePlan, SegmentSpec
 from kdp_longform.domain.settings import ThemeSkin, VideoSettings
 from kdp_longform.infrastructure.audio_pipeline import (
@@ -37,7 +36,7 @@ from kdp_longform.infrastructure.hyperframes_runner import HyperFramesRunner
 from kdp_longform.infrastructure.moment_stage import MomentStage
 from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, clear_scenes, write_scenes
 from kdp_longform.infrastructure.segment_cache import SegmentCache, Uncacheable, toolchain
-from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, is_clue_segment
+from kdp_longform.infrastructure.segment_renderer import PillowSegmentRenderer, uses_hyperframes
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir
 
 
@@ -207,15 +206,7 @@ def render_video(
             clips[position] = target
             continue
         # A scene uses the capture workers of HyperFrames, so it costs that many slots.
-        heavy = (
-            segment.kind == "character_scene"
-            or is_clue_segment(segment)
-            or (
-                segment.kind == "pov_cold_open"
-                and segment.pov_cold_open is not None
-                and segment.pov_cold_open.mode != FLASH
-            )
-        )
+        heavy = uses_hyperframes(segment, look is not None)
         cost = min(slots, settings.character.hyperframes_workers) if heavy else 1
         jobs.append(RenderJob(name, cost, segment))
         positions.append(position)

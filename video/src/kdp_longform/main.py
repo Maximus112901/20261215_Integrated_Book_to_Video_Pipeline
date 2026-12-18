@@ -176,7 +176,11 @@ from kdp_longform.infrastructure.repetition_files import load_repetition_rules, 
 from kdp_longform.infrastructure.scene_files import SCENE_FOLDER, SHEET_NAME, scene_report
 from kdp_longform.infrastructure.scene_still import render_scene_still
 from kdp_longform.infrastructure.script_files import load_script_rules
-from kdp_longform.infrastructure.segment_renderer import frame_source, is_clue_segment
+from kdp_longform.infrastructure.segment_renderer import (
+    frame_source,
+    is_clue_segment,
+    uses_hyperframes,
+)
 from kdp_longform.infrastructure.shared_assets import audio_dir, fonts_dir, project_root
 from kdp_longform.infrastructure.sound_maker import make_sounds
 from kdp_longform.infrastructure.stem_decoder import decode_stem
@@ -759,7 +763,9 @@ def _script(args: argparse.Namespace, grid_sizes: frozenset[int]) -> int:
     if mode != CASE_MODE:
         raise PackError("spec", "only a case file video has a script")
     book = load_imported_book(root, slug, grid_sizes)
-    spec = parse_case_spec(spec_text, book)
+    spec = parse_case_spec(
+        spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
+    )
     if spec.acts is None:
         raise PackError("spec", "`script` reads an acts spec (structure: acts)")
     settings = load_video_settings(root / "config" / "video.toml")
@@ -1404,7 +1410,9 @@ def _approve(spec_path: Path, root: Path, grid_sizes: frozenset[int]) -> int:
     book = load_imported_book(root, slug, grid_sizes)
     if mode == CASE_MODE and json.loads(spec_text).get("structure") == "acts":
         settings = load_video_settings(root / "config" / "video.toml")
-        spec = parse_case_spec(spec_text, book)
+        spec = parse_case_spec(
+            spec_text, book, moment_rules=load_moment_rules(root / "config" / "moments.toml")
+        )
         _require_script(_script_report(root, book, spec, spec_text, settings)[1])
     digest = content_digest(spec_text, book)
     record = approval_record(raw, datetime.date.today().isoformat(), digest)
@@ -1714,7 +1722,8 @@ def _check_segments(
     """Build each composer once, so a missing font or long text fails before any worker starts."""
     fonts = FontRegistry(fonts_dir(root))
     if any(
-        segment.kind == "character_scene" or is_clue_segment(segment) for segment in plan.segments
+        uses_hyperframes(segment, look is not None) and segment.kind != "pov_cold_open"
+        for segment in plan.segments
     ):
         HyperFramesRunner(
             root / settings.character.hyperframes_home, settings.character.hyperframes_workers

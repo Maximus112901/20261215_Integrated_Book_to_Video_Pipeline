@@ -154,6 +154,15 @@ The page loads `gsap.min.js` from the copy in its own folder, never from a CDN. 
 - Asset paths must be relative with no `..`. The adapter also resolves each path and refuses any that leave the pack folder.
 - No network call exists. Nothing leaves the machine.
 
+## Story screens and moments on HyperFrames (ADR 0028)
+
+A render with the HyperFrames install draws every story screen and every moment as a page. Puzzle rounds, the coordinate break and the spot-the-difference break stay on Pillow.
+
+- **Story screen:** `infrastructure/story_page.py` asks the screen's composer for its picture at each moment something new appears. It keeps the changed pixels as one layer each, and `templates/story/` brings them in. The layers over the background give the composer's picture again (tested). The page adds snow, warm light, the bar, the badge cover's bob, and a swipe with burst lines on the vote and reveal screens.
+- **Moment:** `domain/moment_motion.py` eases poses, walk bob, blink, breathing and reactions. `infrastructure/moment_page.py` writes every frame's camera and rig parts for `templates/moment/`. A surprised discovery adds a close-up cut-in of the detective.
+- A screen longer than `render.max_segment_s` is cut into parts. Each part gets its first frame, so it does not repeat its entrances.
+- `generate` checks the HyperFrames install before it renders. Stills (`still --screen`) stay Pillow frames.
+
 ## Moments (ADR 0011, D1)
 
-`domain/moment.py` holds the closed lists, the camera path math and keyframe actors. `application/moment_block.py` reads the spec's `moments` block strictly. `infrastructure/moment_render.py` draws a frame at time `t` with Pillow and checks a loop. `LicensedPlates` refuses a plate with no licence entry or approval. A moment is not yet planned into an episode.
+`domain/moment.py` holds the closed lists, the camera path math and keyframe actors. `application/moment_block.py` reads the spec's `moments` block strictly. `infrastructure/moment_render.py` draws a frame at time `t` with Pillow and checks a loop. `LicensedPlates` refuses a plate with no licence entry or approval. An acts video plays the moments of the `opening` and `discovery` beats.

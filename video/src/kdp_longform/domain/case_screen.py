@@ -54,6 +54,7 @@ class CaseScreenPlan:
     # Kind "pov_cold_open": the masked opening, the flash or the replay (ADR 0023). On a board:
     # only its mode and kind are read, for the beat-7 still card.
     pov_cold_open: PovColdOpenPlan | None = None
+    flourish: bool = False  # the vote and the reveal get a slanted swipe and burst lines
 
     @property
     def appearing(self) -> int:

@@ -57,12 +57,16 @@ def pick_printed_grid_id(puzzle: Puzzle) -> str:
     return printed[0].grid_id
 
 
-def pick_spotlights(puzzle: Puzzle, grid_id: str, count: int, seed: int) -> list[str]:
+def pick_spotlights(
+    puzzle: Puzzle, grid_id: str, count: int, seed: int, used: frozenset[str] = frozenset()
+) -> list[str]:
     """`count` placed words of the grid, in listed order. They differ in direction and length
-    where the grid allows. The same seed gives the same words, and every word is the pack's."""
+    where the grid allows. The same seed gives the same words, and every word is the pack's.
+    A word in `used` is left out: two puzzles can hold the same word, and its call would repeat."""
     grid = next(item for item in puzzle.grids if item.grid_id == grid_id)
     candidates = list(grid.placements)
     random.Random(f"{seed}-{puzzle.position}").shuffle(candidates)
+    candidates = [item for item in candidates if item.display not in used]
     chosen: list[Placement] = []
     while candidates and len(chosen) < count:
         directions = {(item.dr, item.dc) for item in chosen}
@@ -205,6 +209,7 @@ def draft_case_episode(
     sizes = screens.grid_by_puzzle
     spotlit = screens.spotlights_per_puzzle
     rounds = []
+    called: set[str] = set()  # the timed words so far
     for i, puzzle in enumerate(find_mystery(book, mystery)[1]):
         if themed:
             grid_id = pick_printed_grid_id(puzzle)
@@ -237,8 +242,9 @@ def draft_case_episode(
                         for key, purpose in SPOTLIGHT_LINES.items()
                     },
                 }
-                for word in pick_spotlights(puzzle, grid_id, spotlit, seed)
+                for word in pick_spotlights(puzzle, grid_id, spotlit, seed, frozenset(called))
             ]
+            called.update(item["word"] for item in entry["spotlights"])
         rounds.append(entry)
     puzzles = find_mystery(book, mystery)[1]
     found = find_mystery(book, mystery)[0]

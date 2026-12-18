@@ -13,7 +13,7 @@ The first Wintermere pilot drew its moment scene with Pillow. The owner saw it a
 2. **Puzzle rounds stay on Pillow.** A puzzle round is any frame that shows printed grid cells: the grid, word bank, timer, highlights, the coordinate break and the spot-the-difference break.
 3. **Python keeps the facts and the layout.** For a story screen, Python lists the layers: a picture, its box, its start time and its entrance. One shared page plays the list. The page holds no rule and no text of its own.
 4. **A moment has its own page.** Python computes the pose of the rig for every frame and eases between keyframes. GSAP moves the camera, the light, the particles and the props.
-5. **A Pillow screen stays until its new page passes its tests.** Then the Pillow path for that screen goes.
+5. **The Pillow composers stay.** A screen's composer draws the layers of its page, so each fact has one drawing path. The Pillow moment renderer also stays, for the loop check, stills and tests without the HyperFrames install.
 6. **Ace Attorney touches, used lightly:** slanted panels, burst lines and a close-up cut-in, only at the discovery, the vote and the reveal. The art is our own.
 
 ## Alternatives considered
