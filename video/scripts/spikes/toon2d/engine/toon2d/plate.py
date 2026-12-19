@@ -11,7 +11,7 @@ import skia
 from .scene import Layer
 
 
-def build_plate(mood, cache_dir, image, w=2600.0, cx=640.0, floor_y=1650.0, floor=0.78, z=0.98):
+def build_plate(mood, cache_dir, image, w=2600.0, cx=640.0, floor_y=1650.0, floor=0.70, z=0.98):
     """image: path to a 16:9 PNG or JPG. w: world width it covers. cx: world x of its centre.
     floor / floor_y: how far down the picture the floor line the actors stand on is (0..1),
     and the world y that line sits at (the storyboard feet are at about 1620 to 1760)."""

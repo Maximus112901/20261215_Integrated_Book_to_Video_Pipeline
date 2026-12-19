@@ -14,8 +14,8 @@ keeps that scene's painted set.
 
 Layout rules the engine needs (they are in every prompt):
 
-- The floor the cast stands on runs the full width and its far edge sits about 78% of the way down.
-  The bottom 22% is plain floor, empty.
+- The floor the cast stands on runs the full width and its far edge sits about 70% of the way down.
+  The bottom 30% is plain floor, empty.
 - Straight-on, eye-level view. No people, animals or readable text.
 - The detective and suspects are flat vector figures with no outlines, so the pictures use the same
   flat solid colour blocks. Make the first picture, then ask Gemini for the rest "in exactly the
