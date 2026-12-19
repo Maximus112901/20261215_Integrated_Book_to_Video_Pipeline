@@ -63,7 +63,16 @@ the rigs drawn in 4 of the sets. The full Tidewater render with them has not run
 A set named `plate` draws one picture instead of a painted set, at the picture's own resolution
 (`Layer.sc`), with the same camera, parallax and actors. `apply_plates.py` swaps the pictures named
 in `tidewater/gemini_prompts.md` into a storyboard and points number frames at the cast. Stand-in
-pictures loaded and drew in stills. The camera beats were tuned for the painted portrait sets, so
-some frames still run past the picture's edge, cut the figures at the waist or put a caption on a
-face. That needs its own landscape pass, and it is not done.
+pictures loaded and drew in stills.
+
+## Landscape camera pass and the first full render (2026-12-19)
+
+`inside_set` clamped the camera to a 1920x1080 world, but the sets and actors live in the 1080x1920
+portrait world, so figures were framed waist-up and low. It now takes a scene's own `bounds` (a
+plate's world rectangle, written by `apply_plates.py`) or the portrait bounds. The frame windows are
+sized for the 440-unit rigs, `H_MIN` is 640 and `CAP_Y` is 0.88, so captions sit over the legs.
+With the owner's five Gemini pictures (1344x756 each) the full Tidewater video rendered: 120.8 s,
+1920x1080, 61 segments in about 2.5 min on 4 cores, `check` passed (no cut faces, -14.0 LUFS, true
+peak -1.6 dBTP; only the Shorts-length warning). Some close shots still cut the legs, and the
+pictures are upscaled about 2x in close frames. No licence record exists for the pictures yet.
 

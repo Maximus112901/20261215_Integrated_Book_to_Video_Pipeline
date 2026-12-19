@@ -40,7 +40,7 @@ def draw_text(cv, s, cx, baseline, size, col='#ffffff', outline=None, ow=0.0, al
 
 # ----------------------------------------------------------------------------- captions
 CAP_SIZE = 84            # ~7.8% of 1080 width
-CAP_Y = 0.70             # centre of the caption block, fraction of height
+CAP_Y = 0.88             # centre of the caption block, fraction of height
 CAP_MAX_W = 900          # inside the Shorts safe zone (90 px side margins)
 
 

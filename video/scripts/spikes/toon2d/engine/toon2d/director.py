@@ -43,19 +43,20 @@ def resolve_frame(fr, cast, default=(540, 960, 1080)):
         xs = [c['x'] for c in cast] or [540]
         ys = [c['y'] - 300 * c.get('scale', 1) for c in cast] or [960]
         sc = max([c.get('scale', 1) for c in cast] or [1])
-        w = max(xs) - min(xs) + 700 * sc
-        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 120 * sc, max(900 * sc, w * 9 / 16))  # 16:9 window
+        w = max(xs) - min(xs) + 600 * sc
+        # 16:9 window; the rigs are about 440 units tall, so 650 keeps the whole figure large in frame
+        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 100 * sc, max(650 * sc, w * 9 / 16))
     for c in cast:
         if c['id'] == fr:
             s = c.get('scale', 1)
-            return (float(c['x']), float(c['y'] - 330 * s), 850.0 * s)  # 16:9: a figure needs far less height
+            return (float(c['x']), float(c['y'] - 260 * s), 640.0 * s)  # 16:9: whole figure, large in frame
         if fr.startswith(c['id'] + ':'):
             s = c.get('scale', 1)
             kind = fr.split(':', 1)[1]
             if kind == 'face':
-                return (float(c['x']), float(c['y'] - 380 * s), 760.0 * s)
+                return (float(c['x']), float(c['y'] - 340 * s), 560.0 * s)
             if kind == 'full':
-                return (float(c['x']), float(c['y'] - 260 * s), 1000.0 * s)
+                return (float(c['x']), float(c['y'] - 230 * s), 720.0 * s)
     raise ValueError('unknown frame %r' % (fr,))
 
 
@@ -128,7 +129,7 @@ def plan(story, words, total=None):
                 fr = (fr[0] + side * 0.07 * fr[2], fr[1] - 0.02 * fr[2], fr[2])
             t_next = allk[bi + 1][0] if bi + 1 < len(allk) else t1
             fr = beat_safe(tmp, words, tuple(fr), roll, t, t_next)
-            fr = inside_set(fr)
+            fr = inside_set(fr, sc.get('bounds'))
             res.append(dict(t=round(t, 3), frame=[round(v, 1) for v in fr], roll=roll, author=author))
             prev = fr
         scd = dict(id=sc.get('id', str(si)), t0=round(t0, 3), t1=round(t1, 3), set=sc['set'], mood=sc['mood'],
@@ -191,7 +192,7 @@ def cam_from_frame(fr):
 FACE_DY, FACE_R = 375.0, 100.0   # head centre above the feet and head radius, in character units
 EDGE_M = 24.0                    # a framed face keeps at least this many pixels inside the frame
 NECK = 0.55                      # ...and at the bottom edge also 0.55 head radii (a head never sits on the edge)
-H_MIN = 800.0                    # tightest framing (frame height in subject px): painted planes stay crisp
+H_MIN = 640.0                    # tightest framing (frame height in subject px): painted planes stay crisp
 ECU_R = 0.40                     # a face wider than 2*0.40 of the frame width is a deliberate extreme close-up
 
 
@@ -302,14 +303,16 @@ def safe_frame(fr, faces):
     return dx, dy, hk
 
 
-def inside_set(fr):
-    """Keep a framing inside the painted planes (the 1080x1920 frame plus 90 % of the bake margins)."""
-    from .scene import W, H, MX, MY
+def inside_set(fr, bounds=None):
+    """Keep a framing inside the painted world: the portrait-composed 1080x1920 sets plus 90 % of the
+    bake margins, or a scene's own 'bounds' [x0, y0, x1, y1] (a plate picture's world rectangle)."""
+    from .scene import MX, MY
+    x0, y0, x1, y1 = bounds if bounds else (-0.9 * MX, -0.9 * MY, 1080 + 0.9 * MX, 1920 + 0.9 * MY)
     cx, cy, h = fr
-    h = min(h, H + 1.8 * MY)
-    w = h * W / H
-    cy = max(-0.9 * MY + h / 2, min(H + 0.9 * MY - h / 2, cy))
-    cx = max(-0.9 * MX + w / 2, min(W + 0.9 * MX - w / 2, cx))
+    h = min(h, y1 - y0, (x1 - x0) * 9 / 16)
+    w = h * 16 / 9
+    cy = max(y0 + h / 2, min(y1 - h / 2, cy))
+    cx = max(x0 + w / 2, min(x1 - w / 2, cx))
     return (cx, cy, h)
 
 
