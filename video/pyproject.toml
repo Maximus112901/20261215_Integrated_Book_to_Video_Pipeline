@@ -39,7 +39,7 @@ pythonpath = ["src"]
 [tool.ruff]
 line-length = 100
 # Agent configuration, not project code.
-extend-exclude = [".claude"]
+extend-exclude = [".claude", "scripts/spikes/toon2d"]
 src = ["src"]
 
 [tool.ruff.lint]

@@ -1,0 +1,98 @@
+diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/director.py tls/toon2d/director.py
+--- toon2d_zip/x/toon2d-shorts/toon2d/director.py	1980-01-01 00:00:00.000000000 +0000
++++ tls/toon2d/director.py	2026-12-19 04:31:04.104221523 +0000
+@@ -31,14 +31,14 @@
+     return words[i]['s']
+ 
+ 
+-def resolve_frame(fr, cast, default=(540, 960, 1920)):
++def resolve_frame(fr, cast, default=(540, 960, 1080)):
+     """Frame spec -> (cx, cy, h) in subject-plane pixels."""
+     if fr is None:
+         return default
+     if isinstance(fr, (list, tuple)):
+         return tuple(float(v) for v in fr)
+     if fr == 'wide':
+-        return (540.0, 960.0, 1920.0)
++        return (540.0, 960.0, 1080.0)
+     if fr == 'two' or fr == 'all':
+         xs = [c['x'] for c in cast] or [540]
+         ys = [c['y'] - 300 * c.get('scale', 1) for c in cast] or [960]
+diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/qa.py tls/toon2d/qa.py
+--- toon2d_zip/x/toon2d-shorts/toon2d/qa.py	1980-01-01 00:00:00.000000000 +0000
++++ tls/toon2d/qa.py	2026-12-19 04:27:31.171462773 +0000
+@@ -69,7 +69,7 @@
+     if os.path.exists(final):
+         size, fps, vdur = _probe(final)
+         print('final.mp4: %s @ %s fps, %.2f s' % (size, fps, vdur))
+-        ok(size == (1080, 1920), 'resolution %s (need 1080x1920)' % (size,))
++        ok(size == (1920, 1080), 'resolution %s (need 1080x1920)' % (size,))
+         ok(fps and abs(fps - 30) < 0.01, 'fps %s (need 30)' % fps)
+         from .audio import measure_lufs, is_silent
+         if is_silent(final):
+diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/scene.py tls/toon2d/scene.py
+--- toon2d_zip/x/toon2d-shorts/toon2d/scene.py	1980-01-01 00:00:00.000000000 +0000
++++ tls/toon2d/scene.py	2026-12-19 04:27:31.166421106 +0000
+@@ -9,10 +9,10 @@
+ from .paint import (C, fill, surface, to_array, from_array, blur_image, LINEAR, argb, rad_grad)
+ from .light import MOODS, grade_array, vignette
+ 
+-W, H = 1080, 1920
++W, H = 1920, 1080
+ CX, CY = W / 2, H / 2
+ # plane bitmaps cover plane coords [-MX, W+MX] x [-MY, H+MY]
+-MX, MY = 420, 560
++MX, MY = 560, 420
+ ENGINE_VERSION = 'v4'
+ 
+ 
+diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/sets.py tls/toon2d/sets.py
+--- toon2d_zip/x/toon2d-shorts/toon2d/sets.py	1980-01-01 00:00:00.000000000 +0000
++++ tls/toon2d/sets.py	2026-12-19 04:32:18.713472444 +0000
+@@ -275,14 +275,14 @@
+     E = []
+ 
+     def back(cv):
+-        cv.drawImage(tx.wood_planks(2000, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
++        cv.drawImage(tx.wood_planks(3300, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
+         # shelves with jars and boxes
+         r = rng(5)
+         for row in range(4):
+             y = 120 + row * 300
+-            cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), ink(3))
++            cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), ink(3))
+             x = -460
+-            while x < 1550:
++            while x < 2750:
+                 kind = r.random()
+                 c = r.choice(['#d8483a', '#2f8a6a', '#e6b43c', '#3f6ac8', '#c8a0c8', '#f4f0e8'])
+                 if kind < 0.45:
+@@ -309,11 +309,11 @@
+ 
+     def counter(cv):
+         top = 1320
+-        cv.drawPath(path_poly([(-600, top), (1700, top), (1700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
+-        draw_tex_quad(cv, tx.wood_planks(2400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (1400, 1140), (1700, top), (-600, top)])
+-        cv.drawLine(-600, top, 1700, top, ink(4))
+-        cv.drawImage(tx.wood_planks(2400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
+-        cv.drawLine(-600, top + 80, 1700, top + 80, ink(4))
++        cv.drawPath(path_poly([(-600, top), (2700, top), (2700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
++        draw_tex_quad(cv, tx.wood_planks(3400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (2400, 1140), (2700, top), (-600, top)])
++        cv.drawLine(-600, top, 2700, top, ink(4))
++        cv.drawImage(tx.wood_planks(3400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
++        cv.drawLine(-600, top + 80, 2700, top + 80, ink(4))
+         # the in-world explanation prop: a brass balance scale, glowing coins on one pan, a loaf on the other,
+         # and a paper lot tag tied to the post
+         cx, cy = 540, 1100
+diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/text.py tls/toon2d/text.py
+--- toon2d_zip/x/toon2d-shorts/toon2d/text.py	1980-01-01 00:00:00.000000000 +0000
++++ tls/toon2d/text.py	2026-12-19 04:27:31.168149794 +0000
+@@ -52,7 +52,7 @@
+     return [words[0], ' '.join(words[1:])]
+ 
+ 
+-def draw_caption(cv, words, age, W=1080, H=1920, size=CAP_SIZE):
++def draw_caption(cv, words, age, W=1920, H=1080, size=CAP_SIZE):
+     """age = seconds since the chunk's onset (drives the quick pop-in)."""
+     if not words:
+         return
