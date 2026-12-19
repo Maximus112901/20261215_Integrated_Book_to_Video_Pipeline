@@ -47,3 +47,14 @@ A first render (120.8 s, 9 scenes) failed the engine's `check` on cut-off faces 
 0.3 dBTP. The frame windows and the peak scaling were changed after that, and **the re-render has
 not run**, so those fixes are unverified. The characters are toon2d's own archetypes, not the
 Auburn Curls rig.
+
+## Rig actors (`engine/toon2d/rigactor.py`)
+
+The Tidewater cast draws the project's own art instead of toon2d's cartoon people: the purple
+`assets/rigs/auburn-curls` detective and the modern `assets/rigs/kit` suspects (head and body from
+one kit group, Delia recoloured blue from `kit.toml`). It reads `poses.toml` and `expressions.toml`,
+adds a breath, blinks and a talking mouth, and refuses any file whose `LICENCES.toml` entry lacks
+`commercial_use` and `video_use`, or any rig with no owner likeness record. A stills check showed
+the rigs drawn in 4 of the sets. The full Tidewater render with them has not run, so there is no
+`check` result yet. The sets are still toon2d's generic ones.
+

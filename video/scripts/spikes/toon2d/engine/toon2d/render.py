@@ -5,6 +5,7 @@ Used through the CLI (cli.py): stills, chunks (resumable, time-boxed), join.
 import json
 import math
 import os
+import zlib
 import re
 import subprocess
 import sys
@@ -91,6 +92,14 @@ class Runtime:
                     cast_shadow(cv, st['x'], st['y'] + 4 * s, 130 * s, 28 * s, MOODS[mood], a=0.5)
                 draw_dino(cv, st['x'], st['y'], s, t + c.get('phase', 0.0), mood, dir=st.get('dir', 1), expr=st.get('expr', 'happy'),
                           col=st.get('torso', '#5ab88a'))
+                return
+            if st['type'] == 'rig':                         # the project's approved rigs (see rigactor.py)
+                from . import rigactor
+                s = st.get('scale', 1.0)
+                if st.get('shadow', True):
+                    cast_shadow(cv, st['x'], st['y'] + 4 * s, 150 * s, 34 * s, MOODS[mood], a=0.5)
+                st.setdefault('seed', zlib.crc32(c['id'].encode()) % 97)
+                rigactor.draw(cv, st['rig'], st, st['x'], st['y'], s, t + c.get('phase', 0.0))
                 return
             spec = make(st['type'], pose=st['pose'], expr=st['expr'], face=st.get('face', 0.3), dir=st.get('dir', 1))
             if st.get('talk'):

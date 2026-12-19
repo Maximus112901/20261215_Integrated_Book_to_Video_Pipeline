@@ -66,8 +66,15 @@ def word_slots(text: str, start: float, duration: float) -> list[dict]:
 
 
 def cast_entry(role: str, **fields) -> dict:
-    kinds = {"detective": "cop", "marla": "cook", "oscar": "sailor", "delia": "boss"}
-    entry = {"id": role, "type": kinds[role], "scale": 1.0, "expr": "neutral", "pose": "stand"}
+    # The project's own approved art: the purple detective rig and the modern suspect kit
+    # (assets/rigs/kit, one head and body group per suspect, Delia recoloured blue).
+    rigs = {
+        "detective": {"folder": "auburn-curls"},
+        "marla": {"kit": "kit", "body": "kit-b", "head": "kit-b"},
+        "oscar": {"kit": "kit", "body": "kit-a", "head": "kit-a"},
+        "delia": {"kit": "kit", "body": "kit-d", "head": "kit-d", "colour": "blue"},
+    }
+    entry = {"id": role, "type": "rig", "rig": rigs[role], "scale": 1.0, "expr": "neutral", "pose": "stand"}
     entry.update(fields)
     return entry
 

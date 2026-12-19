@@ -530,7 +530,7 @@ def validate(story, words):
             if not isinstance(c, dict):
                 err.append('%s: cast entries must be objects' % tag)
                 continue
-            if c.get('type') not in ARCHETYPES and c.get('type') != 'dino':
+            if c.get('type') not in ARCHETYPES and c.get('type') not in ('dino', 'rig'):
                 err.append('%s: unknown type %r' % (tag, c.get('type')))
             if not (_fin(c.get('x', 0), -1e4, 1e4) and _fin(c.get('y', 0), -1e4, 1e4)):
                 err.append('%s: %s x/y must be numbers' % (tag, c.get('id')))
