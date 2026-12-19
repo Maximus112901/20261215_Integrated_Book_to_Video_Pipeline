@@ -19,7 +19,7 @@ def _round(cv, x, y, w, h, r, paint):
     cv.drawRoundRect(skia.Rect.MakeXYWH(x, y, w, h), r, r, paint)
 
 
-def draw_grid(cv, puzzle, clue, found, t):
+def draw_grid(cv, puzzle, clue, found, t, timer=None):
     """found: [(word, time)]: highlight each word from its time on, with a short pop."""
     n = puzzle['size']
     cell = (CARD_SIZE - 40) / n
@@ -48,6 +48,8 @@ def draw_grid(cv, puzzle, clue, found, t):
     for row, line in enumerate(puzzle['rows']):
         for col, letter in enumerate(line):
             draw_text(cv, letter, ox + (col + 0.5) * cell, oy + (row + 0.5) * cell + size * 0.36, size, INK_COL)
+    if timer:
+        draw_timer(cv, timer[0], timer[1], t)
     if clue:                                          # the clue the viewer is searching for
         lines = textwrap.wrap(clue, 34)[:3]
         band = 40 + 42 * len(lines)
@@ -55,6 +57,36 @@ def draw_grid(cv, puzzle, clue, found, t):
         _round(cv, CARD_X, top, CARD_SIZE, band, 20, fill('#2b1d2f', 0.88))
         for i, ln in enumerate(lines):
             draw_text(cv, ln, CARD_X + CARD_SIZE / 2, top + 20 + 42 * (i + 1) - 8, 32, '#fff3d6')
+
+
+def draw_timer(cv, t0, t1, t):
+    """A countdown ring left of the card: the seconds left inside it, red in the last three."""
+    if not (t0 - 0.3 <= t <= t1 + 0.4):
+        return
+    cx, cy, r = CARD_X - 82, CARD_Y + 96, 56.0
+    appear = max(0.0, min(1.0, (t - (t0 - 0.3)) / 0.3, (t1 + 0.4 - t) / 0.4))
+    left = max(0.0, t1 - t)
+    frac = left / max(1e-3, t1 - t0)
+    col = '#ff5a4a' if left <= 3.0 else GOLD
+    cv.save()
+    cv.translate(cx, cy)
+    s = 0.7 + 0.3 * appear
+    if left <= 3.0 and left > 0:
+        s *= 1.0 + 0.05 * math.sin(left * 2 * math.pi)       # a small pulse each second at the end
+    cv.scale(s, s)
+    cv.drawCircle(0, 0, r + 8, fill('#2b1d2f', 0.9 * appear))
+    cv.drawCircle(0, 0, r - 8, stroke('#5a4560', 10, appear))
+    arc = skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=12, StrokeCap=skia.Paint.kRound_Cap)
+    arc.setColor4f(_color4(col, appear))
+    if frac > 0.002:
+        cv.drawArc(skia.Rect.MakeLTRB(-(r - 8), -(r - 8), r - 8, r - 8), -90, 360 * frac, False, arc)
+    draw_text(cv, str(int(math.ceil(left))) if left > 0 else '0', 0, 20, 56, '#fff3d6')
+    cv.restore()
+
+
+def _color4(hexcol, alpha):
+    h = hexcol.lstrip('#')
+    return skia.Color4f(int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, alpha)
 
 
 def _cells(puzzle, word):

@@ -1,0 +1,258 @@
+{
+ "title": "The Missing Lemon Tart at the Tidewater Crumb",
+ "words": [
+  "FLOUR",
+  "LEMON",
+  "ANCHOR",
+  "SEAGULL",
+  "OVEN",
+  "APRON",
+  "LANTERN",
+  "MERINGUE",
+  "HARBOR",
+  "CRUMB"
+ ],
+ "clues": [
+  {
+   "id": "c1",
+   "text": "A trail of white powder runs from the counter to the back door.",
+   "answer_word": "FLOUR"
+  },
+  {
+   "id": "c2",
+   "text": "A small brass button lies under the cooling rack, stamped with a ship's symbol.",
+   "answer_word": "ANCHOR"
+  },
+  {
+   "id": "c3",
+   "text": "Someone carried a light through the dark bakery before dawn. Its wax is still warm.",
+   "answer_word": "LANTERN"
+  }
+ ],
+ "narration": [
+  {
+   "id": "n01",
+   "scene": "open",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "It's six in the morning, and the Tidewater Crumb smells like butter and sea salt."
+  },
+  {
+   "id": "n02",
+   "scene": "open",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "surprised",
+   "text": "But something's wrong. The prize lemon tart is gone."
+  },
+  {
+   "id": "n03",
+   "scene": "open",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "The pie fair starts at noon. I've got until then."
+  },
+  {
+   "id": "n04",
+   "scene": "open",
+   "focus": "detective",
+   "pose": "hands_on_hips",
+   "expr": "suspicious",
+   "text": "I'm the only detective in Gullhaven, and I don't like empty plates."
+  },
+  {
+   "id": "n05",
+   "scene": "suspects",
+   "focus": "all",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Three people were near this bakery last night. Let's meet them."
+  },
+  {
+   "id": "n06",
+   "scene": "suspects",
+   "focus": "marla",
+   "pose": "stand",
+   "expr": "scared",
+   "text": "Marla Penhallow, the assistant. She's jumpy, and she's always covered in flour."
+  },
+  {
+   "id": "n07",
+   "scene": "suspects",
+   "focus": "oscar",
+   "pose": "stand",
+   "expr": "happy",
+   "text": "Oscar Fennick, a fisherman. He loves sweets and never misses a free sample."
+  },
+  {
+   "id": "n08",
+   "scene": "suspects",
+   "focus": "delia",
+   "pose": "stand",
+   "expr": "angry",
+   "text": "Delia Trowbridge, the rival baker. She's lost the fair three years running."
+  },
+  {
+   "id": "n09",
+   "scene": "clue1",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Find the hidden words in the grid. Each one unlocks a clue."
+  },
+  {
+   "id": "n10",
+   "scene": "clue1",
+   "focus": "detective",
+   "pose": "point",
+   "expr": "neutral",
+   "text": "First clue. There's a white powder trail from the counter to the back door."
+  },
+  {
+   "id": "n11",
+   "scene": "clue1",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Find the word that powder came from. It's in the grid.",
+   "timer": true
+  },
+  {
+   "id": "n12",
+   "scene": "clue1",
+   "focus": "detective",
+   "pose": "shrug",
+   "expr": "suspicious",
+   "text": "It's flour. But everyone in a bakery gets dusty, don't they?",
+   "answer": true
+  },
+  {
+   "id": "n13",
+   "scene": "clue1",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "The trail stops at the door. Whoever left took the harbor path."
+  },
+  {
+   "id": "n14",
+   "scene": "clue2",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Second clue. A brass button's hiding under the cooling rack."
+  },
+  {
+   "id": "n15",
+   "scene": "clue2",
+   "focus": "detective",
+   "pose": "point",
+   "expr": "neutral",
+   "text": "It's stamped with a ship's symbol. Search the grid for it.",
+   "timer": true
+  },
+  {
+   "id": "n16",
+   "scene": "clue2",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "surprised",
+   "text": "An anchor. That's not a baker's button. Or is it?",
+   "answer": true
+  },
+  {
+   "id": "n17",
+   "scene": "clue3",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Third clue. Someone walked through here in the dark before dawn."
+  },
+  {
+   "id": "n18",
+   "scene": "clue3",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "They carried a light. Its wax is still warm. Find that word.",
+   "timer": true
+  },
+  {
+   "id": "n19",
+   "scene": "clue3",
+   "focus": "detective",
+   "pose": "stand",
+   "expr": "surprised",
+   "text": "A lantern. The bakery's lights were off all night. So who brought one?",
+   "answer": true
+  },
+  {
+   "id": "n20",
+   "scene": "lineup",
+   "focus": "all",
+   "pose": "present",
+   "expr": "neutral",
+   "text": "Let's line it up. Flour on the floor. An anchor button. A lantern in the dark."
+  },
+  {
+   "id": "n21",
+   "scene": "lineup",
+   "focus": "marla",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Marla had flour. Delia had a motive. And someone came from the harbor."
+  },
+  {
+   "id": "n22",
+   "scene": "vote",
+   "focus": "all",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Who took the lemon tart? Make your guess now. You've got ten seconds.",
+   "pause_after_s": 10
+  },
+  {
+   "id": "n23",
+   "scene": "reveal",
+   "focus": "all",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Time's up. Here's what really happened."
+  },
+  {
+   "id": "n24",
+   "scene": "reveal",
+   "focus": "oscar",
+   "pose": "stand",
+   "expr": "suspicious",
+   "text": "The flour trail didn't start at the counter. It ended there, from a floury coat sleeve."
+  },
+  {
+   "id": "n25",
+   "scene": "reveal",
+   "focus": "oscar",
+   "pose": "stand",
+   "expr": "neutral",
+   "text": "Fishermen hang lanterns on their boats. And that anchor button? It's off a sea coat."
+  },
+  {
+   "id": "n25b",
+   "scene": "reveal",
+   "focus": "oscar",
+   "pose": "shrug",
+   "expr": "happy",
+   "text": "It was Oscar Fennick. He snuck in by lantern light, brushed the flour bin, lost his anchor button, and ate the tart on his boat."
+  },
+  {
+   "id": "n26",
+   "scene": "finale",
+   "focus": "detective",
+   "pose": "wave",
+   "expr": "happy",
+   "text": "Case closed. And yes, there's still time to bake another tart."
+  }
+ ],
+ "culprit": "Oscar Fennick"
+}

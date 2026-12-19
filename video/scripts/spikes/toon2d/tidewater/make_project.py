@@ -20,6 +20,7 @@ import numpy as np
 from kokoro_onnx import Kokoro
 from puzzle import check as check_grid
 from puzzle import make_grid
+import story_v2
 
 AUDIO_CONFIG = Path("config/audio.toml")
 MODEL_FOLDER = Path("input/models/kokoro")
@@ -199,8 +200,14 @@ def build_storyboard(lines: list[dict], first_word: dict[str, int], story: dict,
 def main(story_path: str, project: str) -> None:
     story = json.loads(Path(story_path).read_text(encoding="utf-8"))
     lines = list(story["narration"])
-    reveal = {"id": "reveal", "text": story["reveal_line"]}
-    lines.insert(next(i for i, line in enumerate(lines) if line["id"] == REVEAL_BEFORE_ID), reveal)
+    tagged = all("scene" in line for line in lines)  # the ChatGPT layout (story_v2); else the first draft
+    if tagged:
+        problems = story_v2.validate(story)
+        if problems:
+            raise SystemExit("story rejected:\n  " + "\n  ".join(problems))
+    else:
+        reveal = {"id": "reveal", "text": story["reveal_line"]}
+        lines.insert(next(i for i, line in enumerate(lines) if line["id"] == REVEAL_BEFORE_ID), reveal)
 
     voice = tomllib.loads(AUDIO_CONFIG.read_text(encoding="utf-8"))["voice"]
     kokoro = Kokoro(str(MODEL_FOLDER / voice["model_file"]), str(MODEL_FOLDER / voice["voices_file"]))
@@ -208,17 +215,24 @@ def main(story_path: str, project: str) -> None:
     out_dir = Path(project)
     out_dir.mkdir(parents=True, exist_ok=True)
     pieces, timings, first_word, cursor, word_count, rate = [], [], {}, 0.0, 0, 24000
+    line_words, line_end = {}, {}
     for line in lines:
         samples, rate = kokoro.create(line["text"], voice=voice["voice"], speed=voice["speed"], lang=voice["lang"])
         samples = trimmed(np.asarray(samples, dtype=np.float32), rate)
         duration = len(samples) / rate
         first_word[line["id"]] = word_count
         slots = word_slots(line["text"], cursor, duration)
+        line_words[line["id"]] = len(slots)
+        line_end[line["id"]] = cursor + duration
         timings += slots
         word_count += len(slots)
         pieces.append(samples)
         cursor += duration
-        gap = LINE_GAP_S + (VOTE_PAUSE_S if line["id"] == VOTE_LINE_ID else 0.0)
+        if tagged:
+            pause = line.get("pause_after_s", story_v2.SEARCH_SECONDS if line.get("timer") else 0.0)
+        else:
+            pause = VOTE_PAUSE_S if line["id"] == VOTE_LINE_ID else 0.0
+        gap = LINE_GAP_S + pause
         pieces.append(np.zeros(int(gap * rate), dtype=np.float32))
         cursor += gap
 
@@ -237,7 +251,7 @@ def main(story_path: str, project: str) -> None:
     (out_dir / "timings.json").write_text(json.dumps(timings, indent=1), encoding="utf-8")
     puzzle = make_grid(story["words"])
     check_grid(puzzle)
-    board = build_storyboard(lines, first_word, story, puzzle)
+    board = story_v2.build(story, first_word, line_words, line_end, puzzle) if tagged else build_storyboard(lines, first_word, story, puzzle)
     (out_dir / "storyboard.json").write_text(json.dumps(board, indent=1), encoding="utf-8")
     print(f"{len(lines)} lines, {word_count} words, {len(audio) / rate:.1f} s of audio -> {out_dir}")
 

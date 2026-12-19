@@ -16,7 +16,7 @@ from .text import text_width, CAP_SIZE, CAP_MAX_W
 
 FPS = 30
 MOVE = 40 / FPS            # move duration (s): slow, so a long video does not feel jumpy
-XFADE = 5                  # frames of cross-dissolve between scenes (short: two scenes never mush)
+XFADE = 14                 # frames of cross-dissolve between scenes (0.47 s; 5 frames read as a jump cut)
 BEAT = 3.4                 # target seconds between framings (0.86 was made for 30-70 s Shorts)
 DRIFT = 0.006              # slow push per second between moves (fraction of frame height)
 
@@ -24,6 +24,19 @@ DRIFT = 0.006              # slow push per second between moves (fraction of fra
 def ease(u):
     u = max(0.0, min(1.0, u))
     return 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
+
+
+def soft(u):
+    """Smootherstep: zero speed and acceleration at both ends, so a move never lurches."""
+    u = max(0.0, min(1.0, u))
+    return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def move_duration(a, b):
+    """A long pan or a big zoom takes longer than a small one (a fixed time made whip-pans)."""
+    dist = math.hypot(b[0] - a[0], b[1] - a[1]) / max(a[2], b[2])
+    zoom = abs(math.log(max(1.0, b[2]) / max(1.0, a[2])))
+    return max(MOVE, min(3.2, MOVE + 1.6 * dist + 1.1 * zoom))
 
 
 def onset(words, i):
@@ -166,19 +179,22 @@ def _beat_frame(scene, t):
     t_last = beats[0]['t']
     for k in range(1, len(beats)):
         b = beats[k]
-        ms = b['t'] - MOVE * 0.35          # the move lands just after the word onset
+        target = list(b['frame']) + [b.get('roll', 0.0)]
+        dur = move_duration(f, target)
+        # the move lands just after the word onset, but never starts before the last one has finished
+        ms = max(b['t'] - dur * 0.35, t_last)
         if t < ms:
             break
         # drift from t_last to ms
         d = max(0.0, ms - t_last)
         f[2] *= (1 - DRIFT) ** d
-        target = list(b['frame']) + [b.get('roll', 0.0)]
-        u = (t - ms) / MOVE
+        f[0] += d * 6    # the same sideways creep as after the last beat; without it the next move starts with a jump
+        u = (t - ms) / dur
         if u < 1:
-            e = ease(u)
+            e = soft(u)
             return tuple(f[i] + (target[i] - f[i]) * e for i in range(4))
         f = target
-        t_last = ms + MOVE
+        t_last = ms + dur
     d = max(0.0, t - t_last)
     return (f[0] + d * 6, f[1], f[2] * (1 - DRIFT) ** d, f[3])
 

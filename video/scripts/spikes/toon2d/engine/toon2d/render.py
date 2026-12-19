@@ -150,7 +150,7 @@ class Runtime:
         if grid and puzzle:
             from .gridcard import draw_grid
             found = [(f['word'], dr.onset(self.words, f['w']) if f['w'] else 0.0) for f in grid.get('found', [])]
-            draw_grid(surf.getCanvas(), puzzle, grid.get('clue', ''), found, t)
+            draw_grid(surf.getCanvas(), puzzle, grid.get('clue', ''), found, t, grid.get('timer'))
         cap = dr.caption_at(self.plan['captions'], t)
         if cap:
             draw_caption(surf.getCanvas(), [w.lower() if self.plan['story'].get('lowercase', True) else w for w in cap['words']], t - cap['s'])
