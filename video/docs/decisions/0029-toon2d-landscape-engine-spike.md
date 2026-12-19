@@ -14,8 +14,8 @@ We keep toon2d as a **spike** under `scripts/spikes/toon2d/`. We do not add skia
 What the spike showed (run in the cloud container, 2026-12-19):
 
 - skia-python 144.1 [88] imports only after `libegl1` and `libgl1` are installed. This matches the README's Linux requirement [87].
-- Four constants and one set were enough to render 1920x1080: frame size, plane margins, caption defaults, default frame, size check, and a wider `shop_counter` (`landscape.patch`). A 58.8 s scene with Kokoro narration, 7 scenes, 3 sets and 2 characters rendered in 77 s with 4 workers (0.03 s per frame) and the engine's own `check` passed (1920x1080, 30 fps, -14 LUFS).
-- `street` and `kitchen` fill 16:9 unchanged. `field`, `prehistoric`, `desert_rails` and `town_top` show a dark band at the right edge and need their painted width extended.
+- Four constants and one set were enough to render 1920x1080: frame size, plane margins, caption defaults, default frame, size check, and a world-centre constant `WX, WY` so the camera stays on the portrait-painted sets (`landscape.patch`). A 58.8 s scene with Kokoro narration, 7 scenes, 3 sets and 2 characters rendered in 77 s with 4 workers (0.03 s per frame) and the engine's own `check` passed (1920x1080, 30 fps, -14 LUFS).
+- The dark right-edge band came from the camera centre, not the painted width. With `WX, WY`, six of seven sets filled 16:9 in a stills sheet; `town_top` still shows thin side bands.
 
 What stays: puzzle rounds stay in Pillow, the character scenes and cold open stay in HyperFrames, and every domain rule in [AGENTS.md](../../../AGENTS.md) still binds. toon2d has its own cast and sets, so it does not replace the detective, the rigs or the plates, and none of its art has a likeness or licence record.
 
@@ -40,5 +40,5 @@ If the owner approves an integration, it needs its own plan: a port in `applicat
 ## Consequences
 
 - If integrated: a new dependency with a system library (libEGL) that the cloud setup script must install, and about 2,500 lines of set painting to widen or redo for 16:9.
-- Two of the seven sets we tried (street, kitchen) looked right at 16:9 without edits to the art; one (shop_counter) needed a wider painting; four still show a dark band.
-- What would make us drop it: the owner prefers the existing rigs and plates, or the remaining sets cost more to widen than to paint new.
+- Six of the seven sets we tried filled 16:9 once the camera centre was fixed; `town_top` still needs work. Character frames needed landscape-sized windows.
+- What would make us drop it: the owner prefers the existing rigs and plates, or the characters cannot be replaced with our rigs.

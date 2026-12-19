@@ -1,7 +1,7 @@
-diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/director.py tls/toon2d/director.py
---- toon2d_zip/x/toon2d-shorts/toon2d/director.py	1980-01-01 00:00:00.000000000 +0000
-+++ tls/toon2d/director.py	2026-12-19 04:31:04.104221523 +0000
-@@ -31,14 +31,14 @@
+diff -ruN -x __pycache__ -x .cache /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/director.py engine/toon2d/director.py
+--- /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/director.py	1980-01-01 00:00:00.000000000 +0000
++++ engine/toon2d/director.py	2026-12-19 04:52:31.472523403 +0000
+@@ -31,31 +31,31 @@
      return words[i]['s']
  
  
@@ -18,9 +18,56 @@ diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/director.py
      if fr == 'two' or fr == 'all':
          xs = [c['x'] for c in cast] or [540]
          ys = [c['y'] - 300 * c.get('scale', 1) for c in cast] or [960]
-diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/qa.py tls/toon2d/qa.py
---- toon2d_zip/x/toon2d-shorts/toon2d/qa.py	1980-01-01 00:00:00.000000000 +0000
-+++ tls/toon2d/qa.py	2026-12-19 04:27:31.171462773 +0000
+         sc = max([c.get('scale', 1) for c in cast] or [1])
+         w = max(xs) - min(xs) + 700 * sc
+-        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 120 * sc, max(1100 * sc, w * 16 / 9))
++        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 120 * sc, max(900 * sc, w * 9 / 16))  # 16:9 window
+     for c in cast:
+         if c['id'] == fr:
+             s = c.get('scale', 1)
+-            return (float(c['x']), float(c['y'] - 330 * s), 1250.0 * s)
++            return (float(c['x']), float(c['y'] - 330 * s), 850.0 * s)  # 16:9: a figure needs far less height
+         if fr.startswith(c['id'] + ':'):
+             s = c.get('scale', 1)
+             kind = fr.split(':', 1)[1]
+             if kind == 'face':
+                 return (float(c['x']), float(c['y'] - 380 * s), 760.0 * s)
+             if kind == 'full':
+-                return (float(c['x']), float(c['y'] - 260 * s), 1800.0 * s)
++                return (float(c['x']), float(c['y'] - 260 * s), 1000.0 * s)
+     raise ValueError('unknown frame %r' % (fr,))
+ 
+ 
+@@ -181,10 +181,10 @@
+ 
+ 
+ def cam_from_frame(fr):
+-    from .scene import Cam, CX, CY, H
++    from .scene import Cam, WX, WY, H
+     cx, cy, h, roll = fr
+     s = H / h
+-    return Cam(x=cx - CX, y=cy - CY, z=1 - 1 / s, roll=roll, zoom=1.0)
++    return Cam(x=cx - WX, y=cy - WY, z=1 - 1 / s, roll=roll, zoom=1.0)
+ 
+ 
+ # ----------------------------------------------------------------------------- faces vs frame edges
+@@ -211,11 +211,11 @@
+ 
+ def face_on_screen(fr, face):
+     """Screen circle (x, y, r) of a head for camera frame fr = (cx, cy, h, roll)."""
+-    from .scene import CX, CY, W, H
++    from .scene import CX, CY, WX, WY, W, H
+     cam = cam_from_frame(fr)
+     _, u, v, r, z = face
+     s = z / max(0.05, z - cam.z) * cam.zoom
+-    x, y = CX + s * (u - CX - cam.x / z), CY + s * (v - CY - cam.y / z)
++    x, y = CX + s * (u - WX - cam.x / z), CY + s * (v - WY - cam.y / z)
+     rr = r * s
+     if abs(cam.roll) > 0.05:
+         a = math.radians(cam.roll)
+diff -ruN -x __pycache__ -x .cache /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/qa.py engine/toon2d/qa.py
+--- /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/qa.py	1980-01-01 00:00:00.000000000 +0000
++++ engine/toon2d/qa.py	2026-12-19 04:35:35.561526746 +0000
 @@ -69,7 +69,7 @@
      if os.path.exists(final):
          size, fps, vdur = _probe(final)
@@ -30,63 +77,37 @@ diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/qa.py tls/t
          ok(fps and abs(fps - 30) < 0.01, 'fps %s (need 30)' % fps)
          from .audio import measure_lufs, is_silent
          if is_silent(final):
-diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/scene.py tls/toon2d/scene.py
---- toon2d_zip/x/toon2d-shorts/toon2d/scene.py	1980-01-01 00:00:00.000000000 +0000
-+++ tls/toon2d/scene.py	2026-12-19 04:27:31.166421106 +0000
-@@ -9,10 +9,10 @@
+diff -ruN -x __pycache__ -x .cache /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/scene.py engine/toon2d/scene.py
+--- /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/scene.py	1980-01-01 00:00:00.000000000 +0000
++++ engine/toon2d/scene.py	2026-12-19 04:43:23.071517661 +0000
+@@ -9,10 +9,13 @@
  from .paint import (C, fill, surface, to_array, from_array, blur_image, LINEAR, argb, rad_grad)
  from .light import MOODS, grade_array, vignette
  
 -W, H = 1080, 1920
 +W, H = 1920, 1080
  CX, CY = W / 2, H / 2
++# The sets are composed around the portrait centre. The camera looks at world points relative to this
++# reference, while CX, CY stay the screen centre, so far planes do not drift sideways in 16:9.
++WX, WY = 540.0, 960.0
  # plane bitmaps cover plane coords [-MX, W+MX] x [-MY, H+MY]
 -MX, MY = 420, 560
 +MX, MY = 560, 420
  ENGINE_VERSION = 'v4'
  
  
-diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/sets.py tls/toon2d/sets.py
---- toon2d_zip/x/toon2d-shorts/toon2d/sets.py	1980-01-01 00:00:00.000000000 +0000
-+++ tls/toon2d/sets.py	2026-12-19 04:32:18.713472444 +0000
-@@ -275,14 +275,14 @@
-     E = []
+@@ -114,7 +117,7 @@
+     if roll:
+         m.preRotate(cam.roll)
+     m.preScale(s, s)
+-    m.preTranslate(-CX - cam.x / z, -CY - cam.y / z)
++    m.preTranslate(-WX - cam.x / z, -WY - cam.y / z)
+     return m
  
-     def back(cv):
--        cv.drawImage(tx.wood_planks(2000, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
-+        cv.drawImage(tx.wood_planks(3300, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
-         # shelves with jars and boxes
-         r = rng(5)
-         for row in range(4):
-             y = 120 + row * 300
--            cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), ink(3))
-+            cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), ink(3))
-             x = -460
--            while x < 1550:
-+            while x < 2750:
-                 kind = r.random()
-                 c = r.choice(['#d8483a', '#2f8a6a', '#e6b43c', '#3f6ac8', '#c8a0c8', '#f4f0e8'])
-                 if kind < 0.45:
-@@ -309,11 +309,11 @@
  
-     def counter(cv):
-         top = 1320
--        cv.drawPath(path_poly([(-600, top), (1700, top), (1700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
--        draw_tex_quad(cv, tx.wood_planks(2400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (1400, 1140), (1700, top), (-600, top)])
--        cv.drawLine(-600, top, 1700, top, ink(4))
--        cv.drawImage(tx.wood_planks(2400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
--        cv.drawLine(-600, top + 80, 1700, top + 80, ink(4))
-+        cv.drawPath(path_poly([(-600, top), (2700, top), (2700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
-+        draw_tex_quad(cv, tx.wood_planks(3400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (2400, 1140), (2700, top), (-600, top)])
-+        cv.drawLine(-600, top, 2700, top, ink(4))
-+        cv.drawImage(tx.wood_planks(3400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
-+        cv.drawLine(-600, top + 80, 2700, top + 80, ink(4))
-         # the in-world explanation prop: a brass balance scale, glowing coins on one pan, a loaf on the other,
-         # and a paper lot tag tied to the post
-         cx, cy = 540, 1100
-diff -ruN -x __pycache__ -x .cache toon2d_zip/x/toon2d-shorts/toon2d/text.py tls/toon2d/text.py
---- toon2d_zip/x/toon2d-shorts/toon2d/text.py	1980-01-01 00:00:00.000000000 +0000
-+++ tls/toon2d/text.py	2026-12-19 04:27:31.168149794 +0000
+diff -ruN -x __pycache__ -x .cache /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/text.py engine/toon2d/text.py
+--- /tmp/claude-0/s/234198668680/scratchpad/toon2d_zip/x/toon2d-shorts/toon2d/text.py	1980-01-01 00:00:00.000000000 +0000
++++ engine/toon2d/text.py	2026-12-19 04:35:35.561961440 +0000
 @@ -52,7 +52,7 @@
      return [words[0], ' '.join(words[1:])]
  

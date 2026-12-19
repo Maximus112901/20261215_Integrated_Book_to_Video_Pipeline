@@ -4,9 +4,10 @@ A spike, not wired into the render. It tests whether the owner's `toon2d-shorts`
 cartoon scene renderer on skia-python) can draw 16:9 scenes for the cloud / iPhone path. See
 [ADR 0029](../../../docs/decisions/0029-toon2d-landscape-engine-spike.md).
 
-- `engine/`: the engine as the owner supplied it (zip `toon2d-shorts` 1.1.1, MIT), with the five
-  edits in `landscape.patch`: frame 1920x1080 (`scene.py`), caption defaults (`text.py`), default
-  frame (`director.py`), size check (`qa.py`) and a wider `shop_counter` set (`sets.py`).
+- `engine/`: the engine as the owner supplied it (zip `toon2d-shorts` 1.1.1, MIT), with the
+  edits in `landscape.patch`: frame 1920x1080 and a separate world centre `WX, WY` (`scene.py`),
+  caption defaults (`text.py`), frame windows and the camera centre (`director.py`) and the size
+  check (`qa.py`). The sets are unchanged.
   `LICENSE`, `THIRD_PARTY_NOTICES.md` and the font's OFL are kept. Excluded from Ruff (`pyproject.toml`).
 - `scene60/`: a 59 s test scene. `script.txt` is spike text, not book content. `voice.py` makes
   `voice.wav` with the repo's Kokoro model. `storyboard.json` is the engine's own format.
@@ -32,6 +33,17 @@ Set `TOON2D_FFMPEG` to use the container's ffmpeg instead of the one inside `ima
 ## Result
 
 58.8 s, 1920x1080, 30 fps, -14 LUFS, `check` passed. Render 77 s with 4 workers (0.03 s per frame);
-the Kokoro voice took 12 s. Sets that fill 16:9 as they are: `street`, `kitchen`. Widened here:
-`shop_counter`. Still show a dark band at the right edge: `field`, `prehistoric`, `desert_rails`,
-`town_top`. No licence gate, safe-zone check or pack input is connected.
+the Kokoro voice took 12 s. The dark right-edge band was a camera-centre mismatch, not painted width: the sets are composed
+around the portrait centre (540, 960), so `WX, WY` keeps that as the world reference. With it,
+`shop_counter`, `street`, `field`, `kitchen`, `prehistoric` and `desert_rails` filled 16:9 in a
+stills sheet. `town_top` shows thin side bands at a full-height wide frame and was not fixed.
+No licence gate, safe-zone check or pack input is connected.
+
+## Tidewater test (`tidewater/`)
+
+`story.json` is the owner's claude.ai story (a standalone test, not a book pack). `make_project.py`
+makes the Kokoro voice, exact word timings and a 9-scene storyboard from it (10 s vote pause).
+A first render (120.8 s, 9 scenes) failed the engine's `check` on cut-off faces and a true peak of
+0.3 dBTP. The frame windows and the peak scaling were changed after that, and **the re-render has
+not run**, so those fixes are unverified. The characters are toon2d's own archetypes, not the
+Auburn Curls rig.

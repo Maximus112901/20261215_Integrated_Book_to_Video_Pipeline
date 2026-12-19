@@ -275,14 +275,14 @@ def shop_counter(mood, prop='counter'):
     E = []
 
     def back(cv):
-        cv.drawImage(tx.wood_planks(3300, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
+        cv.drawImage(tx.wood_planks(2000, 3200, plank=150, base='#8a4a2e', vertical=True, seed=7), -500, -700)
         # shelves with jars and boxes
         r = rng(5)
         for row in range(4):
             y = 120 + row * 300
-            cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 3300, 30, 4), ink(3))
+            cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), fill('#6a3420')); cv.drawPath(rrect(-500, y + 200, 2100, 30, 4), ink(3))
             x = -460
-            while x < 2750:
+            while x < 1550:
                 kind = r.random()
                 c = r.choice(['#d8483a', '#2f8a6a', '#e6b43c', '#3f6ac8', '#c8a0c8', '#f4f0e8'])
                 if kind < 0.45:
@@ -309,11 +309,11 @@ def shop_counter(mood, prop='counter'):
 
     def counter(cv):
         top = 1320
-        cv.drawPath(path_poly([(-600, top), (2700, top), (2700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
-        draw_tex_quad(cv, tx.wood_planks(3400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (2400, 1140), (2700, top), (-600, top)])
-        cv.drawLine(-600, top, 2700, top, ink(4))
-        cv.drawImage(tx.wood_planks(3400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
-        cv.drawLine(-600, top + 80, 2700, top + 80, ink(4))
+        cv.drawPath(path_poly([(-600, top), (1700, top), (1700, top + 80), (-600, top + 80)]), fill('#5a2a1e'))
+        draw_tex_quad(cv, tx.wood_planks(2400, 600, plank=120, base='#b0703e', seed=9), [(-300, 1140), (1400, 1140), (1700, top), (-600, top)])
+        cv.drawLine(-600, top, 1700, top, ink(4))
+        cv.drawImage(tx.wood_planks(2400, 1200, plank=140, base='#7a3e26', vertical=True, seed=10), -600, top + 80)
+        cv.drawLine(-600, top + 80, 1700, top + 80, ink(4))
         # the in-world explanation prop: a brass balance scale, glowing coins on one pan, a loaf on the other,
         # and a paper lot tag tied to the post
         cx, cy = 540, 1100

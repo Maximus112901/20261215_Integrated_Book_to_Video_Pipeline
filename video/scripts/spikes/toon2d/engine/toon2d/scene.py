@@ -11,6 +11,9 @@ from .light import MOODS, grade_array, vignette
 
 W, H = 1920, 1080
 CX, CY = W / 2, H / 2
+# The sets are composed around the portrait centre. The camera looks at world points relative to this
+# reference, while CX, CY stay the screen centre, so far planes do not drift sideways in 16:9.
+WX, WY = 540.0, 960.0
 # plane bitmaps cover plane coords [-MX, W+MX] x [-MY, H+MY]
 MX, MY = 560, 420
 ENGINE_VERSION = 'v4'
@@ -114,7 +117,7 @@ def plane_matrix(cam, z, roll=True):
     if roll:
         m.preRotate(cam.roll)
     m.preScale(s, s)
-    m.preTranslate(-CX - cam.x / z, -CY - cam.y / z)
+    m.preTranslate(-WX - cam.x / z, -WY - cam.y / z)
     return m
 
 

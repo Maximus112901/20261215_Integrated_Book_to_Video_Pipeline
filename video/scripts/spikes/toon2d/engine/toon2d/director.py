@@ -44,18 +44,18 @@ def resolve_frame(fr, cast, default=(540, 960, 1080)):
         ys = [c['y'] - 300 * c.get('scale', 1) for c in cast] or [960]
         sc = max([c.get('scale', 1) for c in cast] or [1])
         w = max(xs) - min(xs) + 700 * sc
-        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 120 * sc, max(1100 * sc, w * 16 / 9))
+        return ((max(xs) + min(xs)) / 2, sum(ys) / len(ys) + 120 * sc, max(900 * sc, w * 9 / 16))  # 16:9 window
     for c in cast:
         if c['id'] == fr:
             s = c.get('scale', 1)
-            return (float(c['x']), float(c['y'] - 330 * s), 1250.0 * s)
+            return (float(c['x']), float(c['y'] - 330 * s), 850.0 * s)  # 16:9: a figure needs far less height
         if fr.startswith(c['id'] + ':'):
             s = c.get('scale', 1)
             kind = fr.split(':', 1)[1]
             if kind == 'face':
                 return (float(c['x']), float(c['y'] - 380 * s), 760.0 * s)
             if kind == 'full':
-                return (float(c['x']), float(c['y'] - 260 * s), 1800.0 * s)
+                return (float(c['x']), float(c['y'] - 260 * s), 1000.0 * s)
     raise ValueError('unknown frame %r' % (fr,))
 
 
@@ -181,10 +181,10 @@ def _beat_frame(scene, t):
 
 
 def cam_from_frame(fr):
-    from .scene import Cam, CX, CY, H
+    from .scene import Cam, WX, WY, H
     cx, cy, h, roll = fr
     s = H / h
-    return Cam(x=cx - CX, y=cy - CY, z=1 - 1 / s, roll=roll, zoom=1.0)
+    return Cam(x=cx - WX, y=cy - WY, z=1 - 1 / s, roll=roll, zoom=1.0)
 
 
 # ----------------------------------------------------------------------------- faces vs frame edges
@@ -211,11 +211,11 @@ def faces_at(scene, words, t):
 
 def face_on_screen(fr, face):
     """Screen circle (x, y, r) of a head for camera frame fr = (cx, cy, h, roll)."""
-    from .scene import CX, CY, W, H
+    from .scene import CX, CY, WX, WY, W, H
     cam = cam_from_frame(fr)
     _, u, v, r, z = face
     s = z / max(0.05, z - cam.z) * cam.zoom
-    x, y = CX + s * (u - CX - cam.x / z), CY + s * (v - CY - cam.y / z)
+    x, y = CX + s * (u - WX - cam.x / z), CY + s * (v - WY - cam.y / z)
     rr = r * s
     if abs(cam.roll) > 0.05:
         a = math.radians(cam.roll)

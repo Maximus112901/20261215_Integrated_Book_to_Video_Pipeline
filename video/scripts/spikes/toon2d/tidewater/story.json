@@ -1,0 +1,45 @@
+{
+  "title": "The Missing Lemon Tart at the Tidewater Crumb",
+  "setting": "The Tidewater Crumb, a tiny invented bakery on the harbor of the fictional fishing village of Gullhaven, the morning of the village pie fair.",
+  "suspects": [
+    {"name": "Marla Penhallow", "trait": "The baker's nervous assistant, always dusted in flour."},
+    {"name": "Oscar Fennick", "trait": "A cheerful fisherman with a brass-buttoned coat and a sweet tooth."},
+    {"name": "Delia Trowbridge", "trait": "A rival baker who has lost the pie fair three years running."}
+  ],
+  "words": ["FLOUR", "LEMON", "ANCHOR", "SEAGULL", "OVEN", "APRON", "LANTERN", "MERINGUE", "HARBOR", "CRUMB"],
+  "clues": [
+    {"text": "A trail of white powder runs from the counter to the back door.", "answer_word": "FLOUR"},
+    {"text": "A small brass button lies under the cooling rack, stamped with a ship's symbol.", "answer_word": "ANCHOR"},
+    {"text": "Someone carried a light through the dark bakery before dawn. Its wax is still warm.", "answer_word": "LANTERN"}
+  ],
+  "narration": [
+    {"id": "n01", "text": "It's six in the morning, and the Tidewater Crumb smells like butter and sea salt."},
+    {"id": "n02", "text": "But something's wrong. The prize lemon tart is gone."},
+    {"id": "n03", "text": "The pie fair starts at noon. I've got until then."},
+    {"id": "n04", "text": "I'm the only detective in Gullhaven, and I don't like empty plates."},
+    {"id": "n05", "text": "Three people were near this bakery last night. Let's meet them."},
+    {"id": "n06", "text": "Marla Penhallow, the assistant. She's jumpy, and she's always covered in flour."},
+    {"id": "n07", "text": "Oscar Fennick, a fisherman. He loves sweets and never misses a free sample."},
+    {"id": "n08", "text": "Delia Trowbridge, the rival baker. She's lost the fair three years running."},
+    {"id": "n09", "text": "Find the hidden words in the grid. Each one unlocks a clue."},
+    {"id": "n10", "text": "First clue. There's a white powder trail from the counter to the back door."},
+    {"id": "n11", "text": "Find the word that powder came from. It's in the grid."},
+    {"id": "n12", "text": "It's flour. But everyone in a bakery gets dusty, don't they?"},
+    {"id": "n13", "text": "The trail stops at the door. Whoever left took the harbor path."},
+    {"id": "n14", "text": "Second clue. A brass button's hiding under the cooling rack."},
+    {"id": "n15", "text": "It's stamped with a ship's symbol. Search the grid for it."},
+    {"id": "n16", "text": "An anchor. That's not a baker's button. Or is it?"},
+    {"id": "n17", "text": "Third clue. Someone walked through here in the dark before dawn."},
+    {"id": "n18", "text": "They carried a light. Its wax is still warm. Find that word."},
+    {"id": "n19", "text": "A lantern. The bakery's lights were off all night. So who brought one?"},
+    {"id": "n20", "text": "Let's line it up. Flour on the floor. An anchor button. A lantern in the dark."},
+    {"id": "n21", "text": "Marla had flour. Delia had a motive. And someone came from the harbor."},
+    {"id": "n22", "text": "Who took the lemon tart? Make your guess now. You've got ten seconds."},
+    {"id": "n23", "text": "Time's up. Here's what really happened."},
+    {"id": "n24", "text": "The flour trail didn't start at the counter. It ended there, from a floury coat sleeve."},
+    {"id": "n25", "text": "Fishermen hang lanterns on their boats. And that anchor button? It's off a sea coat."},
+    {"id": "n26", "text": "Case closed. And yes, there's still time to bake another tart."}
+  ],
+  "culprit": "Oscar Fennick",
+  "reveal_line": "It was Oscar Fennick. He snuck in by lantern light, brushed the flour bin, lost his anchor button, and ate the tart on his boat."
+}
