@@ -76,4 +76,4 @@ path = "study_noise.wav"
 licence = "original work, synthesized by this repository's code, no third-party material"
 source = "src/kdp_longform/infrastructure/sound_maker.py"
 commercial_use = true
-accessed = "2026-12-10"
+accessed = "2026-12-19"
