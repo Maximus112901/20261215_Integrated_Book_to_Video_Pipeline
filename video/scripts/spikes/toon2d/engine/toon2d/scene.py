@@ -22,6 +22,7 @@ ENGINE_VERSION = 'v4'
 class Layer:
     def __init__(self, name, z, img=None, ox=MX, oy=MY):
         self.name, self.z, self.img, self.ox, self.oy = name, z, img, ox, oy
+        self.sc = 1.0   # world units per image pixel; a plate keeps its own resolution
         self.live = []  # callables fn(cv, t, mood_name) in plane coords
 
 
@@ -147,7 +148,12 @@ def composite(cv, layers, cam, t, mood_name, alpha=1.0, actor_cam=None):
         if L.img is not None:
             p = skia.Paint()
             p.setAlphaf(a)
-            cv.drawImage(L.img, -L.ox, -L.oy, FAST, p)
+            if L.sc != 1.0:
+                cv.translate(-L.ox, -L.oy)
+                cv.scale(L.sc, L.sc)
+                cv.drawImage(L.img, 0, 0, FAST, p)
+            else:
+                cv.drawImage(L.img, -L.ox, -L.oy, FAST, p)
         for fn in L.live:
             fn(cv, t, mood_name)
         cv.restore()

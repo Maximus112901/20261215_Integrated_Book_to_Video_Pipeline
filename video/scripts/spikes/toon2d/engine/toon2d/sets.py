@@ -670,6 +670,9 @@ def _registry():
 
 
 def build_set(name, mood, cache_dir, **kw):
+    if name == 'plate':                       # a picture made outside the engine (plate.py)
+        from .plate import build_plate
+        return build_plate(mood, cache_dir, **kw)
     reg = _registry()
     spec, meta = reg[name](mood, **kw) if kw else reg[name](mood)
     layers = []

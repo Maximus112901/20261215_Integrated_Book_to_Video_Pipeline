@@ -58,3 +58,12 @@ adds a breath, blinks and a talking mouth, and refuses any file whose `LICENCES.
 the rigs drawn in 4 of the sets. The full Tidewater render with them has not run, so there is no
 `check` result yet. The sets are still toon2d's generic ones.
 
+## Plates (`engine/toon2d/plate.py`, `tidewater/apply_plates.py`)
+
+A set named `plate` draws one picture instead of a painted set, at the picture's own resolution
+(`Layer.sc`), with the same camera, parallax and actors. `apply_plates.py` swaps the pictures named
+in `tidewater/gemini_prompts.md` into a storyboard and points number frames at the cast. Stand-in
+pictures loaded and drew in stills. The camera beats were tuned for the painted portrait sets, so
+some frames still run past the picture's edge, cut the figures at the waist or put a caption on a
+face. That needs its own landscape pass, and it is not done.
+

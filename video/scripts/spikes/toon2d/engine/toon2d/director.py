@@ -508,7 +508,7 @@ def validate(story, words):
         if not isinstance(sc, dict):
             err.append('%s must be an object' % tag)
             continue
-        if sc.get('set') not in reg:
+        if sc.get('set') not in reg and sc.get('set') != 'plate':
             err.append('%s: unknown set %r (one of %s)' % (tag, sc.get('set'), ', '.join(sorted(reg))))
         if sc.get('mood') not in MOODS:
             err.append('%s: unknown mood %r (one of %s)' % (tag, sc.get('mood'), ', '.join(sorted(MOODS))))
