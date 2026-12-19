@@ -18,6 +18,8 @@ from pathlib import Path
 
 import numpy as np
 from kokoro_onnx import Kokoro
+from puzzle import check as check_grid
+from puzzle import make_grid
 
 AUDIO_CONFIG = Path("config/audio.toml")
 MODEL_FOLDER = Path("input/models/kokoro")
@@ -79,9 +81,18 @@ def cast_entry(role: str, **fields) -> dict:
     return entry
 
 
-def build_storyboard(lines: list[dict], first_word: dict[str, int]) -> dict:
+def build_storyboard(lines: list[dict], first_word: dict[str, int], story: dict, puzzle: dict) -> dict:
     def at(line_id: str, offset: int = 0) -> int:
         return first_word[line_id] + offset
+
+    clues = {clue["answer_word"]: clue["text"] for clue in story["clues"]}
+
+    def grid(clue_word: str, found_at: str) -> dict:
+        """The grid card for a clue scene; earlier clues stay lit, this one lights at the answer line."""
+        order = [clue["answer_word"] for clue in story["clues"]]
+        found = [{"word": word, "w": 0} for word in order[: order.index(clue_word)]]
+        found.append({"word": clue_word, "w": at(found_at)})
+        return {"clue": clues[clue_word], "found": found}
 
     detective = cast_entry("detective", x=560, y=1760, z=0.9, scale=1.1, face=-0.2)
     three = [
@@ -111,7 +122,9 @@ def build_storyboard(lines: list[dict], first_word: dict[str, int]) -> dict:
             "acts": [],
         },
         "clue1": {
-            "cast": [dict(detective, x=700)],
+            "cast": [dict(detective, x=520)],
+            "shift": 0.24,
+            "grid": grid("FLOUR", "n12"),
             "keys": [
                 {"w": at("n09"), "frame": [540, 1000, 1000]},
                 {"w": at("n10"), "frame": [540, 1050, 800]},
@@ -122,7 +135,9 @@ def build_storyboard(lines: list[dict], first_word: dict[str, int]) -> dict:
             "acts": [{"w": at("n10"), "who": "detective", "pose": "point"}, {"w": at("n12"), "who": "detective", "pose": "shrug", "expr": "smug"}],
         },
         "clue2": {
-            "cast": [dict(detective, y=1620, z=1.0)],
+            "cast": [dict(detective, x=520, y=1620, z=1.0)],
+            "shift": 0.24,
+            "grid": grid("ANCHOR", "n16"),
             "keys": [
                 {"w": at("n14"), "frame": [540, 1000, 1000]},
                 {"w": at("n15"), "frame": "detective"},
@@ -131,7 +146,9 @@ def build_storyboard(lines: list[dict], first_word: dict[str, int]) -> dict:
             "acts": [{"w": at("n15"), "who": "detective", "pose": "point"}, {"w": at("n16"), "who": "detective", "pose": "stand", "expr": "shocked"}],
         },
         "clue3": {
-            "cast": [dict(detective, y=1700, z=1.0)],
+            "cast": [dict(detective, x=520, y=1700, z=1.0)],
+            "shift": 0.24,
+            "grid": grid("LANTERN", "n19"),
             "keys": [
                 {"w": at("n17"), "frame": [540, 1150, 1400]},
                 {"w": at("n18"), "frame": "detective"},
@@ -176,7 +193,7 @@ def build_storyboard(lines: list[dict], first_word: dict[str, int]) -> dict:
     board = []
     for scene_id, set_name, mood, first_id, _last_id in SCENES:
         board.append({"id": scene_id, "start_word": at(first_id), "set": set_name, "mood": mood, **scenes[scene_id]})
-    return {"title": "Tidewater Crumb", "fps": 30, "end_pad": 1.0, "lowercase": False, "scenes": board}
+    return {"title": "Tidewater Crumb", "fps": 30, "end_pad": 1.0, "lowercase": False, "puzzle": puzzle, "scenes": board}
 
 
 def main(story_path: str, project: str) -> None:
@@ -218,7 +235,9 @@ def main(story_path: str, project: str) -> None:
 
     (out_dir / "script.txt").write_text("\n".join(line["text"] for line in lines) + "\n", encoding="utf-8")
     (out_dir / "timings.json").write_text(json.dumps(timings, indent=1), encoding="utf-8")
-    board = build_storyboard(lines, first_word)
+    puzzle = make_grid(story["words"])
+    check_grid(puzzle)
+    board = build_storyboard(lines, first_word, story, puzzle)
     (out_dir / "storyboard.json").write_text(json.dumps(board, indent=1), encoding="utf-8")
     print(f"{len(lines)} lines, {word_count} words, {len(audio) / rate:.1f} s of audio -> {out_dir}")
 

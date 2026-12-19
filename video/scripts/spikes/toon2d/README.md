@@ -76,3 +76,15 @@ With the owner's five Gemini pictures (1344x756 each) the full Tidewater video r
 peak -1.6 dBTP; only the Shorts-length warning). Some close shots still cut the legs, and the
 pictures are upscaled about 2x in close frames. No licence record exists for the pictures yet.
 
+## Calmer camera and the word-search card (2026-12-19)
+
+The Shorts timing (a move every 0.9 s, 3.5 %/s push-in) felt jumpy in a 2-minute video. `BEAT` is
+3.4 s, `MOVE` 1.33 s and `DRIFT` 0.6 %/s, which cut the framing beats from 111 to 32. A slow push-in
+during the 10 s vote pause had cut two faces, and it no longer does.
+`tidewater/puzzle.py` makes a seeded 12x12 word search from the story's 10 words and checks that every
+placement spells its word. `engine/toon2d/gridcard.py` draws it in the three clue scenes with the clue
+above it, and each answer lights exactly the cells of its stored placement. A scene's `shift` moves the
+camera so the detective stands left of the card. The grid is generated for this standalone story. A real
+book video takes its grids only from the book's video pack. The second render passed `check`
+(0 cut faces, -14.0 LUFS, true peak -1.5 dBTP).
+

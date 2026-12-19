@@ -145,6 +145,12 @@ class Runtime:
             other = self.shot(blend_with).render(t, subframes=1)
             p = skia.Paint(); p.setAlphaf(min(1.0, a))
             surf.getCanvas().drawImage(other.makeImageSnapshot(), 0, 0, LINEAR, p)
+        grid = self.plan['scenes'][i].get('grid')
+        puzzle = self.plan['story'].get('puzzle')
+        if grid and puzzle:
+            from .gridcard import draw_grid
+            found = [(f['word'], dr.onset(self.words, f['w']) if f['w'] else 0.0) for f in grid.get('found', [])]
+            draw_grid(surf.getCanvas(), puzzle, grid.get('clue', ''), found, t)
         cap = dr.caption_at(self.plan['captions'], t)
         if cap:
             draw_caption(surf.getCanvas(), [w.lower() if self.plan['story'].get('lowercase', True) else w for w in cap['words']], t - cap['s'])

@@ -15,10 +15,10 @@ import os
 from .text import text_width, CAP_SIZE, CAP_MAX_W
 
 FPS = 30
-MOVE = 19 / FPS            # move duration (s)
+MOVE = 40 / FPS            # move duration (s): slow, so a long video does not feel jumpy
 XFADE = 5                  # frames of cross-dissolve between scenes (short: two scenes never mush)
-BEAT = 0.86                # target seconds between framings
-DRIFT = 0.035              # slow push per second between moves (fraction of frame height)
+BEAT = 3.4                 # target seconds between framings (0.86 was made for 30-70 s Shorts)
+DRIFT = 0.006              # slow push per second between moves (fraction of frame height)
 
 
 def ease(u):
@@ -102,7 +102,7 @@ def plan(story, words, total=None):
                     t += 0.2
         for i in sent_starts:
             st = words[i]['s']
-            if all(abs(st - k[0]) > 0.5 for k in allk + auto) and st - t0 > 0.4:
+            if all(abs(st - k[0]) > 2.4 for k in allk + auto) and st - t0 > 0.4:
                 auto.append([st, pattern[pi % len(pattern)], 0.0, False])
                 pi += 1
         allk = sorted(allk + auto, key=lambda k: k[0])
@@ -128,13 +128,15 @@ def plan(story, words, total=None):
                 side = 1 if len(res) % 2 else -1
                 fr = (fr[0] + side * 0.07 * fr[2], fr[1] - 0.02 * fr[2], fr[2])
             t_next = allk[bi + 1][0] if bi + 1 < len(allk) else t1
+            shift = sc.get('shift', 0.0)       # look right of the cast so they stand left of a card on the right
+            fr = (fr[0] + shift * fr[2] * 16 / 9, fr[1], fr[2])
             fr = beat_safe(tmp, words, tuple(fr), roll, t, t_next)
             fr = inside_set(fr, sc.get('bounds'))
             res.append(dict(t=round(t, 3), frame=[round(v, 1) for v in fr], roll=roll, author=author))
-            prev = fr
+            prev = (fr[0] - shift * fr[2] * 16 / 9, fr[1], fr[2])
         scd = dict(id=sc.get('id', str(si)), t0=round(t0, 3), t1=round(t1, 3), set=sc['set'], mood=sc['mood'],
                    set_args=sc.get('set_args', {}), cast=cast, acts=sc.get('acts', []), live=sc.get('live', []),
-                   beats=res, calm=calm)
+                   beats=res, calm=calm, grid=sc.get('grid'))
         make_safe_track(scd, words, story.get('fps', FPS))
         out_scenes.append(scd)
     return dict(fps=story.get('fps', FPS), duration=round(end_t, 3), scenes=out_scenes, captions=chunk_captions(words, end_t))
