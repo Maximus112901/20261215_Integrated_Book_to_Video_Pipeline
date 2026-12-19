@@ -11,3 +11,58 @@ approved_on = 2026-12-08
 path = "designs/ghost_dog_murder_mystery_word_search/interior/scene-2.svg"
 sha256 = "0e9a0047ed330b6b401330fab1ca0e29fd54b7d0ade696a4f7d0d21e3a18d0be"
 approved_on = 2026-12-08
+
+[[approval]]
+path = "assets/plates/dressing_room-close.png"
+sha256 = "8b243acebd17f9faac35f4c812e242105e01d142ee6f4ea9263af3bf86f6ae2b"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/wintermere_exterior-medium.png"
+sha256 = "c0fbe2fe245e4ab6f77ca8e1bed175424399c6a8c43720551d398b8642a6cc79"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/wintermere_exterior-wide.png"
+sha256 = "adc5dd84f92097bed96a8917bcc801d4504f839cd94ea214778f23e8589238b9"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/dressing_room-medium.png"
+sha256 = "cd7813f6dbb19bb9cb07c4850f348676d5735d7e8b18a42ab0108237e5aabbc3"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/dressing_room-wide.png"
+sha256 = "6b1d6d940f1cf0be49083ef88698cebe8a584e350f3268a0df47f8df4b8ce789"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/great_hall-close.png"
+sha256 = "22090e0be7333dfff03bd2603752d01efb5e5dc8d3142aedf50f382d7a7fce21"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/great_hall-medium.png"
+sha256 = "83b13bac5e7c75b471100ad3c943adebcbc1d14f0f40dfc74b580dd09cd95985"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/great_hall-wide.png"
+sha256 = "a702017232581b1b80790a5845c3bf06ccdc6adcbeb6e3826689777341746bc9"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/music_room-close.png"
+sha256 = "b0a9db23fbf64cf4a00fa20f3521f8cc89942f3c0966a9ea8b6c8cc012b7eff9"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/music_room-medium.png"
+sha256 = "d35b46c1164c3be9b84c70ea00c80e837b5bca84864c0fe588af6e2ea70f0d38"
+approved_on = 2026-12-19
+
+[[approval]]
+path = "assets/plates/music_room-wide.png"
+sha256 = "21cb5d1d613c259856073171ef6eb598ae25b33f1a4e29a12bbf2cb2f5856410"
+approved_on = 2026-12-19
