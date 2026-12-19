@@ -23,7 +23,8 @@ INPUTS = {"owner": "a" * 64, "friend": "b" * 64}
 SIGNED = "Signature: I agree\nSignature: I agree\n"
 
 
-def test_the_shipped_config_loads_with_the_picked_narrator():
+def test_the_shipped_config_loads_with_the_picked_narrator(monkeypatch):
+    monkeypatch.delenv("KDP_VOICE_ENGINE", raising=False)  # a cloud session may set it
     voice = load_custom_voice(CONFIG)
     assert 0 <= voice.friend_weight <= 1 and 0.0 in voice.audition_weights
     assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "qwen"  # owner pick

@@ -31,11 +31,21 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "config" / "voice_qwen.toml"
 
 
-def test_the_shipped_config_loads_with_the_picked_narrator():
+def test_the_shipped_config_loads_with_the_picked_narrator(monkeypatch):
+    monkeypatch.delenv("KDP_VOICE_ENGINE", raising=False)  # a cloud session may set it
     voice, design = load_qwen_settings(CONFIG)
     assert voice.design_dtype == "float16" and voice.attention in ("sdpa", "eager")
     assert "flash" not in voice.attention and design.prompt and design.sample_line
     assert load_audio_settings(ROOT / "config" / "audio.toml").voice.engine == "qwen"  # owner pick
+
+
+def test_the_engine_variable_swaps_the_voice_and_an_unknown_name_is_refused(monkeypatch):
+    audio_config = ROOT / "config" / "audio.toml"
+    monkeypatch.setenv("KDP_VOICE_ENGINE", "kokoro")
+    assert load_audio_settings(audio_config).voice.engine == "kokoro"
+    monkeypatch.setenv("KDP_VOICE_ENGINE", "siri")
+    with pytest.raises(ConfigError, match="engine must be"):
+        load_audio_settings(audio_config)
 
 
 @pytest.mark.parametrize(

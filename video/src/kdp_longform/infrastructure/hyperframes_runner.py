@@ -77,6 +77,15 @@ class HyperFramesRunner:
             command += ["--fps", str(fps), "--no-browser-gpu", "--quiet"]
         return command
 
+    def has_chrome(self) -> bool:
+        """The setup step's Chrome (a Windows .exe), or the browser that HyperFrames itself reads
+        from PUPPETEER_EXECUTABLE_PATH. A cloud container has one preinstalled, and the render
+        still downloads nothing."""
+        if any((self.home / "cache" / "chrome").glob("chrome-headless-shell/*/*/*.exe")):
+            return True
+        configured = os.environ.get("PUPPETEER_EXECUTABLE_PATH")
+        return bool(configured) and Path(configured).is_file()
+
     def check(self) -> None:
         """Fail with the setup step named, before any worker starts."""
         if not self.cli.is_file():
@@ -84,7 +93,7 @@ class HyperFramesRunner:
                 f"HyperFrames is not installed: {self.cli} is missing. Run the setup step in "
                 "docs/ARCHITECTURE.md (HyperFrames)."
             )
-        if not any((self.home / "cache" / "chrome").glob("chrome-headless-shell/*/*/*.exe")):
+        if not self.has_chrome():
             raise HyperFramesError(
                 f"no Chrome in {self.home / 'cache' / 'chrome'}: run the setup step in "
                 "docs/ARCHITECTURE.md (HyperFrames). The render never downloads one."

@@ -192,7 +192,18 @@ def test_runner_sets_every_opt_out_and_keeps_its_files_in_home(tmp_path):
     ]  # fmt: skip
 
 
-def test_runner_refuses_when_the_tool_or_chrome_is_missing(tmp_path):
+def test_runner_accepts_the_browser_that_the_environment_names(tmp_path, monkeypatch):
+    runner = HyperFramesRunner(tmp_path / "hf", 4)
+    browser = tmp_path / "google-chrome"
+    monkeypatch.setenv("PUPPETEER_EXECUTABLE_PATH", str(browser))
+    assert not runner.has_chrome()  # the named file does not exist
+    browser.write_text("", encoding="utf-8")
+    assert runner.has_chrome()
+
+
+def test_runner_refuses_when_the_tool_or_chrome_is_missing(tmp_path, monkeypatch):
+    # A cloud container names its own Chrome here; this test is about the setup step's folder.
+    monkeypatch.delenv("PUPPETEER_EXECUTABLE_PATH", raising=False)
     runner = HyperFramesRunner(tmp_path / "hf", 4)
     with pytest.raises(HyperFramesError, match="not installed"):
         runner.render(tmp_path / "p", tmp_path / "o.mp4")

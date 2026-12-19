@@ -2,6 +2,7 @@
 
 import dataclasses
 import math
+import os
 import re
 import tomllib
 from pathlib import Path
@@ -543,8 +544,16 @@ def check_qwen_voice(voice: QwenVoiceSettings, path: Path) -> None:
         raise ConfigError(f"{path}: [voice] top_k must be a whole number from 1 to 200")
 
 
+VOICE_ENGINE_ENV = "KDP_VOICE_ENGINE"
+
+
 def load_audio_settings(path: Path) -> AudioSettings:
     data = _read_toml(path)
+    # A cloud container has no GPU for the Qwen narrator. The variable swaps the engine without
+    # editing the tracked config, and the same check below still rejects an unknown name.
+    engine = os.environ.get(VOICE_ENGINE_ENV)
+    if engine and isinstance(data.get("voice"), dict):
+        data["voice"] = {**data["voice"], "engine": engine}
     settings = AudioSettings(
         voice=_section(data, "voice", VoiceSettings, path),
         narration=_section(data, "narration", NarrationSettings, path),
