@@ -73,10 +73,16 @@ def _back_curly_long(x, sp, hx, hy):
 
 
 def _back_long(x, sp, hx, hy):
-    panel = path_smooth([(hx - 112, hy - 30), (hx - 122, hy + 70), (hx - 104, hy + 150), (hx + 104, hy + 150),
-                         (hx + 122, hy + 70), (hx + 112, hy - 30), (hx, hy - 120)])
-    x.cv.drawPath(panel, x.f(_colour(sp)))
-    x.cv.drawPath(panel, ink(5))
+    # Two side locks that frame the face and leave the neck open. One panel behind the head, even a
+    # narrow one, reads as a hood over the torso, which is only 50 to 78 wide and sits right below the head.
+    crown = ellipse(hx, hy - 4, 108, 104)
+    x.cv.drawPath(crown, x.f(_colour(sp)))
+    x.cv.drawPath(crown, ink(5))
+    for side in (-1, 1):
+        lock = path_smooth([(hx + side * 84, hy + 10), (hx + side * 112, hy + 40), (hx + side * 112, hy + 100),
+                            (hx + side * 96, hy + 138), (hx + side * 74, hy + 112), (hx + side * 70, hy + 50)])
+        x.cv.drawPath(lock, x.f(_colour(sp)))
+        x.cv.drawPath(lock, ink(5))
 
 
 def _front_short(x, sp, hx, hy):

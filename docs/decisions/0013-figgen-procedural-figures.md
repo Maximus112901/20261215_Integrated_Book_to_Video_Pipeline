@@ -71,7 +71,7 @@ a provenance file (story, character, drafter, date) and the note that it is AI-g
 reviewed by the owner, so disclosure stays "yes". An existing spec is never overwritten. Specs
 written to `build/figgen/specs/` reach toon2d through `FIGGEN_SPEC_DIRS`. Tried on the Tidewater test
 story: three suspects drafted by Claude Code, ingested, drawn in both styles. Seen: toon2d `long`
-hair is a wide hood that hides the torso (Marla); hair `short` reads as a grey cap; neither is fixed.
+hair first drew as a wide hood that hid the torso (Marla); it is now two side locks round the head with the neck open, checked by eye on the sheet. Hair `short` still reads as a grey cap.
 
 ## Scope: the video side only
 
