@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phase 0 is built. Phases 1 to 5 are not.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 and 1 are built. Phases 2 to 5 are not.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -22,11 +22,15 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | Phase | Result | Status |
 |---|---|---|
 | 0 | Spec, skeleton, limb geometry, flat figure, sheet, PNG preview | Built. About 0.2 s per figure with PNGs. |
-| 1 | The 8 existing poses with hand states, parts and `rig.toml` export | Poses draw; hand states and `rig.toml` open |
+| 1 | The 8 existing poses with hand states; parts and `rig.toml` export; all 9 faces | Built. `--rig` writes `<id>/` with 33 part SVGs, `character_full.svg`, `rig.toml`, `LICENCES.toml` |
 | 2 | Sit, back view, 3/4 point, hold, walk cycle | Open |
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Open |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Open |
 | 5 | Detective and suspect specs; the owner's likeness question | Open |
+
+## Scope: the video side only
+
+The owner put the book aside for the mobile phase. A generated rig targets the video's licence gate (`commercial_use`, `video_use`, the owner's likeness record). The book's `load_rig` is **not** satisfied and was not changed: it wants `character_full.svg` to be `model-traced`, parts of only `<path>` with absolute `M L C Q Z H V`, no stroke and no `moustache` part. Using a generated rig in a book case scene would be a Slice that amends that gate.
 
 ## Alternatives considered
 
@@ -45,4 +49,4 @@ No outside sources were read: the design uses no new dependency and no outside c
 
 - `scripts/` joins the pytest `pythonpath`. `tests/test_figgen.py` covers the spec, determinism, arm bone lengths in every pose and a render smoke test.
 - Run: `uv run --project video python scripts/build_figures.py --png`.
-- Not verified: a rig export that `toon2d` or the video art library loads, and any look-alike check.
+- Verified: skia (installed for the check only, not added) parses all 35 SVGs of an exported rig and draws the rest pose. Not verified: the owner-signed gate path in `toon2d` (no likeness record exists, so it refuses by design), the video's pack path, and any look-alike check.

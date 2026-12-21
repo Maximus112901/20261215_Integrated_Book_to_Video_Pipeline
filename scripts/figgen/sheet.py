@@ -1,40 +1,33 @@
 """A contact sheet: one figure per pose in a row, then one face per expression in a row."""
 
 import html
-import tomllib
-from pathlib import Path
 
-from .figure import EXPRESSIONS, figure_group
+from .figure import figure_group
 from .skeleton import CANVAS_W, layout_for
 from .spec import Spec
+from .vocab import load_expressions
 
-POSES_FILE = Path(__file__).resolve().parents[2] / "assets" / "rigs" / "poses.toml"
 SCALE = 0.25
-
-
-def load_poses(path: Path = POSES_FILE) -> dict[str, dict[str, float]]:
-    """Joint turns per pose from the rigs' shared poses.toml. Hand states are not drawn yet."""
-    data = tomllib.loads(path.read_text(encoding="utf-8"))
-    return {name: dict(entry.get("turns", {})) for name, entry in data.items()}
 
 
 def sheet_svg(spec: Spec, poses: dict[str, dict[str, float]]) -> str:
     cell_w = CANVAS_W * SCALE
-    columns = max(len(poses), len(EXPRESSIONS))
+    expressions = load_expressions()
+    columns = max(len(poses), len(expressions))
     layout = layout_for(spec)
     face_x, face_y = layout.head_centre
     parts = []
-    for index, (name, turns) in enumerate(poses.items()):
+    for index, (name, pose) in enumerate(poses.items()):
         offset_x = index * cell_w
         parts.append(
             f'<g transform="translate({offset_x:.1f} {-layout.top_y * SCALE + 20:.1f}) '
             f'scale({SCALE})">'
-            f"{figure_group(spec, turns)}</g>"
+            f"{figure_group(spec, pose)}</g>"
             f'<text x="{offset_x + cell_w / 2:.1f}" y="{(1400 - layout.top_y) * SCALE + 40:.1f}" '
             f'font-size="12" text-anchor="middle">{html.escape(name)}</text>'
         )
     row_y = (1400 - layout.top_y) * SCALE + 70
-    for index, expression in enumerate(EXPRESSIONS):
+    for index, expression in enumerate(expressions):
         offset_x = index * cell_w
         # A clip path and a transform, not a nested <svg>: PyMuPDF ignores nested viewports.
         zoom = 100 / 120.0
