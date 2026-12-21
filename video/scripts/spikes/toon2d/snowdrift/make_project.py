@@ -57,7 +57,7 @@ ROOMS = [
 ]
 
 
-def unstaged_round(number, title, intro, prompts, evidence) -> dict:
+def unstaged_round(number, title, intro, prompts, reading, evidence) -> dict:
     """Puzzles 2 to 10: the detective beside the grid, no action yet."""
     keys = [{"w": intro.first, "frame": [540, 1350, 1000]}]
     acts, found = [], []
@@ -66,6 +66,10 @@ def unstaged_round(number, title, intro, prompts, evidence) -> dict:
         found.append({"word": word, "at": round(line.end + SEARCH_S, 3)})
         idle = ("think", "hips", "shrug")[index % 3]
         acts.append({"w": line.first, "who": "detective", "pose": idle, "expr": "neutral"})
+    keys.append({"w": reading.first, "frame": [540, 1350, 1000]})
+    acts.append(
+        {"w": reading.first, "who": "detective", "pose": "think", "expr": "sly", "talk": True}
+    )
     keys.append({"w": evidence.first, "frame": "detective:face"})
     acts.append({"w": evidence.first, "who": "detective", "pose": "point", "expr": "smug"})
     return {
@@ -82,7 +86,62 @@ def unstaged_round(number, title, intro, prompts, evidence) -> dict:
     }
 
 
-def main(project: str, puzzle_limit: int = 1) -> None:
+REVEAL_LEAD_S = 1.0  # after the last word is found, before the hidden letters light
+REVEAL_S = 3.6  # other words, then the clue letters one by one
+BOARD_S = 2.6  # the new mark stays on screen before the next puzzle
+SOLVE_PAUSE_S = 0.9
+WHO_PAUSE_S = 3.0
+VOTE_PAUSE_S = 10.0
+
+# The board rows that each solving step changes. Every place and item comes from the pack's clues;
+# only what follows from them (the rows cleared, the items left) is listed here.
+SOLVE_MARKS = [
+    [],
+    [],
+    [("Conductor", "clear", "")],
+    [("Cook", "clear", "")],
+    [
+        ("Violinist", "item", "Scarf / Tray"),
+        ("Porter", "item", "Scarf / Tray"),
+        ("Violinist", "clear", ""),
+        ("Porter", "clear", ""),
+    ],
+    [],
+    [("Colonel", "culprit", "")],
+]
+
+
+def talk_scene(name: str, lines: list[Line], poses: list[str], card: dict) -> dict:
+    # The detective beside the board while she speaks.
+    acts, keys = [], []
+    for index, (line, pose) in enumerate(zip(lines, poses, strict=True)):
+        keys.append({"w": line.first, "frame": [540, 1350, 1000 if index % 2 else 920]})
+        acts.append(
+            {"w": line.first, "who": "detective", "pose": pose, "expr": "sly", "talk": True}
+        )
+    return {
+        "id": name,
+        "start_word": lines[0].first,
+        "set": "train_car",
+        "set_args": {"room": "lounge"},
+        "mood": "interior",
+        "cast": [actor("detective", 520, face=-0.2)],
+        "shift": 0.24,
+        "keys": keys,
+        "acts": acts,
+        "grid": {"board": card},
+    }
+
+
+def clue_marks(fact: str, names: list[str], at: float) -> list[dict]:
+    # One pack clue as board marks.
+    if fact in ("at", "carried"):
+        kind = "car" if fact == "at" else "item"
+        return [{"at": at, "who": names[0], "kind": kind, "text": names[1]}]
+    return [{"at": at, "kind": fact, "text": names[0]}]
+
+
+def main(project: str, puzzle_limit: int = 10) -> None:
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     pack = json.loads(PACK.read_text(encoding="utf-8"))
     voice = tomllib.loads(AUDIO_CONFIG.read_text(encoding="utf-8"))["voice"]
@@ -124,6 +183,12 @@ def main(project: str, puzzle_limit: int = 1) -> None:
     for scene in opening(spoken, timings) + suspects(introduced, timings):
         stage(scene)
 
+    case = pack["story"]["cases"][0]["value"]
+    marks: list[dict] = []
+
+    def board_card(at: float, title: str = "Auburn's board") -> dict:
+        return {"from": at, "title": title, "suspects": case["suspects"], "marks": marks}
+
     for number, round_ in enumerate(spec["rounds"][:puzzle_limit], start=1):
         data = pack["puzzles"][number - 1]
         grid = next(item for item in data["grids"] if item["grid_id"] == round_["grid_id"])
@@ -133,19 +198,59 @@ def main(project: str, puzzle_limit: int = 1) -> None:
         cues.append((intro.start, "page"))
         if number == 1:
             opening_end = intro.start
-        prompts = [
-            (spot["word"], say(spot["lines"]["prompt"], SEARCH_S + FOUND_S))
-            for spot in round_["spotlights"]
-        ]
-        evidence = say(" ".join(round_["evidence"]), 0.8)
+        prompts = []
+        for index, spot in enumerate(round_["spotlights"]):
+            last = index == len(round_["spotlights"]) - 1
+            extra = REVEAL_LEAD_S + REVEAL_S if last else 0.0
+            line = say(spot["lines"]["prompt"], SEARCH_S + FOUND_S + extra)
+            prompts.append((spot["word"], line))
+        reveal = {
+            "at": round(prompts[-1][1].end + SEARCH_S + REVEAL_LEAD_S, 3),
+            "text": data["clue"],
+        }
+        cues.append((reveal["at"], "whoosh"))
+        reading = say(data["clue"], 0.3)
+        evidence = say(" ".join(round_["evidence"]), BOARD_S)
+        board_at = round(evidence.end + 0.2, 3)
+        clue = case["clues"][number - 1]
+        marks = marks + clue_marks(clue["fact"], clue["names"], board_at + 0.5)
+        cues.append((board_at + 0.5, "tick"))
         for _, line in prompts:  # a clock tick for each second of the timer
             cues.extend((line.end + second, "clock") for second in range(int(SEARCH_S)))
         if number == 1:
             scene, found = dining_search(intro, prompts, timings)
-            stage(scene, shift=0.24, grid={"puzzle": "1", "title": title, "found": found})
-            stage(dining_evidence(evidence, timings))
+            scene.says(reading)
+            scene.act(reading.start, "detective", pose="think", expr="sly")
+            card = {"puzzle": "1", "title": title, "found": found, "reveal": reveal}
+            stage(scene, shift=0.24, grid=card)
+            stage(dining_evidence(evidence, timings), grid={"board": board_card(board_at)})
         else:
-            board.append(unstaged_round(number, title, intro, prompts, evidence))
+            entry = unstaged_round(number, title, intro, prompts, reading, evidence)
+            entry["grid"].update(reveal=reveal, board=board_card(board_at))
+            board.append(entry)
+        if number == spec["hunch"]["after_puzzle"] and puzzle_limit == 10:
+            check = [say(text) for text in spec["acts"]["checks"][0]["lines"]]
+            board.append(talk_scene("hunch", check, ["think", "point"], board_card(check[0].start)))
+
+    if puzzle_limit == 10:
+        turn = [say(text, VOTE_PAUSE_S) for text in spec["acts"]["your_turn"]]
+        cues.extend((turn[0].end + second, "clock") for second in range(int(VOTE_PAUSE_S)))
+        board.append(talk_scene("vote", turn, ["point"], board_card(turn[0].start)))
+        steps = []
+        for index, text in enumerate(spec["acts"]["reveal"]):
+            pause = WHO_PAUSE_S if index == len(SOLVE_MARKS) - 2 else SOLVE_PAUSE_S
+            line = say(text, pause)
+            steps.append(line)
+            for who, kind, value in SOLVE_MARKS[index]:
+                at = round(line.start + (line.end - line.start) * 0.7, 3)
+                marks.append({"at": at, "who": who, "kind": kind, "text": value})
+                cues.append((at, "thud" if kind == "culprit" else "pop"))
+        poses = ["point", "think", "point", "point", "shrug", "think", "point"]
+        board.append(
+            talk_scene("solve", steps, poses, board_card(steps[0].start, "Let's solve it"))
+        )
+        close = [say(spec["lines"]["verdict"], 0.5), say(spec["lines"]["outro"], 1.0)]
+        board.append(talk_scene("close", close, ["shrug", "wave"], board_card(close[0].start)))
 
     audio = mix(
         np.concatenate(pieces),

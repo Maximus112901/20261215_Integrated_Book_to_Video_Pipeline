@@ -419,11 +419,43 @@
       "The board's as full as it'll get. Now it's your turn."
     ],
     "reveal": [
-      "Start with the Engine Cab, which saw no trouble. Keep your eye on the Baggage Car, where the Colonel was.",
-      "The Conductor was in the Engine Cab, where nothing happened. So the Conductor's clear.",
-      "Remember the Poker? It wasn't the weapon, and the Cook carried it, so the Cook's clear.",
-      "The Colonel carried the Cane, in the Baggage Car. So it's the Colonel."
+      "Let's solve it. The Scarf, the Poker and the Tea Tray weren't the weapon.",
+      "So it has to be the Lantern or the Cane.",
+      "The Conductor had the Lantern in the Engine Cab, where nothing happened. So the Conductor's clear.",
+      "The Cook carried the Poker, and that wasn't the weapon. So the Cook's clear.",
+      "The Violinist and the Porter share what's left, the Scarf and the Tea Tray. Both are clear.",
+      "So who's left?",
+      "The Colonel had the Cane, in the Baggage Car. It was the Colonel."
     ]
+  },
+  "pov_cold_open": {
+    "lines": [
+      {
+        "beat": 1,
+        "text": "That envelope was meant for me."
+      },
+      {
+        "beat": 2,
+        "text": "Mr. Alder, waiting at the door."
+      },
+      {
+        "beat": 3,
+        "text": "It went quiet so fast."
+      },
+      {
+        "beat": 4,
+        "text": "No. Oh no, not this."
+      },
+      {
+        "beat": 5,
+        "text": "Think. Leave quietly."
+      },
+      {
+        "beat": 6,
+        "text": "The snow will hide my steps."
+      }
+    ],
+    "detective_line": "Who's dead on the night train?"
   },
   "retold": {
     "reveal": "Nothing happened in the Engine Cab, and the Conductor was there, so he's clear. The Scarf, the Poker and the Tea Tray weren't used, which leaves the Lantern and the Cane. The Cook's Poker fooled nobody, because the Colonel carried the Cane in the Baggage Car."

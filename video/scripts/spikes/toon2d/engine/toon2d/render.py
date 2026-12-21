@@ -156,7 +156,11 @@ class Runtime:
             surf.getCanvas().drawImage(other.makeImageSnapshot(), 0, 0, LINEAR, p)
         grid = self.plan['scenes'][i].get('grid')
         puzzle = self.plan['story'].get('puzzle')
-        if grid and 'puzzle' in grid:
+        board = grid.get('board') if grid else None
+        if board and t >= board['from']:
+            from .packcard import draw_board
+            draw_board(surf.getCanvas(), board, t)
+        elif grid and 'puzzle' in grid:
             from .packcard import draw_card
             draw_card(surf.getCanvas(), self.plan['story']['puzzles'][grid['puzzle']], grid, t)
         elif grid and puzzle:

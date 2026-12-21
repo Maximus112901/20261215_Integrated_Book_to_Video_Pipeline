@@ -2,8 +2,11 @@
 
 Status 2026-12-21: a plan. Only the opening, suspect intro, puzzle 1 and its evidence line are
 staged; every row for puzzles 2 to 10, the mini-games and the reveal is a proposal.
-The owner added three parts to the plan on 2026-12-21, none built yet: a 20 to 25 s killer POV
-cold open, the hidden clue shown after each puzzle, and a step by step solving scene.
+The three parts added on 2026-12-21 are built as unapproved test renders: the hidden clue and board
+(`make_project.py PROJECT 10`), the solving scene (same command) and the cold open (`coldopen.py`, a
+separate file). The cold open is drawn in code with a generic masked outline, not the culprit's rig,
+and leaves out the luggage of the sheet's reaction beat. Puzzles 2 to 10 are not acted, and the
+mini-games and hints are not built.
 
 ## How to read it
 

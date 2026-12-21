@@ -64,6 +64,13 @@ Claude Code, brief from the owner's research workflow) so it can be made again w
 The case notes and cold open are in `book/designs/snowdrift-two/`. The cold-open sheet and case notes
 are drafts the owner has not reviewed.
 
+## Test renders of 2026-12-21 (unapproved)
+
+- Full: build with puzzle count `10`, then plan, render, join and check as above (about 11 min of video).
+  It shows each hidden clue, a clue board and the solving scene.
+- Cold open: `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4` (24 s).
+- New unapproved text in the spec: `acts.reveal` and `pov_cold_open`.
+
 ## Open before an upload
 
 Owner likeness approval for the new cast; a real-names list; the book is not on Amazon, so no "on
