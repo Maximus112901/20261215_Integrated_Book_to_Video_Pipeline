@@ -42,6 +42,7 @@ class ReleaseFacts:
     cloned_voice: bool = False  # the narrator is a cloned voice (the custom engine)
     realistic_art: bool = False  # the owner flagged the art as realistic
     synthetic_voice: bool = False  # the narrator is a realistic designed voice (engine qwen)
+    zip_name: str = ""  # the upload bundle; "" when no bundle was written
 
 
 def packaging_text(packaging: Packaging, facts: ReleaseFacts) -> str:
@@ -143,6 +144,15 @@ def _book_card_time(chapters_text: str) -> str:
     return ""
 
 
+def _zip_lines(facts: ReleaseFacts) -> list[str]:
+    if not facts.zip_name:
+        return []
+    return [
+        f"- Bundle: `{facts.zip_name}` holds the video, the .srt, the three thumbnails and the "
+        "text files above. Unzip it and everything for the upload is in one folder.",
+    ]
+
+
 def upload_text(packaging: Packaging, facts: ReleaseFacts) -> str:
     title = packaging.title(packaging.default_option).text
     kids = facts.audience == "made_for_kids"
@@ -177,9 +187,11 @@ def upload_text(packaging: Packaging, facts: ReleaseFacts) -> str:
         "## Files",
         "",
         f"- Video: `{facts.video_name}`",
-        f"- Captions: `{facts.caption_name}` (upload it as the English subtitle file)",
+        f"- Captions: `{facts.caption_name}` (a timed .srt of the narration; upload it as the "
+        "English subtitle file)",
         f"- Thumbnail: `{facts.thumbnail_names[0]}`. Test variants: "
         f"`{facts.thumbnail_names[1]}` and `{facts.thumbnail_names[2]}`.",
+        *_zip_lines(facts),
         "",
         "## Settings",
         "",

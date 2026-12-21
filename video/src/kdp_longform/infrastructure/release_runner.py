@@ -8,6 +8,7 @@ The tool never uploads. A FAIL in the QA report stops it before any other file i
 import json
 import re
 import shutil
+import zipfile
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -250,6 +251,7 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
         video_name=f"{spec.episode_id}.mp4",
         caption_name=f"{spec.episode_id}.en.srt",
         thumbnail_names=names,
+        zip_name=upload_zip_name(spec.episode_id) if not failed else "",
         cloned_voice=inputs.voice_engine == "custom",
         synthetic_voice=inputs.voice_engine == "qwen",
         realistic_art=inputs.upload.realistic_art,
@@ -260,6 +262,8 @@ def release_episode(inputs: ReleaseInputs) -> ReleaseResult:
     (release / "packaging.md").write_text(packaging_text(packaging, facts_text), encoding="utf-8")
     (release / "upload.md").write_text(upload_text(packaging, facts_text), encoding="utf-8")
     _write_review(source, release, facts_text, rules, rounds, measured.duration_s, failed, new_here)
+    if not failed:  # a video that failed QA is not ready to upload, so it gets no bundle
+        write_upload_zip(release, facts_text)
     if not failed:  # a video that failed QA is not a release: it goes in no log
         look = (
             log_fields(inputs.case, book, spec, rounds)
@@ -370,6 +374,36 @@ def _copy_files(source: Path, release: Path, episode: str, *, with_video: bool) 
     shutil.copy2(source / "chapters.txt", release / "chapters.txt")
     shutil.copy2(source / "tags.txt", release / "tags.txt")
     shutil.copy2(source / "captions.en.srt", release / f"{episode}.en.srt")
+
+
+def upload_zip_name(episode: str) -> str:
+    return f"{episode}-youtube-upload.zip"
+
+
+def write_upload_zip(release: Path, facts: ReleaseFacts) -> Path:
+    """One zip with everything a YouTube upload needs, so the owner copies a single file.
+
+    The file list is explicit rather than a folder sweep, so the review folder, the logs and an
+    older zip never get in. Video and pictures are already compressed, so they are stored.
+    """
+    names = [
+        facts.video_name,
+        facts.caption_name,
+        *facts.thumbnail_names,
+        "upload.md",
+        "description.md",
+        "tags.txt",
+        "chapters.txt",
+        "packaging.md",
+        "qa-report.md",
+    ]
+    target = release / upload_zip_name(facts.episode)
+    target.unlink(missing_ok=True)
+    with zipfile.ZipFile(target, "w") as bundle:
+        for name in names:
+            kind = zipfile.ZIP_STORED if name.endswith((".mp4", ".png")) else zipfile.ZIP_DEFLATED
+            bundle.write(release / name, f"{facts.episode}/{name}", compress_type=kind)
+    return target
 
 
 def _slug(title: str) -> str:

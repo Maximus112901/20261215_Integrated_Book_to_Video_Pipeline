@@ -815,3 +815,29 @@ def test_the_end_screen_plan_has_no_first_video_text_and_no_link_card_before_ypp
     assert "This is the first video" not in text
     assert "waits until the channel is in the YouTube Partner Program" in text
     assert "Add a link card to the book" not in text
+
+
+def test_the_upload_zip_holds_every_upload_file_and_nothing_else(tmp_path):
+    import zipfile
+
+    from kdp_longform.infrastructure.release_runner import upload_zip_name, write_upload_zip
+
+    facts = _facts()
+    names = [
+        "case-1.mp4", "case-1.en.srt", "a.png", "b.png", "c.png", "upload.md",
+        "description.md", "tags.txt", "chapters.txt", "packaging.md", "qa-report.md",
+    ]  # fmt: skip
+    for name in [*names, "keep-out.csv"]:
+        (tmp_path / name).write_bytes(b"x")
+    (tmp_path / upload_zip_name("case-1")).write_bytes(b"old zip")
+    target = write_upload_zip(tmp_path, facts)
+    with zipfile.ZipFile(target) as bundle:
+        assert sorted(bundle.namelist()) == sorted(f"case-1/{name}" for name in names)
+        assert bundle.getinfo("case-1/case-1.mp4").compress_type == zipfile.ZIP_STORED
+        assert bundle.getinfo("case-1/upload.md").compress_type == zipfile.ZIP_DEFLATED
+
+
+def test_the_upload_sheet_names_the_srt_and_the_zip_only_when_there_is_one():
+    assert "case-1-youtube-upload.zip" not in upload_text(_packaging(), _facts())
+    text = upload_text(_packaging(), _facts(zip_name="case-1-youtube-upload.zip"))
+    assert "Bundle: `case-1-youtube-upload.zip`" in text and ".srt" in text

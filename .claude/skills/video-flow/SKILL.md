@@ -43,7 +43,7 @@ Never pass `--fresh` to save doubt about one scene. Pass it only when a clip loo
 
 1. A creative pick that the owner has not made. Ask once, with your recommended answer first.
 2. The batch review, and the owner's read of the spec or script before the render.
-3. The YouTube upload and the AI-use answer. Only the owner does these. Point to `release/upload.md`.
+3. The YouTube upload and the AI-use answer. Only the owner does these. Point to `release/upload.md` and the bundle `release/<episode>-youtube-upload.zip` (video, .srt captions, thumbnails and the text files).
 
 ## 4. Finish
 
