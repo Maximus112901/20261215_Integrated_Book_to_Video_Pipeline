@@ -1,0 +1,20 @@
+# Snowdrift suspect, spike cast: yellow dress, grey bun. Matches case_notes/case-1.toml. Not a series character.
+id = "snowdrift-cook"
+height_heads = 7.8
+shoulder_heads = 1.35
+hip_heads = 1.3
+hair_style = "bun"
+outfit = "dress"
+features = []
+seed = 32
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#cfc8c0"
+top = "#d9a400"
+top_shade = "#a67e00"
+shirt = "#f6f1ea"
+bottom = "#d9a400"

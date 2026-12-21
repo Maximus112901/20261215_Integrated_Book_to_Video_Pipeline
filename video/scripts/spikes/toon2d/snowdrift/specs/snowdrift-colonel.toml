@@ -1,0 +1,20 @@
+# Snowdrift suspect, spike cast: elderly, waxed moustache. Matches case_notes/case-1.toml. Not a series character.
+id = "snowdrift-colonel"
+height_heads = 8.4
+shoulder_heads = 1.5
+hip_heads = 1.15
+hair_style = "short"
+outfit = "jacket"
+features = ["moustache"]
+seed = 34
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#d8d2ca"
+top = "#a8440c"
+top_shade = "#7a3008"
+shirt = "#f2e8d0"
+bottom = "#141a45"

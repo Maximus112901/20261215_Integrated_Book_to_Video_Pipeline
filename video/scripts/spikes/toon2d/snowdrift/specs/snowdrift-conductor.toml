@@ -1,0 +1,20 @@
+# Snowdrift suspect, spike cast: blue railway coat. Matches case_notes/case-1.toml. Not a series character.
+id = "snowdrift-conductor"
+height_heads = 8.4
+shoulder_heads = 1.45
+hip_heads = 1.15
+hair_style = "short"
+outfit = "coat"
+features = ["moustache"]
+seed = 31
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#8a8078"
+top = "#1f4f8a"
+top_shade = "#163861"
+shirt = "#f2e8d0"
+bottom = "#12382a"

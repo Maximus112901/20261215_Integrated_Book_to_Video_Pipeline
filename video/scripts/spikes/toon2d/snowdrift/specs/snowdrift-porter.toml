@@ -1,0 +1,20 @@
+# Snowdrift suspect, spike cast: young, green porter's jacket. Matches case_notes/case-1.toml. Not a series character.
+id = "snowdrift-porter"
+height_heads = 8.2
+shoulder_heads = 1.4
+hip_heads = 1.2
+hair_style = "curly"
+outfit = "jacket"
+features = []
+seed = 35
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#3a2a1e"
+top = "#2f8a4a"
+top_shade = "#22653a"
+shirt = "#f2e8d0"
+bottom = "#12382a"

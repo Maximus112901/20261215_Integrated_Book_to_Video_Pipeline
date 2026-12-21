@@ -1,0 +1,21 @@
+# Snowdrift suspect, spike cast: dark teal dress. Matches case_notes/case-1.toml. Not a series character.
+id = "snowdrift-violinist"
+height_heads = 8.0
+shoulder_heads = 1.25
+hip_heads = 1.2
+hair_style = "bun"
+outfit = "dress"
+features = ["glasses"]
+seed = 33
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#1a1210"
+top = "#0e6b70"
+top_shade = "#094a4e"
+shirt = "#cfe3e0"
+bottom = "#0e6b70"
+frames = "#2a1810"
