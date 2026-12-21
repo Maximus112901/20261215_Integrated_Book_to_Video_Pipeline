@@ -27,6 +27,7 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Built. `props.py` has a lantern, magnifier, mug, key, held sheet, papers, desk and chair. `--hold lantern@right` adds a held prop to a rig; `--scene` draws a seated figure at a desk and a props sheet |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Built. `--atlas` writes `<id>-<view>-atlas.png` and `.json`; with `--rig` they go into the rig folder as `atlas.png` and `atlas.json` |
 | 5 | More hair, outfits and features; the detective and suspect specs; the owner's likeness question | Built. Hair `short`, `curly`, `curly_long`, `long`, `bun`, `bald`; outfits `jacket`, `sweater`, `coat`, `dress` (a coat or dress has a `skirt` part that follows the thighs); features `moustache`, `glasses`, `gloves`, `bag` (gloves, bag and optional `frames` need a palette colour). Specs: `auburn-curls-gen` (beside the traced `auburn-curls`), `suspect-bun-dress`, `suspect-bald-sweater`. `--install` writes rigs into `assets/rigs/` and refuses an existing folder; `--regenerate` rewrites only a rig that figgen generated |
+| 7 | A script-to-spec prompt and a strict reply door | Built. `scripts/figgen_from_script.py prompt` renders the characters of a story (`suspects`: name and trait) and the allowed vocabulary into one prompt; `ingest` checks a reply and writes `<id>.toml` plus `<id>.provenance.json` to `build/figgen/specs/`. The app makes no model call: Claude Code or an outside chatbot writes the reply |
 
 ## Views and their poses (Phase 2)
 
@@ -59,6 +60,18 @@ Known gaps of the fit: the limb thickness and hand size do not scale with the fi
 `auburn-curls-gen` takes the traced detective's palette (curly long hair, coat, red gloves, bag, round glasses) and the reference sheet's build, and is installed as `assets/rigs/auburn-curls-gen/` (front) plus `-side`, `-back` and `-three-quarter`, each with an atlas. A rig's likeness record belongs to its exact pictures, so regenerating one drops it (`detective-gen-1` was voided by the proportion fit) and the owner is asked again. `--install` never overwrites a folder; `--regenerate` rewrites only one whose licence file says figgen generated it. The two suspect specs are samples, not installed.
 
 Known weaknesses of Phase 5: the coat and dress are one flared shape with no sleeves or folds; the figures are still stiffer than the traced art; and `rigactor` has not loaded a generated rig.
+
+## Script to spec (Phase 7)
+
+Same rules as the book's reply door. The prompt holds only the story's own character text and the
+allowed values. A reply is untrusted: one bare JSON array of `{name, basis, spec}`, no code fence,
+names equal to the asked list in order, every spec through `parse_spec`, `spec.id` equal to the
+name's slug. Any failure is a refusal, never a repair, and nothing is written. A written spec carries
+a provenance file (story, character, drafter, date) and the note that it is AI-generated and not
+reviewed by the owner, so disclosure stays "yes". An existing spec is never overwritten. Specs
+written to `build/figgen/specs/` reach toon2d through `FIGGEN_SPEC_DIRS`. Tried on the Tidewater test
+story: three suspects drafted by Claude Code, ingested, drawn in both styles. Seen: toon2d `long`
+hair is a wide hood that hides the torso (Marla); hair `short` reads as a grey cap; neither is fixed.
 
 ## Scope: the video side only
 

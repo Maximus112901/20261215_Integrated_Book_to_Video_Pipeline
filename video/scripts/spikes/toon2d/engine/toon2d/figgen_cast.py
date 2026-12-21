@@ -8,6 +8,7 @@ does not apply because no rig file is read.
 """
 import math
 import os
+import pathlib
 import sys
 
 from .character import (ARCHETYPES, EXTRA_HAIR, EXTRA_HAIR_BACK, EXTRA_OVERLAY, EXTRA_PARTS, R, ink, shade,
@@ -181,12 +182,16 @@ def register_all():
     from figgen.spec import load_spec
     from figgen.toon import archetype, archetype_name
     names = []
-    specs_dir = os.path.join(scripts, 'figgen', 'specs')
-    for file in sorted(os.listdir(specs_dir)):
-        if file.endswith('.toml'):
-            spec = load_spec(__import__('pathlib').Path(specs_dir, file))
-            ARCHETYPES[archetype_name(spec)] = archetype(spec)
-            names.append(archetype_name(spec))
+    # The bundled specs, then any folder named in FIGGEN_SPEC_DIRS (specs made by
+    # scripts/figgen_from_script.py go to build/figgen/specs/ until someone reviews them).
+    folders = [os.path.join(scripts, 'figgen', 'specs')]
+    folders += [folder for folder in os.environ.get('FIGGEN_SPEC_DIRS', '').split(os.pathsep) if folder]
+    for folder in folders:
+        for file in sorted(os.listdir(folder)):
+            if file.endswith('.toml'):
+                spec = load_spec(pathlib.Path(folder, file))
+                ARCHETYPES[archetype_name(spec)] = archetype(spec)
+                names.append(archetype_name(spec))
     return names
 
 

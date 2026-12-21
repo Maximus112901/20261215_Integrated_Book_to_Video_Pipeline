@@ -107,3 +107,7 @@ pixels (none touches its border, the feet are within 1 px of the ground point, e
 engine draws with no chair). Not done: a full render of the scene to video, a render with audio,
 atlas hands as anchors (toon2d does not report them) and any licence record. toon2d's body is
 fixed, so a spec's proportions do not apply (`width` is the only body setting a spec reaches).
+
+Specs drafted from a story (`scripts/figgen_from_script.py`, ADR 0013 Phase 7) are written to
+`build/figgen/specs/`. Set `FIGGEN_SPEC_DIRS` (os.pathsep-separated) so `figgen_cast.py` registers
+them as `fg-<id>` too.
