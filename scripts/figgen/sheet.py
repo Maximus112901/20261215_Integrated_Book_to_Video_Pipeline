@@ -12,7 +12,9 @@ PER_ROW = 8
 CELL_H = 330
 
 
-def sheet_svg(spec: Spec, poses: dict[str, dict], view: str = "front") -> str:
+def sheet_svg(
+    spec: Spec, poses: dict[str, dict], view: str = "front", held: tuple[str, ...] = ()
+) -> str:
     cell_w = CANVAS_W * SCALE
     layout = layout_for(spec)
     parts = []
@@ -21,7 +23,7 @@ def sheet_svg(spec: Spec, poses: dict[str, dict], view: str = "front") -> str:
         offset_x, offset_y = (index % PER_ROW) * cell_w, (index // PER_ROW) * CELL_H
         parts.append(
             f'<g transform="translate({offset_x:.1f} {offset_y - layout.top_y * SCALE + 20:.1f}) '
-            f'scale({SCALE})">{figure_group(spec, pose, "neutral", view)}</g>'
+            f'scale({SCALE})">{figure_group(spec, pose, "neutral", view, held)}</g>'
             f'<text x="{offset_x + cell_w / 2:.1f}" y="{offset_y + CELL_H - 12:.1f}" '
             f'font-size="12" text-anchor="middle">{html.escape(name)}</text>'
         )

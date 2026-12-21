@@ -285,3 +285,98 @@ def test_exported_view_rig_draws_the_same_as_the_preview_and_carries_its_poses(v
 def test_a_pose_can_face_left_by_mirroring_the_whole_figure():
     parts = build_view_parts(load_spec(SPECS[0]), "side")
     assert 'transform="translate(1024 0) scale(-1 1)"' in compose(parts, {"facing": "left"})
+
+
+# ---- Phase 3: props, held props and scenes ----
+
+import re  # noqa: E402
+
+from figgen.figure import THIGH_RADIUS, _turn_chain  # noqa: E402
+from figgen.props import HELD, SCENE, chair, desk, held_prop, papers, placed  # noqa: E402
+from figgen.scene import DESK_WIDTH, HAND_RADIUS, desk_scene, props_sheet_svg  # noqa: E402
+
+
+def _net_turn(chain: str) -> float:
+    return sum(float(angle) for angle in re.findall(r"rotate\((-?[\d.]+) ", chain))
+
+
+@pytest.mark.parametrize("name", sorted(HELD))
+def test_every_held_prop_is_well_formed_and_has_a_grip_and_is_deterministic(name):
+    prop = held_prop(name)
+    ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{prop.svg}</svg>')
+    assert "grip" in prop.anchors
+    assert prop.svg == held_prop(name).svg
+
+
+def test_scene_props_are_well_formed_and_carry_their_anchors():
+    for prop, anchor in ((papers(), "base"), (desk(300), "surface_left"), (chair(210), "seat")):
+        ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{placed(prop, (5, 5))}</svg>')
+        assert anchor in prop.anchors
+    assert set(SCENE) == {"papers", "desk", "chair"}
+    ET.fromstring(props_sheet_svg())
+
+
+def test_a_held_prop_is_a_part_of_the_forearm_and_other_rigs_carry_none():
+    spec = load_spec(SPECS[0])
+    held = build_view_parts(spec, "side", ("lantern@right",))
+    assert held["prop_lantern_right"].parent == "forearm_right"
+    assert held["prop_lantern_right"].level
+    assert not any(name.startswith("prop_") for name in build_view_parts(spec, "side"))
+
+
+def test_a_level_prop_hangs_upright_and_an_ordinary_prop_follows_the_arm():
+    parts = build_view_parts(load_spec(SPECS[0]), "side", ("lantern@right", "magnifier@left"))
+    turns = {"arm_right": -70.0, "forearm_right": -55.0, "arm_left": 30.0, "forearm_left": 20.0}
+    assert _net_turn(_turn_chain(parts, "prop_lantern_right", turns)) == pytest.approx(0.0)
+    assert _net_turn(_turn_chain(parts, "prop_magnifier_left", turns)) == pytest.approx(50.0)
+
+
+def test_the_prop_sits_in_the_palm_a_fixed_distance_from_the_wrist():
+    parts = build_view_parts(load_spec(SPECS[0]), "side", ("lantern@right",))
+    wrist = parts["hand_right_open"].pivot
+    assert math.dist(wrist, parts["prop_lantern_right"].pivot) == pytest.approx(20.0)
+    pose = {"turns": {"arm_right": -70.0, "forearm_right": -55.0}}
+    ET.fromstring(f'<svg xmlns="http://www.w3.org/2000/svg">{compose(parts, pose)}</svg>')
+
+
+@pytest.mark.parametrize(
+    ("held", "message"),
+    [
+        (("torch@right",), "unknown held prop"),
+        (("lantern",), "name@right or name@left"),
+        (("lantern@middle",), "name@right or name@left"),
+        (("lantern@right", "key@right"), "already holds"),
+    ],
+)
+def test_bad_held_props_are_refused(held, message):
+    with pytest.raises((KeyError, ValueError), match=message):
+        build_view_parts(load_spec(SPECS[0]), "side", held)
+
+
+def test_exported_rig_with_a_held_prop_keeps_level_and_lists_the_file(tmp_path):
+    import tomllib
+
+    spec = load_spec(SPECS[-1])
+    folder = export_rig(spec, tmp_path, "side", ("lantern@right",))
+    assert "level = true" in (folder / "rig.toml").read_text(encoding="utf-8")
+    parts = load_parts(folder)
+    assert parts["prop_lantern_right"].level
+    licences = tomllib.loads((folder / "LICENCES.toml").read_text(encoding="utf-8"))
+    assert "prop_lantern_right.svg" in {entry["file"] for entry in licences["asset"]}
+    pose = poses_for_view("side")["reach"]
+    assert compose(parts, pose, "neutral", folder.name).replace(folder.name, "x") == compose(
+        build_view_parts(spec, "side", ("lantern@right",)), pose, "neutral", "x"
+    )
+
+
+@pytest.mark.parametrize("height_heads", [6.0, 7.0, 8.0])
+def test_the_scene_puts_the_chair_under_the_hips_and_the_desk_under_the_hands(height_heads):
+    data = {**_raw(), "height_heads": height_heads}
+    svg, measures = desk_scene(parse_spec(data))
+    ET.fromstring(svg)
+    assert measures["seat_y"] == pytest.approx(measures["hip_y"] + THIGH_RADIUS)
+    assert measures["desk_top"] == pytest.approx(measures["wrist_y"] + HAND_RADIUS)
+    # the thighs fit under the desk slab (26 thick) and the desk ends beyond the hands
+    assert measures["desk_top"] + 26 < measures["hip_y"] - THIGH_RADIUS
+    assert measures["desk_left"] + DESK_WIDTH > measures["desk_left"]
+    assert measures["seat_y"] < 1400  # the seat is above the floor line

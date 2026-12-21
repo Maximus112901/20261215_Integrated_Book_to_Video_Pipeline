@@ -11,6 +11,12 @@ turns = { leg_upper_right = -90, leg_lower_right = 90, leg_upper_left = -90, leg
 flat_feet = true
 drop_thighs = 1.0
 
+[sit_write]
+# seated with both forearms level, ready to rest on a desk (scene.py puts the desk under the hands)
+turns = { leg_upper_right = -90, leg_lower_right = 90, leg_upper_left = -90, leg_lower_left = 90, arm_right = -20, forearm_right = -70, arm_left = -20, forearm_left = -70, head = 8 }
+flat_feet = true
+drop_thighs = 1.0
+
 [point]
 turns = { arm_right = -85, forearm_right = -4, head = 0 }
 hand_right = "hand_right_point"

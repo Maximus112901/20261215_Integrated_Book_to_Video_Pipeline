@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 2 are built. Phases 3 to 5 are not.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 3 are built. Phases 4 and 5 are not.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -24,13 +24,19 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | 0 | Spec, skeleton, limb geometry, flat figure, sheet, PNG preview | Built. About 0.2 s per figure with PNGs. |
 | 1 | The 8 existing poses with hand states; parts and `rig.toml` export; all 9 faces | Built. `--rig` writes `<id>/` with 33 part SVGs, `character_full.svg`, `rig.toml`, `LICENCES.toml` |
 | 2 | Sit, back view, 3/4 point, hold, walk cycle | Built. Views `side`, `back`, `three_quarter` (`--views`); side poses in `scripts/figgen/poses/side.toml`; walk is 8 frames. The hold pose has a closed hand and no prop yet |
-| 3 | Props with named anchors (lantern, desk, chair, papers) | Open |
+| 3 | Props with named anchors (lantern, desk, chair, papers) | Built. `props.py` has a lantern, magnifier, mug, key, held sheet, papers, desk and chair. `--hold lantern@right` adds a held prop to a rig; `--scene` draws a seated figure at a desk and a props sheet |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Open |
 | 5 | Detective and suspect specs; the owner's likeness question | Open |
 
 ## Views and their poses (Phase 2)
 
 Each view is its own rig (`<id>`, `<id>-side`, `<id>-back`, `<id>-three-quarter`) with the front rig's part names and swap groups. The side view faces right with a near (right) and far (left) limb, a profile head and one eye; a positive turn swings a limb back and a negative one forward. The back view is the front rig mirrored, with hair for a face, and its poses are the shared ones with every turn negated. The three-quarter view is the front body with a turned head (face slid and narrowed, a nose). A pose may also carry `drop_thighs` (a seated figure falls one thigh so the shins reach the floor), `flat_feet` (each sole stays level) and `shift`; `facing = "left"` mirrors the figure. A non-front rig folder holds its own `poses.toml`, as a dog rig does, and the shared `assets/rigs/poses.toml` is untouched, so toon2d's `rigactor` does not know these poses yet.
+
+## Props (Phase 3)
+
+A prop is a small flat drawing with named anchors (`grip`, `base`, `seat`, `surface_left`). A held prop (`name@right` or `name@left`) becomes a part of the forearm, `prop_<name>_<side>`, with its grip in the palm and its length along the arm, so it follows every pose. A prop with `level = true` (lantern, mug) is counter-turned by the sum of its ancestors' turns, so it hangs upright whatever the arm does; `rig.toml` records this as `level = true`. The desk scene computes the chair seat from the posed hips (`seat = hip + thigh radius`) and the desk top from the posed wrists (`top = wrist + hand radius`), so a taller or shorter figure gets a matching chair and desk. The scene is a review picture and is not written as an asset. A prop file is listed in the rig's `LICENCES.toml` like every other part.
+
+Known weaknesses of Phase 3: toon2d's `rigactor` ignores `level`, so a lantern held in a rig would tilt with the arm there; props are drawn at one size and are small next to the figure; the scene has one layout; the desk and chair are side-view only.
 
 ## Scope: the video side only
 

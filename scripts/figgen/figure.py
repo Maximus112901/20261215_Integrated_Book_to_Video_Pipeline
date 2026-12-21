@@ -22,6 +22,7 @@ BROWS = {  # (lift, tilt) for the page-left and the page-right brow
     "skew": ((-8, 0), (3, 6)),
 }
 DARK_RED, LIP = "#7a1020", "#c97b61"
+THIGH_RADIUS = 40  # where a seat or a desk meets the thigh
 HAND_STATES = ("open", "fist", "point")
 
 
@@ -34,6 +35,7 @@ class Part:
     swap: str | None
     rest: bool
     svg: str
+    level: bool = False  # a held lantern or mug: counter-turned so it hangs upright
 
 
 def _ring(centre: Point, radius_x: float, radius_y: float, width: float, fill: str) -> str:
@@ -256,7 +258,7 @@ def build_parts(spec: Spec, mirror: bool = False) -> dict[str, Part]:
             hip,
             10,
             "torso",
-            shapes.path(shapes.capsule(hip, knee, 40, 30), palette["bottom"]),
+            shapes.path(shapes.capsule(hip, knee, THIGH_RADIUS, 30), palette["bottom"]),
         )
         add(
             f"leg_lower_{side}",
@@ -343,16 +345,33 @@ def build_parts(spec: Spec, mirror: bool = False) -> dict[str, Part]:
 
 
 def _turn_chain(parts: dict[str, Part], name: str, turns: dict[str, float]) -> str:
-    """The transform of a part: its ancestors' turns first (outermost), then its own."""
-    chain, node = [], name
+    """The transform of a part: its ancestors' turns first (outermost), then its own. A `level`
+    part adds a last, innermost counter-turn about its pivot, so it stays upright."""
+    chain, node, ancestors_total = [], name, 0.0
     while node:
         angle = turns.get(node, 0.0)
         if angle:
-            pivot = parts[node].pivot
-            x, y, degrees = (shapes.number(value) for value in (*pivot, angle))
+            x, y, degrees = (shapes.number(value) for value in (*parts[node].pivot, angle))
             chain.append(f"rotate({degrees} {x} {y})")
+        if node != name:
+            ancestors_total += angle
         node = parts[node].parent
-    return " ".join(reversed(chain))
+    chain.reverse()
+    if parts[name].level and ancestors_total:
+        x, y, degrees = (shapes.number(value) for value in (*parts[name].pivot, -ancestors_total))
+        chain.append(f"rotate({degrees} {x} {y})")
+    return " ".join(chain)
+
+
+def build_pose_turns(parts: dict[str, Part], pose: dict) -> dict[str, float]:
+    """A pose's turns with `flat_feet` applied: each foot undoes its leg's turns, then adds the
+    pose's own foot turn, so a sole stays level."""
+    turns = dict(pose.get("turns", {}))
+    if pose.get("flat_feet"):
+        for side in ("right", "left"):
+            level = -(turns.get(f"leg_upper_{side}", 0.0) + turns.get(f"leg_lower_{side}", 0.0))
+            turns[f"foot_{side}"] = level + turns.get(f"foot_{side}", 0.0)
+    return turns
 
 
 def compose(
@@ -366,22 +385,16 @@ def compose(
     faces = load_expressions()
     if expression not in faces:
         raise KeyError(f"unknown expression {expression!r}; known: {sorted(faces)}")
-    turns = dict(pose.get("turns", {}))
     chosen = {
         **faces[expression],  # the file names whole parts: eyes = "eyes_open"
         "hand_left": pose.get("hand_left", "hand_left_open"),
         "hand_right": pose.get("hand_right", "hand_right_open"),
     }
     front = set(pose.get("front", []))
-    unknown = (set(turns) | front) - set(parts)
+    unknown = (set(pose.get("turns", {})) | front) - set(parts)
     if unknown:
         raise KeyError(f"the pose names parts the rig does not have: {sorted(unknown)}")
-
-    if pose.get("flat_feet"):
-        # keep each sole level: undo the leg's turns, then add the pose's own foot turn
-        for side in ("right", "left"):
-            level = -(turns.get(f"leg_upper_{side}", 0.0) + turns.get(f"leg_lower_{side}", 0.0))
-            turns[f"foot_{side}"] = level + turns.get(f"foot_{side}", 0.0)
+    turns = build_pose_turns(parts, pose)
 
     def lifted(name: str) -> bool:
         while name:
@@ -427,14 +440,37 @@ def wrap_svg(inner: str) -> str:
 
 
 def figure_group(
-    spec: Spec, pose: dict | None = None, expression: str = "neutral", view: str = "front"
+    spec: Spec,
+    pose: dict | None = None,
+    expression: str = "neutral",
+    view: str = "front",
+    held: tuple[str, ...] = (),
 ) -> str:
     from .views import build_view_parts  # views imports this module, so import it late
 
-    return compose(build_view_parts(spec, view), pose, expression, spec.id)
+    return compose(build_view_parts(spec, view, held), pose, expression, spec.id)
 
 
 def figure_svg(
-    spec: Spec, pose: dict | None = None, expression: str = "neutral", view: str = "front"
+    spec: Spec,
+    pose: dict | None = None,
+    expression: str = "neutral",
+    view: str = "front",
+    held: tuple[str, ...] = (),
 ) -> str:
-    return wrap_svg(figure_group(spec, pose, expression, view))
+    return wrap_svg(figure_group(spec, pose, expression, view, held))
+
+
+def world_pivot(parts: dict[str, Part], turns: dict[str, float], name: str) -> tuple[float, float]:
+    """Where a part's pivot lands after a pose's turns: each ancestor moves it, nearest first.
+    Scenes use it to put a chair under the hips and a desk under the hands."""
+    x, y = parts[name].pivot
+    node = parts[name].parent
+    while node:
+        angle = math.radians(turns.get(node, 0.0))
+        pivot_x, pivot_y = parts[node].pivot
+        dx, dy = x - pivot_x, y - pivot_y
+        x = pivot_x + dx * math.cos(angle) - dy * math.sin(angle)
+        y = pivot_y + dx * math.sin(angle) + dy * math.cos(angle)
+        node = parts[node].parent
+    return x, y

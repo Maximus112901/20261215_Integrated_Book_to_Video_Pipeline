@@ -21,6 +21,7 @@ from .figure import (
     _torso,
     build_parts,
 )
+from .props import held_prop, placed
 from .skeleton import CENTRE_X, FEET_Y, layout_for
 from .spec import Spec
 
@@ -29,16 +30,43 @@ FAR_SHADE = 0.8
 FACE_GROUPS = ("eyes_", "brows_", "mouth_")
 
 
-def build_view_parts(spec: Spec, view: str = "front") -> dict[str, Part]:
-    if view == "front":
-        return build_parts(spec)
-    if view == "back":
-        return _back(spec)
-    if view == "three_quarter":
-        return _three_quarter(spec)
-    if view == "side":
-        return _side(spec)
-    raise KeyError(f"unknown view {view!r}; known: {list(VIEWS)}")
+def build_view_parts(
+    spec: Spec, view: str = "front", held: tuple[str, ...] = ()
+) -> dict[str, Part]:
+    """The parts of a view. `held` lists props as "name@side", e.g. "lantern@right"."""
+    builders = {
+        "front": build_parts,
+        "back": _back,
+        "three_quarter": _three_quarter,
+        "side": _side,
+    }
+    if view not in builders:
+        raise KeyError(f"unknown view {view!r}; known: {list(VIEWS)}")
+    parts = builders[view](spec)
+    for item in held:
+        _hold(parts, item)
+    return parts
+
+
+PALM = 20.0  # from the wrist to the middle of the hand
+
+
+def _hold(parts: dict[str, Part], item: str) -> None:
+    """Add a prop as a part of the forearm, its `grip` in the palm and its length along the arm."""
+    name, _, side = item.partition("@")
+    if side not in ("right", "left"):
+        raise ValueError(f"a held prop is written name@right or name@left, not {item!r}")
+    if any(key.startswith("prop_") and key.endswith(f"_{side}") for key in parts):
+        raise ValueError(f"the {side} hand already holds a prop")
+    prop = held_prop(name)
+    elbow, wrist = parts[f"forearm_{side}"].pivot, parts[f"hand_{side}_open"].pivot
+    length = math.dist(elbow, wrist)
+    forward = ((wrist[0] - elbow[0]) / length, (wrist[1] - elbow[1]) / length)
+    palm = (wrist[0] + forward[0] * PALM, wrist[1] + forward[1] * PALM)
+    turn = math.degrees(math.atan2(-forward[0], forward[1]))
+    svg = placed(prop, palm, turn, "grip")
+    part_name = f"prop_{name}_{side}"
+    parts[part_name] = Part(part_name, palm, 33, f"forearm_{side}", None, True, svg, prop.level)
 
 
 def _replace(parts: dict[str, Part], name: str, svg: str) -> None:

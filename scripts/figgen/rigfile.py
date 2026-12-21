@@ -48,6 +48,8 @@ def _rig_toml(spec: Spec, parts: dict[str, Part], rig_id: str) -> str:
             lines.append(f"parent = {_toml_string(part.parent)}")
         if part.swap:
             lines.append(f"swap = {_toml_string(part.swap)}")
+        if part.level:
+            lines.append("level = true")
     return "\n".join(lines) + "\n"
 
 
@@ -95,13 +97,13 @@ def _poses_toml(view: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def export_rig(spec: Spec, out_dir: Path, view: str = "front") -> Path:
+def export_rig(spec: Spec, out_dir: Path, view: str = "front", held: tuple[str, ...] = ()) -> Path:
     """Write the rig to `out_dir/<id>/`. Never call this with a signed rig's folder: a changed
     file voids its likeness receipt."""
     rig_id = spec.id if view == "front" else f"{spec.id}-{view.replace('_', '-')}"
     folder = out_dir / rig_id
     folder.mkdir(parents=True, exist_ok=True)
-    parts = build_view_parts(spec, view)
+    parts = build_view_parts(spec, view, held)
     files = {f"{name}.svg": wrap_svg(part.svg) for name, part in parts.items()}
     files[FULL_ART] = wrap_svg(compose(parts, None, "neutral", rig_id))
     for name, svg in files.items():
@@ -130,5 +132,6 @@ def load_parts(folder: Path) -> dict[str, Part]:
             entry.get("swap"),
             entry["rest"],
             match.group(1),
+            entry.get("level", False),
         )
     return parts
