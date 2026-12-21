@@ -659,6 +659,8 @@ def _registry():
     from . import outdoor
     reg = dict(REGISTRY)
     reg.update(desert_rails=outdoor.desert_rails, street=outdoor.street, field=outdoor.field)
+    from . import traincar
+    reg.update(train_car=traincar.train_car)
     from . import prehistoric
     reg.update(prehistoric=prehistoric.prehistoric)
     try:

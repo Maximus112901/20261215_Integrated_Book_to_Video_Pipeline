@@ -147,7 +147,10 @@ class Runtime:
             surf.getCanvas().drawImage(other.makeImageSnapshot(), 0, 0, LINEAR, p)
         grid = self.plan['scenes'][i].get('grid')
         puzzle = self.plan['story'].get('puzzle')
-        if grid and puzzle:
+        if grid and 'puzzle' in grid:
+            from .packcard import draw_card
+            draw_card(surf.getCanvas(), self.plan['story']['puzzles'][grid['puzzle']], grid, t)
+        elif grid and puzzle:
             from .gridcard import draw_grid
             found = [(f['word'], dr.onset(self.words, f['w']) if f['w'] else 0.0) for f in grid.get('found', [])]
             draw_grid(surf.getCanvas(), puzzle, grid.get('clue', ''), found, t, grid.get('timer'))
