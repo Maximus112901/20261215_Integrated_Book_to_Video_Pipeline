@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+from figgen.atlas import build_atlas, manifest_text  # noqa: E402
 from figgen.figure import figure_svg  # noqa: E402
 from figgen.render import svg_to_png  # noqa: E402
 from figgen.rigfile import export_rig  # noqa: E402
@@ -33,6 +34,9 @@ def main() -> int:
     parser.add_argument("--views", nargs="+", choices=VIEWS, default=["front"])
     parser.add_argument("--hold", nargs="*", default=[], metavar="PROP@SIDE")
     parser.add_argument("--scene", action="store_true", help="the desk scene and the props sheet")
+    parser.add_argument("--atlas", action="store_true", help="a sprite atlas PNG and manifest")
+    parser.add_argument("--expressions", nargs="+", default=["neutral"])
+    parser.add_argument("--atlas-scale", type=float, default=0.25)
     parser.add_argument("--rig", action="store_true", help="also write a rig folder per spec")
     parser.add_argument("--png", action="store_true", help="also write PNG previews")
     args = parser.parse_args()
@@ -43,8 +47,23 @@ def main() -> int:
             started = time.perf_counter()
             suffix = "" if view == "front" else "-" + view.replace("_", "-")
             poses = poses_for_view(view)
+            atlas = None
+            if args.atlas:
+                atlas = build_atlas(
+                    spec,
+                    poses,
+                    view,
+                    tuple(args.expressions),
+                    tuple(args.hold),
+                    args.atlas_scale,
+                    rig_id=f"{spec.id}{suffix}",
+                )
+                (args.out / f"{spec.id}{suffix}-atlas.png").write_bytes(atlas.png)
+                (args.out / f"{spec.id}{suffix}-atlas.json").write_text(
+                    manifest_text(atlas.manifest), encoding="utf-8"
+                )
             if args.rig:
-                export_rig(spec, args.out / "rigs", view, tuple(args.hold))
+                export_rig(spec, args.out / "rigs", view, tuple(args.hold), atlas)
             outputs = {
                 f"{spec.id}{suffix}.svg": figure_svg(
                     spec, poses["stand"], "neutral", view, tuple(args.hold)

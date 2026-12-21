@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 3 are built. Phases 4 and 5 are not.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 4 are built. Phase 5 is not.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -25,7 +25,7 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | 1 | The 8 existing poses with hand states; parts and `rig.toml` export; all 9 faces | Built. `--rig` writes `<id>/` with 33 part SVGs, `character_full.svg`, `rig.toml`, `LICENCES.toml` |
 | 2 | Sit, back view, 3/4 point, hold, walk cycle | Built. Views `side`, `back`, `three_quarter` (`--views`); side poses in `scripts/figgen/poses/side.toml`; walk is 8 frames. The hold pose has a closed hand and no prop yet |
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Built. `props.py` has a lantern, magnifier, mug, key, held sheet, papers, desk and chair. `--hold lantern@right` adds a held prop to a rig; `--scene` draws a seated figure at a desk and a props sheet |
-| 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Open |
+| 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Built. `--atlas` writes `<id>-<view>-atlas.png` and `.json`; with `--rig` they go into the rig folder as `atlas.png` and `atlas.json` |
 | 5 | Detective and suspect specs; the owner's likeness question | Open |
 
 ## Views and their poses (Phase 2)
@@ -37,6 +37,12 @@ Each view is its own rig (`<id>`, `<id>-side`, `<id>-back`, `<id>-three-quarter`
 A prop is a small flat drawing with named anchors (`grip`, `base`, `seat`, `surface_left`). A held prop (`name@right` or `name@left`) becomes a part of the forearm, `prop_<name>_<side>`, with its grip in the palm and its length along the arm, so it follows every pose. A prop with `level = true` (lantern, mug) is counter-turned by the sum of its ancestors' turns, so it hangs upright whatever the arm does; `rig.toml` records this as `level = true`. The desk scene computes the chair seat from the posed hips (`seat = hip + thigh radius`) and the desk top from the posed wrists (`top = wrist + hand radius`), so a taller or shorter figure gets a matching chair and desk. The scene is a review picture and is not written as an asset. A prop file is listed in the rig's `LICENCES.toml` like every other part.
 
 Known weaknesses of Phase 3: toon2d's `rigactor` ignores `level`, so a lantern held in a rig would tilt with the arm there; props are drawn at one size and are small next to the figure; the scene has one layout; the desk and chair are side-view only.
+
+## Sprite atlas (Phase 4)
+
+`--atlas` draws every pose of a view (times `--expressions`, default neutral) once, on one fixed canvas, into one transparent PNG (frames 256 x 352 px at the default `--atlas-scale 0.25`, 2 px apart), and writes a JSON manifest: `format = "figgen-atlas"`, `version = 1`, the image name and size, the frame size, one `ground` point (where the feet touch, the same in every frame, so frames swap without the figure jumping), and per frame its `rect`, `pose`, `expression`, `ground` and `anchors` (head, both wrists and any held prop, in frame pixels, moved by the pose's `shift` and `drop_thighs` and mirrored for `facing = "left"`). Poses named `name_1`, `name_2` ... form an animation (`walk`, 8 frames, 8 fps, looping). `load_manifest` reads it strictly: an unknown key, a frame outside the image or of another size, two frames that overlap, a malformed point or an animation naming a missing frame is an error. In a rig folder the PNG is art and has a `LICENCES.toml` entry; the JSON is data and has none. `scripts/assets_index.py` shows an atlas manifest as a card (frame count and animations) and marks the full figure of a `claude-drawn` rig as "likeness not signed" until the owner signs. Tests check the manifest against the pixels: the feet of `stand` touch the ground point, every anchor lands on a drawn pixel, and a raised hand is above the head.
+
+Known weaknesses of Phase 4: the atlas is raster at one scale (a larger scale is a new build); there is no trimming or rotation of frames, so it is not a tight pack; frames are not premultiplied or checked in an engine; and no video or game tool reads the manifest yet.
 
 ## Scope: the video side only
 

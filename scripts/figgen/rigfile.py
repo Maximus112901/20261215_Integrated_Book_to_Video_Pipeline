@@ -11,6 +11,7 @@ import re
 import tomllib
 from pathlib import Path
 
+from .atlas import Atlas, manifest_text
 from .figure import Part, compose, wrap_svg
 from .skeleton import CANVAS_H, CANVAS_W
 from .spec import Spec
@@ -18,6 +19,7 @@ from .views import build_view_parts
 from .vocab import poses_for_view
 
 FULL_ART = "character_full.svg"
+ATLAS_IMAGE, ATLAS_MANIFEST = "atlas.png", "atlas.json"
 _BODY = re.compile(r"^<svg[^>]*>(.*)</svg>$", re.DOTALL)
 
 
@@ -97,7 +99,13 @@ def _poses_toml(view: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def export_rig(spec: Spec, out_dir: Path, view: str = "front", held: tuple[str, ...] = ()) -> Path:
+def export_rig(
+    spec: Spec,
+    out_dir: Path,
+    view: str = "front",
+    held: tuple[str, ...] = (),
+    atlas: Atlas | None = None,
+) -> Path:
     """Write the rig to `out_dir/<id>/`. Never call this with a signed rig's folder: a changed
     file voids its likeness receipt."""
     rig_id = spec.id if view == "front" else f"{spec.id}-{view.replace('_', '-')}"
@@ -111,7 +119,12 @@ def export_rig(spec: Spec, out_dir: Path, view: str = "front", held: tuple[str, 
     (folder / "rig.toml").write_text(_rig_toml(spec, parts, rig_id), encoding="utf-8")
     if view != "front":
         (folder / "poses.toml").write_text(_poses_toml(view), encoding="utf-8")
-    (folder / "LICENCES.toml").write_text(_licences_toml(spec, sorted(files)), encoding="utf-8")
+    listed = sorted(files)
+    if atlas is not None:  # the picture is art and is licensed; the manifest is data
+        (folder / ATLAS_IMAGE).write_bytes(atlas.png)
+        (folder / ATLAS_MANIFEST).write_text(manifest_text(atlas.manifest), encoding="utf-8")
+        listed.append(ATLAS_IMAGE)
+    (folder / "LICENCES.toml").write_text(_licences_toml(spec, listed), encoding="utf-8")
     return folder
 
 
