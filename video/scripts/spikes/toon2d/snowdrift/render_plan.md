@@ -2,6 +2,8 @@
 
 Status 2026-12-21: a plan. Only the opening, suspect intro, puzzle 1 and its evidence line are
 staged; every row for puzzles 2 to 10, the mini-games and the reveal is a proposal.
+The owner added three parts to the plan on 2026-12-21, none built yet: a 20 to 25 s killer POV
+cold open, the hidden clue shown after each puzzle, and a step by step solving scene.
 
 ## How to read it
 
@@ -23,6 +25,74 @@ staged; every row for puzzles 2 to 10, the mini-games and the reveal is a propos
 5. A mini-game word is not shown before its reveal: CINDER (after puzzle 2), DRILL (after 5), the
    row of LANTERNS (after 10), the ruled-out car (after 7).
 6. Nothing from mystery 2, which stays in the book.
+
+## Running order
+
+1. Cold open (new).
+2. Opening, suspect intro, objects table.
+3. Ten puzzles. Each: search, found words, **hidden clue (new)**, acted evidence, **board mark (new)**.
+4. Mini-games, hunch and checks, as in the episode spec.
+5. "Your turn", hints, vote.
+6. **Solving scene (new)**, then the reveal and close.
+
+## Cold open (new, 20 to 25 s)
+
+The owner chose this length on 2026-12-21. It is shorter than the 35 to 45 s of
+[ADR 0023](../../../../docs/decisions/0023-killer-pov-cold-open.md), which the older engine and its
+config still use. Only this spike takes the shorter length.
+
+| Time | Beat | On screen |
+|---|---|---|
+| 0 to 4 s | Motive | greyscale: a sealed envelope changes hands on the platform |
+| 4 to 9 s | Victim | Mr. Alder, a backlit outline, standing in a doorway |
+| 9 to 14 s | Aftermath | colour: a fallen hat, a swinging lamp, a long plain shadow |
+| 14 to 21 s | Reaction | masked figure: frozen, then a muttered word, then a plan |
+| 21 to 24 s | Sting | the figure walks out as snow fills the steps; cut to Auburn's question |
+
+- **Facts:** only from [case-1.md](../../../../../book/designs/snowdrift-two/cold_open/case-1.md). It is a
+  draft. The owner reviews it before this scene is built.
+- **No place, no weapon:** no location card, no Baggage Car set, no cane. The set is a plain
+  platform and corridor drawn by code.
+- **Masked figure:** only the sheet's `SHARED_TRAITS` (tall, short hair, peaked cap, long coat). No
+  moustache, medals or walking cane, in outline or in shadow.
+- **Nobody is shown harmed:** the victim appears only standing.
+- **Words:** typed on screen, no voice. They need a `pov_cold_open` block in the episode spec, which
+  the owner approves. None is written yet.
+
+## Hidden clue after each puzzle (new)
+
+In each printed grid the unused letters, read in order, spell the clue and then random filler
+(checked for all ten on 2026-12-21).
+
+1. After the three words are found, the other words light up at once.
+2. The unused letters light up one by one, only as far as the clue goes, and drop into a line under
+   the grid.
+3. Auburn reads the sentence. Then the acted evidence shot plays.
+4. A small board (suspects, cars, items) gets the new mark.
+
+About 4 s a puzzle, so about 40 s more in all. The episode spec needs the reading line and the
+pack's clue text shown as it is.
+
+**Effect on the which-room game (after 7):** clue 7 is now shown and read just before, so the
+question becomes a recall. The owner decides whether to keep it or swap it.
+
+## Solving scene (new, 60 to 90 s)
+
+After the vote, on the full board with all ten clues. One step at a time: Auburn highlights the
+clues used, says what they rule out, and the cross appears. It replaces the four-line reveal, so the
+episode spec's `acts.reveal` needs new lines and the owner's approval.
+
+| Step | Clues used | Board change |
+|---|---|---|
+| 1 | 4, 6, 8 | Scarf, Poker and Tea Tray are not the weapon |
+| 2 | (what is left) | the weapon is the Lantern or the Cane |
+| 3 | 3, 10, 7 | the Conductor had the Lantern in the Engine Cab, where nothing happened: Conductor cleared |
+| 4 | 2 | the Cook carried the Poker: Cook cleared |
+| 5 | 5 and steps 1 to 4 | the Violinist and the Porter share the Scarf and the Tea Tray, the items left: both cleared |
+| 6 | pause | "So who's left?" Three seconds for the viewer |
+| 7 | 5, 9, 1 | the Colonel had the Cane in the Baggage Car. The Cook's place (Dining Car) is a check |
+
+Spoiler rules 1 and 3 below still hold: the Colonel is not named or circled before step 7.
 
 ## Opening and introduction (staged)
 
