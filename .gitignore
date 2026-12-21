@@ -22,12 +22,14 @@ Thumbs.db
 # Approvals: proposals and receipts are local to the owner's machine (ADR 0003)
 approvals/
 
-# Shared assets (ADR 0008): audio files are large and stay local, the licence records are kept.
+# Shared assets (ADR 0008): the downloaded library MP3s and the licence records are kept in git
+# (reused by every video). Generated WAVs stay local.
 # The review page is generated.
 /assets/audio/**
 !/assets/audio/
 !/assets/audio/**/
 !/assets/audio/**/LICENCES.toml
+!/assets/audio/**/*.mp3
 /assets/_index.html
 
 # figgen output (ADR 0013)
