@@ -40,16 +40,18 @@ snowman and biscuit, the effect levels, the brightness of the night opening, and
 
 ```bash
 T=scripts/spikes/toon2d
+# The cloud environment's setup script runs these two lines already.
 uv sync
-python3 -m venv /tmp/t2d && /tmp/t2d/bin/pip install skia-python numpy imageio-ffmpeg Pillow
+[ -x work/t2d-venv/bin/python ] || python3 -m venv work/t2d-venv && work/t2d-venv/bin/pip install skia-python==144.1 numpy==2.5.5 imageio-ffmpeg==0.8.2 Pillow==13.0.0
+PY=$PWD/work/t2d-venv/bin/python
 # apt-get install -y libegl1 libgl1 libfontconfig1   # only if `import skia` fails
 export FIGGEN_SPEC_DIRS=$PWD/$T/snowdrift/specs TOON2D_FFMPEG=$(which ffmpeg)
 uv run python $T/snowdrift/make_project.py /tmp/snowdrift 1     # last number: puzzles to build
 cd $T/engine
-/tmp/t2d/bin/python t2d.py words /tmp/snowdrift --from timings.json
-/tmp/t2d/bin/python t2d.py plan /tmp/snowdrift
-/tmp/t2d/bin/python t2d.py render /tmp/snowdrift --workers 4 --budget 500   # repeat until DONE
-/tmp/t2d/bin/python t2d.py join /tmp/snowdrift && /tmp/t2d/bin/python t2d.py check /tmp/snowdrift
+$PY t2d.py words /tmp/snowdrift --from timings.json
+$PY t2d.py plan /tmp/snowdrift
+$PY t2d.py render /tmp/snowdrift --workers 4 --budget 500   # repeat until DONE
+$PY t2d.py join /tmp/snowdrift && $PY t2d.py check /tmp/snowdrift
 ```
 
 The Kokoro model files must be in `input/models/kokoro/` (git-ignored; release `model-files-v1.1`).
