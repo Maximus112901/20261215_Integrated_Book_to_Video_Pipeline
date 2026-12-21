@@ -15,6 +15,7 @@ import numpy as np
 from kokoro_onnx import Kokoro
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "tidewater"))
+from cut_sprites import cut  # noqa: E402
 from make_project import (  # noqa: E402
     AUDIO_CONFIG,
     LINE_GAP_S,
@@ -34,7 +35,6 @@ from staging import (  # noqa: E402
     opening,
     suspects,
 )
-
 
 HERE = Path(__file__).parent
 SPEC = HERE / "data" / "episode-spec.json"
@@ -89,6 +89,8 @@ def main(project: str, puzzle_limit: int = 1) -> None:
     )
     out = Path(project)
     out.mkdir(parents=True, exist_ok=True)
+    for message in cut(out / "sprites"):
+        print(f"REFUSED, the code drawing is used: {message}")
 
     pieces, timings, script = [], [], []
     state = {"cursor": 0.0, "rate": 24000}

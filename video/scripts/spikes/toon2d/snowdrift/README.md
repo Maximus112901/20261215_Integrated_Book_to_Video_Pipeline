@@ -11,6 +11,8 @@ upload as it stands. The owner chose this style on 2026-12-21. Only puzzle 1 has
 - Acted scenes (opening, suspect intro, puzzle 1 and its evidence line): `staging.py`, with moving
   things in `engine/toon2d/fx.py`, objects in `trainprops.py`, costume pieces in `railcast.py`.
   Only the Lounge and Dining cars are furnished; puzzles 2 to 10 are not staged.
+- Object pictures: `cut_sprites.py` cuts the Gemini sheets in `sprites/` (licence entry required,
+  else the code drawing is used). Plan of objects per scene: [render_plan.md](render_plan.md).
 - Sound effects: `sounds.py`, all synthesized by code (no audio files).
 - Words and grids: the pack's own, unchanged (`data/video-pack.json`, a copy of the factory export).
 - Narration: `data/episode-spec.json` (all ten puzzles written, lint clean, **not approved**). The
@@ -22,6 +24,7 @@ upload as it stands. The owner chose this style on 2026-12-21. Only puzzle 1 has
 
 ```bash
 T=scripts/spikes/toon2d
+uv sync
 python3 -m venv /tmp/t2d && /tmp/t2d/bin/pip install skia-python numpy imageio-ffmpeg Pillow
 # apt-get install -y libegl1 libgl1 libfontconfig1   # only if `import skia` fails
 export FIGGEN_SPEC_DIRS=$PWD/$T/snowdrift/specs TOON2D_FFMPEG=$(which ffmpeg)

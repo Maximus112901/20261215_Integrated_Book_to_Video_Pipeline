@@ -22,6 +22,7 @@ from .light import MOODS, cast_shadow
 from .text import draw_caption
 from . import director as dr
 from . import props as pr
+from . import trainprops
 from .fx import FX
 
 POSE_S = 0.24   # a pose change takes this long (s); an instant change read as a jump cut
@@ -52,7 +53,6 @@ def hold_fn(name):
     if name.startswith('newspaper:'):
         hl = name.split(':', 1)[1].replace('|', '\n')
         return lambda cv, t, md: pr.newspaper(cv, 0, -160, s=0.45, headline=hl)
-    from . import trainprops
     return trainprops.held(name)
 
 
@@ -193,6 +193,7 @@ def _sync_plan(project):
 
 def load(project):
     plan = json.load(open(os.path.join(project, 'plan.json'), encoding='utf-8'))
+    trainprops.load_sprites(os.path.join(project, 'sprites'))
     return Runtime(project, plan)
 
 

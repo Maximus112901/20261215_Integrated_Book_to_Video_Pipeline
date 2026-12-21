@@ -2,12 +2,15 @@
 
 `held(name)` gives the drawer for a storyboard `hold`; fx.py puts the same objects on tables and floors.
 """
+import json
 import math
+import os
 
+import numpy as np
 import skia
 
-from .light import MOODS, grade_color, halo
-from .paint import INK, ellipse, fill, ink, path_poly, path_smooth, rrect, shade, stroke
+from .light import MOODS, _grade_arr, grade_color, halo
+from .paint import INK, ellipse, fill, from_array, ink, path_poly, path_smooth, rrect, shade, stroke, to_array
 
 BRASS, WOOD, STEEL = '#d9a640', '#7a4526', '#9aa2b4'
 
@@ -160,12 +163,51 @@ PROPS = {f.__name__: f for f in (lantern, scarf, poker, cane, tea_tray, violin_c
 GRIP = {'violin_case': (4, 160, 0, 0.78), 'magnifier': (0, 6, 14, 1.0), 'poker': (0, 40, 60, 0.9), 'lantern': (0, 170, 0, 0.9)}
 
 
+SPRITES = {}    # name -> {image, height, grip}: pictures that replace a code drawing
+_TINTED = {}    # (name, mood) -> the picture in that scene's light
+
+
+def load_sprites(folder):
+    """The cut pictures of a project (cut_sprites.py wrote them). No folder: every object stays code-drawn."""
+    SPRITES.clear()
+    _TINTED.clear()
+    index = os.path.join(folder, 'sprites.json')
+    if not os.path.isfile(index):
+        return
+    with open(index, encoding='utf-8') as handle:
+        for name, entry in json.load(handle).items():
+            image = skia.Image.open(os.path.join(folder, name + '.png')).makeRasterImage()
+            SPRITES[name] = dict(entry, image=image)
+
+
+def _tinted(name, mood):
+    """The same grading the code drawings get from Pen.c."""
+    if (name, mood) not in _TINTED:
+        pixels = to_array(SPRITES[name]['image']).copy()
+        graded = _grade_arr(pixels[..., :3].astype(np.float32) / 255.0, MOODS[mood], MOODS[mood]['camb'])
+        pixels[..., :3] = (graded * 255 + 0.5).astype(np.uint8)
+        _TINTED[name, mood] = from_array(pixels)
+    return _TINTED[name, mood]
+
+
+def _picture(cv, name, mood, anchor):
+    """The sprite, `height` units tall, with the point `anchor` (fractions of it) on the origin."""
+    image = _tinted(name, mood)
+    height = SPRITES[name]['height']
+    width = height * image.width() / image.height()
+    place = skia.Rect.MakeXYWH(-anchor[0] * width, -anchor[1] * height, width, height)
+    cv.drawImageRect(image, place, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+
+
 def draw(cv, name, x, y, s, t, mood, angle=0.0):
     cv.save()
     cv.translate(x, y)
     cv.rotate(angle)
     cv.scale(s, s)
-    PROPS[name](Pen(cv, mood), t)
+    if name in SPRITES:
+        _picture(cv, name, mood, (0.5, 1.0))
+    else:
+        PROPS[name](Pen(cv, mood), t)
     cv.restore()
 
 
@@ -174,7 +216,18 @@ def held(name):
     if name not in PROPS:
         return None
     x, y, angle, size = GRIP.get(name, (0, 20, 0, 0.8))
-    return lambda cv, t, mood: draw(cv, name, x, y, size, t, mood, angle)
+
+    def hold(cv, t, mood):
+        grip = SPRITES.get(name, {}).get('grip')
+        if not grip:
+            return draw(cv, name, x, y, size, t, mood, angle)
+        cv.save()     # a marked grip goes on the hand itself
+        cv.rotate(angle)
+        cv.scale(size, size)
+        _picture(cv, name, mood, grip)
+        cv.restore()
+
+    return hold
 
 
 def tint(colour, mood, k=0.0):

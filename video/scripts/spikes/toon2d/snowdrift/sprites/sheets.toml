@@ -1,0 +1,35 @@
+# The sprite sheets and what is in each cell, read left to right, top to bottom. cut_sprites.py
+# uses a sheet only if LICENCES.toml beside it has an entry for it. An empty name skips the cell,
+# and the code drawing in engine/toon2d/trainprops.py stays in use for that object.
+#
+# height: size in world units, matched to the code drawing it replaces.
+# grip: where a hand holds it, as fractions of the cut picture (0,0 top left). Only for held objects.
+
+[[sheet]]
+file = "sheet1.jpg"
+columns = 3
+rows = 2
+
+[[sheet.cell]]
+name = ""  # scarf: reads as a hat, redo
+
+[[sheet.cell]]
+name = "cane"
+height = 215
+grip = [0.55, 0.04]
+
+[[sheet.cell]]
+name = "violin_case"
+height = 215
+grip = [0.9, 0.62]
+
+[[sheet.cell]]
+name = "tea_tray"
+height = 135
+
+[[sheet.cell]]
+name = "luggage_cart"
+height = 250
+
+[[sheet.cell]]
+name = ""  # poker: reads as a crutch, too close to the cane, redo
