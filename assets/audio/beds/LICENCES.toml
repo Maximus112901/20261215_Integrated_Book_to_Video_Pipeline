@@ -58,6 +58,19 @@ terms_url = "https://support.google.com/youtube/answer/3376882"
 terms_note = "Read by the agent. The page does not say if tracks may be edited, looped or layered. The owner chose to credit each file by its name anyway."
 
 [[file]]
+path = "doug_maxwell_dramatic_swarm_2.wav"
+licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
+source = "Dramatic Swarm 2 by Doug Maxwell (https://support.google.com/youtube/answer/3376882)"
+commercial_use = true
+accessed = "2026-12-07"
+original = "Doug Maxwell - Dramatic Swarm 2.mp3"
+track = "Dramatic Swarm 2"
+artist = "Doug Maxwell"
+attribution = "Doug Maxwell - Dramatic Swarm 2"
+terms_url = "https://support.google.com/youtube/answer/3376882"
+terms_note = "Added by hand on the owner's word (2026-12-21): same YouTube Audio Library terms as the other beds, no attribution required. The accessed date is that of the terms page read for the sibling entries."
+
+[[file]]
 path = "nico_staf_friendly_dance.wav"
 licence = "YouTube Audio Library. The owner's record says no attribution is required. The terms page names monetized use for YouTube Partner Program channels and Content ID safety. It does not address editing, looping or layering under speech."
 source = "Friendly Dance by Nico Staf (https://support.google.com/youtube/answer/3376882)"
