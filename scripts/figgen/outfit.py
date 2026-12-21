@@ -5,19 +5,24 @@ from the hip, so it can swing with the legs. A bag hangs from a strap across the
 """
 
 from . import shapes
-from .skeleton import CENTRE_X, Layout
+from .skeleton import CENTRE_X, NECK, Layout
 from .spec import Spec
 
 SKIRT_FLARE = 44  # how far the hem opens beyond the hip, each side
 HEM_BAND = 14
 
 
+def _chin(layout: Layout) -> float:
+    """Where the scaled head's chin really is, for the neck to meet it."""
+    return layout.neck_y - NECK * layout.head_scale
+
+
 def _neck(spec: Spec, layout: Layout, side: bool = False) -> str:
     top = layout.shoulder_y
     if side:
-        capsule = shapes.capsule((CENTRE_X + 4, layout.chin_y - 6), (CENTRE_X + 2, top + 6), 22, 26)
+        capsule = shapes.capsule((CENTRE_X + 4, _chin(layout) - 6), (CENTRE_X + 2, top + 6), 22, 26)
     else:
-        capsule = shapes.capsule((CENTRE_X, layout.chin_y - 6), (CENTRE_X, top + 6), 26, 30)
+        capsule = shapes.capsule((CENTRE_X, _chin(layout) - 6), (CENTRE_X, top + 6), 26, 30)
     return shapes.path(capsule, spec.palette["skin_shade"])
 
 

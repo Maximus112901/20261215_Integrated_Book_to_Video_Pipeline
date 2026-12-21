@@ -5,249 +5,249 @@ viewbox = [0, 0, 1024, 1536]
 palette = ["#14090B", "#22130D", "#2A1810", "#39363A", "#474348", "#4A220C", "#4E215E", "#5C0F1E", "#620A10", "#662B84", "#6B4A38", "#7A0C14", "#7A1020", "#8036A5", "#84290A", "#C97B61", "#DA816B", "#FAC6A4", "#FFFFFF"]
 
 [parts.hair_back]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 5
 rest = true
 parent = "head"
 
 [parts.leg_upper_left]
-pivot = [508, 867.5]
+pivot = [508, 926.9]
 z = 8
 rest = true
 parent = "torso"
 
 [parts.leg_lower_left]
-pivot = [508, 1160]
+pivot = [508, 1200.8]
 z = 9
 rest = true
 parent = "leg_upper_left"
 
 [parts.foot_left]
-pivot = [508, 1362.5]
+pivot = [508, 1362]
 z = 10
 rest = true
 parent = "leg_lower_left"
 
 [parts.leg_upper_right]
-pivot = [516, 867.5]
+pivot = [516, 926.9]
 z = 12
 rest = true
 parent = "torso"
 
 [parts.leg_lower_right]
-pivot = [516, 1160]
+pivot = [516, 1200.8]
 z = 13
 rest = true
 parent = "leg_upper_right"
 
 [parts.foot_right]
-pivot = [516, 1362.5]
+pivot = [516, 1362]
 z = 14
 rest = true
 parent = "leg_lower_right"
 
 [parts.arm_left]
-pivot = [512, 559]
+pivot = [512, 505.2]
 z = 15
 rest = true
 parent = "torso"
 
 [parts.hand_left_fist]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 16
 rest = false
 parent = "forearm_left"
 swap = "hand_left"
 
 [parts.hand_left_open]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 16
 rest = true
 parent = "forearm_left"
 swap = "hand_left"
 
 [parts.hand_left_point]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 16
 rest = false
 parent = "forearm_left"
 swap = "hand_left"
 
 [parts.forearm_left]
-pivot = [512, 776.5]
+pivot = [512, 665.2]
 z = 17
 rest = true
 parent = "arm_left"
 
 [parts.torso]
-pivot = [512, 867.5]
+pivot = [512, 926.9]
 z = 20
 rest = true
 
 [parts.skirt]
-pivot = [512, 867.5]
+pivot = [512, 926.9]
 z = 21
 rest = true
 parent = "torso"
 
 [parts.bag]
-pivot = [512, 867.5]
+pivot = [512, 926.9]
 z = 28
 rest = true
 parent = "torso"
 
 [parts.arm_right]
-pivot = [512, 559]
+pivot = [512, 505.2]
 z = 30
 rest = true
 parent = "torso"
 
 [parts.hand_right_fist]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 31
 rest = false
 parent = "forearm_right"
 swap = "hand_right"
 
 [parts.hand_right_open]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 31
 rest = true
 parent = "forearm_right"
 swap = "hand_right"
 
 [parts.hand_right_point]
-pivot = [512, 964]
+pivot = [512, 816.4]
 z = 31
 rest = false
 parent = "forearm_right"
 swap = "hand_right"
 
 [parts.forearm_right]
-pivot = [512, 776.5]
+pivot = [512, 665.2]
 z = 32
 rest = true
 parent = "arm_right"
 
 [parts.head]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 40
 rest = true
 parent = "torso"
 
 [parts.glasses]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 45
 rest = true
 parent = "head"
 
 [parts.brows_angry]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "brows"
 
 [parts.brows_neutral]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = true
 parent = "head"
 swap = "brows"
 
 [parts.brows_raised]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "brows"
 
 [parts.brows_sad]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "brows"
 
 [parts.brows_skew]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "brows"
 
 [parts.eyes_closed]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "eyes"
 
 [parts.eyes_narrow]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "eyes"
 
 [parts.eyes_open]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = true
 parent = "head"
 swap = "eyes"
 
 [parts.eyes_wide]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "eyes"
 
 [parts.mouth_closed]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = true
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_frown]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_open]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_side]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_smile]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_sneer]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"
 swap = "mouth"
 
 [parts.mouth_wide]
-pivot = [514, 520]
+pivot = [514, 507.8]
 z = 50
 rest = false
 parent = "head"

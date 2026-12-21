@@ -7,6 +7,7 @@ view faces right, so a positive turn swings a limb backward and a negative one f
 """
 
 import math
+from dataclasses import replace
 
 from . import hair as hairs
 from . import outfit, shapes
@@ -21,7 +22,7 @@ from .figure import (
     build_parts,
 )
 from .props import held_prop, placed
-from .skeleton import CENTRE_X, FEET_Y, layout_for
+from .skeleton import CENTRE_X, FEET_Y, Layout, layout_for
 from .spec import Spec
 
 VIEWS = ("front", "side", "back", "three_quarter")
@@ -42,9 +43,30 @@ def build_view_parts(
     if view not in builders:
         raise KeyError(f"unknown view {view!r}; known: {list(VIEWS)}")
     parts = builders[view](spec)
+    _scale_head(parts, layout_for(spec))
+    for name, part in parts.items():  # a pivot survives a round trip through rig.toml
+        parts[name] = replace(part, pivot=(round(part.pivot[0], 1), round(part.pivot[1], 1)))
     for item in held:
         _hold(parts, item)
     return parts
+
+
+HEAD_FAMILY = ("head", "hair_back", "glasses", "eyes_", "brows_", "mouth_")
+
+
+def _scale_head(parts: dict[str, Part], layout: Layout) -> None:
+    """The head, hair and face are drawn at a nominal size; scale them about the neck pivot."""
+    if abs(layout.head_scale - 1.0) < 1e-9:
+        return
+    neck_x, neck_y = parts["head"].pivot
+    wrap = (
+        f'<g transform="translate({shapes.number(neck_x)} {shapes.number(neck_y)}) '
+        f"scale({layout.head_scale:.4f}) "
+        f'translate({shapes.number(-neck_x)} {shapes.number(-neck_y)})">'
+    )
+    for name, part in parts.items():
+        if name.startswith(HEAD_FAMILY):
+            parts[name] = replace(part, svg=f"{wrap}{part.svg}</g>")
 
 
 PALM = 20.0  # from the wrist to the middle of the hand
@@ -126,7 +148,7 @@ def _side(spec: Spec) -> dict[str, Part]:
     palette, cx = spec.palette, CENTRE_X
     centre_y = layout.head_centre[1]
     head_x, radius_x, radius_y = cx + 6, 54.0, layout.chin_y - centre_y
-    head_pivot, hip_pivot = (cx + 2, layout.chin_y + 20), (cx, layout.hip_y)
+    head_pivot, hip_pivot = (cx + 2, layout.neck_y), (cx, layout.hip_y)
     parts: list[Part] = []
 
     def add(name, pivot, z, parent, svg, swap=None, rest=True):

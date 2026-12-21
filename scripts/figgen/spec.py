@@ -17,7 +17,9 @@ OPTIONAL_PALETTE = {"gloves", "bag", "frames"}
 FEATURE_COLOURS = {"gloves": "gloves", "bag": "bag"}
 NUMBER_KEYS = {"height_heads", "shoulder_heads", "hip_heads", "seed"}
 TEXT_KEYS = {"id", "hair_style", "outfit"}
-TOP_KEYS = NUMBER_KEYS | TEXT_KEYS | {"features", "palette"}
+# Optional layout fractions of the figure's height (top of head to soles); see skeleton.DEFAULTS.
+PROPORTION_KEYS = ("head", "shoulder", "hip", "knee", "hem", "skirt")
+TOP_KEYS = NUMBER_KEYS | TEXT_KEYS | {"features", "palette", "proportions"}
 
 
 class SpecError(ValueError):
@@ -35,6 +37,7 @@ class Spec:
     features: frozenset[str]
     palette: dict[str, str]
     seed: int
+    proportions: dict[str, float]
 
     @property
     def frames_colour(self) -> str:
@@ -52,11 +55,20 @@ def _check_colour(key: str, value: object) -> str:
     return value
 
 
+def _check_proportions(table: object) -> dict[str, float]:
+    if not isinstance(table, dict) or set(table) - set(PROPORTION_KEYS):
+        raise SpecError(f"proportions must be a table with keys from {list(PROPORTION_KEYS)}")
+    for key, value in table.items():
+        if isinstance(value, bool) or not isinstance(value, int | float) or not 0.05 <= value <= 1:
+            raise SpecError(f"proportions.{key} must be a fraction of the height, 0.05 to 1")
+    return {key: float(value) for key, value in table.items()}
+
+
 def parse_spec(data: dict) -> Spec:
     unknown = set(data) - TOP_KEYS
     if unknown:
         raise SpecError(f"unknown spec keys: {sorted(unknown)}")
-    missing = (TOP_KEYS - {"features"}) - set(data)
+    missing = (TOP_KEYS - {"features", "proportions"}) - set(data)
     if missing:
         raise SpecError(f"missing spec keys: {sorted(missing)}")
     for key in NUMBER_KEYS:
@@ -73,6 +85,7 @@ def parse_spec(data: dict) -> Spec:
     features = set(data.get("features", []))
     if features - FEATURES:
         raise SpecError(f"unknown features: {sorted(features - FEATURES)}")
+    proportions = _check_proportions(data.get("proportions", {}))
     palette = data["palette"]
     if not PALETTE_KEYS <= set(palette) <= PALETTE_KEYS | OPTIONAL_PALETTE:
         raise SpecError(
@@ -91,6 +104,7 @@ def parse_spec(data: dict) -> Spec:
         features=frozenset(features),
         palette={key: _check_colour(key, value) for key, value in palette.items()},
         seed=int(data["seed"]),
+        proportions=proportions,
     )
 
 

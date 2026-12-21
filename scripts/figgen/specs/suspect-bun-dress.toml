@@ -1,7 +1,7 @@
 # A sample suspect: a woman with a bun, in a dress. Not a series character.
 id = "suspect-bun-dress"
-height_heads = 6.8
-shoulder_heads = 1.55
+height_heads = 8.0
+shoulder_heads = 1.3
 hip_heads = 1.25
 hair_style = "bun"
 outfit = "dress"

@@ -65,8 +65,8 @@ def test_stand_lowers_the_arms_and_wave_raises_the_right_one():
 
 
 def test_figure_stands_on_the_floor_line():
-    layout = layout_for(load_spec(SPECS[0]))
-    assert layout.top_y == pytest.approx(1400 - 7 * 150)
+    spec = load_spec(SPECS[0])
+    assert layout_for(spec).top_y == pytest.approx(1400 - spec.height_heads * 150)
 
 
 @pytest.mark.parametrize(

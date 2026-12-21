@@ -127,14 +127,23 @@ def behind_side(spec: Spec, layout: Layout, head_x: float) -> str:
 
 
 def cap_side(spec: Spec, layout: Layout, head_x: float) -> str:
+    """The hair over the top of a profile head. Its outer edge is the head's own outline, a little
+    enlarged, so no skin shows between the cap and the curls behind it."""
     if spec.hair_style == "bald":
         return ""
     _, centre_y, radius_y = _head(layout)
-    radius_x = SIDE_RX
+    reach_x, reach_y = SIDE_RX + 4, radius_y + 4
+    n = shapes.number
+
+    def edge_x(dy: float, sign: float) -> float:  # a point of the enlarged ellipse at height dy
+        return head_x + sign * reach_x * math.sqrt(1 - (dy / reach_y) ** 2)
+
+    back_y, front_y = centre_y + 26, centre_y - 24
     return shapes.path(
-        f"M{head_x - radius_x - 4} {centre_y + 26} A{radius_x + 4} {radius_y + 6} 0 0 1 "
-        f"{head_x + radius_x - 4} {centre_y - 24} Q{head_x + 8} {centre_y - 34} "
-        f"{head_x - radius_x + 16} {centre_y + 4} Z",
+        f"M{n(edge_x(26, -1))} {n(back_y)} "
+        f"A{n(reach_x)} {n(reach_y)} 0 0 1 {n(head_x)} {n(centre_y - reach_y)} "
+        f"A{n(reach_x)} {n(reach_y)} 0 0 1 {n(edge_x(24, 1))} {n(front_y)} "
+        f"Q{n(head_x + 8)} {n(centre_y - 34)} {n(head_x - SIDE_RX + 16)} {n(centre_y + 4)} Z",
         spec.palette["hair"],
     )
 

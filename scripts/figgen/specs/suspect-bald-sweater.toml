@@ -1,7 +1,7 @@
 # A sample suspect: a bald man with a moustache, in a sweater. Not a series character.
 id = "suspect-bald-sweater"
-height_heads = 7.2
-shoulder_heads = 2.0
+height_heads = 8.6
+shoulder_heads = 1.5
 hip_heads = 1.15
 hair_style = "bald"
 outfit = "sweater"

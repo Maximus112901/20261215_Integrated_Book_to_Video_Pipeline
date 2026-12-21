@@ -1,7 +1,7 @@
 # Phase 0 sample: a generic figure with curly hair and a sweater. Not a series character.
 id = "sample-sweater"
-height_heads = 7.0
-shoulder_heads = 1.75
+height_heads = 8.2
+shoulder_heads = 1.35
 hip_heads = 1.0
 hair_style = "curly"
 outfit = "sweater"

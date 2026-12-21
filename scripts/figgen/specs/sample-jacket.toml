@@ -1,7 +1,7 @@
 # Phase 0 sample: a generic male figure in the kit's flat style. Not a series character.
 id = "sample-jacket"
-height_heads = 7.0
-shoulder_heads = 1.9
+height_heads = 8.5
+shoulder_heads = 1.45
 hip_heads = 1.1
 hair_style = "short"
 outfit = "jacket"

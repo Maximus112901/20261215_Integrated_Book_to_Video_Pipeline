@@ -30,13 +30,32 @@ def step(origin: Point, degrees: float, length: float) -> Point:
     return (origin[0] + dx * length, origin[1] + dy * length)
 
 
+# Where each landmark sits, as a fraction of the figure's height from the top of the head to the
+# soles. The defaults are the mean of the four traced kit figures (measure.py); a spec can override
+# any of them with a `proportions` table, e.g. a big-headed, short-legged detective.
+DEFAULTS = {"head": 0.19, "hip": 0.58, "knee": 0.755}
+SHOULDER_BELOW_CHIN = 0.012  # the shoulder line, unless the spec gives `shoulder`
+HEM_BELOW_HIP = {"jacket": 0.045, "sweater": 0.0, "coat": 0.0, "dress": 0.0}
+SKIRT = {"coat": 0.74, "dress": 0.70}
+ANKLE_ABOVE_FLOOR = 38.0
+NECK = 20.0  # from the chin to the neck pivot, in nominal head units
+SHOULDER_DROP = 14.0  # the arm pivot sits this far below the shoulder line
+
+
 @dataclass(frozen=True)
 class Layout:
-    """Measurements in canvas units, derived once from the spec."""
+    """Measurements in canvas units, derived once from the spec.
+
+    The head is drawn at a nominal size (a 150 unit cell, `head_centre` and `chin_y` are in that
+    nominal drawing) and then scaled by `head_scale` about the neck pivot, so every head, hair and
+    face routine works for any head size.
+    """
 
     top_y: float
-    head_centre: Point
-    chin_y: float
+    head_centre: Point  # nominal drawing
+    chin_y: float  # nominal drawing
+    neck_y: float  # the neck pivot, the same in the nominal and the scaled drawing
+    head_scale: float
     shoulder_y: float
     shoulder_half: float
     hip_y: float
@@ -50,28 +69,37 @@ class Layout:
 
 
 def layout_for(spec: Spec) -> Layout:
-    top_y = FEET_Y - spec.height_heads * HEAD_HEIGHT
-    unit = spec.height_heads * HEAD_HEIGHT / 7.0  # proportions are drawn for 7 heads, then scaled
+    height = spec.height_heads * HEAD_HEIGHT
+    top_y = FEET_Y - height
+    unit = height / 7.0  # widths and arm lengths are in sevenths of the height
+    fractions = {**DEFAULTS, **spec.proportions}
 
-    def at(heads_from_top: float) -> float:
-        return top_y + heads_from_top * unit
+    def at(fraction: float) -> float:
+        return top_y + fraction * height
 
-    hem_heads = {"jacket": 3.75, "sweater": 3.45, "coat": 3.5, "dress": 3.5}[spec.outfit]
-    skirt_heads = {"coat": 5.0, "dress": 4.9}.get(spec.outfit, hem_heads)
+    head_scale = fractions["head"] * height / HEAD_HEIGHT
+    neck_y = at(fractions["head"]) + NECK * head_scale
+    nominal_chin = neck_y - NECK
     return Layout(
         top_y=top_y,
-        head_centre=(CENTRE_X, top_y + unit / 2),
-        chin_y=at(1.0),
-        shoulder_y=at(1.3),
+        head_centre=(CENTRE_X, nominal_chin - HEAD_HEIGHT / 2),
+        chin_y=nominal_chin,
+        neck_y=neck_y,
+        head_scale=head_scale,
+        shoulder_y=at(fractions.get("shoulder", fractions["head"] + SHOULDER_BELOW_CHIN)),
         shoulder_half=spec.shoulder_heads * unit / 2,
-        hip_y=at(3.45),
+        hip_y=at(fractions["hip"]),
         hip_half=spec.hip_heads * unit / 2,
-        hem_y=at(hem_heads),
-        skirt_y=at(skirt_heads),
-        knee_y=at(5.4),
-        ankle_y=at(6.75),
-        upper_arm=unit * 1.45,
-        forearm=unit * 1.25,
+        hem_y=at(fractions.get("hem", fractions["hip"] + HEM_BELOW_HIP[spec.outfit])),
+        skirt_y=at(
+            fractions.get(
+                "skirt", SKIRT.get(spec.outfit, fractions["hip"] + HEM_BELOW_HIP[spec.outfit])
+            )
+        ),
+        knee_y=at(fractions["knee"]),
+        ankle_y=FEET_Y - ANKLE_ABOVE_FLOOR,
+        upper_arm=unit * 0.9,
+        forearm=unit * 0.85,
     )
 
 
@@ -91,7 +119,7 @@ def solve(layout: Layout, turns: dict[str, float], mirror: bool = False) -> Join
     flip = -1.0 if mirror else 1.0
     shoulder, elbow, wrist, hand = {}, {}, {}, {}
     for side, sign in (("right", 1.0), ("left", -1.0)):
-        origin = (CENTRE_X - sign * flip * layout.shoulder_half, layout.shoulder_y + 14)
+        origin = (CENTRE_X - sign * flip * layout.shoulder_half, layout.shoulder_y + SHOULDER_DROP)
         upper_angle = sign * flip * REST_ARM_OUT + turns.get(f"arm_{side}", 0.0)
         fore_angle = upper_angle + turns.get(f"forearm_{side}", 0.0)
         shoulder[side] = origin
@@ -103,6 +131,6 @@ def solve(layout: Layout, turns: dict[str, float], mirror: bool = False) -> Join
         elbow=elbow,
         wrist=wrist,
         hand=hand,
-        head_pivot=(CENTRE_X, layout.chin_y + 20),
+        head_pivot=(CENTRE_X, layout.neck_y),
         head_turn=turns.get("head", 0.0),
     )

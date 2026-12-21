@@ -117,7 +117,7 @@ def test_the_same_inputs_give_the_same_manifest_and_pixels():
         (lambda m: m.update(version=2), "not a figgen-atlas version 1"),
         (lambda m: m["frames"]["stand"].update(extra=1), "keys differ"),
         (lambda m: m["frames"]["stand"].update(rect=m["frames"]["sit"]["rect"]), "overlap"),
-        (lambda m: m["frames"]["stand"].update(rect=[9000, 0, 256, 352]), "outside the image"),
+        (lambda m: m["frames"]["stand"].update(rect=[9000, 0, *m["frame"]]), "outside the image"),
         (lambda m: m["frames"]["stand"].update(rect=[2, 2, 100, 100]), "atlas frame size"),
         (lambda m: m["animations"]["walk"]["frames"].append("ghost"), "missing frames"),
         (lambda m: m["animations"]["walk"].update(fps=0), "positive fps"),

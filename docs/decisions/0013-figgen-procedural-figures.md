@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 5 are built. Only the detective's front rig has the owner's likeness record.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 5 are built. The detective's rigs are regenerated to the reference proportions and wait for the owner's likeness record.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -26,7 +26,7 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | 2 | Sit, back view, 3/4 point, hold, walk cycle | Built. Views `side`, `back`, `three_quarter` (`--views`); side poses in `scripts/figgen/poses/side.toml`; walk is 8 frames. The hold pose has a closed hand and no prop yet |
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Built. `props.py` has a lantern, magnifier, mug, key, held sheet, papers, desk and chair. `--hold lantern@right` adds a held prop to a rig; `--scene` draws a seated figure at a desk and a props sheet |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Built. `--atlas` writes `<id>-<view>-atlas.png` and `.json`; with `--rig` they go into the rig folder as `atlas.png` and `atlas.json` |
-| 5 | More hair, outfits and features; the detective and suspect specs; the owner's likeness question | Built. Hair `short`, `curly`, `curly_long`, `long`, `bun`, `bald`; outfits `jacket`, `sweater`, `coat`, `dress` (a coat or dress has a `skirt` part that follows the thighs); features `moustache`, `glasses`, `gloves`, `bag` (gloves, bag and optional `frames` need a palette colour). Specs: `auburn-curls-gen` (beside the traced `auburn-curls`), `suspect-bun-dress`, `suspect-bald-sweater`. `--install` writes rigs into `assets/rigs/` and refuses an existing folder |
+| 5 | More hair, outfits and features; the detective and suspect specs; the owner's likeness question | Built. Hair `short`, `curly`, `curly_long`, `long`, `bun`, `bald`; outfits `jacket`, `sweater`, `coat`, `dress` (a coat or dress has a `skirt` part that follows the thighs); features `moustache`, `glasses`, `gloves`, `bag` (gloves, bag and optional `frames` need a palette colour). Specs: `auburn-curls-gen` (beside the traced `auburn-curls`), `suspect-bun-dress`, `suspect-bald-sweater`. `--install` writes rigs into `assets/rigs/` and refuses an existing folder; `--regenerate` rewrites only a rig that figgen generated |
 
 ## Views and their poses (Phase 2)
 
@@ -44,11 +44,17 @@ Known weaknesses of Phase 3: toon2d's `rigactor` ignores `level`, so a lantern h
 
 Known weaknesses of Phase 4: the atlas is raster at one scale (a larger scale is a new build); there is no trimming or rotation of frames, so it is not a tight pack; frames are not premultiplied or checked in an engine; and no video or game tool reads the manifest yet.
 
+## Proportions from the reference sheets (Phase 5)
+
+The first Phase 5 figures used a generic 7-head build and did not look like the reference sheets. `scripts/figgen/measure.py` reads a traced rig's pivots and the bounding boxes of its parts (numbers only, never outlines) and gives each landmark as a fraction of the figure's height. The four kit figures average: head 0.19, hip joint 0.58, knee 0.755, upper arm 0.125. The AI detective sheet, measured from its first panel, is a different build: head with hair 0.25, coat hem 0.72, legs the bottom 0.27. `skeleton.DEFAULTS` holds the kit mean, and a spec's optional `[proportions]` table (`head`, `shoulder`, `hip`, `knee`, `hem`, `skirt`, fractions of the height) overrides it, as `auburn-curls-gen` does. Figures are about 1250 canvas units tall (`height_heads` is that height in 150 unit steps), like the traced rigs. The head is drawn at a nominal 150 unit size and scaled about the neck pivot by `head_scale`, so every head, hair and face routine works at any head size; the scale is baked into the part SVGs, so an exported rig needs no new field.
+
+Known gaps of the fit: the limb thickness and hand size do not scale with the figure; shoulder width is still `shoulder_heads` in sevenths of the height, not measured; the reference sheets are an AI picture and three kit sheets, so only their proportions were used, not their shapes.
+
 ## Characters and the likeness record (Phase 5)
 
-`auburn-curls-gen` takes the traced detective's palette (curly long hair, coat, red gloves, bag, round glasses) and is installed as `assets/rigs/auburn-curls-gen/` (front) plus `-side`, `-back` and `-three-quarter`, each with an atlas. The owner approved the likeness of the front `character_full.svg` by question and answer (`detective-gen-1`, 2026-12-21); Claude prepared the check and could not run a reverse image search. The other three views are different pictures and have no record yet, so the video gate still refuses them. A changed file voids a receipt, so `--install` never overwrites a folder. The two suspect specs are samples, not installed.
+`auburn-curls-gen` takes the traced detective's palette (curly long hair, coat, red gloves, bag, round glasses) and the reference sheet's build, and is installed as `assets/rigs/auburn-curls-gen/` (front) plus `-side`, `-back` and `-three-quarter`, each with an atlas. A rig's likeness record belongs to its exact pictures, so regenerating one drops it (`detective-gen-1` was voided by the proportion fit) and the owner is asked again. `--install` never overwrites a folder; `--regenerate` rewrites only one whose licence file says figgen generated it. The two suspect specs are samples, not installed.
 
-Known weaknesses of Phase 5: the side view's curly hair shows a skin band above the fringe; the bag hangs over the skirt when seated; the coat and dress are one flared shape with no sleeves or folds; the figures are still stiffer than the traced art; and `rigactor` has not loaded a generated rig.
+Known weaknesses of Phase 5: the coat and dress are one flared shape with no sleeves or folds; the figures are still stiffer than the traced art; and `rigactor` has not loaded a generated rig.
 
 ## Scope: the video side only
 

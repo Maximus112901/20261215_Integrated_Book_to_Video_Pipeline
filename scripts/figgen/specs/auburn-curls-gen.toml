@@ -1,13 +1,22 @@
 # The detective, drawn by figgen beside the traced `auburn-curls` (ADR 0013, Phase 5).
 # Palette is taken from the traced character's colours. Not signed: needs the owner's likeness record.
 id = "auburn-curls-gen"
-height_heads = 7.0
-shoulder_heads = 1.7
+height_heads = 8.3
+shoulder_heads = 1.3
 hip_heads = 1.2
 hair_style = "curly_long"
 outfit = "coat"
 features = ["glasses", "gloves", "bag"]
 seed = 11
+
+# Fractions of the height, measured from the reference sheet of the detective: a big head with the
+# hair (0.25), a long coat and short legs.
+[proportions]
+head = 0.25
+shoulder = 0.27
+hip = 0.62
+knee = 0.84
+skirt = 0.72
 
 [palette]
 skin = "#fac6a4"
