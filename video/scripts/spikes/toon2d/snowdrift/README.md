@@ -1,0 +1,45 @@
+# Snowdrift case in the Tidewater toon2d style (saved setup, 2026-12-21)
+
+A spike (ADR 0029): not part of `kdp_longform`, no licence or safe-zone check, not approved, not for
+upload as it stands. The owner chose this style on 2026-12-21. Only puzzle 1 has been rendered
+(85 s, `t2d.py check` passed; stills read, not watched or listened to).
+
+## The setup
+
+- Cast: detective `fg-auburn-curls-gen` (`scripts/figgen/specs/`), suspects `specs/snowdrift-*.toml`.
+- Sets: the code-drawn carriage `engine/toon2d/traincar.py`; grid card `engine/toon2d/packcard.py`.
+- Words and grids: the pack's own, unchanged (`data/video-pack.json`, a copy of the factory export).
+- Narration: `data/episode-spec.json` (all ten puzzles written, lint clean, **not approved**). The
+  builder speaks only the intro, the timed words and the evidence line of each round, plus the opening
+  and suspect lines it holds itself. Mini-games, hunch, hints and reveal are not built yet.
+- Voice: Kokoro, as set in `video/config/audio.toml`.
+
+## Render (cloud session, from `video/`)
+
+```bash
+T=scripts/spikes/toon2d
+python3 -m venv /tmp/t2d && /tmp/t2d/bin/pip install skia-python numpy imageio-ffmpeg Pillow
+# apt-get install -y libegl1 libgl1 libfontconfig1   # only if `import skia` fails
+export FIGGEN_SPEC_DIRS=$PWD/$T/snowdrift/specs TOON2D_FFMPEG=$(which ffmpeg)
+uv run python $T/snowdrift/make_project.py /tmp/snowdrift 1     # last number: puzzles to build
+cd $T/engine
+/tmp/t2d/bin/python t2d.py words /tmp/snowdrift --from timings.json
+/tmp/t2d/bin/python t2d.py plan /tmp/snowdrift
+/tmp/t2d/bin/python t2d.py render /tmp/snowdrift --workers 4 --budget 500   # repeat until DONE
+/tmp/t2d/bin/python t2d.py join /tmp/snowdrift && /tmp/t2d/bin/python t2d.py check /tmp/snowdrift
+```
+
+The Kokoro model files must be in `input/models/kokoro/` (git-ignored; release `model-files-v1.1`).
+
+## The book behind it
+
+Book `snowdrift-two` (`eras.v2`, mystery 1 filmed, mystery 2 book-only). Its database is git-ignored
+and lives only in the session that made it. `book-replies/` keeps the accepted replies (drafted by
+Claude Code, brief from the owner's research workflow) so it can be made again with the book's CLI.
+The case notes and cold open are in `book/designs/snowdrift-two/`. The cold-open sheet and case notes
+are drafts the owner has not reviewed.
+
+## Open before an upload
+
+Owner likeness approval for the new cast; a real-names list; the book is not on Amazon, so no "on
+Amazon" badge or release kit; two music files named in `config/audio.toml` are not in git.

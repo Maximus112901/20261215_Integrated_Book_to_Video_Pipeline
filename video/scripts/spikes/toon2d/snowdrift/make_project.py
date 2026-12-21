@@ -24,8 +24,9 @@ from make_project import (  # noqa: E402
     word_slots,
 )
 
-SPEC = Path("input/episodes/snowdrift-two/case-001.json")
-PACK = Path("input/books/snowdrift-two/video_pack/case-001.json")
+HERE = Path(__file__).parent
+SPEC = HERE / "data" / "episode-spec.json"
+PACK = HERE / "data" / "video-pack.json"
 SEARCH_S = 12.0
 FOUND_S = 1.5
 # toon2d cast made by the character generator: the detective's spec in scripts/figgen/specs/ and
@@ -200,8 +201,10 @@ OPENING = [
     "Every clue you need will be on this screen.",
 ]
 SUSPECT_LINES = [
-    ("Our suspects are the Conductor, the Cook, the Violinist, the Colonel and the Porter. "
-     "Not one of them looks guilty."),
+    (
+        "Our suspects are the Conductor, the Cook, the Violinist, the Colonel and the Porter. "
+        "Not one of them looks guilty."
+    ),
     "We've got five cars: Engine Cab, Dining Car, Lounge Car, Sleeper Car and Baggage Car.",
     "Each person was in a different one, carrying a Lantern, Scarf, Poker, Cane or Tea Tray.",
 ]

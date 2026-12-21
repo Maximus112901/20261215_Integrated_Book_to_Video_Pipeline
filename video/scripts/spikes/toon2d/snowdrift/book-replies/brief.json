@@ -1,0 +1,10 @@
+{
+  "queries": ["victorian train railway history vocabulary", "victorian murder mystery train detective"],
+  "sources": [
+    "https://victorianchildren.org/victorian-railway",
+    "https://lindahall.org/experience/digital-exhibitions/the-transcontinental-railroad/10-resources/glossary",
+    "https://www.forewordreviews.com/reviews/murder-in-the-first-class-carriage"
+  ],
+  "accessed_on": "2026-12-21",
+  "vocabulary": ["railway", "train", "locomotive", "steam engine", "station", "platform", "carriage", "first class", "third class", "compartment", "timetable", "railway time", "ticket", "passenger", "conductor", "guard", "porter", "stationmaster", "signalman", "brakeman", "switchman", "telegraph", "telegrapher", "buffet car", "sleeping car", "dining car", "luggage van", "freight", "broad gauge", "rail gauge", "track", "sleeper", "viaduct", "tunnel", "trestle", "boiler", "firebox", "smokestack", "smokebox", "tender", "throttle", "piston", "cylinder", "axle", "driving wheel", "brake", "buffer", "coupler", "safety valve", "pressure gauge", "whistle", "railyard", "railhead", "rolling stock", "derailment", "snowplow", "crime", "mystery", "suspect", "motive", "weapon", "clue", "evidence", "alibi", "witness", "detective", "inspector", "constable", "police", "inquest", "trial", "verdict", "innocence", "proof", "stolen watch", "forgotten hat", "pocket watch", "top hat", "chase", "poison", "culprit", "victim", "footprint", "magnifying glass", "notebook", "lantern", "gaslight", "corridor", "luggage", "trunk", "valise", "steam", "coal", "soot", "fog", "midnight", "journey"]
+}

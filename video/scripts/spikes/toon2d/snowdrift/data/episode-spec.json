@@ -1,0 +1,431 @@
+{
+  "format_version": 1,
+  "mode": "case_file",
+  "book_slug": "snowdrift-two",
+  "episode_id": "case-001",
+  "profile": "case_file",
+  "audience": "general",
+  "style_id": "cozy_mystery",
+  "seed": 0,
+  "mystery": 1,
+  "title": "The Snowdrift Express: Can You Solve the Night Train Mystery?",
+  "hook": "A passenger is dead. The train is stuck.",
+  "rounds": [
+    {
+      "puzzle": 1,
+      "grid_id": "p1-print",
+      "lines": {
+        "intro": "Supper comes first, so let's peek at the Dining Car."
+      },
+      "spotlights": [
+        {
+          "word": "DECANTER",
+          "lines": {
+            "prompt": "Find decanter."
+          }
+        },
+        {
+          "word": "NAPKIN",
+          "lines": {
+            "prompt": "Find napkin."
+          }
+        },
+        {
+          "word": "PLATE",
+          "lines": {
+            "prompt": "Find plate."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "I check the tables, and there's my proof. The Cook was in the Dining Car."
+      ]
+    },
+    {
+      "puzzle": 2,
+      "grid_id": "p2-print",
+      "lines": {
+        "intro": "Now for the stove, where it's nice and warm."
+      },
+      "spotlights": [
+        {
+          "word": "FLUE",
+          "lines": {
+            "prompt": "Find flue."
+          }
+        },
+        {
+          "word": "KINDLING",
+          "lines": {
+            "prompt": "Find kindling."
+          }
+        },
+        {
+          "word": "SHOVEL",
+          "lines": {
+            "prompt": "Find shovel."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "A warm tip from the kitchen: the Cook carried the Poker."
+      ]
+    },
+    {
+      "puzzle": 3,
+      "grid_id": "p3-print",
+      "lines": {
+        "intro": "Listen for the lamps flickering down the corridor."
+      },
+      "spotlights": [
+        {
+          "word": "BRACKET",
+          "lines": {
+            "prompt": "Find bracket."
+          }
+        },
+        {
+          "word": "GASLIGHT",
+          "lines": {
+            "prompt": "Find gaslight."
+          }
+        },
+        {
+          "word": "LAMPLIGHT",
+          "lines": {
+            "prompt": "Find lamplight."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "I look along the corridor and see a light. The Conductor carried the Lantern."
+      ]
+    },
+    {
+      "puzzle": 4,
+      "grid_id": "p4-print",
+      "lines": {
+        "intro": "Something woolly is hiding in this one."
+      },
+      "spotlights": [
+        {
+          "word": "FLANNEL",
+          "lines": {
+            "prompt": "Find flannel."
+          }
+        },
+        {
+          "word": "GLOVES",
+          "lines": {
+            "prompt": "Find gloves."
+          }
+        },
+        {
+          "word": "SCARF",
+          "lines": {
+            "prompt": "Find scarf."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "I study the wool, and it's clean. The Scarf wasn't the weapon."
+      ]
+    },
+    {
+      "puzzle": 5,
+      "grid_id": "p5-print",
+      "lines": {
+        "intro": "Pull up a chair, because medals are next."
+      },
+      "spotlights": [
+        {
+          "word": "BUGLE",
+          "lines": {
+            "prompt": "Find bugle."
+          }
+        },
+        {
+          "word": "CANE",
+          "lines": {
+            "prompt": "Find cane."
+          }
+        },
+        {
+          "word": "MARCHING",
+          "lines": {
+            "prompt": "Find marching."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "Here's my witness, standing very straight. The Colonel carried the Cane."
+      ]
+    },
+    {
+      "puzzle": 6,
+      "grid_id": "p6-print",
+      "lines": {
+        "intro": "Poke about in the embers with me."
+      },
+      "spotlights": [
+        {
+          "word": "ASHES",
+          "lines": {
+            "prompt": "Find ashes."
+          }
+        },
+        {
+          "word": "IRONWORK",
+          "lines": {
+            "prompt": "Find ironwork."
+          }
+        },
+        {
+          "word": "SOOT",
+          "lines": {
+            "prompt": "Find soot."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "I touch the fire iron, and it's cold. The Poker wasn't the weapon, so that sounded worse than it was."
+      ]
+    },
+    {
+      "puzzle": 7,
+      "grid_id": "p7-print",
+      "lines": {
+        "intro": "Down to the front, where all the noise is."
+      },
+      "spotlights": [
+        {
+          "word": "BRAKE",
+          "lines": {
+            "prompt": "Find brake."
+          }
+        },
+        {
+          "word": "COUPLING",
+          "lines": {
+            "prompt": "Find coupling."
+          }
+        },
+        {
+          "word": "PISTON",
+          "lines": {
+            "prompt": "Find piston."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "Nothing happened in the Engine Cab. That's one place off my board."
+      ]
+    },
+    {
+      "puzzle": 8,
+      "grid_id": "p8-print",
+      "lines": {
+        "intro": "Time for tea, and I won't say no."
+      },
+      "spotlights": [
+        {
+          "word": "CRUMPET",
+          "lines": {
+            "prompt": "Find crumpet."
+          }
+        },
+        {
+          "word": "SANDWICH",
+          "lines": {
+            "prompt": "Find sandwich."
+          }
+        },
+        {
+          "word": "SAUCER",
+          "lines": {
+            "prompt": "Find saucer."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "Even the teapot can breathe now. The Tea Tray wasn't the weapon."
+      ]
+    },
+    {
+      "puzzle": 9,
+      "grid_id": "p9-print",
+      "lines": {
+        "intro": "Watch your step among all that luggage."
+      },
+      "spotlights": [
+        {
+          "word": "BUNDLE",
+          "lines": {
+            "prompt": "Find bundle."
+          }
+        },
+        {
+          "word": "CRATE",
+          "lines": {
+            "prompt": "Find crate."
+          }
+        },
+        {
+          "word": "HOLDALL",
+          "lines": {
+            "prompt": "Find holdall."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "A chalk mark on a trunk tells me plenty. The Colonel was in the Baggage Car."
+      ]
+    },
+    {
+      "puzzle": 10,
+      "grid_id": "p10-print",
+      "lines": {
+        "intro": "Last grid, so make it count."
+      },
+      "spotlights": [
+        {
+          "word": "FLAG",
+          "lines": {
+            "prompt": "Find flag."
+          }
+        },
+        {
+          "word": "PUNCH",
+          "lines": {
+            "prompt": "Find punch."
+          }
+        },
+        {
+          "word": "SEMAPHORE",
+          "lines": {
+            "prompt": "Find semaphore."
+          }
+        }
+      ],
+      "timer_s": 12,
+      "evidence": [
+        "The Conductor was in the Engine Cab. Well, so much for some of my theories."
+      ]
+    }
+  ],
+  "breaks": [
+    {
+      "type": "missing_letters",
+      "after_puzzle": 2,
+      "word": "CINDER",
+      "lines": {
+        "prompt": "Two letters have gone missing from a word.",
+        "reveal": "It's cinder, and that's the whole word."
+      }
+    },
+    {
+      "type": "coordinate",
+      "after_puzzle": 5,
+      "word": "DRILL",
+      "lines": {
+        "prompt": "Follow the row and column to one word.",
+        "reveal": "There it is: drill."
+      }
+    },
+    {
+      "type": "which_room",
+      "after_puzzle": 7,
+      "clue": 7,
+      "lines": {
+        "prompt": "Which car does clue seven rule out?",
+        "reveal": "It's the Engine Cab, right at the front."
+      }
+    },
+    {
+      "type": "scrambled",
+      "after_puzzle": 10,
+      "word": "LANTERNS",
+      "lines": {
+        "prompt": "These letters are in a muddle. Can you sort them?",
+        "reveal": "Lanterns, all lined up again."
+      }
+    }
+  ],
+  "hunch": {
+    "suspect": "Violinist",
+    "after_puzzle": 2
+  },
+  "lines": {
+    "hint_1": "Stuck? Here's a gentle push.",
+    "who": "So, who was it? Make your choice.",
+    "solution": "Hold that thought. Someone's about to be very unhappy.",
+    "teaser_book": "My casebook holds one more mystery that isn't shown here.",
+    "teaser_close": "One more mystery is only in the casebook.",
+    "verdict": "I backed the Violinist, and I was wrong. Strike that from the record.",
+    "outro": "Case closed. Mind how you go, detective."
+  },
+  "structure": "acts",
+  "shape": {
+    "hook_form": "death",
+    "turn_type": "hunch",
+    "call_style": "plain",
+    "evidence_styles": [
+      "check",
+      "tip",
+      "look",
+      "study",
+      "witness",
+      "touch",
+      "strike",
+      "bridge",
+      "tag",
+      "twist"
+    ]
+  },
+  "acts": {
+    "opening": [
+      "Who's dead on the night train?"
+    ],
+    "promise": "Stay with me, and you'll name the killer before I do.",
+    "persona": "I'm Auburn Curls, and snow I can forgive, but a fib, never.",
+    "contract": [
+      "Ten puzzles, a few little games, two hints and then the answer.",
+      "Every clue you need will be on this screen."
+    ],
+    "meet": [
+      "Our suspects are the Conductor, the Cook, the Violinist, the Colonel and the Porter. Not one of them looks guilty.",
+      "We've got five cars: Engine Cab, Dining Car, Lounge Car, Sleeper Car and Baggage Car.",
+      "Each person was in a different one, carrying a Lantern, Scarf, Poker, Cane or Tea Tray."
+    ],
+    "checks": [
+      {
+        "after_puzzle": 2,
+        "lines": [
+          "Two clues in, and the Cook is placed, poker and all.",
+          "My hunch: the Violinist. Nothing on my board puts that name anywhere yet."
+        ]
+      }
+    ],
+    "your_turn": [
+      "The board's as full as it'll get. Now it's your turn."
+    ],
+    "reveal": [
+      "Start with the Engine Cab, which saw no trouble. Keep your eye on the Baggage Car, where the Colonel was.",
+      "The Conductor was in the Engine Cab, where nothing happened. So the Conductor's clear.",
+      "Remember the Poker? It wasn't the weapon, and the Cook carried it, so the Cook's clear.",
+      "The Colonel carried the Cane, in the Baggage Car. So it's the Colonel."
+    ]
+  },
+  "retold": {
+    "reveal": "Nothing happened in the Engine Cab, and the Conductor was there, so he's clear. The Scarf, the Poker and the Tea Tray weren't used, which leaves the Lantern and the Cane. The Cook's Poker fooled nobody, because the Colonel carried the Cane in the Baggage Car."
+  }
+}
