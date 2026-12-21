@@ -7,7 +7,7 @@ its puzzle: nobody holds one of the five objects in the introduction, and no roo
 
 from dataclasses import dataclass, field
 
-SEARCH_S = 12.0
+SEARCH_S = 10.0
 FOUND_S = 1.5
 SNOW = {"fx": "snow", "z": 3.0, "n": 170, "size": 7}
 LAMPS = (-130, 520, 1170)

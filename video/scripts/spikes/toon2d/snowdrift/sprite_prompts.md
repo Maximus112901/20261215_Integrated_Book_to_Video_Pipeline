@@ -1,7 +1,7 @@
 # Object sprite sheets for the Snowdrift video (made in Gemini by the owner)
 
 Status 2026-12-21: sheet 1 is made (`sprites/sheet1.jpg`), the cutter is built (`cut_sprites.py`) and
-the sheet has no licence entry yet, so renders still use the code drawings. The app makes no call to
+four of its objects are in the video (`sprites/LICENCES.toml`, approved by the owner). The app makes no call to
 Gemini. What each scene needs is in [render_plan.md](render_plan.md).
 
 ## Why

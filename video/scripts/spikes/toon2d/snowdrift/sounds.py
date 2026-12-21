@@ -1,13 +1,30 @@
-"""Sound effects for the staged scenes, mixed under the narration.
+"""Music and sound effects, mixed under the narration.
 
-All of them are synthesized by code: the project's own foley (`sound_maker.py`) plus a few made here.
-No audio file goes in, so there is no outside licence to record.
+The music bed, the opening cue and the chime, tick, page and clock effects are the repository's
+library files, with the levels and ducking of `config/audio.toml`. They go through the licence gate
+and are decoded into the project folder, never into `assets/`. The other effects are synthesized
+by code here and in `sound_maker.py`.
 """
 
+import shutil
+import tomllib
+from pathlib import Path
+
 import numpy as np
+
+from kdp_longform.domain.duck import duck_breakpoints
+from kdp_longform.domain.narration import db_to_linear
+from kdp_longform.domain.settings import AudioSettings
+from kdp_longform.infrastructure import audio_import
 from kdp_longform.infrastructure import sound_maker as maker
+from kdp_longform.infrastructure.audio_mixer import faded_out, joined, looped
+from kdp_longform.infrastructure.licensed_files import AssetLicenceError, LicensedFolder
+from kdp_longform.infrastructure.wav_files import read_wav, write_wav
 
 SEED = 20261221
+AUDIO_ROOT = Path(__file__).resolve().parents[5] / "assets" / "audio"
+LIBRARY = ("chime", "tick", "page", "clock")  # names in the config's foley_files
+OPENING_CHAPTER = "Opening"  # the config's name for the music cue before the first puzzle
 
 
 def _times(seconds: float, rate: int) -> np.ndarray:
@@ -73,8 +90,6 @@ SOUNDS = {
     "squeak": squeak,
     "wind": wind,
     "thud": _seeded(maker.thud),
-    "tick": _seeded(maker.tick),
-    "chime": _seeded(maker.chime),
     "hit": maker.hit,
     "creak": maker.creak,
 }
@@ -87,19 +102,83 @@ GAIN_DB = {
     "squeak": -24.0,
     "wind": -20.0,
     "thud": -11.0,
-    "tick": -18.0,
-    "chime": -17.0,
     "hit": -7.0,
     "creak": -23.0,
 }
 
 
-def mix(voice: np.ndarray, rate: int, cues: list[tuple[float, str]]) -> np.ndarray:
-    """The voice with every cue (time in seconds, sound name) added to it."""
-    out = np.array(voice, dtype=np.float64)
-    made = {name: SOUNDS[name](rate) * 10 ** (GAIN_DB[name] / 20) for _, name in cues}
+def _library(kind: str, name: str, out: Path, settings: AudioSettings, level: str) -> np.ndarray:
+    """One library file at the mix rate, decoded from its download into `out`."""
+    folder = out / kind
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(AUDIO_ROOT / kind / "LICENCES.toml", folder / "LICENCES.toml")
+    record = LicensedFolder(folder)  # refuses a folder with an entry not cleared for commerce
+    with (folder / "LICENCES.toml").open("rb") as handle:
+        originals = {entry["path"]: entry.get("original") for entry in tomllib.load(handle)["file"]}
+    if not originals.get(name):
+        raise AssetLicenceError(f"{name} has no library entry in assets/audio/{kind}/LICENCES.toml")
+    original = AUDIO_ROOT / kind / originals[name]
+    rate = settings.mix.sample_rate
+    decoded = folder / f"decoded_{name}"
+    audio_import.decode_with_ffmpeg(original, decoded, rate)
+    samples = audio_import.prepared(read_wav(decoded, rate), rate, level, settings.audio_import)
+    write_wav(folder / name, samples, rate)
+    return read_wav(record.path(name), rate)
+
+
+def _ducked(track: np.ndarray, rate: int, spoken: list, settings: AudioSettings) -> np.ndarray:
+    points = duck_breakpoints(
+        spoken,
+        track.size / rate,
+        settings.mix.duck_db,
+        settings.mix.attack_s,
+        settings.mix.release_s,
+    )
+    times, gains = zip(*points, strict=True)
+    return track * db_to_linear(np.interp(np.arange(track.size) / rate, times, gains))
+
+
+def mix(
+    voice: np.ndarray,
+    rate: int,
+    cues: list[tuple[float, str]],
+    spoken: list[tuple[float, float]],
+    opening_end: float,
+    out: Path,
+    settings: AudioSettings,
+) -> np.ndarray:
+    """The voice with the music and every cue (time in seconds, sound name) added to it.
+
+    `spoken` is the start and end of each line, where the music ducks.
+    """
+    levels = settings.mix
+    if rate != levels.sample_rate:
+        raise ValueError(f"the voice is {rate} Hz, the mix runs at {levels.sample_rate} Hz")
+    result = np.array(voice, dtype=np.float64) * db_to_linear(levels.voice_db)
+
+    beds = [_library("beds", name, out, settings, "bed") for name in levels.bed_files]
+    crossfade = round(levels.bed_crossfade_s * rate)
+    bed = looped(joined(beds, crossfade), result.size, crossfade)
+    result += _ducked(bed * db_to_linear(levels.bed_db), rate, spoken, settings)
+
+    opening = _library("beds", levels.stinger_files[OPENING_CHAPTER], out, settings, "bed")
+    opening = faded_out(opening[: int(opening_end * rate)], round(levels.stinger_fade_s * rate))
+    result[: opening.size] += _ducked(
+        opening * db_to_linear(levels.stinger_db), rate, spoken, settings
+    )
+
+    made = {}
+    for name in {name for _, name in cues}:
+        if name in LIBRARY:
+            clip = _library("foley", levels.foley_files[name], out, settings, "effect")
+            first = round(levels.foley_start_s[name] * rate)
+            clip = clip[first : first + round(levels.foley_max_s[name] * rate)]
+            clip = faded_out(clip, round(levels.foley_fade_s * rate))
+            made[name] = clip * db_to_linear(levels.foley_db[name])
+        else:
+            made[name] = SOUNDS[name](rate) * 10 ** (GAIN_DB[name] / 20)
     for at, name in cues:
         start = int(at * rate)
-        part = made[name][: max(0, out.size - start)]
-        out[start : start + part.size] += part
-    return out
+        part = made[name][: max(0, result.size - start)]
+        result[start : start + part.size] += part
+    return result

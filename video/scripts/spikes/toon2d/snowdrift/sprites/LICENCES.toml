@@ -1,0 +1,12 @@
+# The owner accepted the Gemini terms on 2026-12-15 (video/docs/thumbnail-gemini-prompts.md 6) and
+# approved this use on 2026-12-21. The cloud session that added the entry could not open the pages;
+# `accessed` is the date the repository last recorded for them (assets/plates/LICENCES.toml).
+# Read the Prohibited Use Policy update of 2027-01-05 before you add a later sheet.
+
+[[file]]
+path = "sheet1.jpg"
+licence = "Google Terms of Service (effective 2026-07-30): Google claims no ownership of generated output"
+source = "Made by the owner in Gemini Apps with the sheet 1 prompt in ../sprite_prompts.md. Terms: https://policies.google.com/terms and https://policies.google.com/terms/generative-ai/use-policy"
+commercial_use = true
+video_use = true
+accessed = "2026-12-19"

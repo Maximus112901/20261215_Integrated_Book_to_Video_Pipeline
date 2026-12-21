@@ -36,6 +36,8 @@ from staging import (  # noqa: E402
     suspects,
 )
 
+from kdp_longform.infrastructure.config import load_audio_settings  # noqa: E402
+
 HERE = Path(__file__).parent
 SPEC = HERE / "data" / "episode-spec.json"
 PACK = HERE / "data" / "video-pack.json"
@@ -107,10 +109,11 @@ def main(project: str, puzzle_limit: int = 1) -> None:
         gap = LINE_GAP_S + pause
         pieces.extend([samples, np.zeros(int(gap * rate), dtype=np.float32)])
         state.update(cursor=start + duration + gap, rate=rate)
+        spoken_spans.append((start, start + duration))
         script.append(text)
         return Line(first, timings[first:])
 
-    board, puzzles, cues = [], {}, []
+    board, puzzles, cues, spoken_spans = [], {}, [], []
 
     def stage(scene, **extra) -> None:
         board.append(scene.data(**extra))
@@ -127,11 +130,16 @@ def main(project: str, puzzle_limit: int = 1) -> None:
         puzzles[str(number)] = grid
         title = f"Puzzle {number} of 10"
         intro = say(round_["lines"]["intro"])
+        cues.append((intro.start, "page"))
+        if number == 1:
+            opening_end = intro.start
         prompts = [
             (spot["word"], say(spot["lines"]["prompt"], SEARCH_S + FOUND_S))
             for spot in round_["spotlights"]
         ]
         evidence = say(" ".join(round_["evidence"]), 0.8)
+        for _, line in prompts:  # a clock tick for each second of the timer
+            cues.extend((line.end + second, "clock") for second in range(int(SEARCH_S)))
         if number == 1:
             scene, found = dining_search(intro, prompts, timings)
             stage(scene, shift=0.24, grid={"puzzle": "1", "title": title, "found": found})
@@ -139,7 +147,15 @@ def main(project: str, puzzle_limit: int = 1) -> None:
         else:
             board.append(unstaged_round(number, title, intro, prompts, evidence))
 
-    audio = mix(np.concatenate(pieces), state["rate"], cues)
+    audio = mix(
+        np.concatenate(pieces),
+        state["rate"],
+        cues,
+        spoken_spans,
+        opening_end,
+        out / "audio",
+        load_audio_settings(AUDIO_CONFIG),
+    )
     peak = float(np.max(np.abs(audio)))
     if peak > PEAK_CEILING:
         audio *= PEAK_CEILING / peak

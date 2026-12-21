@@ -5,7 +5,7 @@ from .gridcard import CARD_SIZE, CARD_X, CARD_Y, GOLD, INK_COL, EDGE, PAPER, dra
 from .paint import fill, stroke
 from .text import draw_text
 
-SEARCH_S = 12.0
+SEARCH_S = 10.0
 
 
 def _box(cv, x, y, w, h, r, paint):
