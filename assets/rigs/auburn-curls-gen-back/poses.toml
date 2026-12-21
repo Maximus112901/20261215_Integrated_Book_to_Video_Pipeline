@@ -1,0 +1,30 @@
+# Poses of the back view (scripts/figgen, ADR 0013). Turns are degrees about a pivot.
+
+[stand]
+turns = { arm_right = 14, arm_left = -14 }
+
+[wave]
+turns = { arm_right = -70, forearm_right = -75, head = 6 }
+
+[point]
+turns = { arm_left = 28, forearm_left = 6, head = -5 }
+hand_left = "hand_left_point"
+
+[think]
+turns = { arm_left = -36, forearm_left = -154, head = -6 }
+hand_left = "hand_left_point"
+front = ["forearm_left"]
+
+[shrug]
+turns = { arm_right = -8, forearm_right = -70, arm_left = 8, forearm_left = 70, head = -8 }
+
+[present]
+turns = { arm_right = -28, forearm_right = -42, head = 4 }
+
+[hands_on_hips]
+turns = { arm_right = -30, forearm_right = 100, arm_left = 30, forearm_left = -100 }
+hand_left = "hand_left_fist"
+hand_right = "hand_right_fist"
+
+[startled]
+turns = { arm_right = -30, forearm_right = -115, arm_left = 30, forearm_left = 115, head = 5 }

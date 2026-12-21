@@ -1,0 +1,20 @@
+# A sample suspect: a woman with a bun, in a dress. Not a series character.
+id = "suspect-bun-dress"
+height_heads = 6.8
+shoulder_heads = 1.55
+hip_heads = 1.25
+hair_style = "bun"
+outfit = "dress"
+features = []
+seed = 21
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+hair = "#3a2a1e"
+top = "#2f6b5a"
+top_shade = "#22503f"
+shirt = "#f2e8d0"
+bottom = "#2f6b5a"
+shoes = "#3a1f14"
+ink = "#150d0d"

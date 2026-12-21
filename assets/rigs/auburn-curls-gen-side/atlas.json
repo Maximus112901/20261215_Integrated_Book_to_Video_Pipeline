@@ -1,0 +1,459 @@
+{
+  "format": "figgen-atlas",
+  "version": 1,
+  "id": "auburn-curls-gen-side",
+  "view": "side",
+  "generator": "scripts/figgen (ADR 0013)",
+  "image": "atlas.png",
+  "scale": 0.25,
+  "size": [
+    2066,
+    710
+  ],
+  "frame": [
+    256,
+    352
+  ],
+  "ground": [
+    128.0,
+    345.0
+  ],
+  "frames": {
+    "stand": {
+      "rect": [
+        2,
+        2,
+        256,
+        352
+      ],
+      "pose": "stand",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          128.0,
+          236.0
+        ],
+        "hand_right": [
+          128.0,
+          236.0
+        ]
+      }
+    },
+    "sit": {
+      "rect": [
+        260,
+        2,
+        256,
+        352
+      ],
+      "pose": "sit",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          198.1
+        ],
+        "hand_left": [
+          193.0,
+          272.8
+        ],
+        "hand_right": [
+          193.0,
+          272.8
+        ]
+      }
+    },
+    "sit_write": {
+      "rect": [
+        518,
+        2,
+        256,
+        352
+      ],
+      "pose": "sit_write",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          198.1
+        ],
+        "hand_left": [
+          193.5,
+          259.0
+        ],
+        "hand_right": [
+          193.5,
+          259.0
+        ]
+      }
+    },
+    "point": {
+      "rect": [
+        776,
+        2,
+        256,
+        352
+      ],
+      "pose": "point",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          128.0,
+          236.0
+        ],
+        "hand_right": [
+          229.0,
+          140.3
+        ]
+      }
+    },
+    "hold": {
+      "rect": [
+        1034,
+        2,
+        256,
+        352
+      ],
+      "pose": "hold",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          128.0,
+          236.0
+        ],
+        "hand_right": [
+          217.5,
+          126.5
+        ]
+      }
+    },
+    "reach": {
+      "rect": [
+        1292,
+        2,
+        256,
+        352
+      ],
+      "pose": "reach",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          128.0,
+          236.0
+        ],
+        "hand_right": [
+          206.8,
+          71.6
+        ]
+      }
+    },
+    "think": {
+      "rect": [
+        1550,
+        2,
+        256,
+        352
+      ],
+      "pose": "think",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          128.0,
+          236.0
+        ],
+        "hand_right": [
+          175.0,
+          139.4
+        ]
+      }
+    },
+    "walk_1": {
+      "rect": [
+        1808,
+        2,
+        256,
+        352
+      ],
+      "pose": "walk_1",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          126.0
+        ],
+        "hand_left": [
+          190.7,
+          210.8
+        ],
+        "hand_right": [
+          94.7,
+          231.2
+        ]
+      }
+    },
+    "walk_2": {
+      "rect": [
+        2,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_2",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          128.5
+        ],
+        "hand_left": [
+          161.3,
+          232.8
+        ],
+        "hand_right": [
+          113.7,
+          238.4
+        ]
+      }
+    },
+    "walk_3": {
+      "rect": [
+        260,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_3",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          138.0,
+          235.3
+        ],
+        "hand_right": [
+          133.2,
+          235.9
+        ]
+      }
+    },
+    "walk_4": {
+      "rect": [
+        518,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_4",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          123.5
+        ],
+        "hand_left": [
+          99.9,
+          230.4
+        ],
+        "hand_right": [
+          174.9,
+          220.9
+        ]
+      }
+    },
+    "walk_5": {
+      "rect": [
+        776,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_5",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          126.0
+        ],
+        "hand_left": [
+          94.7,
+          231.2
+        ],
+        "hand_right": [
+          190.7,
+          210.8
+        ]
+      }
+    },
+    "walk_6": {
+      "rect": [
+        1034,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_6",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          128.5
+        ],
+        "hand_left": [
+          113.7,
+          238.4
+        ],
+        "hand_right": [
+          161.3,
+          232.8
+        ]
+      }
+    },
+    "walk_7": {
+      "rect": [
+        1292,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_7",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          125.0
+        ],
+        "hand_left": [
+          133.2,
+          235.9
+        ],
+        "hand_right": [
+          138.0,
+          235.3
+        ]
+      }
+    },
+    "walk_8": {
+      "rect": [
+        1550,
+        356,
+        256,
+        352
+      ],
+      "pose": "walk_8",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.5,
+          123.5
+        ],
+        "hand_left": [
+          174.9,
+          220.9
+        ],
+        "hand_right": [
+          99.9,
+          230.4
+        ]
+      }
+    }
+  },
+  "animations": {
+    "walk": {
+      "frames": [
+        "walk_1",
+        "walk_2",
+        "walk_3",
+        "walk_4",
+        "walk_5",
+        "walk_6",
+        "walk_7",
+        "walk_8"
+      ],
+      "fps": 8,
+      "loop": true
+    }
+  }
+}

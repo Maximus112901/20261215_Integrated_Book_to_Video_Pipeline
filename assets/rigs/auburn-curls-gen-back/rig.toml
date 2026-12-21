@@ -1,0 +1,136 @@
+id = "auburn-curls-gen-back"
+name = "auburn-curls-gen-back"
+name_source = "pack"
+viewbox = [0, 0, 1024, 1536]
+palette = ["#2A1810", "#474348", "#4A220C", "#4E215E", "#6B4A38", "#7A0C14", "#8036A5", "#84290A", "#DA816B", "#FAC6A4"]
+
+[parts.hair_back]
+pivot = [512, 520]
+z = 5
+rest = true
+parent = "head"
+
+[parts.leg_upper_left]
+pivot = [467, 867.5]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_upper_right]
+pivot = [557, 867.5]
+z = 10
+rest = true
+parent = "torso"
+
+[parts.leg_lower_left]
+pivot = [464, 1160]
+z = 11
+rest = true
+parent = "leg_upper_left"
+
+[parts.leg_lower_right]
+pivot = [560, 1160]
+z = 11
+rest = true
+parent = "leg_upper_right"
+
+[parts.foot_left]
+pivot = [462, 1362.5]
+z = 12
+rest = true
+parent = "leg_lower_left"
+
+[parts.foot_right]
+pivot = [562, 1362.5]
+z = 12
+rest = true
+parent = "leg_lower_right"
+
+[parts.torso]
+pivot = [512, 867.5]
+z = 20
+rest = true
+
+[parts.skirt]
+pivot = [512, 867.5]
+z = 21
+rest = true
+parent = "torso"
+
+[parts.bag]
+pivot = [512, 867.5]
+z = 28
+rest = true
+parent = "torso"
+
+[parts.arm_left]
+pivot = [384.5, 559]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.arm_right]
+pivot = [639.5, 559]
+z = 30
+rest = true
+parent = "torso"
+
+[parts.hand_left_fist]
+pivot = [286.522, 951.97]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_open]
+pivot = [286.522, 951.97]
+z = 31
+rest = true
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_left_point]
+pivot = [286.522, 951.97]
+z = 31
+rest = false
+parent = "forearm_left"
+swap = "hand_left"
+
+[parts.hand_right_fist]
+pivot = [737.478, 951.97]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_open]
+pivot = [737.478, 951.97]
+z = 31
+rest = true
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.hand_right_point]
+pivot = [737.478, 951.97]
+z = 31
+rest = false
+parent = "forearm_right"
+swap = "hand_right"
+
+[parts.forearm_left]
+pivot = [331.882, 770.039]
+z = 32
+rest = true
+parent = "arm_left"
+
+[parts.forearm_right]
+pivot = [692.118, 770.039]
+z = 32
+rest = true
+parent = "arm_right"
+
+[parts.head]
+pivot = [512, 520]
+z = 40
+rest = true
+parent = "torso"

@@ -6,10 +6,10 @@ and the exported rig folder come from these same parts (ADR 0013).
 """
 
 import math
-import random
 from dataclasses import dataclass
 
-from . import shapes
+from . import hair as hairs
+from . import outfit, shapes
 from .skeleton import CANVAS_H, CANVAS_W, CENTRE_X, FEET_Y, Layout, Point, layout_for, solve
 from .spec import Spec
 from .vocab import load_expressions
@@ -23,6 +23,7 @@ BROWS = {  # (lift, tilt) for the page-left and the page-right brow
 }
 DARK_RED, LIP = "#7a1020", "#c97b61"
 THIGH_RADIUS = 40  # where a seat or a desk meets the thigh
+SKIRT_FOLLOW = 0.85  # how much of the legs' average swing a coat or dress takes
 HAND_STATES = ("open", "fist", "point")
 
 
@@ -78,7 +79,9 @@ def _eyes(spec: Spec, layout: Layout, state: str, signs: tuple[int, ...] = (-1, 
 
 def _brows(spec: Spec, layout: Layout, state: str, signs: tuple[int, ...] = (-1, 1)) -> str:
     centre_x, centre_y = layout.head_centre
-    colour = spec.palette["hair"] if spec.hair_style == "short" else spec.palette["ink"]
+    colour = (
+        spec.palette["hair"] if spec.hair_style in ("short", "bald", "bun") else spec.palette["ink"]
+    )
     out = []
     for sign, (lift, tilt_value) in zip((-1, 1), BROWS[state], strict=True):
         if sign not in signs:
@@ -122,27 +125,8 @@ def _head(spec: Spec, layout: Layout, moustache: bool = True) -> str:
         shapes.ellipse((centre_x - 58, centre_y + 12), 13, 20, skin),
         shapes.ellipse((centre_x + 58, centre_y + 12), 13, 20, skin),
         shapes.ellipse((centre_x, centre_y), radius_x, radius_y, skin),
+        hairs.cap_front(spec, layout),
     ]
-    if spec.hair_style == "short":
-        out.append(
-            shapes.path(
-                f"M{centre_x - radius_x - 5} {centre_y - 4} "
-                f"A{radius_x + 5} {radius_y + 7} 0 0 1 {centre_x + radius_x + 5} {centre_y - 4} "
-                f"Q{centre_x + radius_x - 4} {centre_y - 34} {centre_x} {centre_y - 36} "
-                f"Q{centre_x - radius_x + 4} {centre_y - 34} {centre_x - radius_x - 5} "
-                f"{centre_y - 4} Z",
-                hair,
-            )
-        )
-    else:
-        out.append(
-            shapes.path(
-                f"M{centre_x - radius_x} {centre_y - 14} A{radius_x} {radius_y - 8} 0 0 1 "
-                f"{centre_x + radius_x} {centre_y - 14} Q{centre_x} {centre_y - 40} "
-                f"{centre_x - radius_x} {centre_y - 14} Z",
-                hair,
-            )
-        )
     if moustache and "moustache" in spec.features:
         x, y = centre_x, centre_y
         out.append(
@@ -156,68 +140,8 @@ def _head(spec: Spec, layout: Layout, moustache: bool = True) -> str:
     return "".join(out)
 
 
-def _curls(spec: Spec, layout: Layout) -> str:
-    centre_x, centre_y = layout.head_centre
-    radius_x, radius_y = 58.0, layout.chin_y - centre_y
-    rng = random.Random(spec.seed)
-    out = []
-    for index in range(15):
-        angle = math.radians(200 + index * (140 / 14))
-        out.append(
-            shapes.ellipse(
-                (
-                    centre_x + math.cos(angle) * (radius_x + 6) + rng.uniform(-3, 3),
-                    centre_y - 10 + math.sin(angle) * (radius_y - 2) + rng.uniform(-3, 3),
-                ),
-                rng.uniform(19, 25),
-                rng.uniform(19, 25),
-                spec.palette["hair"],
-            )
-        )
-    return "".join(out)
-
-
-def _torso(spec: Spec, layout: Layout) -> str:
-    palette, top, hem = spec.palette, layout.shoulder_y, layout.hem_y
-    half, hem_half = layout.shoulder_half, layout.hip_half / 2 + 56
-    cx = CENTRE_X
-    out = [
-        shapes.path(
-            shapes.capsule((cx, layout.chin_y - 6), (cx, top + 6), 26, 30), palette["skin_shade"]
-        ),
-        shapes.path(
-            f"M{cx - half} {top + 22} Q{cx - half} {top} {cx - half + 30} {top - 2} "
-            f"L{cx + half - 30} {top - 2} Q{cx + half} {top} {cx + half} {top + 22} "
-            f"L{cx + hem_half} {hem} L{cx - hem_half} {hem} Z",
-            palette["top"],
-        ),
-    ]
-    if spec.outfit == "jacket":
-        out.append(
-            shapes.polygon(
-                [(cx - 30, top - 2), (cx + 30, top - 2), (cx + 22, hem - 40), (cx - 22, hem - 40)],
-                palette["shirt"],
-            )
-        )
-        for sign in (-1, 1):
-            out.append(
-                shapes.polygon(
-                    [
-                        (cx + sign * 30, top - 2),
-                        (cx + sign * 4, top + 70),
-                        (cx + sign * 22, hem - 40),
-                        (cx + sign * (hem_half - 20), hem),
-                    ],
-                    palette["top_shade"],
-                )
-            )
-    else:
-        out.append(shapes.ellipse((cx, top + 2), 36, 12, palette["top_shade"]))
-    return "".join(out)
-
-
 def _hand(spec: Spec, wrist: Point, forward: Point, state: str) -> str:
-    skin = spec.palette["skin"]
+    skin = spec.hand_colour
 
     def along(distance: float) -> Point:
         return (wrist[0] + forward[0] * distance, wrist[1] + forward[1] * distance)
@@ -246,9 +170,14 @@ def build_parts(spec: Spec, mirror: bool = False) -> dict[str, Part]:
     def add(name, pivot, z, parent, svg, swap=None, rest=True):
         parts.append(Part(name, pivot, z, parent, swap, rest, svg))
 
-    if spec.hair_style == "curly":
-        add("hair_back", head_pivot, 5, "head", _curls(spec, layout))
-    add("torso", hip_pivot, 20, None, _torso(spec, layout))
+    behind = hairs.behind_front(spec, layout)
+    if behind:
+        add("hair_back", head_pivot, 5, "head", behind)
+    add("torso", hip_pivot, 20, None, outfit.torso_front(spec, layout))
+    if outfit.has_skirt(spec):
+        add("skirt", hip_pivot, 21, "torso", outfit.skirt_front(spec, layout))
+    if "bag" in spec.features:
+        add("bag", hip_pivot, 28, "torso", outfit.bag(spec, layout, "front", mirror))
     for side, sign in (("right", 1 if mirror else -1), ("left", -1 if mirror else 1)):
         hip = (CENTRE_X + sign * layout.hip_half * 0.5, layout.hip_y)
         knee = (hip[0] + sign * 3, layout.knee_y)
@@ -307,7 +236,7 @@ def build_parts(spec: Spec, mirror: bool = False) -> dict[str, Part]:
     if "glasses" in spec.features:
         centre_x, centre_y = layout.head_centre
         rings = "".join(
-            _ring((centre_x + sign * 24, centre_y + 6), 17, 15, 3, palette["ink"])
+            _ring((centre_x + sign * 24, centre_y + 6), 17, 15, 3, spec.frames_colour)
             for sign in (-1, 1)
         )
         add("glasses", head_pivot, 45, "head", rings)
@@ -371,6 +300,9 @@ def build_pose_turns(parts: dict[str, Part], pose: dict) -> dict[str, float]:
         for side in ("right", "left"):
             level = -(turns.get(f"leg_upper_{side}", 0.0) + turns.get(f"leg_lower_{side}", 0.0))
             turns[f"foot_{side}"] = level + turns.get(f"foot_{side}", 0.0)
+    if "skirt" in parts:  # a coat or dress follows the thighs: it lies along them when sitting
+        thighs = (turns.get("leg_upper_right", 0.0) + turns.get("leg_upper_left", 0.0)) / 2
+        turns["skirt"] = max(-80.0, min(40.0, SKIRT_FOLLOW * thighs))
     return turns
 
 

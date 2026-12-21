@@ -1,0 +1,248 @@
+{
+  "format": "figgen-atlas",
+  "version": 1,
+  "id": "auburn-curls-gen-back",
+  "view": "back",
+  "generator": "scripts/figgen (ADR 0013)",
+  "image": "atlas.png",
+  "scale": 0.25,
+  "size": [
+    2066,
+    356
+  ],
+  "frame": [
+    256,
+    352
+  ],
+  "ground": [
+    128.0,
+    345.0
+  ],
+  "frames": {
+    "stand": {
+      "rect": [
+        2,
+        2,
+        256,
+        352
+      ],
+      "pose": "stand",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          96.1,
+          236.0
+        ],
+        "hand_right": [
+          159.9,
+          236.0
+        ]
+      }
+    },
+    "wave": {
+      "rect": [
+        260,
+        2,
+        256,
+        352
+      ],
+      "pose": "wave",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          71.6,
+          233.0
+        ],
+        "hand_right": [
+          230.8,
+          96.7
+        ]
+      }
+    },
+    "point": {
+      "rect": [
+        518,
+        2,
+        256,
+        352
+      ],
+      "pose": "point",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          24.9,
+          206.5
+        ],
+        "hand_right": [
+          184.4,
+          233.0
+        ]
+      }
+    },
+    "think": {
+      "rect": [
+        776,
+        2,
+        256,
+        352
+      ],
+      "pose": "think",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          119.8,
+          138.4
+        ],
+        "hand_right": [
+          184.4,
+          233.0
+        ]
+      }
+    },
+    "shrug": {
+      "rect": [
+        1034,
+        2,
+        256,
+        352
+      ],
+      "pose": "shrug",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          28.9,
+          183.5
+        ],
+        "hand_right": [
+          227.1,
+          183.5
+        ]
+      }
+    },
+    "present": {
+      "rect": [
+        1292,
+        2,
+        256,
+        352
+      ],
+      "pose": "present",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          71.6,
+          233.0
+        ],
+        "hand_right": [
+          242.9,
+          180.1
+        ]
+      }
+    },
+    "hands_on_hips": {
+      "rect": [
+        1550,
+        2,
+        256,
+        352
+      ],
+      "pose": "hands_on_hips",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          97.2,
+          200.1
+        ],
+        "hand_right": [
+          158.8,
+          200.1
+        ]
+      }
+    },
+    "startled": {
+      "rect": [
+        1808,
+        2,
+        256,
+        352
+      ],
+      "pose": "startled",
+      "expression": "neutral",
+      "ground": [
+        128.0,
+        345.0
+      ],
+      "anchors": {
+        "head": [
+          128.0,
+          125.0
+        ],
+        "hand_left": [
+          41.6,
+          130.1
+        ],
+        "hand_right": [
+          214.4,
+          130.1
+        ]
+      }
+    }
+  },
+  "animations": {}
+}

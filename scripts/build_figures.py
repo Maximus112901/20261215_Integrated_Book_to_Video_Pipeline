@@ -3,7 +3,9 @@
 Run from the repository root:
     uv run python scripts/build_figures.py                      # SVG only
     uv run --project video python scripts/build_figures.py --png  # SVG and PNG preview
-It writes only under the output folder (default build/figgen/, git-ignored), never into assets/.
+It writes under the output folder (default build/figgen/, git-ignored). Only --install writes
+into assets/rigs/, and it refuses to touch a folder that already exists: a changed file would void
+a signed likeness receipt, and the owner's record is never written by this script.
 """
 
 import argparse
@@ -25,6 +27,19 @@ from figgen.views import VIEWS  # noqa: E402
 from figgen.vocab import poses_for_view  # noqa: E402
 
 SPEC_DIR = ROOT / "scripts" / "figgen" / "specs"
+RIG_DIR = ROOT / "assets" / "rigs"
+
+
+def refused_installs(spec_paths: list[Path], views: list[str]) -> list[str]:
+    """Rig folders an install would overwrite. An existing folder may hold a signed record."""
+    clashes = []
+    for spec_path in spec_paths:
+        spec = load_spec(spec_path)
+        for view in views:
+            name = spec.id if view == "front" else f"{spec.id}-{view.replace('_', '-')}"
+            if (RIG_DIR / name).exists():
+                clashes.append(name)
+    return clashes
 
 
 def main() -> int:
@@ -39,8 +54,20 @@ def main() -> int:
     parser.add_argument("--atlas-scale", type=float, default=0.25)
     parser.add_argument("--rig", action="store_true", help="also write a rig folder per spec")
     parser.add_argument("--png", action="store_true", help="also write PNG previews")
+    parser.add_argument(
+        "--install",
+        action="store_true",
+        help="write each rig folder (and its atlas) into assets/rigs/, never over an existing one",
+    )
     args = parser.parse_args()
+    if args.install:
+        args.rig = True
+        clashes = refused_installs(args.specs or sorted(SPEC_DIR.glob("*.toml")), args.views)
+        if clashes:
+            print("refusing to overwrite: " + ", ".join(clashes), file=sys.stderr)
+            return 1
     args.out.mkdir(parents=True, exist_ok=True)
+    rig_root = RIG_DIR if args.install else args.out / "rigs"
     for spec_path in args.specs or sorted(SPEC_DIR.glob("*.toml")):
         spec = load_spec(spec_path)
         for view in args.views:
@@ -63,7 +90,7 @@ def main() -> int:
                     manifest_text(atlas.manifest), encoding="utf-8"
                 )
             if args.rig:
-                export_rig(spec, args.out / "rigs", view, tuple(args.hold), atlas)
+                export_rig(spec, rig_root, view, tuple(args.hold), atlas)
             outputs = {
                 f"{spec.id}{suffix}.svg": figure_svg(
                     spec, poses["stand"], "neutral", view, tuple(args.hold)

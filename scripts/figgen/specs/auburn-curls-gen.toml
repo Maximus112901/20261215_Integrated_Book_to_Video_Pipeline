@@ -1,0 +1,24 @@
+# The detective, drawn by figgen beside the traced `auburn-curls` (ADR 0013, Phase 5).
+# Palette is taken from the traced character's colours. Not signed: needs the owner's likeness record.
+id = "auburn-curls-gen"
+height_heads = 7.0
+shoulder_heads = 1.7
+hip_heads = 1.2
+hair_style = "curly_long"
+outfit = "coat"
+features = ["glasses", "gloves", "bag"]
+seed = 11
+
+[palette]
+skin = "#fac6a4"
+skin_shade = "#da816b"
+hair = "#84290a"
+top = "#8036a5"
+top_shade = "#4e215e"
+shirt = "#d9c7a3"
+bottom = "#474348"
+shoes = "#2a1810"
+ink = "#14090b"
+gloves = "#7a0c14"
+bag = "#4a220c"
+frames = "#5c0f1e"

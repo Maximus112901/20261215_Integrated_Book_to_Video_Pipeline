@@ -55,3 +55,9 @@ def moved(svg: str, about_x: float, to_x: float, scale_x: float = 1.0) -> str:
         f'<g transform="translate({number(to_x)} 0) scale({scale_x:g} 1) '
         f'translate({number(-about_x)} 0)">{svg}</g>'
     )
+
+
+def lighten(colour: str, amount: float) -> str:
+    """A #RRGGBB colour mixed toward white. A bag flap uses it."""
+    channels = (int(colour[index : index + 2], 16) for index in (1, 3, 5))
+    return "#" + "".join(f"{round(channel + (255 - channel) * amount):02x}" for channel in channels)

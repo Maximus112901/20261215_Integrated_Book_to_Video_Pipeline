@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 4 are built. Phase 5 is not.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 5 are built. Only the detective's front rig has the owner's likeness record.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -26,7 +26,7 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 | 2 | Sit, back view, 3/4 point, hold, walk cycle | Built. Views `side`, `back`, `three_quarter` (`--views`); side poses in `scripts/figgen/poses/side.toml`; walk is 8 frames. The hold pose has a closed hand and no prop yet |
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Built. `props.py` has a lantern, magnifier, mug, key, held sheet, papers, desk and chair. `--hold lantern@right` adds a held prop to a rig; `--scene` draws a seated figure at a desk and a props sheet |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Built. `--atlas` writes `<id>-<view>-atlas.png` and `.json`; with `--rig` they go into the rig folder as `atlas.png` and `atlas.json` |
-| 5 | Detective and suspect specs; the owner's likeness question | Open |
+| 5 | More hair, outfits and features; the detective and suspect specs; the owner's likeness question | Built. Hair `short`, `curly`, `curly_long`, `long`, `bun`, `bald`; outfits `jacket`, `sweater`, `coat`, `dress` (a coat or dress has a `skirt` part that follows the thighs); features `moustache`, `glasses`, `gloves`, `bag` (gloves, bag and optional `frames` need a palette colour). Specs: `auburn-curls-gen` (beside the traced `auburn-curls`), `suspect-bun-dress`, `suspect-bald-sweater`. `--install` writes rigs into `assets/rigs/` and refuses an existing folder |
 
 ## Views and their poses (Phase 2)
 
@@ -43,6 +43,12 @@ Known weaknesses of Phase 3: toon2d's `rigactor` ignores `level`, so a lantern h
 `--atlas` draws every pose of a view (times `--expressions`, default neutral) once, on one fixed canvas, into one transparent PNG (frames 256 x 352 px at the default `--atlas-scale 0.25`, 2 px apart), and writes a JSON manifest: `format = "figgen-atlas"`, `version = 1`, the image name and size, the frame size, one `ground` point (where the feet touch, the same in every frame, so frames swap without the figure jumping), and per frame its `rect`, `pose`, `expression`, `ground` and `anchors` (head, both wrists and any held prop, in frame pixels, moved by the pose's `shift` and `drop_thighs` and mirrored for `facing = "left"`). Poses named `name_1`, `name_2` ... form an animation (`walk`, 8 frames, 8 fps, looping). `load_manifest` reads it strictly: an unknown key, a frame outside the image or of another size, two frames that overlap, a malformed point or an animation naming a missing frame is an error. In a rig folder the PNG is art and has a `LICENCES.toml` entry; the JSON is data and has none. `scripts/assets_index.py` shows an atlas manifest as a card (frame count and animations) and marks the full figure of a `claude-drawn` rig as "likeness not signed" until the owner signs. Tests check the manifest against the pixels: the feet of `stand` touch the ground point, every anchor lands on a drawn pixel, and a raised hand is above the head.
 
 Known weaknesses of Phase 4: the atlas is raster at one scale (a larger scale is a new build); there is no trimming or rotation of frames, so it is not a tight pack; frames are not premultiplied or checked in an engine; and no video or game tool reads the manifest yet.
+
+## Characters and the likeness record (Phase 5)
+
+`auburn-curls-gen` takes the traced detective's palette (curly long hair, coat, red gloves, bag, round glasses) and is installed as `assets/rigs/auburn-curls-gen/` (front) plus `-side`, `-back` and `-three-quarter`, each with an atlas. The owner approved the likeness of the front `character_full.svg` by question and answer (`detective-gen-1`, 2026-12-21); Claude prepared the check and could not run a reverse image search. The other three views are different pictures and have no record yet, so the video gate still refuses them. A changed file voids a receipt, so `--install` never overwrites a folder. The two suspect specs are samples, not installed.
+
+Known weaknesses of Phase 5: the side view's curly hair shows a skin band above the fringe; the bag hangs over the skirt when seated; the coat and dress are one flared shape with no sleeves or folds; the figures are still stiffer than the traced art; and `rigactor` has not loaded a generated rig.
 
 ## Scope: the video side only
 

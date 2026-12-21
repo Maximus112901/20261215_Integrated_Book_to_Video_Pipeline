@@ -42,6 +42,7 @@ class Layout:
     hip_y: float
     hip_half: float
     hem_y: float
+    skirt_y: float  # the hem of a coat or dress; the same as hem_y for a short top
     knee_y: float
     ankle_y: float
     upper_arm: float
@@ -55,7 +56,8 @@ def layout_for(spec: Spec) -> Layout:
     def at(heads_from_top: float) -> float:
         return top_y + heads_from_top * unit
 
-    hem_heads = 3.75 if spec.outfit == "jacket" else 3.45
+    hem_heads = {"jacket": 3.75, "sweater": 3.45, "coat": 3.5, "dress": 3.5}[spec.outfit]
+    skirt_heads = {"coat": 5.0, "dress": 4.9}.get(spec.outfit, hem_heads)
     return Layout(
         top_y=top_y,
         head_centre=(CENTRE_X, top_y + unit / 2),
@@ -65,6 +67,7 @@ def layout_for(spec: Spec) -> Layout:
         hip_y=at(3.45),
         hip_half=spec.hip_heads * unit / 2,
         hem_y=at(hem_heads),
+        skirt_y=at(skirt_heads),
         knee_y=at(5.4),
         ankle_y=at(6.75),
         upper_arm=unit * 1.45,

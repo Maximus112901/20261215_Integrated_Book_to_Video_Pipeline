@@ -1,0 +1,20 @@
+# A sample suspect: a bald man with a moustache, in a sweater. Not a series character.
+id = "suspect-bald-sweater"
+height_heads = 7.2
+shoulder_heads = 2.0
+hip_heads = 1.15
+hair_style = "bald"
+outfit = "sweater"
+features = ["moustache"]
+seed = 22
+
+[palette]
+skin = "#e8a878"
+skin_shade = "#c98a5e"
+hair = "#5a4a3a"
+top = "#8a2a2a"
+top_shade = "#6a1e1e"
+shirt = "#f2e8d0"
+bottom = "#2a2f45"
+shoes = "#1a0f0f"
+ink = "#150d0d"

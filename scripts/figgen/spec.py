@@ -8,10 +8,13 @@ import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
-HAIR_STYLES = {"short", "curly"}
-OUTFITS = {"jacket", "sweater"}
-FEATURES = {"moustache", "glasses"}
+HAIR_STYLES = {"short", "curly", "curly_long", "long", "bun", "bald"}
+OUTFITS = {"jacket", "sweater", "coat", "dress"}
+FEATURES = {"moustache", "glasses", "gloves", "bag"}
 PALETTE_KEYS = {"skin", "skin_shade", "hair", "top", "top_shade", "shirt", "bottom", "shoes", "ink"}
+# Optional colours: the glove and bag features need theirs; frames default to the ink colour.
+OPTIONAL_PALETTE = {"gloves", "bag", "frames"}
+FEATURE_COLOURS = {"gloves": "gloves", "bag": "bag"}
 NUMBER_KEYS = {"height_heads", "shoulder_heads", "hip_heads", "seed"}
 TEXT_KEYS = {"id", "hair_style", "outfit"}
 TOP_KEYS = NUMBER_KEYS | TEXT_KEYS | {"features", "palette"}
@@ -32,6 +35,14 @@ class Spec:
     features: frozenset[str]
     palette: dict[str, str]
     seed: int
+
+    @property
+    def frames_colour(self) -> str:
+        return self.palette.get("frames", self.palette["ink"])
+
+    @property
+    def hand_colour(self) -> str:
+        return self.palette["gloves"] if "gloves" in self.features else self.palette["skin"]
 
 
 def _check_colour(key: str, value: object) -> str:
@@ -63,8 +74,13 @@ def parse_spec(data: dict) -> Spec:
     if features - FEATURES:
         raise SpecError(f"unknown features: {sorted(features - FEATURES)}")
     palette = data["palette"]
-    if set(palette) != PALETTE_KEYS:
-        raise SpecError(f"palette keys must be exactly {sorted(PALETTE_KEYS)}")
+    if not PALETTE_KEYS <= set(palette) <= PALETTE_KEYS | OPTIONAL_PALETTE:
+        raise SpecError(
+            f"palette keys must be {sorted(PALETTE_KEYS)} plus any of {sorted(OPTIONAL_PALETTE)}"
+        )
+    for feature, colour in FEATURE_COLOURS.items():
+        if feature in features and colour not in palette:
+            raise SpecError(f"the {feature} feature needs palette.{colour}")
     return Spec(
         id=str(data["id"]),
         height_heads=float(data["height_heads"]),

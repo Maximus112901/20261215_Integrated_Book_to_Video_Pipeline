@@ -7,9 +7,9 @@ view faces right, so a positive turn swings a limb backward and a negative one f
 """
 
 import math
-import random
 
-from . import shapes
+from . import hair as hairs
+from . import outfit, shapes
 from .figure import (
     Part,
     _brows,
@@ -18,7 +18,6 @@ from .figure import (
     _head,
     _mouth,
     _ring,
-    _torso,
     build_parts,
 )
 from .props import held_prop, placed
@@ -75,37 +74,22 @@ def _replace(parts: dict[str, Part], name: str, svg: str) -> None:
 
 
 def _back(spec: Spec) -> dict[str, Part]:
-    """The front rig mirrored, with no face: hair covers the head, and the jacket front is gone."""
+    """The front rig mirrored, with no face: hair covers the head, and the front is gone."""
     parts = build_parts(spec, mirror=True)
     layout = layout_for(spec)
     centre_x, centre_y = layout.head_centre
     radius_y = layout.chin_y - centre_y
-    hair = spec.palette["hair"]
     for name in [name for name in parts if name.startswith(FACE_GROUPS) or name == "glasses"]:
         del parts[name]
     skin = spec.palette["skin"]
     head = [
         shapes.ellipse((centre_x - 58, centre_y + 12), 13, 20, skin),
         shapes.ellipse((centre_x + 58, centre_y + 12), 13, 20, skin),
-        shapes.ellipse((centre_x, centre_y + 2), 62, radius_y + 4, hair),
         shapes.ellipse((centre_x, centre_y + radius_y - 10), 36, 14, spec.palette["skin_shade"]),
+        hairs.cover_back(spec, layout),
     ]
     _replace(parts, "head", "".join(head))
-    torso = _torso(spec, layout)
-    if spec.outfit == "jacket":  # no shirt at the back: one seam down the middle
-        torso = torso.split("<path")[0] + "".join(
-            f"<path{piece}" for piece in torso.split("<path")[1:3]
-        )
-        torso += shapes.polygon(
-            [
-                (CENTRE_X - 4, layout.shoulder_y),
-                (CENTRE_X + 4, layout.shoulder_y),
-                (CENTRE_X + 6, layout.hem_y),
-                (CENTRE_X - 6, layout.hem_y),
-            ],
-            spec.palette["top_shade"],
-        )
-    _replace(parts, "torso", torso)
+    _replace(parts, "torso", outfit.torso_back(spec, layout))
     return parts
 
 
@@ -151,43 +135,15 @@ def _side(spec: Spec) -> dict[str, Part]:
     def eye_group(maker, state, to_x):
         return shapes.moved(maker(spec, layout, state, (1,)), cx + 24, to_x)
 
-    hair = palette["hair"]
-    if spec.hair_style == "curly":
-        rng, curls = random.Random(spec.seed), []
-        for index in range(13):
-            angle = math.radians(150 + index * (200 / 12))
-            curls.append(
-                shapes.ellipse(
-                    (
-                        head_x + math.cos(angle) * (radius_x + 4) + rng.uniform(-3, 3),
-                        centre_y - 8 + math.sin(angle) * (radius_y - 2) + rng.uniform(-3, 3),
-                    ),
-                    rng.uniform(19, 25),
-                    rng.uniform(19, 25),
-                    hair,
-                )
-            )
-        add("hair_back", head_pivot, 5, "head", "".join(curls))
-    top, hem = layout.shoulder_y, layout.hem_y
-    torso = [
-        shapes.path(
-            shapes.capsule((cx + 4, layout.chin_y - 6), (cx + 2, top + 6), 22, 26),
-            palette["skin_shade"],
-        ),
-        shapes.path(
-            f"M{cx - 50} {top + 20} Q{cx - 54} {top} {cx - 30} {top - 2} L{cx + 30} {top - 2} "
-            f"Q{cx + 60} {top} {cx + 62} {top + 30} L{cx + 54} {hem} L{cx - 52} {hem} Z",
-            palette["top"],
-        ),
-    ]
-    if spec.outfit == "jacket":
-        torso.append(
-            shapes.polygon(
-                [(cx + 24, top - 2), (cx + 44, top - 2), (cx + 54, hem - 40), (cx + 38, hem - 40)],
-                palette["shirt"],
-            )
-        )
-    add("torso", hip_pivot, 20, None, "".join(torso))
+    behind = hairs.behind_side(spec, layout, head_x)
+    if behind:
+        add("hair_back", head_pivot, 5, "head", behind)
+    top = layout.shoulder_y
+    add("torso", hip_pivot, 20, None, outfit.torso_side(spec, layout))
+    if outfit.has_skirt(spec):
+        add("skirt", hip_pivot, 21, "torso", outfit.skirt_side(spec, layout))
+    if "bag" in spec.features:
+        add("bag", hip_pivot, 28, "torso", outfit.bag(spec, layout, "side"))
     for side, depth, hip_x, tone in (("left", 8, cx - 4, FAR_SHADE), ("right", 12, cx + 4, 1.0)):
         shade = (lambda colour, tone=tone: shapes.darken(colour, tone)) if tone < 1 else str
         hip = (hip_x, layout.hip_y)
@@ -235,7 +191,7 @@ def _side(spec: Spec) -> dict[str, Part]:
         for state in ("open", "fist", "point"):
             hand = _hand(spec, wrist, (0.0, 1.0), state)
             if tone < 1:
-                hand = hand.replace(palette["skin"], shapes.darken(palette["skin"], tone))
+                hand = hand.replace(spec.hand_colour, shapes.darken(spec.hand_colour, tone))
             add(
                 f"hand_{side}_{state}",
                 wrist,
@@ -255,19 +211,14 @@ def _side(spec: Spec) -> dict[str, Part]:
             f"{nose_x - 2} {centre_y + 32} Z",
             skin,
         ),
-        shapes.path(
-            f"M{head_x - radius_x - 4} {centre_y + 26} A{radius_x + 4} {radius_y + 6} 0 0 1 "
-            f"{head_x + radius_x - 4} {centre_y - 24} Q{head_x + 8} {centre_y - 34} "
-            f"{head_x - radius_x + 16} {centre_y + 4} Z",
-            hair,
-        ),
+        hairs.cap_side(spec, layout, head_x),
     ]
     if "moustache" in spec.features:
         head.append(
             shapes.path(
                 f"M{nose_x - 8} {centre_y + 34} Q{nose_x + 12} {centre_y + 30} {nose_x + 6} "
                 f"{centre_y + 42} Q{nose_x - 8} {centre_y + 42} {nose_x - 22} {centre_y + 40} Z",
-                hair,
+                palette["hair"],
             )
         )
     add("head", head_pivot, 40, "torso", "".join(head))
@@ -284,8 +235,8 @@ def _side(spec: Spec) -> dict[str, Part]:
             head_pivot,
             45,
             "head",
-            _ring((eye_x, centre_y + 6), 17, 15, 3, palette["ink"])
-            + shapes.polygon(bar, palette["ink"]),
+            _ring((eye_x, centre_y + 6), 17, 15, 3, spec.frames_colour)
+            + shapes.polygon(bar, spec.frames_colour),
         )
     for state in ("open", "closed", "narrow", "wide"):
         add(
