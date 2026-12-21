@@ -1,0 +1,50 @@
+{
+ "status": "in production",
+ "book_slug": "snowdrift-two",
+ "writer": "Claude Code (claude-sonnet-5-5)",
+ "template_id": "research-concept.v1",
+ "template_hash": "e1a62dd6906271e7598cd1ce3df40bf3d4858289f247aea8af1d911bd965b92b",
+ "prompt_hash": "e0dee90697fbbbe65fadbc9c77e85c0d2aa3d352bba8fb7db8b0fb101b920116",
+ "reply_hash": "4454a3cf3789eae1c85e6ad7df519409593292fe8e9056931b1609055d718ed6",
+ "concept": {
+  "schema_version": 1,
+  "id": "snowdrift-two",
+  "title": "The Snowdrift Express Two Case Edition",
+  "niche": "victorian train murder mystery word search",
+  "findings": [
+   {
+    "statement": "No market search was run for this concept. It is a thin concept made to start one video-first case. Nothing here is a sales claim.",
+    "label": "hypothesis",
+    "url": null,
+    "accessed": null
+   },
+   {
+    "statement": "A snowed-in Victorian night train is a closed setting with few suspects, which suits a deduction puzzle.",
+    "label": "interpretation",
+    "url": null,
+    "accessed": null
+   }
+  ],
+  "audience": "Adult and senior puzzle fans who like cozy mysteries and read the clues on a screen or on paper.",
+  "selling_point": "One fair mystery you can solve from the clues alone, told by a warm detective.",
+  "mystery_direction": "Case one is a snowbound Victorian night train. Case two is a book-only Victorian seaside hotel. Cozy, no gore.",
+  "patterns": [
+   "A closed setting with a small cast"
+  ],
+  "puzzle_formats": [
+   "word search"
+  ],
+  "visual_direction": "Cozy lamplight inside, cold blue snow outside, five lit windows. Flat vector art.",
+  "book_format": "Standard size, two mysteries with ten puzzles each. Only the first is filmed. Not planned for sale now.",
+  "video_format": "A case video told by the detective Auburn Curls, with ten timed word search puzzles and a step-by-step reveal.",
+  "differentiation": "Every clue is printed and the solver can check it. Not compared with other books.",
+  "feasibility": "Easy: the clues, the grids and the script. Hard: the cover and any art, which this thin book leaves plain.",
+  "risks": [
+   "No market check was done",
+   "The book is made only to feed the video"
+  ],
+  "open_questions": [
+   "Will this book ever be printed?"
+  ]
+ }
+}

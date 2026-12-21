@@ -1,0 +1,60 @@
+# Notes for the video of case 2. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "book_only"  # "video", "book_only" or "made" (the video exists)
+setting = "Seaside Hotel Summer"
+rooms = ["Lobby", "Terrace", "Pantry", "Library", "Cellar"]  # 3 to 5
+mood = ""
+era = ""
+motif = ""  # anything that returns from scene to scene
+kit = ""  # the suspects' dress: blank for modern, "kit-1893" for 1893
+
+[[suspect]]
+name = "Maid"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = ""
+head = ""
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Chef"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = ""
+head = ""
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Pianist"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = ""
+head = ""
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Captain"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = ""
+head = ""
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Bellboy"
+age = ""
+clothing = ""
+feature = ""  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = ""
+head = ""
+colour = ""  # blank for the colours as drawn

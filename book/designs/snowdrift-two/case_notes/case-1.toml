@@ -1,0 +1,60 @@
+# Notes for the video of case 1. You edit this file; `case-notes` never
+# overwrites it. Only `video-pack` reads it: it enters no prompt and no book.
+
+use = "video"  # "video", "book_only" or "made" (the video exists)
+setting = "Victorian Night Train"
+rooms = ["Engine Cab", "Dining Car", "Lounge Car", "Sleeper Car", "Baggage Car"]  # 3 to 5
+mood = "cozy lamplight inside, cold blue snow outside"
+era = "Winter 1893, a snowbound night train"
+motif = "falling snow on the windows"  # anything that returns from scene to scene
+kit = "kit-1893"  # the suspects' dress: blank for modern, "kit-1893" for 1893
+
+[[suspect]]
+name = "Conductor"
+age = "middle-aged"
+clothing = "blue railway coat and cap"
+feature = "a silver watch chain"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-a"
+head = "kit-a"
+colour = "blue"  # blank for the colours as drawn
+
+[[suspect]]
+name = "Cook"
+age = "in their fifties"
+clothing = "white apron"
+feature = "flour on the sleeves"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-d"
+head = "kit-d"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Violinist"
+age = "young"
+clothing = "dark velvet jacket"
+feature = "a battered violin case"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-b"
+head = "kit-b"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Colonel"
+age = "elderly"
+clothing = "coat covered in medals"
+feature = "a waxed moustache"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-c"
+head = "kit-c"
+colour = ""  # blank for the colours as drawn
+
+[[suspect]]
+name = "Porter"
+age = "young"
+clothing = "green porter's jacket"
+feature = "a luggage cart"  # one distinctive feature
+# The kit figure, for all suspects or none. Take body and head from one group:
+body = "kit-a"
+head = "kit-a"
+colour = "green"  # blank for the colours as drawn
