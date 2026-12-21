@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "book_slug": "snowdrift-two",
+  "mystery": 1,
+  "setting_type": "train",
+  "palette": "charcoal_copper",
+  "frame_style": "brass",
+  "motif": "",
+  "opening_props": [
+    "train",
+    "window",
+    "lamp"
+  ],
+  "puzzle_props": [
+    [
+      "table",
+      "window",
+      "lamp"
+    ],
+    [
+      "lamp",
+      "train",
+      "window"
+    ],
+    [
+      "lamp",
+      "window",
+      "train"
+    ],
+    [
+      "window",
+      "lamp",
+      "train"
+    ],
+    [
+      "lamp",
+      "train",
+      "window"
+    ],
+    [
+      "fireplace",
+      "train",
+      "window"
+    ],
+    [
+      "window",
+      "lamp",
+      "train"
+    ],
+    [
+      "lamp",
+      "train",
+      "window"
+    ],
+    [
+      "boxes",
+      "train",
+      "window"
+    ],
+    [
+      "window",
+      "lamp",
+      "train"
+    ]
+  ],
+  "suspect_props": {
+    "Conductor": "captain",
+    "Cook": "chefhat",
+    "Violinist": "violin",
+    "Colonel": "medal",
+    "Porter": "keys"
+  }
+}

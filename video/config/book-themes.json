@@ -57,6 +57,12 @@
       "max_video_cases": 3,
       "video_mysteries": []
     },
+    "snowdrift-two": {
+      "family": "historical",
+      "case_prefix": "snowdrift",
+      "max_video_cases": 1,
+      "video_mysteries": [1]
+    },
     "wintermere-christmas-mystery": {
       "family": "wintermere",
       "case_prefix": "wintermere",
