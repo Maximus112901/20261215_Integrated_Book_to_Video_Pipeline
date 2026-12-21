@@ -1,0 +1,102 @@
+--- a/engine/toon2d/character.py	2026-12-21 17:14:39.078867097 +0000
++++ b/engine/toon2d/character.py	2026-12-21 17:14:39.096568584 +0000
+@@ -19,6 +19,14 @@
+ SKIN = (0xf6, 0xf1, 0xea)       # warm off-white head
+ SKIN_SHADE = (0xd6, 0xcc, 0xd6)  # lilac-grey shade side
+ 
++# Extension registries (cast hooks, see figgen_cast.py). A new hair style, costume part or torso overlay
++# is a function registered here by name, so a character design never edits the drawing code below.
++#   EXTRA_HAIR_BACK[name](x, sp, hx, hy)   drawn behind the head
++#   EXTRA_HAIR[name](x, sp, hx, hy)        drawn over the head
++#   EXTRA_PARTS[name](x, sp, tp, sw, hw, top, hem)   a costume layer, clipped to the torso
++#   EXTRA_OVERLAY[name](x, sp, sw, hw, top, hem)     drawn over the torso outline, not clipped
++EXTRA_HAIR_BACK, EXTRA_HAIR, EXTRA_PARTS, EXTRA_OVERLAY = {}, {}, {}, {}
++
+ 
+ # ============================================================================ archetypes
+ ARCHETYPES = {
+@@ -164,26 +172,27 @@
+ def _hand(x, kind, p, ang, cv):
+     """Mitten hand: white with ink outline and a thumb."""
+     g = x.g
++    hand_colour = x.spec.get('hands', SKIN)  # gloves: a cast design may colour the hands
+     cv.save()
+     cv.translate(*p)
+     cv.rotate(-ang)
+     if kind == 'point':
+-        cv.drawPath(rrect(-11, -4, 22, 22, 10), fill(g(SKIN)))
++        cv.drawPath(rrect(-11, -4, 22, 22, 10), fill(g(hand_colour)))
+         cv.drawPath(rrect(-11, -4, 22, 22, 10), ink(5))
+-        cv.drawPath(rrect(-4, 12, 9, 26, 4.5), fill(g(SKIN)))
++        cv.drawPath(rrect(-4, 12, 9, 26, 4.5), fill(g(hand_colour)))
+         cv.drawPath(rrect(-4, 12, 9, 26, 4.5), ink(4.5))
+     elif kind == 'palm':
+         e = ellipse(0, 10, 15, 14)
+-        cv.drawPath(e, fill(g(SKIN)))
++        cv.drawPath(e, fill(g(hand_colour)))
+         cv.drawPath(e, ink(5))
+         for k in (-8, 0, 8):
+             cv.drawLine(k, 20, k * 1.2, 28, ink(4))
+     else:
+         e = ellipse(0, 9, 14, 15)
+-        cv.drawPath(e, fill(g(SKIN)))
++        cv.drawPath(e, fill(g(hand_colour)))
+         cv.drawPath(e, ink(5))
+         th = ellipse(11, 3, 6, 8)
+-        cv.drawPath(th, fill(g(SKIN)))
++        cv.drawPath(th, fill(g(hand_colour)))
+         cv.drawPath(th, ink(4))
+     cv.restore()
+ 
+@@ -427,6 +436,8 @@
+             cv.drawPath(k, x.f('#3a6ab0')); cv.drawPath(k, ink(3.5))
+             for j in range(5):
+                 cv.drawCircle(fo - 18 + j * 9, top + 8 + (j % 2) * 8, 3.2, x.f('#f4f0e8'))
++        elif part in EXTRA_PARTS:
++            EXTRA_PARTS[part](x, sp, tp, sw, hw, top, hem)
+ 
+ 
+ # ============================================================================ head parts
+@@ -492,6 +503,8 @@
+         sway = math.sin(x.t * 3.1) * 6
+         lick = path_smooth([(hx + 6, hy - 96), (hx + 20 + sway, hy - 146), (hx + 44 + sway, hy - 140), (hx + 22, hy - 100)])
+         cv.drawPath(lick, x.f(c)); cv.drawPath(lick, ink(4.5))
++    elif h in EXTRA_HAIR:
++        EXTRA_HAIR[h](x, sp, hx, hy)
+ 
+ 
+ def _hat(x, sp, hx, hy, wob):
+@@ -698,6 +711,8 @@
+     # back hair (behind head)
+     if sp.get('hair') == 'bob_brown':
+         cv.drawPath(path_smooth([(hx - 112, hy + 48), (hx - 100, hy - 60), (hx + 100, hy - 60), (hx + 112, hy + 48)]), x.f('#4a2a1c'))
++    if sp.get('hair') in EXTRA_HAIR_BACK:
++        EXTRA_HAIR_BACK[sp['hair']](x, sp, hx, hy)
+     cv.drawPath(head, x.f(skin))
+     # shade crescent (light from upper-left) and soft cheek blush
+     cv.save(); cv.clipPath(head, doAntiAlias=True)
+@@ -732,7 +747,7 @@
+     mx, my = hx + fo * 1.1, hy + 52
+     if sp.get('moustache'):
+         ms = path_smooth([(mx - 36, my - 2), (mx - 18, my - 20), (mx, my - 12), (mx + 18, my - 20), (mx + 36, my - 2), (mx, my - 4)])
+-        cv.drawPath(ms, x.f('#8a8a9e')); cv.drawPath(ms, ink(4))
++        cv.drawPath(ms, x.f(sp.get('hair_colour', '#8a8a9e'))); cv.drawPath(ms, ink(4))
+         my += 6
+     if sp.get('talk'):
+         mouth = 'o' if int(x.t * 9) % 2 == 0 else ('smile' if mouth in ('smile', 'smirk', 'laugh') else 'line')
+@@ -905,6 +920,8 @@
+     rim = skia.Path(); rim.moveTo(-sw - 2, top + 20); rim.cubicTo(-sw - 16, top + 70, -hw - 4, hem - 70, -hw + 2, hem - 16)
+     cv.drawPath(rim, stroke(mix(key, (255, 255, 255), 0.4), 5, 0.75))
+     cv.drawPath(tp, ink(7.5))
++    for name in sp.get('overlay', ()):
++        EXTRA_OVERLAY[name](ctx, sp, sw, hw, top, hem)
+     if sp.get('scarf'):
+         cv.drawPath(rrect(-sw - 6, top - 8, (sw + 6) * 2, 26, 12), ctx.f(sp['scarf'])); cv.drawPath(rrect(-sw - 6, top - 8, (sw + 6) * 2, 26, 12), ink(4))
+     # front arm
+@@ -928,3 +945,6 @@
+ def head_box(scale):
+     """Approx. head centre offset from the feet (for framing)."""
+     return (0, -375 * scale)
++
++
++from . import figgen_cast  # noqa: E402,F401  registers the figgen cast (a no-op without the specs)

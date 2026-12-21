@@ -88,3 +88,16 @@ camera so the detective stands left of the card. The grid is generated for this 
 book video takes its grids only from the book's video pack. The second render passed `check`
 (0 cut faces, -14.0 LUFS, true peak -1.5 dBTP).
 
+
+## figgen cast (`engine/toon2d/figgen_cast.py`, `cast_sheet.py`)
+
+Characters made by `scripts/figgen` (ADR 0013, Phase 6) drawn in toon2d's own ink style, with no rig
+file and no image model. `cast-hooks.patch` records the edit to `character.py`: four registries for
+hair (back and front), costume parts and torso overlays, a `hands` colour for gloves and a moustache
+colour. `figgen_cast.py` fills them (curly, long curly, long, bun and short hair, coat, crew neck
+and dress parts, a shoulder bag) and registers one archetype per `scripts/figgen/specs/*.toml`, named
+`fg-<spec id>`, so it can be a storyboard `type`. `scripts/figgen/toon.py` maps a spec to the
+archetype dict. `cast_sheet.py` draws a stills sheet beside two stock archetypes (see its header).
+Only stills were checked: no scene has rendered with a cast member, the walk and sit poses were not
+looked at, and the figgen proportions do not apply (toon2d's body is fixed; `width` is the only
+body setting a spec reaches).
