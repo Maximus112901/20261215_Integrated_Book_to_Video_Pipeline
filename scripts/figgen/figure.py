@@ -51,11 +51,11 @@ def _ring(centre: Point, radius_x: float, radius_y: float, width: float, fill: s
     return f'<path d="{data}" fill="{fill}" fill-rule="evenodd"/>'
 
 
-def _eyes(spec: Spec, layout: Layout, state: str) -> str:
+def _eyes(spec: Spec, layout: Layout, state: str, signs: tuple[int, ...] = (-1, 1)) -> str:
     ink = spec.palette["ink"]
     centre_x, centre_y = layout.head_centre
     out = []
-    for sign in (-1, 1):
+    for sign in signs:
         eye = (centre_x + sign * 24, centre_y + 6)
         if state == "wide":
             out += [shapes.ellipse(eye, 10, 12, "#ffffff"), shapes.ellipse(eye, 5.5, 6.5, ink)]
@@ -74,11 +74,13 @@ def _eyes(spec: Spec, layout: Layout, state: str) -> str:
     return "".join(out)
 
 
-def _brows(spec: Spec, layout: Layout, state: str) -> str:
+def _brows(spec: Spec, layout: Layout, state: str, signs: tuple[int, ...] = (-1, 1)) -> str:
     centre_x, centre_y = layout.head_centre
     colour = spec.palette["hair"] if spec.hair_style == "short" else spec.palette["ink"]
     out = []
     for sign, (lift, tilt_value) in zip((-1, 1), BROWS[state], strict=True):
+        if sign not in signs:
+            continue
         eye_x, brow_y, tilt = centre_x + sign * 24, centre_y - 20 + lift, tilt_value * -sign
         n = shapes.number
         out.append(
@@ -110,7 +112,7 @@ def _mouth(layout: Layout, state: str) -> str:
     return shapes.path(data, DARK_RED if state in {"open", "wide", "smile"} else LIP)
 
 
-def _head(spec: Spec, layout: Layout) -> str:
+def _head(spec: Spec, layout: Layout, moustache: bool = True) -> str:
     centre_x, centre_y = layout.head_centre
     radius_x, radius_y = 58.0, layout.chin_y - centre_y
     skin, hair = spec.palette["skin"], spec.palette["hair"]
@@ -139,7 +141,7 @@ def _head(spec: Spec, layout: Layout) -> str:
                 hair,
             )
         )
-    if "moustache" in spec.features:
+    if moustache and "moustache" in spec.features:
         x, y = centre_x, centre_y
         out.append(
             shapes.path(
@@ -231,10 +233,10 @@ def _hand(spec: Spec, wrist: Point, forward: Point, state: str) -> str:
     return shapes.path(shapes.capsule(along(6), along(38), 21, 18), skin)
 
 
-def build_parts(spec: Spec) -> dict[str, Part]:
+def build_parts(spec: Spec, mirror: bool = False) -> dict[str, Part]:
     """Every part of the rig, at rest. Names follow assets/rigs so poses and faces apply as is."""
     layout = layout_for(spec)
-    joints = solve(layout, {})
+    joints = solve(layout, {}, mirror)
     palette, parts = spec.palette, []
     head_pivot = joints.head_pivot
     hip_pivot = (CENTRE_X, layout.hip_y)
@@ -245,7 +247,7 @@ def build_parts(spec: Spec) -> dict[str, Part]:
     if spec.hair_style == "curly":
         add("hair_back", head_pivot, 5, "head", _curls(spec, layout))
     add("torso", hip_pivot, 20, None, _torso(spec, layout))
-    for side, sign in (("right", -1), ("left", 1)):
+    for side, sign in (("right", 1 if mirror else -1), ("left", -1 if mirror else 1)):
         hip = (CENTRE_X + sign * layout.hip_half * 0.5, layout.hip_y)
         knee = (hip[0] + sign * 3, layout.knee_y)
         ankle = (knee[0] + sign * 2, layout.ankle_y)
@@ -364,7 +366,7 @@ def compose(
     faces = load_expressions()
     if expression not in faces:
         raise KeyError(f"unknown expression {expression!r}; known: {sorted(faces)}")
-    turns = pose.get("turns", {})
+    turns = dict(pose.get("turns", {}))
     chosen = {
         **faces[expression],  # the file names whole parts: eyes = "eyes_open"
         "hand_left": pose.get("hand_left", "hand_left_open"),
@@ -374,6 +376,12 @@ def compose(
     unknown = (set(turns) | front) - set(parts)
     if unknown:
         raise KeyError(f"the pose names parts the rig does not have: {sorted(unknown)}")
+
+    if pose.get("flat_feet"):
+        # keep each sole level: undo the leg's turns, then add the pose's own foot turn
+        for side in ("right", "left"):
+            level = -(turns.get(f"leg_upper_{side}", 0.0) + turns.get(f"leg_lower_{side}", 0.0))
+            turns[f"foot_{side}"] = level + turns.get(f"foot_{side}", 0.0)
 
     def lifted(name: str) -> bool:
         while name:
@@ -393,7 +401,23 @@ def compose(
         body.append(
             f'<g transform="{transform}">{parts[name].svg}</g>' if transform else parts[name].svg
         )
-    return f'<g id="{figure_id}">{"".join(body)}</g>'
+    return _placed(parts, pose, figure_id, "".join(body))
+
+
+def _placed(parts: dict[str, Part], pose: dict, figure_id: str, body: str) -> str:
+    """Move the whole figure for a pose: sit lower, shift, face left."""
+    drop = pose.get("drop_thighs", 0.0)
+    if drop:  # sitting: the hips fall one thigh so the shins still reach the floor
+        thigh = math.dist(parts["leg_upper_right"].pivot, parts["leg_lower_right"].pivot)
+        drop *= thigh
+    shift_x, shift_y = pose.get("shift", (0.0, 0.0))
+    moves = []
+    if pose.get("facing") == "left":
+        moves.append(f"translate({CANVAS_W} 0) scale(-1 1)")
+    if shift_x or shift_y + drop:
+        moves.append(f"translate({shapes.number(shift_x)} {shapes.number(shift_y + drop)})")
+    transform = f' transform="{" ".join(moves)}"' if moves else ""
+    return f'<g id="{figure_id}"{transform}>{body}</g>'
 
 
 def wrap_svg(inner: str) -> str:
@@ -402,9 +426,15 @@ def wrap_svg(inner: str) -> str:
     )
 
 
-def figure_group(spec: Spec, pose: dict | None = None, expression: str = "neutral") -> str:
-    return compose(build_parts(spec), pose, expression, spec.id)
+def figure_group(
+    spec: Spec, pose: dict | None = None, expression: str = "neutral", view: str = "front"
+) -> str:
+    from .views import build_view_parts  # views imports this module, so import it late
+
+    return compose(build_view_parts(spec, view), pose, expression, spec.id)
 
 
-def figure_svg(spec: Spec, pose: dict | None = None, expression: str = "neutral") -> str:
-    return wrap_svg(figure_group(spec, pose, expression))
+def figure_svg(
+    spec: Spec, pose: dict | None = None, expression: str = "neutral", view: str = "front"
+) -> str:
+    return wrap_svg(figure_group(spec, pose, expression, view))

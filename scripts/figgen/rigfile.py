@@ -6,13 +6,16 @@ entries record how the art was made. There is no likeness record: only the owner
 `factory approve`, and the video refuses the rig until then.
 """
 
+import json
 import re
 import tomllib
 from pathlib import Path
 
-from .figure import Part, build_parts, compose, wrap_svg
+from .figure import Part, compose, wrap_svg
 from .skeleton import CANVAS_H, CANVAS_W
 from .spec import Spec
+from .views import build_view_parts
+from .vocab import poses_for_view
 
 FULL_ART = "character_full.svg"
 _BODY = re.compile(r"^<svg[^>]*>(.*)</svg>$", re.DOTALL)
@@ -22,13 +25,13 @@ def _toml_string(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def _rig_toml(spec: Spec, parts: dict[str, Part]) -> str:
+def _rig_toml(spec: Spec, parts: dict[str, Part], rig_id: str) -> str:
     colours = sorted(
         {fill.upper() for part in parts.values() for fill in re.findall(r'fill="(#\w+)"', part.svg)}
     )
     lines = [
-        f"id = {_toml_string(spec.id)}",
-        f"name = {_toml_string(spec.id)}",
+        f"id = {_toml_string(rig_id)}",
+        f"name = {_toml_string(rig_id)}",
         'name_source = "pack"',
         f"viewbox = [0, 0, {CANVAS_W}, {CANVAS_H}]",
         "palette = [" + ", ".join(_toml_string(colour) for colour in colours) + "]",
@@ -73,17 +76,39 @@ def _licences_toml(spec: Spec, files: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def export_rig(spec: Spec, out_dir: Path) -> Path:
+def _poses_toml(view: str) -> str:
+    """The view's own pose table, as in a dog rig's folder. Shared poses stay in assets/rigs."""
+    lines = [
+        f"# Poses of the {view} view (scripts/figgen, ADR 0013). Turns are degrees about a pivot."
+    ]
+    for name, pose in poses_for_view(view).items():
+        lines += ["", f"[{name}]"]
+        if pose["turns"]:
+            body = ", ".join(f"{part} = {angle:g}" for part, angle in pose["turns"].items())
+            lines.append(f"turns = {{ {body} }}")
+        for key in ("hand_left", "hand_right"):
+            if pose[key] != f"{key}_open":
+                lines.append(f'{key} = "{pose[key]}"')
+        for key in ("front", "drop_thighs", "flat_feet", "shift", "facing"):
+            if key in pose and pose[key] not in ([], 0, False):
+                lines.append(f"{key} = {json.dumps(pose[key])}")
+    return "\n".join(lines) + "\n"
+
+
+def export_rig(spec: Spec, out_dir: Path, view: str = "front") -> Path:
     """Write the rig to `out_dir/<id>/`. Never call this with a signed rig's folder: a changed
     file voids its likeness receipt."""
-    folder = out_dir / spec.id
+    rig_id = spec.id if view == "front" else f"{spec.id}-{view.replace('_', '-')}"
+    folder = out_dir / rig_id
     folder.mkdir(parents=True, exist_ok=True)
-    parts = build_parts(spec)
+    parts = build_view_parts(spec, view)
     files = {f"{name}.svg": wrap_svg(part.svg) for name, part in parts.items()}
-    files[FULL_ART] = wrap_svg(compose(parts, None, "neutral", spec.id))
+    files[FULL_ART] = wrap_svg(compose(parts, None, "neutral", rig_id))
     for name, svg in files.items():
         (folder / name).write_text(svg, encoding="utf-8")
-    (folder / "rig.toml").write_text(_rig_toml(spec, parts), encoding="utf-8")
+    (folder / "rig.toml").write_text(_rig_toml(spec, parts, rig_id), encoding="utf-8")
+    if view != "front":
+        (folder / "poses.toml").write_text(_poses_toml(view), encoding="utf-8")
     (folder / "LICENCES.toml").write_text(_licences_toml(spec, sorted(files)), encoding="utf-8")
     return folder
 

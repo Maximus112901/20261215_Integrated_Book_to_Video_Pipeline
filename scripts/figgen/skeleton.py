@@ -82,12 +82,14 @@ class Joints:
     head_turn: float
 
 
-def solve(layout: Layout, turns: dict[str, float]) -> Joints:
-    """Place both arms and the head pivot for a pose's turns."""
+def solve(layout: Layout, turns: dict[str, float], mirror: bool = False) -> Joints:
+    """Place both arms and the head pivot for a pose's turns. `mirror` is the back view, where
+    the figure's right arm is on the right of the page."""
+    flip = -1.0 if mirror else 1.0
     shoulder, elbow, wrist, hand = {}, {}, {}, {}
     for side, sign in (("right", 1.0), ("left", -1.0)):
-        origin = (CENTRE_X + -sign * layout.shoulder_half, layout.shoulder_y + 14)
-        upper_angle = sign * REST_ARM_OUT + turns.get(f"arm_{side}", 0.0)
+        origin = (CENTRE_X - sign * flip * layout.shoulder_half, layout.shoulder_y + 14)
+        upper_angle = sign * flip * REST_ARM_OUT + turns.get(f"arm_{side}", 0.0)
         fore_angle = upper_angle + turns.get(f"forearm_{side}", 0.0)
         shoulder[side] = origin
         elbow[side] = step(origin, upper_angle, layout.upper_arm)

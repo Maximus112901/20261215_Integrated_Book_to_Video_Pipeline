@@ -41,3 +41,17 @@ def path(data: str, fill: str) -> str:
 def polygon(points: list[Point], fill: str) -> str:
     data = "M" + " L".join(f"{number(x)} {number(y)}" for x, y in points) + " Z"
     return path(data, fill)
+
+
+def darken(colour: str, factor: float) -> str:
+    """A #RRGGBB colour scaled toward black. Far limbs of a side view use it."""
+    channels = (int(colour[index : index + 2], 16) for index in (1, 3, 5))
+    return "#" + "".join(f"{round(channel * factor):02x}" for channel in channels)
+
+
+def moved(svg: str, about_x: float, to_x: float, scale_x: float = 1.0) -> str:
+    """Slide a drawing sideways and narrow it about `about_x`: a face turned from the viewer."""
+    return (
+        f'<g transform="translate({number(to_x)} 0) scale({scale_x:g} 1) '
+        f'translate({number(-about_x)} 0)">{svg}</g>'
+    )

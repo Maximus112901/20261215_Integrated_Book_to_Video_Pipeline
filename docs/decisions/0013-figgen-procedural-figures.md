@@ -1,6 +1,6 @@
 # ADR 0013: figgen, a CPU-only procedural figure generator
 
-- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 and 1 are built. Phases 2 to 5 are not.
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phases 0 to 2 are built. Phases 3 to 5 are not.
 - **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
 - **Replaces:** nothing. It sits beside the traced rigs.
 
@@ -23,10 +23,14 @@ The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cu
 |---|---|---|
 | 0 | Spec, skeleton, limb geometry, flat figure, sheet, PNG preview | Built. About 0.2 s per figure with PNGs. |
 | 1 | The 8 existing poses with hand states; parts and `rig.toml` export; all 9 faces | Built. `--rig` writes `<id>/` with 33 part SVGs, `character_full.svg`, `rig.toml`, `LICENCES.toml` |
-| 2 | Sit, back view, 3/4 point, hold, walk cycle | Open |
+| 2 | Sit, back view, 3/4 point, hold, walk cycle | Built. Views `side`, `back`, `three_quarter` (`--views`); side poses in `scripts/figgen/poses/side.toml`; walk is 8 frames. The hold pose has a closed hand and no prop yet |
 | 3 | Props with named anchors (lantern, desk, chair, papers) | Open |
 | 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Open |
 | 5 | Detective and suspect specs; the owner's likeness question | Open |
+
+## Views and their poses (Phase 2)
+
+Each view is its own rig (`<id>`, `<id>-side`, `<id>-back`, `<id>-three-quarter`) with the front rig's part names and swap groups. The side view faces right with a near (right) and far (left) limb, a profile head and one eye; a positive turn swings a limb back and a negative one forward. The back view is the front rig mirrored, with hair for a face, and its poses are the shared ones with every turn negated. The three-quarter view is the front body with a turned head (face slid and narrowed, a nose). A pose may also carry `drop_thighs` (a seated figure falls one thigh so the shins reach the floor), `flat_feet` (each sole stays level) and `shift`; `facing = "left"` mirrors the figure. A non-front rig folder holds its own `poses.toml`, as a dog rig does, and the shared `assets/rigs/poses.toml` is untouched, so toon2d's `rigactor` does not know these poses yet.
 
 ## Scope: the video side only
 
@@ -44,6 +48,8 @@ The owner put the book aside for the mobile phase. A generated rig targets the v
 ## What the sources do not establish
 
 No outside sources were read: the design uses no new dependency and no outside call. The look is only judged by eye. Phase 0's figures are visibly stiffer than the traced kit (square shoulders, tube limbs, plain hands). Whether a coat, curly hair and sitting poses can reach the traced rigs' quality is not yet shown. A back view and a 3/4 view are flat 2.5D, not 3D.
+
+Known weaknesses of Phase 2: the near arm in a side view has the torso's colour and merges with it at rest; the curly side-view hair shows a skin band between the curls and the crown; sitting has no chair or desk (Phase 3); a 3/4 view is only a turned head; and the walk cycle is judged by eye, with no motion test.
 
 ## Consequences
 
