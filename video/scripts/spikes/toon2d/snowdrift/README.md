@@ -1,8 +1,22 @@
 # Snowdrift case in the Tidewater toon2d style (saved setup, 2026-12-21)
 
 A spike (ADR 0029): not part of `kdp_longform`, no licence or safe-zone check, not approved, not for
-upload as it stands. The owner chose this style on 2026-12-21. Only puzzle 1 has been rendered
-(85 s, `t2d.py check` passed; stills read, not watched or listened to).
+upload as it stands. The owner chose this style on 2026-12-21. Only the opening, suspects and puzzle 1
+have been rendered (80 s, `t2d.py check` passed; stills read, not watched or listened to by the agent).
+
+## Saved configuration (2026-12-21)
+
+| Setting | Value | Where it is set |
+|---|---|---|
+| Puzzle timer | 10 s, one clock tick each second | `SEARCH_S` in `staging.py` and `engine/toon2d/packcard.py` (keep them equal); `timer_s` in the spec |
+| Music bed | the two calm beds, ducked under speech | `bed_files`, `bed_db`, `duck_db` in `config/audio.toml` |
+| Opening cue | Mysterious Strange Things, until puzzle 1 | `stinger_files` in `config/audio.toml` |
+| Library effects | chime, tick, page, clock | `foley_files`, `foley_db` in `config/audio.toml` |
+| Code-made effects | the rest | `GAIN_DB` in `sounds.py` |
+| Object pictures | cane, violin case, tea tray, luggage cart | `sprites/sheets.toml`, `sprites/LICENCES.toml` |
+
+Still open for the owner: whether the gags distract from the word search, whether to keep the
+snowman and biscuit, the effect levels, the brightness of the night opening, and sheet 1b.
 
 ## The setup
 
@@ -51,4 +65,4 @@ are drafts the owner has not reviewed.
 ## Open before an upload
 
 Owner likeness approval for the new cast; a real-names list; the book is not on Amazon, so no "on
-Amazon" badge or release kit; two music files named in `config/audio.toml` are not in git.
+Amazon" badge or release kit; two music files named in `config/audio.toml` are not in git (neither is used by this render).
