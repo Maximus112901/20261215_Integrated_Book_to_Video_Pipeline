@@ -22,7 +22,9 @@ from .light import MOODS, cast_shadow
 from .text import draw_caption
 from . import director as dr
 from . import props as pr
+from .fx import FX
 
+POSE_S = 0.24   # a pose change takes this long (s); an instant change read as a jump cut
 SEG = 60   # frames per chunk file (2 s at 30 fps)
 
 
@@ -50,7 +52,8 @@ def hold_fn(name):
     if name.startswith('newspaper:'):
         hl = name.split(':', 1)[1].replace('|', '\n')
         return lambda cv, t, md: pr.newspaper(cv, 0, -160, s=0.45, headline=hl)
-    return None
+    from . import trainprops
+    return trainprops.held(name)
 
 
 # ----------------------------------------------------------------------------- scenes
@@ -74,7 +77,11 @@ class Runtime:
             for c in cs:
                 L.live.append(self._actor_fn(sc, c))
             layers.append(L)
-        shot = Shot(layers, sc['mood'], lambda t, sc=sc: dr.cam_from_frame(dr.frame_at(sc, t)),
+        for item in sc.get('live', []):                     # timed effects and moving props (see fx.py)
+            L = Layer('fx', item.get('z', 1.0))
+            L.live.append(lambda cv, t, md, item=item: FX[item['fx']](cv, t, md, item))
+            layers.append(L)
+        shot = Shot(layers, sc['mood'], lambda t, sc=sc: dr.cam_from_frame(dr.shaken(dr.frame_at(sc, t), sc.get('shakes', []), t)),
                     bloom_strength=sc.get('bloom', 0.45))
         self.shots = {k: v for k, v in self.shots.items() if abs(k - i) <= 1}   # keep memory small
         self.shots[i] = shot
@@ -111,7 +118,9 @@ class Runtime:
                 spec['hold_fn'] = hf
                 if spec['pose'] == 'stand':
                     spec['pose'] = 'hold'
-            for k in ('skin', 'torso', 'accent', 'hat', 'hair'):
+            if 'pose_t' in st:
+                spec['pose_from'], spec['pose_k'] = st['pose_from'], min(1.0, (t - st['pose_t']) / POSE_S)
+            for k in ('skin', 'torso', 'accent', 'hat', 'hair', 'parts', 'overlay'):
                 if k in st:
                     spec[k] = st[k]
             s = st.get('scale', 1.0)

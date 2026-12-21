@@ -14,8 +14,10 @@ CX, CY = W / 2, H / 2
 # The sets are composed around the portrait centre. The camera looks at world points relative to this
 # reference, while CX, CY stay the screen centre, so far planes do not drift sideways in 16:9.
 WX, WY = 540.0, 960.0
-# plane bitmaps cover plane coords [-MX, W+MX] x [-MY, H+MY]
+# plane bitmaps cover plane coords [-MX, W+MX] x [-MY, WORLD_H+MY]. The sets are composed 1920 tall; baking only
+# the 1080 of the screen cut every plane off at y 1500, so the cast stood on nothing.
 MX, MY = 560, 420
+WORLD_H = 1920
 ENGINE_VERSION = 'v4'
 
 
@@ -31,7 +33,7 @@ class Canvas:
 
     def __init__(self, mx=MX, my=MY):
         self.mx, self.my = mx, my
-        self.s = surface(W + 2 * mx, H + 2 * my)
+        self.s = surface(W + 2 * mx, WORLD_H + 2 * my)
         self.cv = self.s.getCanvas()
         self.cv.translate(mx, my)
 
@@ -68,6 +70,8 @@ def bake_plane(painter, mood_name, grade=True, haze=0.0, blur=0.0, lights=None, 
 
 
 _SRC_HASH = None
+# Modules that draw per frame only: an edit to them must not bake every set again.
+LIVE_ONLY = ('character.py', 'text.py', 'render.py', 'cli.py', 'fx.py', 'trainprops.py', 'railcast.py', 'director.py')
 
 
 def _src_hash():
@@ -76,7 +80,7 @@ def _src_hash():
         here = os.path.dirname(os.path.abspath(__file__))
         h = hashlib.md5()
         for f in sorted(os.listdir(here)):
-            if f.endswith('.py') and f not in ('character.py', 'text.py', 'render.py', 'cli.py'):
+            if f.endswith('.py') and f not in LIVE_ONLY:
                 with open(os.path.join(here, f), 'rb') as fh:
                     h.update(fh.read())
         _SRC_HASH = h.hexdigest()[:10]

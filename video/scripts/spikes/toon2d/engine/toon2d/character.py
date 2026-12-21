@@ -134,6 +134,19 @@ def pose_angles(pose, t, seed=0):
     return P
 
 
+def blend_pose(pose, before, k, t, seed=0):
+    """The angles of `pose` reached from `before`; k runs 0 to 1. A small overshoot gives the change a snap."""
+    P, Q = pose_angles(pose, t, seed), pose_angles(before, t, seed)
+    if k >= 1 or P['cross'] != Q['cross']:             # crossed arms are drawn in another order: no blend
+        return P
+    e = 1 + 2.2 * (k - 1) ** 3 + 1.2 * (k - 1) ** 2
+    for key in ('arm_b', 'arm_f', 'leg_b', 'leg_f'):
+        P[key] = tuple(_lerp(a, b, e) for a, b in zip(Q[key], P[key]))
+    for key in ('lean', 'bob', 'head_tilt', 'shoulder'):
+        P[key] = _lerp(Q[key], P[key], e)
+    return P
+
+
 # ============================================================================ helpers
 @functools.lru_cache(maxsize=4096)
 def _g(c, mood_name):
@@ -637,7 +650,7 @@ def _eye(x, kind, ex, ey, look, blink, side):
         cv.drawPath(ellipse(ex + lx * 1.4, ey + 3 + ly, 11, 12), fill(INK))
         cv.drawCircle(ex + lx * 1.4 - 3, ey - 1, 3, fill('#ffffff', 0.9))
         lid = skia.Path(); lid.addRect(skia.Rect.MakeLTRB(ex - 18, ey - 22, ex + 18, ey + 1))
-        cv.drawPath(lid, fill(g(SKIN)))
+        cv.drawPath(lid, fill(g(x.spec.get('skin', SKIN))))
         cv.drawLine(ex - 15, ey + 1, ex + 15, ey + 1, ink(6))
     elif kind in ('wide', 'wide_s'):
         rr = 21 if kind == 'wide' else 19
@@ -844,7 +857,7 @@ def _prop(x, kind, p, ang):
 # ============================================================================ main
 def draw_character(cv, spec, x, y, scale, t, mood_name='day'):
     sp = dict(spec)
-    P = pose_angles(sp['pose'], t, sp['seed'])
+    P = blend_pose(sp['pose'], sp.get('pose_from', sp['pose']), sp.get('pose_k', 1.0), t, sp['seed'])
     kid = sp.get('kid')
     leg = 112 if kid else 150
     sp['_hem'] = -leg + (40 if sp.get('robe') else 0) + (55 if sp.get('coat') else 0)
@@ -948,3 +961,4 @@ def head_box(scale):
 
 
 from . import figgen_cast  # noqa: E402,F401  registers the figgen cast (a no-op without the specs)
+from . import railcast  # noqa: E402,F401  costume pieces of the night-train suspects

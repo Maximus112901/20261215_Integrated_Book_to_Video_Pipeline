@@ -660,7 +660,7 @@ def _registry():
     reg = dict(REGISTRY)
     reg.update(desert_rails=outdoor.desert_rails, street=outdoor.street, field=outdoor.field)
     from . import traincar
-    reg.update(train_car=traincar.train_car)
+    reg.update(train_car=traincar.train_car, snow_train=traincar.snow_train)
     from . import prehistoric
     reg.update(prehistoric=prehistoric.prehistoric)
     try:

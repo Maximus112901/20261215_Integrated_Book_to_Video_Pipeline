@@ -149,6 +149,7 @@ def plan(story, words, total=None):
             prev = (fr[0] - shift * fr[2] * 16 / 9, fr[1], fr[2])
         scd = dict(id=sc.get('id', str(si)), t0=round(t0, 3), t1=round(t1, 3), set=sc['set'], mood=sc['mood'],
                    set_args=sc.get('set_args', {}), cast=cast, acts=sc.get('acts', []), live=sc.get('live', []),
+                   shakes=sc.get('shakes', []), bloom=sc.get('bloom', 0.45),
                    beats=res, calm=calm, grid=sc.get('grid'))
         make_safe_track(scd, words, story.get('fps', FPS))
         out_scenes.append(scd)
@@ -199,6 +200,22 @@ def _beat_frame(scene, t):
     return (f[0] + d * 6, f[1], f[2] * (1 - DRIFT) ** d, f[3])
 
 
+HOP_S = 0.36               # length of an act's `hop` (a jump of that many units)
+SHAKE_S = 0.5
+
+
+def shaken(frame, shakes, t):
+    """The camera frame with any impact shake at time t added. shakes: [{"at": s, "amp": units}]."""
+    dx = dy = 0.0
+    for hit in shakes:
+        age = t - hit['at']
+        if 0 <= age < SHAKE_S:
+            k = hit.get('amp', 14) * (1 - age / SHAKE_S) ** 2
+            dx += k * math.sin(age * 61)
+            dy += k * math.sin(age * 73 + 1)
+    return (frame[0] + dx, frame[1] + dy, frame[2], frame[3])
+
+
 def cam_from_frame(fr):
     from .scene import Cam, WX, WY, H
     cx, cy, h, roll = fr
@@ -222,6 +239,8 @@ def faces_at(scene, words, t):
         if st.get('type') == 'dino':                       # head of the small dinosaur
             s = st.get('scale', 1.0)
             out.append((c['id'], st['x'] + st.get('dir', 1) * 110 * s, st['y'] - 245 * s, 85 * s, c.get('z', 0.97)))
+            continue
+        if st.get('offcam'):                               # entering, leaving or hiding: the camera ignores it
             continue
         s = st.get('scale', 1.0) * (0.86 if st.get('type') == 'kid' else 1.0)
         out.append((c['id'], st['x'], st['y'] - FACE_DY * s, FACE_R * s, c.get('z', 0.97)))
@@ -430,13 +449,18 @@ def face_report(plan, min_frames=8, settle=20.0, tol=4.0):
 def actor_state(cast_entry, acts, words, t):
     st = dict(cast_entry)
     st.setdefault('pose', 'stand'); st.setdefault('expr', 'neutral')
-    mine = sorted([a for a in acts if a.get('who') == cast_entry['id']], key=lambda a: a['w'])
+    mine = sorted([a for a in acts if a.get('who') == cast_entry['id']], key=lambda a: (a['w'], a.get('delay', 0.0)))
     x0, y0 = st['x'], st['y']
+    hop = 0.0
     for a in mine:
         ta = onset(words, a['w']) + a.get('delay', 0.0)
         if t < ta:
             break
-        for k in ('pose', 'expr', 'face', 'dir', 'talk', 'hold', 'look'):
+        if 'pose' in a and a['pose'] != st['pose']:
+            st['pose_from'], st['pose_t'] = st['pose'], ta
+        if 'hop' in a and t < ta + HOP_S:
+            hop = a['hop'] * math.sin(math.pi * (t - ta) / HOP_S)
+        for k in ('pose', 'expr', 'face', 'dir', 'talk', 'hold', 'look', 'offcam'):
             if k in a:
                 st[k] = a[k]
         if 'x' in a or 'y' in a:
@@ -452,6 +476,7 @@ def actor_state(cast_entry, acts, words, t):
             else:
                 st['x'], st['y'] = nx, ny
             x0, y0 = nx, ny
+    st['y'] -= hop
     return st
 
 
@@ -505,6 +530,7 @@ def validate(story, words):
     from .sets import _registry
     from .light import MOODS
     from .character import ARCHETYPES
+    from .fx import FX
     reg, err = _registry(), []
     if not isinstance(words, list) or not words:
         raise SystemExit('words.json is empty: run `words` (or `silent`) first')
@@ -557,6 +583,14 @@ def validate(story, words):
                 err.append('%s: %s x/y must be numbers' % (tag, c.get('id')))
             if not (_fin(c.get('scale', 1), 0.05, 5) and _fin(c.get('z', 1), 0.2, 10)):
                 err.append('%s: %s needs scale 0.05-5 and z 0.2-10' % (tag, c.get('id')))
+        for item in sc.get('live', []) or []:
+            if not isinstance(item, dict) or item.get('fx') not in FX:
+                err.append('%s: unknown live effect %r (one of %s)' % (tag, item, ', '.join(sorted(FX))))
+            elif not _fin(item.get('z', 1.0), 0.2, 40) or not all(_fin(item.get(k, 0), -1e4, 1e4) for k in ('x', 'y', 'at')):
+                err.append('%s: live effect %r has a number out of range' % (tag, item['fx']))
+        for hit in sc.get('shakes', []) or []:
+            if not (isinstance(hit, dict) and _fin(hit.get('at'), 0, 3600) and _fin(hit.get('amp', 14), 0, 100)):
+                err.append('%s: shake %r needs "at" in seconds and "amp" 0-100' % (tag, hit))
         for a in sc.get('acts', []) or []:
             if not isinstance(a, dict) or not wi(a.get('w')):
                 err.append('%s: act %r: "w" must be a word index 0-%d' % (tag, a, n - 1))

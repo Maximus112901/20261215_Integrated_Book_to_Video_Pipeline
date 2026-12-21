@@ -8,6 +8,10 @@ upload as it stands. The owner chose this style on 2026-12-21. Only puzzle 1 has
 
 - Cast: detective `fg-auburn-curls-gen` (`scripts/figgen/specs/`), suspects `specs/snowdrift-*.toml`.
 - Sets: the code-drawn carriage `engine/toon2d/traincar.py`; grid card `engine/toon2d/packcard.py`.
+- Acted scenes (opening, suspect intro, puzzle 1 and its evidence line): `staging.py`, with moving
+  things in `engine/toon2d/fx.py`, objects in `trainprops.py`, costume pieces in `railcast.py`.
+  Only the Lounge and Dining cars are furnished; puzzles 2 to 10 are not staged.
+- Sound effects: `sounds.py`, all synthesized by code (no audio files).
 - Words and grids: the pack's own, unchanged (`data/video-pack.json`, a copy of the factory export).
 - Narration: `data/episode-spec.json` (all ten puzzles written, lint clean, **not approved**). The
   builder speaks only the intro, the timed words and the evidence line of each round, plus the opening

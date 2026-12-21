@@ -23,22 +23,23 @@ from make_project import (  # noqa: E402
     trimmed,
     word_slots,
 )
+from sounds import mix  # noqa: E402
+from staging import (  # noqa: E402
+    FOUND_S,
+    SEARCH_S,
+    Line,
+    actor,
+    dining_evidence,
+    dining_search,
+    opening,
+    suspects,
+)
+
 
 HERE = Path(__file__).parent
 SPEC = HERE / "data" / "episode-spec.json"
 PACK = HERE / "data" / "video-pack.json"
-SEARCH_S = 12.0
-FOUND_S = 1.5
-# toon2d cast made by the character generator: the detective's spec in scripts/figgen/specs/ and
-# one spec per suspect beside this file. Set FIGGEN_SPEC_DIRS to ./specs for every t2d.py step.
-CAST = {
-    "detective": "fg-auburn-curls-gen",
-    "Conductor": "fg-snowdrift-conductor",
-    "Cook": "fg-snowdrift-cook",
-    "Violinist": "fg-snowdrift-violinist",
-    "Colonel": "fg-snowdrift-colonel",
-    "Porter": "fg-snowdrift-porter",
-}
+DARK_S = 0.7  # a beat of darkness after the opening question, before anyone answers it
 # Which carriage each puzzle is searched in, after its sub-theme.
 ROOMS = [
     "dining",
@@ -54,18 +55,29 @@ ROOMS = [
 ]
 
 
-def actor(role, x, y=1740, **fields):
-    entry = {
-        "id": role.lower(),
-        "type": CAST[role],
-        "x": x,
-        "y": y,
-        "scale": 1.0,
-        "expr": "neutral",
-        "pose": "stand",
+def unstaged_round(number, title, intro, prompts, evidence) -> dict:
+    """Puzzles 2 to 10: the detective beside the grid, no action yet."""
+    keys = [{"w": intro.first, "frame": [540, 1350, 1000]}]
+    acts, found = [], []
+    for index, (word, line) in enumerate(prompts):
+        keys.append({"w": line.first, "frame": [540, 1350, 1000] if index % 2 else "detective"})
+        found.append({"word": word, "at": round(line.end + SEARCH_S, 3)})
+        idle = ("think", "hips", "shrug")[index % 3]
+        acts.append({"w": line.first, "who": "detective", "pose": idle, "expr": "neutral"})
+    keys.append({"w": evidence.first, "frame": "detective:face"})
+    acts.append({"w": evidence.first, "who": "detective", "pose": "point", "expr": "smug"})
+    return {
+        "id": f"puzzle{number}",
+        "start_word": intro.first,
+        "set": "train_car",
+        "set_args": {"room": ROOMS[number - 1]},
+        "mood": "interior",
+        "cast": [actor("detective", 520, face=-0.2)],
+        "shift": 0.24,
+        "keys": keys,
+        "acts": acts,
+        "grid": {"puzzle": str(number), "title": title, "found": found},
     }
-    entry.update(fields)
-    return entry
 
 
 def main(project: str, puzzle_limit: int = 1) -> None:
@@ -81,8 +93,8 @@ def main(project: str, puzzle_limit: int = 1) -> None:
     pieces, timings, script = [], [], []
     state = {"cursor": 0.0, "rate": 24000}
 
-    def say(text: str, pause: float = 0.0) -> tuple[int, float]:
-        """Voice one line; returns its first word index and the time it ends."""
+    def say(text: str, pause: float = 0.0) -> Line:
+        """Voice one line, then keep `pause` seconds of silence after the usual gap."""
         samples, rate = kokoro.create(
             text, voice=voice["voice"], speed=voice["speed"], lang=voice["lang"]
         )
@@ -94,77 +106,38 @@ def main(project: str, puzzle_limit: int = 1) -> None:
         pieces.extend([samples, np.zeros(int(gap * rate), dtype=np.float32)])
         state.update(cursor=start + duration + gap, rate=rate)
         script.append(text)
-        return first, start + duration
+        return Line(first, timings[first:])
 
-    board, puzzles = [], {}
-    detective = actor("detective", 560, face=-0.2)
+    board, puzzles, cues = [], {}, []
 
-    opening = [say(text)[0] for text in OPENING]
-    board.append(
-        {
-            "id": "open",
-            "start_word": opening[0],
-            "set": "train_car",
-            "set_args": {"room": "lounge"},
-            "mood": "interior",
-            "cast": [detective],
-            "keys": [
-                {"w": opening[0], "frame": [540, 1300, 1000]},
-                {"w": opening[1], "frame": "detective"},
-                {"w": opening[2], "frame": "detective:face"},
-            ],
-            "acts": [{"w": opening[1], "who": "detective", "pose": "point"}],
-        }
-    )
+    def stage(scene, **extra) -> None:
+        board.append(scene.data(**extra))
+        cues.extend(scene.cues)
 
-    names = ["Conductor", "Cook", "Violinist", "Colonel", "Porter"]
-    meet = [say(text)[0] for text in SUSPECT_LINES]
-    board.append(
-        {
-            "id": "suspects",
-            "start_word": meet[0],
-            "set": "train_car",
-            "set_args": {"room": "lounge"},
-            "mood": "interior",
-            "cast": [actor(name, 100 + 230 * i, 1700) for i, name in enumerate(names)],
-            "keys": [{"w": meet[0], "frame": "all"}, {"w": meet[1], "frame": "all"}],
-            "acts": [],
-        }
-    )
+    spoken = [say(text, DARK_S if i == 0 else 0.0) for i, text in enumerate(OPENING)]
+    introduced = [say(text) for text in SUSPECT_LINES]
+    for scene in opening(spoken, timings) + suspects(introduced, timings):
+        stage(scene)
 
     for number, round_ in enumerate(spec["rounds"][:puzzle_limit], start=1):
         data = pack["puzzles"][number - 1]
         grid = next(item for item in data["grids"] if item["grid_id"] == round_["grid_id"])
         puzzles[str(number)] = grid
-        intro, _ = say(round_["lines"]["intro"])
-        keys, found, acts = [{"w": intro, "frame": [540, 1350, 1000]}], [], []
-        for index, spot in enumerate(round_["spotlights"]):
-            first, end = say(spot["lines"]["prompt"], SEARCH_S + FOUND_S)
-            keys.append({"w": first, "frame": [540, 1350, 1000] if index % 2 else "detective"})
-            found.append({"word": spot["word"], "at": round(end + SEARCH_S, 3)})
-            idle = ("think", "hips", "shrug")[index % 3]
-            acts.append({"w": first, "who": "detective", "pose": idle, "expr": "neutral"})
-        evidence, _ = say(" ".join(round_["evidence"]), 0.8)
-        keys.append({"w": evidence, "frame": "detective:face"})
-        board.append(
-            {
-                "id": f"puzzle{number}",
-                "start_word": intro,
-                "set": "train_car",
-                "set_args": {"room": ROOMS[number - 1]},
-                "mood": "interior",
-                "cast": [dict(detective, x=520)],
-                "shift": 0.24,
-                "keys": keys,
-                "acts": [
-                    *acts,
-                    {"w": evidence, "who": "detective", "pose": "point", "expr": "smug"},
-                ],
-                "grid": {"puzzle": str(number), "title": f"Puzzle {number} of 10", "found": found},
-            }
-        )
+        title = f"Puzzle {number} of 10"
+        intro = say(round_["lines"]["intro"])
+        prompts = [
+            (spot["word"], say(spot["lines"]["prompt"], SEARCH_S + FOUND_S))
+            for spot in round_["spotlights"]
+        ]
+        evidence = say(" ".join(round_["evidence"]), 0.8)
+        if number == 1:
+            scene, found = dining_search(intro, prompts, timings)
+            stage(scene, shift=0.24, grid={"puzzle": "1", "title": title, "found": found})
+            stage(dining_evidence(evidence, timings))
+        else:
+            board.append(unstaged_round(number, title, intro, prompts, evidence))
 
-    audio = np.concatenate(pieces)
+    audio = mix(np.concatenate(pieces), state["rate"], cues)
     peak = float(np.max(np.abs(audio)))
     if peak > PEAK_CEILING:
         audio *= PEAK_CEILING / peak
