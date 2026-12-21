@@ -98,6 +98,12 @@ colour. `figgen_cast.py` fills them (curly, long curly, long, bun and short hair
 and dress parts, a shoulder bag) and registers one archetype per `scripts/figgen/specs/*.toml`, named
 `fg-<spec id>`, so it can be a storyboard `type`. `scripts/figgen/toon.py` maps a spec to the
 archetype dict. `cast_sheet.py` draws a stills sheet beside two stock archetypes (see its header).
-Only stills were checked: no scene has rendered with a cast member, the walk and sit poses were not
-looked at, and the figgen proportions do not apply (toon2d's body is fixed; `width` is the only
-body setting a spec reaches).
+Checked in this container (CPU, skia): the walk, run, sit and arms-crossed poses, and a short kitchen
+scene (`cast_scene/`, the engine's `silent`, `plan` and `stills` commands) with the detective and a
+suspect, lit, captioned and acted; the contact sheet was read by eye. `cast_atlas.py` draws a
+sprite atlas of one cast member (10 poses and an 8 frame walk, transparent, one ground point) in the
+figgen-atlas format that `scripts/figgen/atlas.py` reads; its 18 frames were checked against the
+pixels (none touches its border, the feet are within 1 px of the ground point, except `sit`, which the
+engine draws with no chair). Not done: a full render of the scene to video, a render with audio,
+atlas hands as anchors (toon2d does not report them) and any licence record. toon2d's body is
+fixed, so a spec's proportions do not apply (`width` is the only body setting a spec reaches).

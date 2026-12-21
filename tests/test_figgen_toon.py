@@ -72,3 +72,54 @@ def test_every_hair_and_part_name_is_one_the_engine_cast_draws():
         names += design.get("overlay", [])
         for name in names:
             assert f"'{name}'" in cast, name
+
+
+def test_grid_rects_never_overlap_and_fit_the_sheet():
+    from figgen.toon import grid_rects
+
+    rects, (width, height) = grid_rects(18, (340, 440))
+    assert len(rects) == 18
+    for left, upper, rect_w, rect_h in rects:
+        assert left + rect_w <= width and upper + rect_h <= height
+    for i, a in enumerate(rects):
+        for b in rects[i + 1 :]:
+            assert (
+                a[0] + a[2] <= b[0]
+                or b[0] + b[2] <= a[0]
+                or a[1] + a[3] <= b[1]
+                or b[1] + b[3] <= a[1]
+            )
+
+
+def _frames(names):
+    return [
+        {
+            "name": name,
+            "pose": name.split("_")[0],
+            "expression": "neutral",
+            "anchors": {"head": [10, 10]},
+        }
+        for name in names
+    ]
+
+
+def test_a_toon_atlas_manifest_passes_the_strict_loader_and_names_its_walk():
+    from figgen.atlas import load_manifest
+    from figgen.toon import atlas_manifest
+
+    names = ["stand", "walk_1", "walk_2"]
+    manifest = atlas_manifest(
+        "fg-x", "fg-x-atlas.png", (340, 440), (170, 416), 0.6, _frames(names), {"walk": names[1:]}
+    )
+    assert load_manifest(manifest)["animations"]["walk"]["frames"] == ["walk_1", "walk_2"]
+    assert manifest["frames"]["stand"]["ground"] == [170, 416]
+
+
+def test_a_toon_atlas_manifest_naming_a_missing_frame_is_refused():
+    from figgen.atlas import AtlasError
+    from figgen.toon import atlas_manifest
+
+    with pytest.raises(AtlasError, match="missing frames"):
+        atlas_manifest(
+            "fg-x", "x.png", (340, 440), (170, 416), 0.6, _frames(["stand"]), {"walk": ["walk_1"]}
+        )

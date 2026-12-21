@@ -1,0 +1,96 @@
+{
+ "title": "cast-test",
+ "fps": 30,
+ "end_pad": 0.7,
+ "lowercase": false,
+ "scenes": [
+  {
+   "id": "kitchen",
+   "start_word": 0,
+   "set": "kitchen",
+   "mood": "interior",
+   "calm": true,
+   "cast": [
+    {
+     "id": "detective",
+     "type": "fg-auburn-curls-gen",
+     "scale": 1.05,
+     "expr": "neutral",
+     "x": 330,
+     "y": 1600,
+     "z": 1.0,
+     "face": 0.3,
+     "pose": "walk"
+    },
+    {
+     "id": "butler",
+     "type": "fg-suspect-bald-sweater",
+     "scale": 1.05,
+     "expr": "neutral",
+     "x": 820,
+     "y": 1600,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand"
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      540,
+      1000,
+      1100
+     ]
+    },
+    {
+     "w": 22,
+     "frame": "two"
+    },
+    {
+     "w": 34,
+     "frame": "butler"
+    },
+    {
+     "w": 42,
+     "frame": "detective:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 0,
+     "who": "detective",
+     "x": 420,
+     "dur": 2.0
+    },
+    {
+     "w": 8,
+     "who": "detective",
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "w": 22,
+     "who": "detective",
+     "pose": "point",
+     "expr": "neutral",
+     "talk": true
+    },
+    {
+     "w": 34,
+     "who": "butler",
+     "pose": "shrug",
+     "expr": "scared",
+     "talk": true
+    },
+    {
+     "w": 42,
+     "who": "detective",
+     "pose": "hips",
+     "expr": "smug"
+    }
+   ]
+  }
+ ]
+}
