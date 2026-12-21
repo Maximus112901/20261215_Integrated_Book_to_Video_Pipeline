@@ -1,0 +1,20 @@
+# Phase 0 sample: a generic figure with curly hair and a sweater. Not a series character.
+id = "sample-sweater"
+height_heads = 7.0
+shoulder_heads = 1.75
+hip_heads = 1.0
+hair_style = "curly"
+outfit = "sweater"
+features = []
+seed = 7
+
+[palette]
+skin = "#fcd0b0"
+skin_shade = "#e8b494"
+hair = "#150d0d"
+top = "#b34e08"
+top_shade = "#994206"
+shirt = "#ffffff"
+bottom = "#0c0c48"
+shoes = "#7a3a0a"
+ink = "#150d0d"

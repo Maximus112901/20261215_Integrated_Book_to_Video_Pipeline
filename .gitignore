@@ -29,3 +29,6 @@ approvals/
 !/assets/audio/**/
 !/assets/audio/**/LICENCES.toml
 /assets/_index.html
+
+# figgen output (ADR 0013)
+build/

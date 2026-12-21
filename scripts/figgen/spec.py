@@ -1,0 +1,82 @@
+"""A character spec: proportions, palette, hair, outfit and features, read from TOML.
+
+The spec is untrusted input like any other file: it is validated strictly and an unknown or
+missing key is an error, never a silent default.
+"""
+
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+HAIR_STYLES = {"short", "curly"}
+OUTFITS = {"jacket", "sweater"}
+FEATURES = {"moustache", "glasses"}
+PALETTE_KEYS = {"skin", "skin_shade", "hair", "top", "top_shade", "shirt", "bottom", "shoes", "ink"}
+NUMBER_KEYS = {"height_heads", "shoulder_heads", "hip_heads", "seed"}
+TEXT_KEYS = {"id", "hair_style", "outfit"}
+TOP_KEYS = NUMBER_KEYS | TEXT_KEYS | {"features", "palette"}
+
+
+class SpecError(ValueError):
+    """The spec file is not a valid character spec."""
+
+
+@dataclass(frozen=True)
+class Spec:
+    id: str
+    height_heads: float
+    shoulder_heads: float
+    hip_heads: float
+    hair_style: str
+    outfit: str
+    features: frozenset[str]
+    palette: dict[str, str]
+    seed: int
+
+
+def _check_colour(key: str, value: object) -> str:
+    is_hex = isinstance(value, str) and len(value) == 7 and value.startswith("#")
+    if not is_hex or any(char not in "0123456789abcdefABCDEF" for char in value[1:]):
+        raise SpecError(f"palette.{key} must be a #RRGGBB colour, got {value!r}")
+    return value
+
+
+def parse_spec(data: dict) -> Spec:
+    unknown = set(data) - TOP_KEYS
+    if unknown:
+        raise SpecError(f"unknown spec keys: {sorted(unknown)}")
+    missing = (TOP_KEYS - {"features"}) - set(data)
+    if missing:
+        raise SpecError(f"missing spec keys: {sorted(missing)}")
+    for key in NUMBER_KEYS:
+        if isinstance(data[key], bool) or not isinstance(data[key], int | float):
+            raise SpecError(f"{key} must be a number")
+    if not 5.0 <= data["height_heads"] <= 9.0:
+        raise SpecError("height_heads must be between 5 and 9")
+    if not 1.0 <= data["shoulder_heads"] <= 3.0 or not 0.6 <= data["hip_heads"] <= 2.5:
+        raise SpecError("shoulder_heads must be 1 to 3 and hip_heads 0.6 to 2.5")
+    if data["hair_style"] not in HAIR_STYLES:
+        raise SpecError(f"hair_style must be one of {sorted(HAIR_STYLES)}")
+    if data["outfit"] not in OUTFITS:
+        raise SpecError(f"outfit must be one of {sorted(OUTFITS)}")
+    features = set(data.get("features", []))
+    if features - FEATURES:
+        raise SpecError(f"unknown features: {sorted(features - FEATURES)}")
+    palette = data["palette"]
+    if set(palette) != PALETTE_KEYS:
+        raise SpecError(f"palette keys must be exactly {sorted(PALETTE_KEYS)}")
+    return Spec(
+        id=str(data["id"]),
+        height_heads=float(data["height_heads"]),
+        shoulder_heads=float(data["shoulder_heads"]),
+        hip_heads=float(data["hip_heads"]),
+        hair_style=data["hair_style"],
+        outfit=data["outfit"],
+        features=frozenset(features),
+        palette={key: _check_colour(key, value) for key, value in palette.items()},
+        seed=int(data["seed"]),
+    )
+
+
+def load_spec(path: Path) -> Spec:
+    return parse_spec(tomllib.loads(path.read_text(encoding="utf-8")))

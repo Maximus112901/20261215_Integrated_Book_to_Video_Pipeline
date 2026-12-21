@@ -29,7 +29,7 @@ dev = [
 [tool.pytest.ini_options]
 # The hook tests are in the gate so the command guard cannot be weakened silently.
 testpaths = ["tests", "contract/tests", ".claude/hooks/tests"]
-pythonpath = ["src", "contract"]
+pythonpath = ["src", "contract", "scripts"]
 
 [tool.ruff]
 line-length = 100

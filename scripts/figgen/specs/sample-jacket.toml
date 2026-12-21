@@ -1,0 +1,20 @@
+# Phase 0 sample: a generic male figure in the kit's flat style. Not a series character.
+id = "sample-jacket"
+height_heads = 7.0
+shoulder_heads = 1.9
+hip_heads = 1.1
+hair_style = "short"
+outfit = "jacket"
+features = ["moustache"]
+seed = 1
+
+[palette]
+skin = "#ffbd7a"
+skin_shade = "#e8a468"
+hair = "#9a9da5"
+top = "#6e3311"
+top_shade = "#5a2a0e"
+shirt = "#fff8dc"
+bottom = "#0a4a28"
+shoes = "#1a0f0f"
+ink = "#150d0d"

@@ -1,0 +1,48 @@
+# ADR 0013: figgen, a CPU-only procedural figure generator
+
+- **Status:** Accepted (2026-12-21) by the owner's go-ahead on the plan. Phase 0 is built. Phases 1 to 5 are not.
+- **Size:** Slice. No new dependency, no outside call and no stored-format change: it writes the existing `rig.toml` shape later, and SVG now. It becomes a Decision if a phase needs a rasteriser or a dependency that the video package does not already have.
+- **Replaces:** nothing. It sits beside the traced rigs.
+
+## Context
+
+The rigs in `assets/rigs/` were made with a GPU image model (FLUX, traced and cut into parts). That cannot run in a cloud session, which has no GPU. The rigs also take only front-view joint turns on an A-pose figure (8 poses in `poses.toml`). A sitting figure, a figure seen from behind, a 3/4 point or a held prop came only from the image model, and those frames drifted from one to the next.
+
+## Decision
+
+1. **A generator in `scripts/figgen/`, pure standard library, deterministic.** A character spec in TOML (proportions in head-heights, palette, hair, outfit, features) and a pose (joint turns, the rigs' own conventions) give flat SVG with no outlines, as in the kit. Same spec, pose and seed give the same bytes. The spec is parsed strictly: an unknown or missing key is an error.
+2. **It reads the shared `assets/rigs/poses.toml` and the same expression names**, so a pose added there reaches both the traced rigs and the generated ones.
+3. **PNG preview uses PyMuPDF, imported only when asked.** The video package already depends on it, so nothing is added. It ignores nested `<svg>` viewports, so sheets use clip paths and transforms.
+4. **Output goes to `build/figgen/` (git-ignored) until a phase writes a rig.** It never writes into an existing rig folder, because a changed file voids its signed likeness record.
+5. **The generated detective is a new character beside the traced one**, `auburn-curls-gen`, not a replacement. The traced one keeps the owner's likeness record.
+6. **Licence.** Generated art is `claude-drawn` and needs a `LICENCES.toml` entry. A new character master needs the owner's likeness record, proposed through `factory approve` (kind `likeness`) and never signed by an agent (AGENTS.md; ADR 0003).
+
+## Phases
+
+| Phase | Result | Status |
+|---|---|---|
+| 0 | Spec, skeleton, limb geometry, flat figure, sheet, PNG preview | Built. About 0.2 s per figure with PNGs. |
+| 1 | The 8 existing poses with hand states, parts and `rig.toml` export | Poses draw; hand states and `rig.toml` open |
+| 2 | Sit, back view, 3/4 point, hold, walk cycle | Open |
+| 3 | Props with named anchors (lantern, desk, chair, papers) | Open |
+| 4 | Sprite atlas PNG and manifest; `assets_index.py` support | Open |
+| 5 | Detective and suspect specs; the owner's likeness question | Open |
+
+## Alternatives considered
+
+| Option | For | Against |
+|---|---|---|
+| Chosen: parametric skeleton and limbs in pure Python | CPU only, deterministic, reviewable, poses are data | Stiffer and more generic than traced art |
+| An image model in the cloud | Richer art | Needs a GPU; frames drift |
+| Hand-written SVG per pose | Full control | Does not scale to poses, outfits and characters |
+| Add skia or cairosvg | Better raster | A dependency, so a Decision |
+
+## What the sources do not establish
+
+No outside sources were read: the design uses no new dependency and no outside call. The look is only judged by eye. Phase 0's figures are visibly stiffer than the traced kit (square shoulders, tube limbs, plain hands). Whether a coat, curly hair and sitting poses can reach the traced rigs' quality is not yet shown. A back view and a 3/4 view are flat 2.5D, not 3D.
+
+## Consequences
+
+- `scripts/` joins the pytest `pythonpath`. `tests/test_figgen.py` covers the spec, determinism, arm bone lengths in every pose and a render smoke test.
+- Run: `uv run --project video python scripts/build_figures.py --png`.
+- Not verified: a rig export that `toon2d` or the video art library loads, and any look-alike check.
