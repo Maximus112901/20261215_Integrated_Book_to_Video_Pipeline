@@ -1,6 +1,6 @@
 {
- "status": "proposed",
- "book_slug": null,
+ "status": "dropped",
+ "book_slug": "snowdrift-express",
  "writer": "Claude Code (claude-sonnet-5-5)",
  "template_id": "research-concept.v1",
  "template_hash": "e1a62dd6906271e7598cd1ce3df40bf3d4858289f247aea8af1d911bd965b92b",
