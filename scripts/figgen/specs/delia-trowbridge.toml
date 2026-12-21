@@ -1,0 +1,23 @@
+# Test character from the Tidewater story (video/scripts/spikes/toon2d/tidewater/story.json):
+# "Delia Trowbridge, a rival baker who has lost the pie fair three years running."
+# Drawn from that line only: a tidy, thin, bitter baker, a bun, glasses, a plain blue dress.
+id = "delia-trowbridge"
+height_heads = 8.5
+shoulder_heads = 1.25
+hip_heads = 1.15
+hair_style = "bun"
+outfit = "dress"
+features = ["glasses"]
+seed = 31
+
+[palette]
+skin = "#f4d3b8"
+skin_shade = "#dcb393"
+hair = "#6b5a52"
+top = "#3f6fb0"
+top_shade = "#2f528a"
+shirt = "#f2e8d0"
+bottom = "#3f6fb0"
+shoes = "#3a1f14"
+ink = "#1b1220"
+frames = "#3a2a22"
