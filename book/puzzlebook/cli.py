@@ -1156,7 +1156,10 @@ def _concept_command(args, config: Config, root: Path) -> int:
             raise ValueError("--status needs --id")
         # Approval starts a book, so it is the owner's: a pipe or an agent shell has no terminal.
         if args.status == APPROVED and not (sys.stdin.isatty() and sys.stdout.isatty()):
-            raise ValueError("Approving a concept needs an interactive terminal: run it yourself")
+            raise ValueError(
+                "Approving a concept needs an interactive terminal: run it yourself, "
+                "or use `factory approve propose --kind concept` and answer the question"
+            )
         record = set_status(folder, args.id, args.status)
         print(f"{record.concept.id}: {record.status}")
         return 0

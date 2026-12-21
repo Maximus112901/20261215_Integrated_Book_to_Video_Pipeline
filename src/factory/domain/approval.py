@@ -15,7 +15,8 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 ART_APPROVAL = "art-approval"
 VIDEO_APPROVAL = "video-approval"
 LIKENESS = "likeness"
-KINDS = (ART_APPROVAL, VIDEO_APPROVAL, LIKENESS)
+CONCEPT = "concept"
+KINDS = (ART_APPROVAL, VIDEO_APPROVAL, LIKENESS, CONCEPT)
 
 
 class Answer(Enum):

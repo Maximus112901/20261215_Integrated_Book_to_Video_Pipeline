@@ -11,6 +11,7 @@ from pathlib import Path, PurePosixPath
 
 from factory.domain.approval import (
     ART_APPROVAL,
+    CONCEPT,
     LIKENESS,
     SHA256,
     VIDEO_APPROVAL,
@@ -159,8 +160,15 @@ class TomlRecordWriter:
         """Refuse a proposal that `write` could not apply, so the owner is not asked for nothing."""
         if proposal.kind == LIKENESS:
             self._likeness_text(proposal, date.today().isoformat())
+        elif proposal.kind == CONCEPT:
+            self._concept_text(proposal)
 
     def write(self, proposal: Proposal, answered_on: str) -> None:
+        if proposal.kind == CONCEPT:
+            target, updated = self._concept_text(proposal)
+            if updated is not None:
+                target.write_bytes(updated.encode("utf-8"))
+            return
         if proposal.kind == LIKENESS:
             target, updated = self._likeness_text(proposal, answered_on)
             # Bytes, so the file keeps its line endings.
@@ -226,3 +234,27 @@ class TomlRecordWriter:
             answered_on,
         )
         return target, updated
+
+    def _concept_text(self, proposal: Proposal) -> tuple[Path, str | None]:
+        """The concept file with its status set to approved, or None when it already is.
+
+        The book's own rule is that only a proposed concept becomes approved (`research/concepts.py`
+        `_NEXT`). This writer repeats that rule, because the factory never imports the book. It
+        writes the text the book writes: indent 1, keys in file order, a final newline.
+        """
+        parts = PurePosixPath(proposal.file).parts
+        if len(parts) != 4 or parts[:3] != ("book", "research", "concepts"):
+            raise ValueError("a concept approval covers book/research/concepts/<id>.json")
+        if not parts[-1].endswith(".json"):
+            raise ValueError("a concept approval covers book/research/concepts/<id>.json")
+        target = self._root.joinpath(*parts)
+        data = json.loads(target.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError(f"{proposal.file} is not a JSON object")
+        status = data.get("status")
+        if status == "approved":
+            return target, None
+        if status != "proposed":
+            raise ValueError(f"a concept that is {status!r} cannot be approved here")
+        data["status"] = "approved"
+        return target, json.dumps(data, indent=1, ensure_ascii=False) + "\n"

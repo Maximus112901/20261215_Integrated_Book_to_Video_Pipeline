@@ -376,3 +376,79 @@ def test_likeness_batch_sheet_shows_the_picture_and_the_check(rig_root: Path):
     sheet = (rig_root / "approvals/proposals/rig-batch.md").read_text(encoding="utf-8")
     assert f"![{RIG_FILE}](../../{RIG_FILE})" in sheet
     assert CHECK in sheet
+
+
+CONCEPT_FILE = "book/research/concepts/demo-case.json"
+
+
+def _concept_text(status: str = "proposed") -> str:
+    # Same layout the book writes (`research/concepts.py` `_text`): indent 1, final newline.
+    data = {"status": status, "book_slug": None, "concept": {"id": "demo-case", "title": "Démo"}}
+    return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
+
+
+@pytest.fixture
+def concept_root(tmp_path: Path) -> Path:
+    path = tmp_path / CONCEPT_FILE
+    path.parent.mkdir(parents=True)
+    path.write_text(_concept_text(), encoding="utf-8", newline="\n")
+    return tmp_path
+
+
+def _propose_concept(root: Path) -> None:
+    proposals, _, hasher = _stores(root)
+    propose("demo-case", "concept", CONCEPT_FILE, {}, proposals, hasher, TomlRecordWriter(root))
+
+
+def test_concept_needs_a_receipt(concept_root: Path):
+    _propose_concept(concept_root)
+    assert [item.result for item in _apply(concept_root)] == [ApplyResult.NO_RECEIPT]
+    assert (concept_root / CONCEPT_FILE).read_text(encoding="utf-8") == _concept_text()
+
+
+def test_approved_concept_changes_only_its_status(concept_root: Path):
+    _propose_concept(concept_root)
+    proposals, receipts, _ = _stores(concept_root)
+    answer_in_terminal("demo-case", Answer.APPROVE, "2026-12-21", proposals, receipts)
+    assert [item.result for item in _apply(concept_root)] == [ApplyResult.APPLIED]
+    assert (concept_root / CONCEPT_FILE).read_bytes() == _concept_text("approved").encode("utf-8")
+    assert _apply(concept_root) == []  # a second run changes nothing
+
+
+@pytest.mark.parametrize("answer", [Answer.REJECT, Answer.NEEDS_CHANGE])
+def test_rejected_concept_stays_proposed(concept_root: Path, answer: Answer):
+    _propose_concept(concept_root)
+    proposals, receipts, _ = _stores(concept_root)
+    answer_in_terminal("demo-case", answer, "2026-12-21", proposals, receipts)
+    _apply(concept_root)
+    assert (concept_root / CONCEPT_FILE).read_text(encoding="utf-8") == _concept_text()
+
+
+def test_changed_concept_voids_the_receipt(concept_root: Path):
+    _propose_concept(concept_root)
+    proposals, receipts, _ = _stores(concept_root)
+    answer_in_terminal("demo-case", Answer.APPROVE, "2026-12-21", proposals, receipts)
+    changed = _concept_text().replace("Démo", "Other")
+    (concept_root / CONCEPT_FILE).write_text(changed, encoding="utf-8", newline="\n")
+    assert [item.result for item in _apply(concept_root)] == [ApplyResult.VOID]
+    assert (concept_root / CONCEPT_FILE).read_text(encoding="utf-8") == changed
+
+
+@pytest.mark.parametrize("status", ["in production", "published", "dropped"])
+def test_concept_that_is_not_proposed_is_refused(concept_root: Path, status: str):
+    (concept_root / CONCEPT_FILE).write_text(_concept_text(status), encoding="utf-8", newline="\n")
+    with pytest.raises(ValueError, match="cannot be approved"):
+        _propose_concept(concept_root)
+
+
+@pytest.mark.parametrize(
+    "file",
+    ["book/research/concepts/sub/demo-case.json", "book/research/notes.json", "video/x.json"],
+)
+def test_concept_outside_the_concepts_folder_is_refused(concept_root: Path, file: str):
+    other = concept_root / file
+    other.parent.mkdir(parents=True, exist_ok=True)
+    other.write_text(_concept_text(), encoding="utf-8")
+    proposals, _, hasher = _stores(concept_root)
+    with pytest.raises(ValueError, match="book/research/concepts"):
+        propose("demo-case", "concept", file, {}, proposals, hasher, TomlRecordWriter(concept_root))
