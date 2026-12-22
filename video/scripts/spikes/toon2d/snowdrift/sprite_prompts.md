@@ -1,6 +1,6 @@
 # Object sprite sheets for the Snowdrift video (made in Gemini by the owner)
 
-Status 2026-12-21: sheet 1 is made (`sprites/sheet1.jpg`), the cutter is built (`cut_sprites.py`) and
+Status 2026-12-22: sheets 1b to 4 are waiting for the owner. Sheet 1 is made (`sprites/sheet1.jpg`), the cutter is built (`cut_sprites.py`) and
 four of its objects are in the video (`sprites/LICENCES.toml`, approved by the owner). The app makes no call to
 Gemini. What each scene needs is in [render_plan.md](render_plan.md).
 
@@ -48,6 +48,43 @@ Top row: a long red knitted scarf with cream stripes, hanging in a loose U shape
 Bottom row: a white folded cloth napkin standing in a triangle; a small bundle of kindling sticks tied with string; a black coal shovel with a wooden handle, standing upright.
 Background: one solid flat bright green (#00FF00) everywhere. No shadows on the background, no green in the objects, no grid lines, no text, no labels, no people.
 ```
+
+## Sheets 2 to 4
+
+With 1b, these cover every still object in the video. Attach the same still each time
+(`style-still.png`: two of the cast, none of the objects).
+
+### Sheet 2
+
+```text
+Match the art style of the attached cartoon: thick, even, dark plum outlines, flat colours, one simple shadow tone, rounded friendly shapes. Use the picture for style only, not for object shapes. Draw a sprite sheet of 6 separate Victorian objects in a grid of 3 columns and 2 rows, one centred in each cell, with wide empty space around each. Straight-on side view, same outline thickness for all, each object complete and not cropped.
+Top row: a polished silver dome food cover with a brass knob, closed, with no tray under it; one round golden biscuit on a small white dish; a brass wall-lamp bracket with a flat wall plate and one curved arm, with no lamp on it.
+Bottom row: a neat stack of three folded pale blue flannel cloths; a pair of plum wool gloves side by side, cuffs down; a brass bugle with one loop, seen from the side.
+Background: one solid flat bright green (#00FF00) everywhere. No shadows on the background, no green in the objects, no grid lines, no text, no labels, no people.
+```
+
+### Sheet 3
+
+```text
+Match the art style of the attached cartoon: thick, even, dark plum outlines, flat colours, one simple shadow tone, rounded friendly shapes. Use the picture for style only, not for object shapes. Draw a sprite sheet of 6 separate Victorian objects in a grid of 3 columns and 2 rows, one centred in each cell, with wide empty space around each. Straight-on side view, same outline thickness for all, each object complete and not cropped.
+Top row: a low black iron fireplace grate with pointed bars and a round ornament in the middle; a brass fireside stand holding one black iron poker with a ring handle and a small hook at its tip; a black iron railway coupling made of two buffers joined by a short chain link.
+Bottom row: a golden crumpet with small holes on top; a triangular sandwich with a white filling edge and no leaves; an empty white saucer with a blue ring, seen slightly from above.
+Background: one solid flat bright green (#00FF00) everywhere. No shadows on the background, no green in the objects, no grid lines, no text, no labels, no people.
+```
+
+### Sheet 4
+
+```text
+Match the art style of the attached cartoon: thick, even, dark plum outlines, flat colours, one simple shadow tone, rounded friendly shapes. Use the picture for style only, not for object shapes. Draw a sprite sheet of 6 separate Victorian objects in a grid of 3 columns and 2 rows, one centred in each cell, with wide empty space around each. Straight-on side view, same outline thickness for all, each object complete and not cropped.
+Top row: a tied mustard-yellow cloth bundle with a knot on top; a square wooden crate with plank slats and one diagonal brace; a soft dark blue carpet holdall with two brown leather straps and handles.
+Bottom row: a closed plum travel trunk with brass corner straps and one brass latch, its front plain; a white dinner plate with a blue ring, standing on its edge facing forward; a brass magnifying glass with a wooden handle, standing upright with the handle at the bottom.
+Background: one solid flat bright green (#00FF00) everywhere. No shadows on the background, no green in the objects, no grid lines, no text, no labels, no people.
+```
+
+## Kept as code drawings
+
+A picture cannot move its parts, so these stay drawn by code: lantern, gas lamp, lamplight, stove,
+flue pipe, brake lever, piston, ticket punch, flag, semaphore, snowman and the chalk mark.
 
 ## Adding a sheet
 
