@@ -40,7 +40,8 @@ MUSIC = (
 def join(cold: Path, main: Path, out: Path) -> None:
     graph = (
         f"[0:a]{COLD_LOUDNESS}[a0];[1:a]aresample=48000[a1];"
-        "[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
+        "[0:v]setsar=1[v0];[1:v]setsar=1[v1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][joined];"
+        "[joined]alimiter=limit=0.7:level=disabled[a]"
     )
     command = [
         os.environ.get("TOON2D_FFMPEG", "ffmpeg"), "-v", "error", "-y", "-i", str(cold),
@@ -110,9 +111,11 @@ def thumbnail(project: Path, plan: dict, out: Path) -> None:
     (bare / "plan.json").write_text(json.dumps({**plan, "captions": []}), encoding="utf-8")
     scene = next(item for item in plan["scenes"] if item["id"] == "suspects")
     still = render.stills(str(bare), [scene["t1"] - 0.2], str(out / "thumbnail-stills"))[0]
-    picture = Image.open(still).convert("RGB").resize((1280, 720))
+    # Cropped so that no object at the edge of the set can point at a weapon.
+    full = Image.open(still).convert("RGB").resize((1280, 720))
+    picture = full.crop((60, 34, 1220, 686)).resize((1280, 720))
     draw = ImageDraw.Draw(picture)
-    for text, size, y in (("WHO DID IT?", 132, 92), ("5 suspects. 1 night train.", 54, 196)):
+    for text, size, y in (("WHO DID IT?", 124, 600), ("5 suspects. 1 night train.", 46, 684)):
         draw.text(
             (640, y), text, font=ImageFont.truetype(FONT_PATH, size), anchor="mm",
             fill="#fff3d6", stroke_width=10, stroke_fill="#2b1d2f",
