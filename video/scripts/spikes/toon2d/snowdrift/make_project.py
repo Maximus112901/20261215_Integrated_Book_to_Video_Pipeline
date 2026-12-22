@@ -15,6 +15,7 @@ import numpy as np
 from kokoro_onnx import Kokoro
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "tidewater"))
+sys.path.insert(0, str(Path(__file__).parents[1]))
 from cut_sprites import cut  # noqa: E402
 from make_project import (  # noqa: E402
     AUDIO_CONFIG,
@@ -153,9 +154,8 @@ def main(project: str, puzzle_limit: int = 10) -> None:
 
     def say(text: str, pause: float = 0.0) -> Line:
         """Voice one line, then keep `pause` seconds of silence after the usual gap."""
-        samples, rate = kokoro.create(
-            text, voice=voice["voice"], speed=voice["speed"], lang=voice["lang"]
-        )
+        style = {key: voice[key] for key in ("voice", "speed", "lang")}
+        samples, rate = spoken(kokoro, text, voice["model_file"], style)
         samples = trimmed(np.asarray(samples, dtype=np.float32), rate)
         first, start = len(timings), state["cursor"]
         duration = len(samples) / rate

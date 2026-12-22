@@ -18,6 +18,9 @@ from PIL import Image, ImageDraw
 from round_file import PAUSE_S, Round, hint_schedule, parse_round, plain, scheduled
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE.parent))
+from voice_cache import spoken  # noqa: E402
+
 SNOWDRIFT = HERE.parent / "snowdrift"
 
 
@@ -63,13 +66,14 @@ class Voice:
         self.kokoro = shared.Kokoro(
             str(folder / config["model_file"]), str(folder / config["voices_file"])
         )
+        self.model = config["model_file"]
         self.style = {"voice": config["voice"], "speed": config["speed"], "lang": config["lang"]}
         self.pieces, self.timings, self.script = [], [], []
         self.spoken, self.mouth = [], []
         self.cursor, self.rate = 0.0, 24000
 
     def say(self, text: str, pause: float = shared.LINE_GAP_S):
-        samples, self.rate = self.kokoro.create(text, **self.style)
+        samples, self.rate = spoken(self.kokoro, text, self.model, self.style)
         samples = shared.trimmed(np.asarray(samples, dtype=np.float32), self.rate)
         first, start, duration = len(self.timings), self.cursor, len(samples) / self.rate
         self.timings.extend(shared.word_slots(text, start, duration))
@@ -209,7 +213,8 @@ def build_round(round_: Round, rows: list[dict], suspects, voice: Voice, plate: 
         overlay=panels,
     )  # fmt: skip
 
-    answer = [{**item, "at": 0.0, "dur": 0.0} for item in drawing]
+    # already drawn when the scene opens: a time before it would tie this clip to the ones before
+    answer = [{**item, "at": reveal[0].start, "dur": 0.0} for item in drawing]
     for line, step in zip(reveal, round_.reveal, strict=True):
         began = line.start + (line.end - line.start) * 0.35
         answer.extend(with_colours(scheduled(step.draw, began, line.end), suspects))

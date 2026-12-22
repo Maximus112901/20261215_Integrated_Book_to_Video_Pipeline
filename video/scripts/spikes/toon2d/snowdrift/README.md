@@ -68,8 +68,8 @@ uv run python $T/snowdrift/make_project.py /tmp/snowdrift 1     # last number: p
 cd $T/engine
 $PY t2d.py words /tmp/snowdrift --from timings.json
 $PY t2d.py plan /tmp/snowdrift
-$PY t2d.py render /tmp/snowdrift --workers 4 --budget 500   # repeat until DONE
-$PY t2d.py join /tmp/snowdrift && $PY t2d.py check /tmp/snowdrift
+$PY -m toon2d.scenes /tmp/snowdrift                         # renders changed scenes, stitches final.mp4
+$PY t2d.py check /tmp/snowdrift
 ```
 
 The Kokoro model files must be in `input/models/kokoro/` (git-ignored; release `model-files-v1.1`).
@@ -98,7 +98,7 @@ $PY -m toon2d.scenes /tmp/snowdrift --only puzzle4,evidence4
 - A clip is reused while its storyboard, words and grid are unchanged, even if it moves in time.
 - A change to drawing code is not detected: use `--only` or `--all`. The tool warns.
 - Scenes join with a hard cut. The sound is mixed again each time.
-- `plan`, `render`, `join` and `check` above still work for a whole-video render.
+- A whole-video `t2d.py render` of several scenes is refused; `--start`/`--end` still preview a span.
 - Cold open (24 s, a separate file, about -26 LUFS against -16 for the main video):
   `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4`.
 - New unapproved text in the spec: `acts.reveal` and `pov_cold_open`.

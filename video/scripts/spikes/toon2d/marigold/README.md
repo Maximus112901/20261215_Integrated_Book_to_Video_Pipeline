@@ -60,10 +60,20 @@ uv run python $T/marigold/make_clip.py /tmp/marigold       # add 1..6 for one ro
 cd $T/engine
 $PY t2d.py words /tmp/marigold --from timings.json --force
 $PY t2d.py plan /tmp/marigold
-$PY t2d.py render /tmp/marigold --workers 4 --budget 500   # repeat until DONE
-$PY t2d.py join /tmp/marigold && $PY t2d.py check /tmp/marigold
+$PY -m toon2d.scenes /tmp/marigold                         # renders changed scenes, stitches final.mp4
+$PY t2d.py check /tmp/marigold
 cd ../../../..
 uv run python $T/marigold/join.py /tmp/marigold /tmp/marigold-cold.mp4 /tmp/marigold-out
 ```
+
+Each spoken line is kept in `video/cache/toon2d-voice/` (`../voice_cache.py`): Kokoro does not give the
+same audio twice, and a line made again would change every later scene. In a fresh container the cache
+is empty, so the first render makes every scene.
+
+Each scene is its own clip in `/tmp/marigold/scenes/`, reused until its words or storyboard change.
+`--list` shows what would render; `--only round3-premise` renders one again, which is needed after a
+change to drawing code (the tool warns but does not detect it). Scene ids: `lineup`,
+`round1-premise`, `round1-reveal` to `round6-reveal`, `accusation`, `toolkit`. The cold open is its
+own file.
 
 `join.py` writes `marigold.mp4`, `marigold.en.srt` and `chapters.txt`. It uploads nothing.

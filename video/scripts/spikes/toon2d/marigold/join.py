@@ -53,8 +53,8 @@ def main(project: str, cold: str, out: str) -> None:
             os.environ.get("TOON2D_FFMPEG", "ffmpeg"), "-v", "error", "-y",
             "-i", cold, "-i", str(source / "final.mp4"),
             "-filter_complex",
-            "[0:a]aresample=48000,aformat=channel_layouts=mono[a0];"
-            "[1:a]aresample=48000,aformat=channel_layouts=mono[a1];"
+            "[0:a]aresample=48000,aformat=channel_layouts=stereo[a0];"
+            "[1:a]aresample=48000,aformat=channel_layouts=stereo[a1];"
             "[0:v][a0][1:v][a1]concat=n=2:v=1:a=1[v][a]",
             "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-crf", "20",
             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", str(video),

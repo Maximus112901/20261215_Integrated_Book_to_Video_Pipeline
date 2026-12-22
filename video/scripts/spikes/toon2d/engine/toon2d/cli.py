@@ -9,9 +9,9 @@
                                             else (no download possible) the built-in aligner
   plan    PROJECT                           storyboard.json + words.json -> plan.json (camera beats, captions)
   stills  PROJECT [--at 1.0,5.2] [--out DIR] PNG stills (default: one per scene + every 3rd beat)
-  render  PROJECT [--budget 200] [--workers 2] [--start S] [--end E]
-                                            render missing 2-second chunks until the time budget is used;
-                                            run again until it prints DONE (resumable)
+  render  PROJECT --start S --end E [--budget 200] [--workers 2]
+                                            preview a span in 2-second chunks. A whole video of several
+                                            scenes is made with `python -m toon2d.scenes PROJECT`
   join    PROJECT [--end E]                 chunks + voice (+ music.* if present) -> final.mp4 at -14 LUFS
   check   PROJECT                           numeric checks on plan, stills and final.mp4
   bench   PROJECT [--frames 20]             seconds per frame in this process
@@ -73,6 +73,10 @@ def main(argv=None):
             print(pth)
     elif cmd == 'render':
         from . import render
+        story = json.load(open(os.path.join(proj, 'storyboard.json'), encoding='utf-8'))
+        if len(story['scenes']) > 1 and '--start' not in argv and '--end' not in argv:
+            raise SystemExit('render one scene at a time, so an edit re-renders only its scene:\n'
+                             '  python -m toon2d.scenes %s\n(--start/--end still preview a span)' % proj)
         render.chunks(proj, budget=_opt(argv, '--budget', 200.0, float), workers=_opt(argv, '--workers', 2, int),
                       start=_opt(argv, '--start', None, float), end=_opt(argv, '--end', None, float))
     elif cmd == 'join':

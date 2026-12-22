@@ -1,6 +1,7 @@
 """The Marigold round file: the strict parser, the pause timing and the one solution of round 6."""
 
 import copy
+import importlib.util
 import itertools
 import json
 import sys
@@ -101,3 +102,25 @@ def test_the_clues_have_one_solution_and_the_answer_ticks_it():
     marks = [item for step in parse_round(TEXT).reveal for item in step.draw]
     ticks = {columns[m["tick"][0]]: rows[m["tick"][1]] for m in marks if "tick" in m}
     assert solutions == [ticks]
+
+
+def test_a_scene_does_not_depend_on_what_came_before_it():
+    """The same panels, forty seconds later in the video, rebase to the same clip."""
+    path = MARIGOLD.parent / "engine" / "toon2d" / "rebase.py"
+    spec = importlib.util.spec_from_file_location("toon2d_rebase", path)
+    engine = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(engine)
+
+    def panels(start):
+        return [
+            {"kind": "card", "at": start + 1, "until": start + 3, "lines": [[start + 1, "a"]]},
+            {"kind": "board", "at": start + 3, "until": start + 9, "tick_at": start + 4},
+            {
+                "kind": "ship",
+                "events": [{"at": start + 1, "cross": start + 2}],
+                "draw": [{"cross": [535, 206], "at": start + 5, "dur": 0.2}],
+                "ring": {"at": start + 6, "dur": 20},
+            },
+        ]
+
+    assert engine.rebase(panels(40.0), 40.0) == engine.rebase(panels(0.0), 0.0)

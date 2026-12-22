@@ -44,6 +44,10 @@ CRACKS = (  # the smashed glass, from the point of the blow
 )
 
 
+# two equal channels, at the level of the main video
+LEVEL = "pan=stereo|c0=c0|c1=c0,loudnorm=I=-14.5:TP=-1.5:LRA=11,alimiter=limit=0.79:level=disabled"
+
+
 def watch(cv, x, y, hand):
     """A pocket watch with a smashed glass. `hand` is the second hand's angle in radians."""
     cv.drawPath(ellipse(x, y - 318, 58, 58), stroke("#d9a441", 30))
@@ -142,7 +146,7 @@ def main(out: str) -> None:
         command = [
             os.environ.get("TOON2D_FFMPEG", "ffmpeg"), "-v", "error", "-y",
             "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-            "-i", sound, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000",
+            "-i", sound, "-af", LEVEL, "-ar", "48000",
             "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
             "-c:a", "aac", "-b:a", "160k", "-shortest", out,
         ]  # fmt: skip
