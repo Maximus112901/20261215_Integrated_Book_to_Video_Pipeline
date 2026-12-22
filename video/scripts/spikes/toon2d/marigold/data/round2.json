@@ -1,0 +1,368 @@
+{
+  "round": 2,
+  "technique": {
+    "name": "Try each case",
+    "formal": "proof by cases"
+  },
+  "lead_in": "Clue two.",
+  "premise": [
+    {
+      "say": "The prints leading from the pilot house have narrow heels.",
+      "card": "The prints leading from the pilot house have narrow heels.",
+      "acted": [
+        {
+          "do": "thing",
+          "on": "prints",
+          "what": "prints",
+          "room": "pilot"
+        },
+        {
+          "do": "tag",
+          "on": "narrow",
+          "room": "pilot",
+          "text": "narrow heels"
+        }
+      ]
+    },
+    {
+      "say": "Barnaby wears flat slippers.",
+      "card": "Barnaby wears flat slippers.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "barnaby",
+          "who": "B",
+          "room": "saloon",
+          "spot": "left",
+          "shoe": "flat"
+        }
+      ]
+    },
+    {
+      "say": "Silas wears flat deck boots.",
+      "card": "Silas wears flat deck boots.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "silas",
+          "who": "D",
+          "room": "boiler",
+          "spot": "left",
+          "shoe": "flat"
+        }
+      ]
+    },
+    {
+      "say": "Odette and Doctor Frost both wear heeled boots.",
+      "card": "Odette and Dr. Frost both wear heeled boots.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "odette",
+          "who": "A",
+          "room": "infirmary",
+          "spot": "left",
+          "shoe": "heel"
+        },
+        {
+          "do": "person",
+          "on": "frost",
+          "who": "C",
+          "room": "infirmary",
+          "spot": "right",
+          "shoe": "heel"
+        }
+      ]
+    },
+    {
+      "say": "The killer is one of the four and left those prints. Who can it be?",
+      "card": "The killer is one of the four and left those prints. Who can it be?",
+      "acted": [
+        {
+          "do": "ask",
+          "on": "who"
+        }
+      ]
+    }
+  ],
+  "send_off": "Pause, and work it out.",
+  "bubble": {
+    "note": "Your turn. Pause and compare with a friend.",
+    "hint1": [
+      {
+        "badge": "A",
+        "x": 150,
+        "y": 80
+      },
+      {
+        "text": "Odette",
+        "x": 80,
+        "y": 170,
+        "size": 34
+      },
+      {
+        "line": [
+          [
+            94,
+            220
+          ],
+          [
+            144,
+            220
+          ],
+          [
+            154,
+            280
+          ],
+          [
+            216,
+            304
+          ],
+          [
+            216,
+            324
+          ],
+          [
+            156,
+            324
+          ],
+          [
+            128,
+            308
+          ],
+          [
+            120,
+            348
+          ],
+          [
+            98,
+            348
+          ],
+          [
+            92,
+            286
+          ],
+          [
+            94,
+            220
+          ]
+        ]
+      },
+      {
+        "badge": "B",
+        "x": 430,
+        "y": 80
+      },
+      {
+        "text": "Barnaby",
+        "x": 360,
+        "y": 170,
+        "size": 34
+      },
+      {
+        "line": [
+          [
+            360,
+            270
+          ],
+          [
+            410,
+            280
+          ],
+          [
+            460,
+            290
+          ],
+          [
+            500,
+            310
+          ],
+          [
+            500,
+            330
+          ],
+          [
+            354,
+            330
+          ],
+          [
+            354,
+            290
+          ],
+          [
+            360,
+            270
+          ]
+        ]
+      },
+      {
+        "badge": "C",
+        "x": 710,
+        "y": 80
+      },
+      {
+        "text": "Dr. Frost",
+        "x": 640,
+        "y": 170,
+        "size": 34
+      },
+      {
+        "line": [
+          [
+            654,
+            220
+          ],
+          [
+            704,
+            220
+          ],
+          [
+            714,
+            280
+          ],
+          [
+            776,
+            304
+          ],
+          [
+            776,
+            324
+          ],
+          [
+            716,
+            324
+          ],
+          [
+            688,
+            308
+          ],
+          [
+            680,
+            348
+          ],
+          [
+            658,
+            348
+          ],
+          [
+            652,
+            286
+          ],
+          [
+            654,
+            220
+          ]
+        ]
+      },
+      {
+        "badge": "D",
+        "x": 990,
+        "y": 80
+      },
+      {
+        "text": "Silas",
+        "x": 920,
+        "y": 170,
+        "size": 34
+      },
+      {
+        "line": [
+          [
+            920,
+            270
+          ],
+          [
+            970,
+            280
+          ],
+          [
+            1020,
+            290
+          ],
+          [
+            1060,
+            310
+          ],
+          [
+            1060,
+            330
+          ],
+          [
+            914,
+            330
+          ],
+          [
+            914,
+            290
+          ],
+          [
+            920,
+            270
+          ]
+        ]
+      }
+    ],
+    "hint2": [
+      {
+        "text": "If B did it: flat prints?",
+        "x": 250,
+        "y": 510,
+        "size": 60
+      },
+      {
+        "text": "?",
+        "x": 990,
+        "y": 520,
+        "size": 100
+      }
+    ]
+  },
+  "reveal": [
+    {
+      "say": "If it were Barnaby, the prints would be flat. They aren't.",
+      "draw": [
+        {
+          "cross": [
+            430,
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "say": "Same for Silas.",
+      "draw": [
+        {
+          "cross": [
+            990,
+            290
+          ]
+        }
+      ]
+    },
+    {
+      "say": "Only A or C fit.",
+      "draw": [
+        {
+          "tick": [
+            150,
+            400
+          ]
+        },
+        {
+          "tick": [
+            710,
+            400
+          ]
+        },
+        {
+          "text": "A or C",
+          "x": 450,
+          "y": 650,
+          "size": 84
+        }
+      ]
+    }
+  ],
+  "answer": "The prints fit only A or C"
+}

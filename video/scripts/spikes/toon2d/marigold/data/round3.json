@@ -1,0 +1,311 @@
+{
+  "round": 3,
+  "technique": {
+    "name": "Spot the contradiction",
+    "formal": "proof by contradiction"
+  },
+  "lead_in": "Clue three.",
+  "premise": [
+    {
+      "say": "The log says exactly one of these three statements is false.",
+      "card": "The log says exactly one of these three statements is false.",
+      "acted": [
+        {
+          "do": "thing",
+          "on": "log",
+          "what": "log",
+          "room": "saloon"
+        },
+        {
+          "do": "tag",
+          "on": "false",
+          "room": "saloon",
+          "text": "one is false"
+        }
+      ]
+    },
+    {
+      "say": "Barnaby says: Doctor Frost and I were together in the infirmary from eleven fifteen to eleven thirty.",
+      "card": "Barnaby: 'Dr. Frost and I were together in the infirmary from 11:15 to 11:30.'",
+      "acted": [
+        {
+          "do": "person",
+          "on": "barnaby",
+          "who": "B",
+          "room": "infirmary",
+          "spot": "left",
+          "says": "We were together, 11:15 to 11:30."
+        },
+        {
+          "do": "person",
+          "on": "frost",
+          "who": "C",
+          "room": "infirmary",
+          "spot": "right",
+          "act": "stand"
+        }
+      ]
+    },
+    {
+      "say": "Doctor Frost says: Barnaby is telling the truth.",
+      "card": "Dr. Frost: 'Barnaby is telling the truth.'",
+      "acted": [
+        {
+          "do": "person",
+          "on": "frost",
+          "who": "B",
+          "room": "infirmary",
+          "spot": "left",
+          "act": "stand"
+        },
+        {
+          "do": "person",
+          "on": "frost",
+          "who": "C",
+          "room": "infirmary",
+          "spot": "right",
+          "says": "He is telling the truth."
+        }
+      ]
+    },
+    {
+      "say": "Silas says: I knocked at the infirmary at eleven twenty and nobody answered.",
+      "card": "Silas: 'I knocked at the infirmary at 11:20 and nobody answered.'",
+      "acted": [
+        {
+          "do": "person",
+          "on": "silas",
+          "who": "D",
+          "room": "infirmary",
+          "spot": "left",
+          "says": "At 11:20 nobody answered."
+        },
+        {
+          "do": "thing",
+          "on": "knocked",
+          "what": "door",
+          "room": "infirmary"
+        }
+      ]
+    },
+    {
+      "say": "Who lied?",
+      "card": "Who lied?",
+      "acted": [
+        {
+          "do": "ask",
+          "on": "who"
+        }
+      ]
+    }
+  ],
+  "send_off": "Pause, and work it out.",
+  "bubble": {
+    "note": "Your turn. Pause and compare with a friend.",
+    "hint1": [
+      {
+        "line": [
+          [
+            60,
+            40
+          ],
+          [
+            320,
+            40
+          ],
+          [
+            320,
+            210
+          ],
+          [
+            60,
+            210
+          ],
+          [
+            60,
+            40
+          ]
+        ]
+      },
+      {
+        "text": "S1",
+        "x": 150,
+        "y": 150,
+        "size": 70
+      },
+      {
+        "text": "Barnaby",
+        "x": 110,
+        "y": 262,
+        "size": 40
+      },
+      {
+        "line": [
+          [
+            440,
+            40
+          ],
+          [
+            700,
+            40
+          ],
+          [
+            700,
+            210
+          ],
+          [
+            440,
+            210
+          ],
+          [
+            440,
+            40
+          ]
+        ]
+      },
+      {
+        "text": "S2",
+        "x": 530,
+        "y": 150,
+        "size": 70
+      },
+      {
+        "text": "Dr. Frost",
+        "x": 490,
+        "y": 262,
+        "size": 40
+      },
+      {
+        "line": [
+          [
+            820,
+            40
+          ],
+          [
+            1080,
+            40
+          ],
+          [
+            1080,
+            210
+          ],
+          [
+            820,
+            210
+          ],
+          [
+            820,
+            40
+          ]
+        ]
+      },
+      {
+        "text": "S3",
+        "x": 910,
+        "y": 150,
+        "size": 70
+      },
+      {
+        "text": "Silas",
+        "x": 870,
+        "y": 262,
+        "size": 40
+      }
+    ],
+    "hint2": [
+      {
+        "text": "if S1 is false, then S2 is...",
+        "x": 150,
+        "y": 420,
+        "size": 56
+      },
+      {
+        "line": [
+          [
+            330,
+            120
+          ],
+          [
+            436,
+            120
+          ]
+        ]
+      },
+      {
+        "line": [
+          [
+            413,
+            108
+          ],
+          [
+            436,
+            120
+          ],
+          [
+            413,
+            132
+          ]
+        ]
+      }
+    ]
+  },
+  "reveal": [
+    {
+      "say": "If Barnaby lied, the doctor lied too, and that is two.",
+      "draw": [
+        {
+          "text": "false too: two lies, not one",
+          "x": 250,
+          "y": 500,
+          "size": 50
+        }
+      ]
+    },
+    {
+      "say": "So both told the truth, and Silas lied.",
+      "draw": [
+        {
+          "tick": [
+            190,
+            320
+          ]
+        },
+        {
+          "tick": [
+            570,
+            320
+          ]
+        },
+        {
+          "cross": [
+            950,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "say": "That clears Barnaby and the doctor until eleven thirty.",
+      "draw": [
+        {
+          "text": "B and C clear until 11:30",
+          "x": 120,
+          "y": 580,
+          "size": 54
+        }
+      ]
+    },
+    {
+      "say": "The watch stopped at eleven forty. Silas lied about something. Keep an eye on him.",
+      "draw": [
+        {
+          "text": "watch stopped 11:40",
+          "x": 120,
+          "y": 660,
+          "size": 54
+        }
+      ]
+    }
+  ],
+  "answer": "Silas lied. Alibi only to 11:30"
+}

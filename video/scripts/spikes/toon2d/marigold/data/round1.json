@@ -1,0 +1,171 @@
+{
+  "round": 1,
+  "technique": {
+    "name": "Work backwards",
+    "formal": ""
+  },
+  "lead_in": "Clue one.",
+  "premise": [
+    {
+      "say": "Silas shouted 'Murder!' when the saloon clock struck twelve.",
+      "card": "Silas shouted 'Murder!' when the saloon clock struck twelve.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "silas",
+          "who": "D",
+          "room": "saloon",
+          "spot": "left"
+        },
+        {
+          "do": "thing",
+          "on": "murder",
+          "what": "shout",
+          "room": "saloon"
+        },
+        {
+          "do": "thing",
+          "on": "clock",
+          "what": "clock",
+          "room": "saloon"
+        }
+      ]
+    },
+    {
+      "say": "Doctor Frost reached the pilot house five minutes later.",
+      "card": "Dr. Frost reached the pilot house 5 minutes later.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "frost",
+          "who": "C",
+          "room": "pilot",
+          "spot": "left"
+        },
+        {
+          "do": "tag",
+          "on": "five",
+          "room": "pilot",
+          "text": "+5 min"
+        }
+      ]
+    },
+    {
+      "say": "She says Crane had been dead twenty-five minutes when she arrived.",
+      "card": "She says Crane had been dead 25 minutes when she arrived.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "she",
+          "who": "C",
+          "room": "pilot",
+          "spot": "left",
+          "says": "Dead 25 minutes.",
+          "act": "point"
+        },
+        {
+          "do": "thing",
+          "on": "crane",
+          "what": "watch",
+          "room": "pilot"
+        }
+      ]
+    },
+    {
+      "say": "When did he die?",
+      "card": "When did he die?",
+      "acted": [
+        {
+          "do": "ask",
+          "on": "when",
+          "room": "pilot"
+        }
+      ]
+    }
+  ],
+  "send_off": "Pause, and work it out.",
+  "bubble": {
+    "note": "Your turn. Pause and compare with a friend.",
+    "hint1": [
+      {
+        "text": "12:00",
+        "x": 90,
+        "y": 200,
+        "size": 84
+      },
+      {
+        "text": "+5 = 12:05",
+        "x": 440,
+        "y": 200,
+        "size": 84
+      }
+    ],
+    "hint2": [
+      {
+        "line": [
+          [
+            900,
+            320
+          ],
+          [
+            240,
+            320
+          ]
+        ]
+      },
+      {
+        "line": [
+          [
+            263,
+            332
+          ],
+          [
+            240,
+            320
+          ],
+          [
+            263,
+            308
+          ]
+        ]
+      },
+      {
+        "text": "undo the 25 min",
+        "x": 330,
+        "y": 410,
+        "size": 60
+      }
+    ]
+  },
+  "reveal": [
+    {
+      "say": "Start at the end and undo each step:",
+      "draw": [
+        {
+          "text": "start at the end",
+          "x": 90,
+          "y": 520,
+          "size": 54
+        }
+      ]
+    },
+    {
+      "say": "twelve oh five, minus twenty-five, is eleven forty.",
+      "draw": [
+        {
+          "text": "12:05 - 25 = 11:40",
+          "x": 90,
+          "y": 640,
+          "size": 84
+        },
+        {
+          "tick": [
+            1040,
+            610
+          ]
+        }
+      ]
+    }
+  ],
+  "answer": "Crane died at 11:40"
+}

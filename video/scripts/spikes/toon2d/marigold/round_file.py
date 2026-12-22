@@ -16,11 +16,26 @@ PAUSE_S = 20.0
 HINT_WINDOWS = ((8.0, 13.6), (14.0, 18.6))
 LETTERS = ("A", "B", "C", "D")
 ROOMS = ("saloon", "infirmary", "boiler", "pilot")  # keep equal to ROOMS in steamer.py
-ACTIONS = {  # what can be acted out in the cutaway steamer, and the keys that each one takes
-    "light": ("room",),
-    "absent": ("who", "room"),
-    "sneeze": ("room",),
-    "ask": (),
+SPOTS = ("left", "mid", "right")  # keep equal to SPOTS in steamer.py
+THINGS = ("clock", "watch", "prints", "door", "handle", "log", "shout")  # drawn by steamer.py
+CHOICES = {  # the keys of an action that take one of a fixed list
+    "who": LETTERS,
+    "room": ROOMS,
+    "spot": SPOTS,
+    "what": THINGS,
+    "shoe": ("flat", "heel"),
+    "ink": ("blue", "brown"),
+    "act": ("wave", "stand", "think", "point", "shrug", "mirror", "sleep"),
+}
+ACTIONS = {  # what can be acted out in the cutaway steamer: the keys needed, and the keys allowed
+    "light": (("room",), ()),
+    "absent": (("who", "room"), ()),
+    "sneeze": (("room",), ()),
+    "ask": ((), ("room",)),
+    "person": (("who", "room", "spot"), ("says", "shoe", "ink", "act")),
+    "thing": (("what", "room"), ()),
+    "tag": (("room", "text"), ()),
+    "keys": ((), ()),
 }
 MARK_COST, BADGE_COST, LETTER_COST = 190.0, 90.0, 22.0  # drawing time, as pixels of line
 
@@ -47,19 +62,21 @@ class Round:
     hints: tuple[tuple[dict, ...], tuple[dict, ...]]
     reveal: tuple[Step, ...]
     ask: str
+    answer: str  # the row of the case board
 
 
 def plain(word: str) -> str:
     return word.strip(".,?!'\"").lower()
 
 
-def _acted(reader: ObjectReader, say: str) -> dict:
+def _acted(reader: ObjectReader, value: dict, say: str) -> dict:
     do = reader.choice("do", tuple(ACTIONS))
     action = {"do": do, "on": reader.text("on")}
     if action["on"] not in map(plain, say.split()):
         raise PackError(f"{reader.path}.on", "is not a word of the spoken line")
-    for key in ACTIONS[do]:
-        action[key] = reader.choice(key, LETTERS if key == "who" else ROOMS)
+    needed, allowed = ACTIONS[do]
+    for key in (*needed, *(key for key in allowed if key in value)):
+        action[key] = reader.choice(key, CHOICES[key]) if key in CHOICES else reader.text(key)
     reader.finish()
     return action
 
@@ -117,9 +134,11 @@ def parse_round(text: str) -> Round:
     technique = root.object("technique")
     bubble = root.object("bubble")
     premise, reveal = [], []
-    for reader in _some(root, "premise"):
+    for i, reader in enumerate(_some(root, "premise")):
         say = reader.text("say")
-        acted = tuple(_acted(action, say) for action in _some(reader, "acted"))
+        readers = _some(reader, "acted")
+        values = data["premise"][i]["acted"]
+        acted = tuple(_acted(item, v, say) for v, item in zip(values, readers, strict=True))
         premise.append(Step(say, card=reader.text("card"), acted=acted))
         reader.finish()
     for i, reader in enumerate(_some(root, "reveal")):
@@ -129,7 +148,7 @@ def parse_round(text: str) -> Round:
     result = Round(
         number=root.integer("round", minimum=1, maximum=6),
         technique=technique.text("name"),
-        formal=technique.text("formal"),
+        formal=technique.text("formal", allow_empty=True),  # round 1 has none
         lead_in=root.text("lead_in"),
         premise=tuple(premise),
         send_off=root.text("send_off"),
@@ -139,7 +158,8 @@ def parse_round(text: str) -> Round:
             _drawings(bubble, data["bubble"], "hint2"),
         ),
         reveal=tuple(reveal),
-        ask=root.text("ask"),
+        ask=root.text("ask") if "ask" in data else "",
+        answer=root.text("answer"),
     )
     for reader in (root, technique, bubble):
         reader.finish()

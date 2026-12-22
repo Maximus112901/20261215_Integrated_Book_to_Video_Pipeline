@@ -8,7 +8,9 @@ nothing else is changed. The brief is the source of the story's words.
 - The owner saw the first round 6 clip: "looks good so far but maybe before we write the full list, we
   animate the scenario and sub scenarios also?" Done for round 6: each clue is acted out in the cutaway
   steamer before the full list appears. Read as applying to rounds 1-5 too; not confirmed.
-- The owner has **not** yet commented on the acted version and has **not** said go. The stop stays.
+- **Go for stage 2 onwards** (2026-12-22, after the acted round 6 clip was called "looks good so far"):
+  rounds 1-5, lineup, accusation, toolkit recap, cold open and full render are built. The stage 1
+  stop below is lifted.
 - Open: the title; cast likeness approval (all suspects are placeholders); the steamer picture (the
   cutaway is code-drawn, so it may not be needed for the clue scenes); a clue list during the pause.
 - The stage 1 report said phone size (360 px): grid marks and badges clear, place names small, the names

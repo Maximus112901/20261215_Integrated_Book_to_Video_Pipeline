@@ -1,22 +1,24 @@
 """Panels drawn over the finished picture, fixed on screen to the right of the detective.
 
 A storyboard scene lists them under `overlay`: {"kind": name, "at": seconds, "until": seconds, ...}.
-  card     a text card: either `lines` as [[time, text], ...], or a `headline` with a `small` line under it
+  card     a text card: either `lines` as [[time, text], ...], or a `headline` with an optional `small` line
   strip    the suspects side by side with their letter badges
   ship     the steamer cut open, where the suspects act out the clues (see steamer.py)
   bubble   the thinking pause: a thought bubble whose scratch paper fills in, with a ring timer round it
   paper    the same scratch paper without the bubble, for the answer
+  board    the case board: the answers of the solved rounds
+  verdict  the dark stage with a spotlight on the culprit
 The text keeps clear of the safe zone of config/video.toml (72 px margin, clear corners on the right).
 """
-import functools
 import math
 
 import skia
 
 from .character import draw_character, make
-from .fx import _back, _out
+from .fit import fit
+from .fx import _back, _out, _u
 from .gridcard import EDGE, INK_COL, PAPER, draw_ring
-from .paint import fill, ink, rrect, stroke
+from .paint import ellipse, fill, ink, path_poly, rrect, stroke
 from .steamer import ship
 from .strokes import draw_badge, draw_strokes
 from .text import draw_text, text_width
@@ -24,7 +26,6 @@ from .text import draw_text, text_width
 BOX = (610.0, 80.0, 1230.0, 780.0)              # the panel: x, y, width, height
 PAPER_AT, PAPER_SIZE = (655.0, 124.0), (1140.0, 692.0)
 OPEN_S, CLOSE_S = 0.35, 0.3
-SIZES = range(64, 29, -2)                       # card text: the largest that fits
 
 
 def _pop(t, at, until, ease=_back):
@@ -40,28 +41,6 @@ def _scale_about(cv, k, x, y):
     cv.translate(-x, -y)
 
 
-def _wrap(text, size, width):
-    lines = ['']
-    for word in text.split():
-        longer = (lines[-1] + ' ' + word).strip()
-        if text_width(longer, size) <= width or not lines[-1]:
-            lines[-1] = longer
-        else:
-            lines.append(word)
-    return lines
-
-
-@functools.lru_cache(maxsize=32)              # the same card is drawn on hundreds of frames
-def _fit(texts, width, height):
-    """The largest text size whose wrapped lines fit the box, the wrapped lines and their height."""
-    for size in SIZES:
-        blocks = [_wrap(text, size, width) for text in texts]
-        tall = sum(len(block) for block in blocks) * size * 1.22 + (len(blocks) - 1) * size * 0.4
-        if tall <= height and all(text_width(line, size) <= width for block in blocks for line in block):
-            return size, blocks, tall
-    raise ValueError('the card text does not fit its box: shorten it')
-
-
 def _sheet(cv, x, y, w, h):
     cv.drawPath(rrect(x, y, w, h, 28), fill(PAPER))
     cv.drawPath(rrect(x, y, w, h, 28), stroke(EDGE, 7))
@@ -70,11 +49,16 @@ def _sheet(cv, x, y, w, h):
 def _name_card(cv, item, x, w):
     y, h = 280.0, 380.0
     _sheet(cv, x, y, w, h)
-    size = 150
-    while text_width(item['headline'], size) > w - 100:
-        size -= 4
-    draw_text(cv, item['headline'], x + w / 2, y + 205, size, '#a8323c')
-    draw_text(cv, item['small'], x + w / 2, y + 300, 54, INK_COL)
+    size, blocks, tall = fit((item['headline'],), w - 100, 220, range(150, 49, -4))
+    small = item.get('small', '')
+    baseline = y + ((h - (90 if small else 0)) - tall) / 2 + size * 0.95
+    for line in blocks[0]:
+        draw_text(cv, line, x + w / 2, baseline, size, '#a8323c')
+        baseline += size * 1.22
+    if small:
+        size, blocks, _ = fit((small,), w - 80, 100, range(54, 27, -2))
+        for i, line in enumerate(blocks[0]):
+            draw_text(cv, line, x + w / 2, y + h - 40 - (len(blocks[0]) - 1 - i) * size * 1.2, size, INK_COL)
 
 
 def card(cv, t, item, head):
@@ -84,7 +68,7 @@ def card(cv, t, item, head):
         _name_card(cv, item, x, w)
         return
     _sheet(cv, x, y, w, h)
-    size, blocks, tall = _fit(tuple(text for _, text in item['lines']), w - 90, h - 70)
+    size, blocks, tall = fit(tuple(text for _, text in item['lines']), w - 90, h - 70)
     baseline = y + (h - tall) / 2 + size * 0.92
     for (at, _), block in zip(item['lines'], blocks):
         u = max(0.0, min(1.0, (t - at) / 0.3))
@@ -101,6 +85,15 @@ def card(cv, t, item, head):
 def strip(cv, t, item, head):
     x, _, w, _ = BOX
     gap, top, tall = 20.0, 180.0, 440.0
+    ring = item.get('ring')
+    if ring and t >= ring['at']:
+        frame = rrect(x - 18, top - 24, w + 36, tall + 156, 36)
+        cv.drawPath(frame, fill('#1b1230', 0.7))
+        draw_ring(cv, frame, ring['at'], ring['dur'], t, 18)
+        left = max(0, math.ceil(ring['at'] + ring['dur'] - t))
+        cv.drawCircle(x + w / 2, top - 70, 54, fill('#f7f4ff'))
+        cv.drawCircle(x + w / 2, top - 70, 54, ink(7))
+        draw_text(cv, str(left), x + w / 2, top - 46, 68, INK_COL)
     wide = (w - gap * 3) / 4
     for i, who in enumerate(item['suspects']):
         left = x + i * (wide + gap)
@@ -119,6 +112,51 @@ def strip(cv, t, item, head):
         draw_text(cv, who['name'], left + wide / 2, top + tall + 60, 40, '#fff3d6')
         draw_text(cv, who['role'], left + wide / 2, top + tall + 98, 28, '#e8d9b8')
         cv.restore()
+
+
+def board(cv, t, item, head):
+    """The case board: one row a round, ticked as the rounds are solved."""
+    x, y, w, h = BOX
+    _scale_about(cv, _pop(t, item['at'], item['until']), x + w / 2, y + h / 2)
+    _sheet(cv, x, y, w, h)
+    draw_text(cv, 'Case board', x + w / 2, y + 82, 58, '#a8323c')
+    for i, row in enumerate(item['rows']):
+        top = y + 112 + i * 108
+        cv.drawLine(x + 30, top, x + w - 30, top, stroke(EDGE, 3))
+        draw_text(cv, str(i + 1), x + 58, top + 68, 52, INK_COL)
+        done = i < item['done'] and not (i == item.get('new') and t < item['tick_at'])
+        if not done:
+            draw_text(cv, row['technique'], x + 110, top + 66, 36, '#9a8f82', align='left')
+            continue
+        size, blocks, tall = fit((row['answer'],), w - 220, 92, range(44, 25, -2))
+        for j, line in enumerate(blocks[0]):
+            draw_text(cv, line, x + 110, top + 54 - tall / 2 + size * 0.95 + j * size * 1.22, size, INK_COL,
+                      align='left')
+        tick = {'tick': [x + w - 70, top + 56], 'at': item['tick_at'] if i == item.get('new') else 0.0,
+                'dur': 0.35 if i == item.get('new') else 0.0}
+        draw_strokes(cv, [tick], t)
+
+
+def verdict(cv, t, item, head):
+    """The dark stage with one spotlight on the culprit."""
+    who = item['suspect']
+    fade = min(1.0, _u(t, item['at'], 0.4), _u(item['until'], t, 0.3))
+    layer = skia.Paint()
+    layer.setAlphaf(fade)
+    cv.saveLayer(None, layer)
+    cv.drawRect(skia.Rect.MakeWH(1920, 1080), fill('#06040f', 0.93))
+    beam = path_poly([(900, -20), (1020, -20), (1350, 910), (570, 910)])
+    cv.drawPath(beam, fill('#fff3c4', 0.20))
+    cv.drawPath(ellipse(960, 905, 390, 62), fill('#fff3c4', 0.34))
+    draw_character(cv, make(who['type'], face=0.0, pose='shrug', expr='shocked', **who['look']),
+                   960, 900, 1.35, t, 'interior')
+    k = max(0.01, _back(_u(t, item['at'] + 0.35, 0.35)))
+    cv.save()
+    _scale_about(cv, k, 1480, 420)
+    draw_badge(cv, who['letter'], 1480, 360, 120, who['colour'])
+    draw_text(cv, who['name'], 1480, 570, 80, '#fff3d6')
+    cv.restore()
+    cv.restore()
 
 
 def _pencil(cv, x, y):
@@ -146,7 +184,7 @@ def _scratch_paper(cv, t, item):
     note = item.get('note')
     noted = note is not None and t < note['until']
     if noted:
-        size, blocks, _ = _fit((note['text'],), PAPER_SIZE[0] - 160, 300)
+        size, blocks, _ = fit((note['text'],), PAPER_SIZE[0] - 160, 300)
         layer = skia.Paint()
         layer.setAlphaf(min(1.0, (note['until'] - t) / 0.4))
         cv.saveLayer(None, layer)
@@ -183,7 +221,7 @@ def bubble(cv, t, item, head):
     _scratch_paper(cv, t, item)
 
 
-KINDS = {f.__name__: f for f in (card, strip, bubble, paper, ship)}
+KINDS = {f.__name__: f for f in (card, strip, bubble, paper, board, ship, verdict)}
 
 
 def draw_overlays(cv, items, t, head=None):

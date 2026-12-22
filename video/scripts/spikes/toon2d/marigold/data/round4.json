@@ -1,0 +1,339 @@
+{
+  "round": 4,
+  "technique": {
+    "name": "Pair them up",
+    "formal": "Gauss pairing"
+  },
+  "lead_in": "Clue four.",
+  "premise": [
+    {
+      "say": "The purser's board holds spare keys numbered one to twelve.",
+      "card": "The purser's board holds spare keys numbered 1 to 12.",
+      "acted": [
+        {
+          "do": "keys",
+          "on": "board"
+        }
+      ]
+    },
+    {
+      "say": "One is missing.",
+      "card": "One is missing.",
+      "acted": [
+        {
+          "do": "keys",
+          "on": "missing"
+        }
+      ]
+    },
+    {
+      "say": "The keys still on the board add up to seventy.",
+      "card": "The keys still on the board add up to 70.",
+      "acted": [
+        {
+          "do": "keys",
+          "on": "keys"
+        }
+      ]
+    },
+    {
+      "say": "Which key is gone?",
+      "card": "Which key is gone?",
+      "acted": [
+        {
+          "do": "keys",
+          "on": "which"
+        }
+      ]
+    }
+  ],
+  "send_off": "Pause, and work it out.",
+  "bubble": {
+    "note": "Your turn. Pause and compare with a friend.",
+    "hint1": [
+      {
+        "text": "1",
+        "x": 46,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "2",
+        "x": 138,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "3",
+        "x": 230,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "4",
+        "x": 322,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "5",
+        "x": 414,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "6",
+        "x": 506,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "7",
+        "x": 598,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "8",
+        "x": 690,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "9",
+        "x": 782,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "10",
+        "x": 864,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "11",
+        "x": 956,
+        "y": 390,
+        "size": 46
+      },
+      {
+        "text": "12",
+        "x": 1048,
+        "y": 390,
+        "size": 46
+      }
+    ],
+    "hint2": [
+      {
+        "line": [
+          [
+            60,
+            336
+          ],
+          [
+            70,
+            282
+          ],
+          [
+            99,
+            230
+          ],
+          [
+            145,
+            183
+          ],
+          [
+            208,
+            141
+          ],
+          [
+            285,
+            107
+          ],
+          [
+            372,
+            81
+          ],
+          [
+            467,
+            65
+          ],
+          [
+            566,
+            60
+          ],
+          [
+            665,
+            65
+          ],
+          [
+            760,
+            81
+          ],
+          [
+            847,
+            107
+          ],
+          [
+            924,
+            141
+          ],
+          [
+            987,
+            183
+          ],
+          [
+            1033,
+            230
+          ],
+          [
+            1062,
+            282
+          ],
+          [
+            1072,
+            336
+          ]
+        ]
+      },
+      {
+        "text": "13",
+        "x": 540,
+        "y": 120,
+        "size": 50
+      },
+      {
+        "line": [
+          [
+            152,
+            336
+          ],
+          [
+            160,
+            302
+          ],
+          [
+            184,
+            269
+          ],
+          [
+            222,
+            238
+          ],
+          [
+            273,
+            212
+          ],
+          [
+            336,
+            190
+          ],
+          [
+            408,
+            173
+          ],
+          [
+            485,
+            163
+          ],
+          [
+            566,
+            160
+          ],
+          [
+            647,
+            163
+          ],
+          [
+            724,
+            173
+          ],
+          [
+            796,
+            190
+          ],
+          [
+            859,
+            212
+          ],
+          [
+            910,
+            238
+          ],
+          [
+            948,
+            269
+          ],
+          [
+            972,
+            302
+          ],
+          [
+            980,
+            336
+          ]
+        ]
+      },
+      {
+        "text": "13",
+        "x": 540,
+        "y": 220,
+        "size": 50
+      }
+    ]
+  },
+  "reveal": [
+    {
+      "say": "Pair the ends: six pairs of thirteen is seventy-eight.",
+      "draw": [
+        {
+          "text": "6 pairs x 13 = 78",
+          "x": 290,
+          "y": 525,
+          "size": 60
+        }
+      ]
+    },
+    {
+      "say": "Seventy-eight minus seventy is eight.",
+      "draw": [
+        {
+          "text": "78 - 70 = 8",
+          "x": 370,
+          "y": 600,
+          "size": 66
+        }
+      ]
+    },
+    {
+      "say": "Key eight is the spare pilot-house key.",
+      "draw": [
+        {
+          "tick": [
+            704,
+            430
+          ]
+        },
+        {
+          "text": "key 8: pilot house",
+          "x": 60,
+          "y": 668,
+          "size": 44
+        }
+      ]
+    },
+    {
+      "say": "It turns up in the infirmary cabinet, open to anyone, so Barnaby or the doctor. I do hate when a cabinet talks.",
+      "draw": [
+        {
+          "text": "infirmary: B or C",
+          "x": 660,
+          "y": 668,
+          "size": 44
+        }
+      ]
+    }
+  ],
+  "answer": "Key 8, in the infirmary: B or C"
+}

@@ -93,5 +93,6 @@
       "draw": [{"cross": [705, 206]}, {"tick": [535, 206]}]
     }
   ],
-  "ask": "A, B, C or D?"
+  "ask": "A, B, C or D?",
+  "answer": "Dr. Frost: pilot house. Odette: saloon"
 }

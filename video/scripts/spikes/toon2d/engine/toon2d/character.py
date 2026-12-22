@@ -70,6 +70,7 @@ EXPRESSIONS = {
     'sad':      ('dot',    (-20, 20, 2),                'frown',     (0, 0.5)),
     'sly':      ('half',   (6, -14, 0),                 'smirk',     (0.7, 0)),
     'happy':    ('dot',    (-6, 6, 6),                  'smile',     (0, 0)),
+    'asleep':   ('happy',  (0, 0, -2),                  'o',         (0, 0)),
     'deadpan':  ('half',   (0, 0, -2),                  'line',      (0, 0)),
 }
 

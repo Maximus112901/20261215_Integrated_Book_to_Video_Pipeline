@@ -1,0 +1,248 @@
+{
+  "round": 5,
+  "technique": {
+    "name": "Valid, or just similar?",
+    "formal": "modus tollens vs affirming the consequent"
+  },
+  "lead_in": "Clue five.",
+  "premise": [
+    {
+      "say": "The ink smudge on the door handle is blue-black.",
+      "card": "The ink smudge on the door handle is blue-black.",
+      "acted": [
+        {
+          "do": "thing",
+          "on": "smudge",
+          "what": "handle",
+          "room": "pilot"
+        },
+        {
+          "do": "tag",
+          "on": "blue-black",
+          "room": "pilot",
+          "text": "blue-black"
+        }
+      ]
+    },
+    {
+      "say": "Barnaby's pen writes brown-black.",
+      "card": "Barnaby's pen writes brown-black.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "barnaby's",
+          "who": "B",
+          "room": "boiler",
+          "spot": "left",
+          "ink": "brown",
+          "says": "My pen: brown-black."
+        }
+      ]
+    },
+    {
+      "say": "The infirmary pen writes blue-black,",
+      "card": "The infirmary pen writes blue-black,",
+      "acted": [
+        {
+          "do": "person",
+          "on": "infirmary",
+          "who": "C",
+          "room": "infirmary",
+          "spot": "left",
+          "ink": "blue",
+          "says": "This pen: blue-black."
+        }
+      ]
+    },
+    {
+      "say": "and so does the pen at the saloon writing desk.",
+      "card": "and so does the pen at the saloon writing desk.",
+      "acted": [
+        {
+          "do": "person",
+          "on": "saloon",
+          "who": "A",
+          "room": "saloon",
+          "spot": "left",
+          "ink": "blue",
+          "says": "This one too."
+        }
+      ]
+    },
+    {
+      "say": "Which conclusion is justified? A, the smudge was not made by Barnaby's pen. Or B, it was made by the infirmary pen?",
+      "card": "Which conclusion is justified: (a) the smudge was not made by Barnaby's pen, or (b) it was made by the infirmary pen?",
+      "acted": [
+        {
+          "do": "ask",
+          "on": "which"
+        }
+      ]
+    }
+  ],
+  "send_off": "Pause, and work it out.",
+  "bubble": {
+    "note": "Your turn. Pause and compare with a friend.",
+    "hint1": [
+      {
+        "text": "If Barnaby's pen",
+        "x": 40,
+        "y": 160,
+        "size": 50
+      },
+      {
+        "line": [
+          [
+            540,
+            142
+          ],
+          [
+            660,
+            142
+          ]
+        ]
+      },
+      {
+        "line": [
+          [
+            637,
+            130
+          ],
+          [
+            660,
+            142
+          ],
+          [
+            637,
+            154
+          ]
+        ]
+      },
+      {
+        "text": "brown-black",
+        "x": 690,
+        "y": 160,
+        "size": 50
+      },
+      {
+        "text": "If infirmary pen",
+        "x": 40,
+        "y": 320,
+        "size": 50
+      },
+      {
+        "line": [
+          [
+            540,
+            302
+          ],
+          [
+            660,
+            302
+          ]
+        ]
+      },
+      {
+        "line": [
+          [
+            637,
+            290
+          ],
+          [
+            660,
+            302
+          ],
+          [
+            637,
+            314
+          ]
+        ]
+      },
+      {
+        "text": "blue-black",
+        "x": 690,
+        "y": 320,
+        "size": 50
+      }
+    ],
+    "hint2": [
+      {
+        "tick": [
+          1092,
+          140
+        ]
+      },
+      {
+        "text": "?",
+        "x": 1050,
+        "y": 340,
+        "size": 90
+      }
+    ]
+  },
+  "reveal": [
+    {
+      "say": "If Barnaby's pen made it, it would be brown-black.",
+      "draw": [
+        {
+          "line": [
+            [
+              690,
+              180
+            ],
+            [
+              990,
+              180
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "say": "It is blue-black, so it was not his.",
+      "draw": [
+        {
+          "text": "(a) not Barnaby's pen",
+          "x": 40,
+          "y": 460,
+          "size": 58
+        },
+        {
+          "tick": [
+            840,
+            440
+          ]
+        }
+      ]
+    },
+    {
+      "say": "B does not follow: the saloon pen is blue-black too.",
+      "draw": [
+        {
+          "text": "saloon pen: blue-black too",
+          "x": 40,
+          "y": 570,
+          "size": 52
+        },
+        {
+          "cross": [
+            840,
+            550
+          ]
+        }
+      ]
+    },
+    {
+      "say": "Looks like is not the same as is.",
+      "draw": [
+        {
+          "text": "looks like is not is",
+          "x": 40,
+          "y": 660,
+          "size": 52
+        }
+      ]
+    }
+  ],
+  "answer": "Not Barnaby's pen"
+}
