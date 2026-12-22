@@ -10,7 +10,8 @@
      "do": "show",
      "on": "thirty",
      "what": "jar",
-     "text": "30 at 8:00"
+     "text": "30 at 8:00",
+     "count": 30
     }
    ]
   },
@@ -22,7 +23,8 @@
      "do": "show",
      "on": "quarter",
      "what": "jar",
-     "text": "1 every 15 minutes"
+     "text": "1 every 15 minutes",
+     "count": 30
     }
    ]
   },
@@ -34,7 +36,8 @@
      "do": "show",
      "on": "seventeen",
      "what": "jar",
-     "text": "17 left"
+     "text": "17 left",
+     "count": 17
     }
    ]
   }

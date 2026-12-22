@@ -5,10 +5,8 @@ The words are the approved story's (STORY.md).
 
 from pathlib import Path
 
-from make_clip import BLANK, DETECTIVE, Voice, act, board_panel, scene
-from round_file import Board, plain
-
-CULPRIT = "A"
+from make_clip import BLANK, DETECTIVE, Voice, act, board_panel, scene, word_slot
+from round_file import Board
 
 LINEUP = (  # letter, spoken line, the note under the suspect
     ("A", "A, Odette. She sings here every night.", "ship slippers"),
@@ -27,10 +25,6 @@ def _span(name: str, first: object, end: float, plate: Path, acts: list, panels:
     )  # fmt: skip
 
 
-def _word_at(line, word: str) -> float:
-    return next(slot["start"] for slot in line.slots if plain(slot["word"]) == word)
-
-
 def opening(suspects: list[dict], voice: Voice, plate: Path):
     hello = voice.say("I'm Auburn Curls, and somebody here is fibbing.", 0.6)
     dinner = voice.say(
@@ -40,8 +34,8 @@ def opening(suspects: list[dict], voice: Voice, plate: Path):
     )
     never = voice.say("He never signed. Six puzzles, and every clue you need is on screen.", 1.0)
     end = voice.cursor
-    sold_at = round(_word_at(dinner, "sold") - 0.2, 3)
-    six_at = round(_word_at(never, "six") - 0.2, 3)
+    sold_at = round(word_slot(dinner, "sold")["start"] - 0.2, 3)
+    six_at = round(word_slot(never, "six")["start"] - 0.2, 3)
     ship_at = round(dinner.start - 0.3, 3)
     ship = {
         "kind": "ship", "at": ship_at, "until": six_at, "suspects": suspects,
@@ -88,7 +82,7 @@ def ending(board: Board, suspects: list[dict], voice: Voice, plate: Path):
     prompt = voice.say("Which puzzle nearly caught you? Tell me in the comments.", 0.8)
     sign_off = voice.say("Case closed. Mind how you go, detective.", 2.5)
     end = voice.cursor + 1.0
-    culprit = next(who for who in suspects if who["letter"] == CULPRIT)
+    culprit = next(who for who in suspects if board.placed.get(who["letter"]) == "pilot")
     board_at = round(prompt.start - 0.2, 3)
     panels = [
         {"kind": "verdict", "at": motive.start, "until": board_at, "suspect": culprit},

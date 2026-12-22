@@ -14,22 +14,13 @@ PAPER_W, PAPER_H = 1140, 692  # keep equal to PAPER_SIZE in engine/toon2d/overla
 PAUSE_S = 20.0
 LETTERS = ("A", "B", "C", "D")
 ROOMS = ("saloon", "infirmary", "boiler", "pilot")  # keep equal to ROOMS in steamer.py
-SPOTS = ("left", "mid", "right")  # keep equal to SPOTS in steamer.py
-EXTRAS = ("pike", "captain")  # keep equal to EXTRAS in steamer.py
 PROPS = ("clock", "watch", "lid", "log", "river", "stair", "tin", "print", "soles", "jar", "paper")
 SOLES = ("print", "ship", "frost")  # keep equal to SOLES in engine/toon2d/strokes.py
-CHOICES = {  # the keys of an action that take one of a fixed list
-    "who": LETTERS,
-    "room": ROOMS,
-    "spot": SPOTS,
-    "what": PROPS,
-}
+CHOICES = {"room": ROOMS, "what": PROPS}  # the keys of an action that take one of a fixed list
 ACTIONS = {  # what can be acted out in the cutaway steamer: the keys needed, and the keys allowed
     "light": (("room",), ()),
     "ask": ((), ("room",)),
-    "person": (("who", "room", "spot"), ("says",)),
-    "extra": (("who", "room", "spot"), ("says",)),
-    "show": (("what",), ("text",)),  # a large picture of one thing, over the ship
+    "show": (("what",), ("text", "count")),  # a large picture of one thing, over the ship
 }
 MARK_COST, BADGE_COST, LETTER_COST = 190.0, 90.0, 22.0  # drawing time, as pixels of line
 
@@ -77,10 +68,12 @@ def _acted(reader: ObjectReader, value: dict, say: str) -> dict:
         raise PackError(f"{reader.path}.on", "is not a word of the spoken line")
     needed, allowed = ACTIONS[do]
     for key in (*needed, *(key for key in allowed if key in value)):
-        if key == "who" and do == "extra":
-            action[key] = reader.choice(key, EXTRAS)
+        if key == "count":
+            action[key] = reader.integer(key, minimum=1, maximum=30)
         else:
             action[key] = reader.choice(key, CHOICES[key]) if key in CHOICES else reader.text(key)
+    if action.get("what") == "jar" and "count" not in action:
+        raise PackError(f"{reader.path}.count", "is needed to draw the jar")
     reader.finish()
     return action
 
@@ -170,18 +163,17 @@ def parse_round(text: str) -> Round:
         reader.finish()
     board = root.object("board")
     state = data["board"]
-    cleared = state.get("cleared") if isinstance(state, dict) else None
-    if not isinstance(cleared, list) or any(who not in LETTERS for who in cleared):
+    cleared = board.texts("cleared")
+    if any(who not in LETTERS for who in cleared):
         raise PackError("$.board.cleared", "expected a list of suspect letters")
-    board.texts("cleared")
     result = Round(
         number=root.integer("round", minimum=1, maximum=6),
-        lead_in=root.text("lead_in") if "lead_in" in data else "",
+        lead_in=root.optional_text("lead_in") or "",
         premise=tuple(premise),
         send_off=root.text("send_off"),
         picture=_drawings(root, data, "picture"),
         reveal=tuple(reveal),
-        bridge=root.text("bridge") if "bridge" in data else "",
+        bridge=root.optional_text("bridge") or "",
         board=Board(
             time=board.text("time"),
             cleared=tuple(cleared),

@@ -11,6 +11,7 @@ import importlib.util
 import json
 import sys
 import wave
+from dataclasses import asdict
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,6 @@ FPS = 30
 LEAD_IN_S = 0.6
 CLUE_GAP_S = 0.75  # after an acted clue, so that it can be read
 BUBBLE_GAP_S = 1.6  # from the last clue to "Pause, and compare": the bubble opens with the clues
-LEAD_S = 0.45  # a figure enters a room this long before it is named
 PAUSE_LEAD_S = 0.15  # from the last spoken word to the start of the pause
 CLOSE_S = 0.3  # the bubble closes after the full pause, before anyone speaks
 ANSWER_S = 1.8  # the finished answer stays up before the case board
@@ -126,6 +126,10 @@ def scene(name: str, first_word: int, start: float, end: float, plate: Path, **p
     }  # fmt: skip
 
 
+def word_slot(line, word: str) -> dict:
+    return next(slot for slot in line.slots if plain(slot["word"]) == word)
+
+
 def acted_out(round_: Round, premise: list, start: float, end: float, suspects: list) -> dict:
     """The clues as scenes in the cutaway steamer. Every action hangs on a spoken word."""
     views, events = [{"room": "all", "at": start}], []
@@ -133,9 +137,8 @@ def acted_out(round_: Round, premise: list, start: float, end: float, suspects: 
         line_end = premise[i + 1].start - 0.1 if i + 1 < len(premise) else end
         clue = []
         for action in step.acted:
-            word = next(slot for slot in line.slots if plain(slot["word"]) == action["on"])
-            lead = LEAD_S if action["do"] in ("person", "extra") else 0.0
-            clue.append({**action, "at": round(max(start, word["start"] - lead), 3)})
+            at = word_slot(line, action["on"])["start"]
+            clue.append({**action, "at": round(max(start, at), 3)})
         if clue[0]["do"] != "ask":  # the first figure or thing is there for the whole line
             clue[0]["at"] = round(max(start, line.start - 0.05), 3)
         # One room: go close. Several rooms in one sentence, or a large picture: stay wide.
@@ -147,7 +150,9 @@ def acted_out(round_: Round, premise: list, start: float, end: float, suspects: 
             event["until"] = line_end
             previous = events[-1] if events else {}
             # one picture over two lines stays up: a second event would make it pop again
-            same = all(event.get(key) == previous.get(key) for key in ("do", "what", "text"))
+            same = all(
+                event.get(key) == previous.get(key) for key in ("do", "what", "text", "count")
+            )
             if event["do"] == "show" and same:
                 previous["until"] = line_end
             else:
@@ -166,12 +171,8 @@ BLANK = Board("?", (), {}, {})
 def board_panel(before: Board, state: Board, suspects: list, at: float, until: float) -> dict:
     """The case board; what differs from `before` pops in a moment after it opens."""
 
-    def plain_state(board: Board) -> dict:
-        return {"time": board.time, "cleared": list(board.cleared),
-                "placed": board.placed, "notes": board.notes}  # fmt: skip
-
     return {"kind": "case", "at": at, "until": until, "new_at": round(at + 0.6, 3),
-            "before": plain_state(before), "state": plain_state(state),
+            "before": asdict(before), "state": asdict(state),
             "suspects": suspects}  # fmt: skip
 
 
@@ -210,16 +211,14 @@ def build_round(round_: Round, before: Board, suspects, voice: Voice, plate: Pat
         overlay=panels,
     )  # fmt: skip
 
-    answer, paper_at = [], None
-    for line, step in zip(reveal, round_.reveal, strict=True):
-        if not step.draw:
-            continue
-        paper_at = line.start if paper_at is None else paper_at
+    drawn = [(line, step) for line, step in zip(reveal, round_.reveal, strict=True) if step.draw]
+    paper_at, answer = drawn[0][0].start, []
+    for line, step in drawn:
         began = line.start + (line.end - line.start) * 0.2
         answer.extend(with_colours(scheduled(step.draw, began, line.end), suspects))
     end = voice.cursor + 1.0
     board_at = round(bridge.start - 0.2, 3) if bridge else end + 5
-    panels = [{"kind": "paper", "at": paper_at, "until": min(board_at, end + 5) - 0.1,
+    panels = [{"kind": "paper", "at": paper_at, "until": board_at - 0.1,
                "draw": answer}]  # fmt: skip
     cues = [(ship_at, "page"), (bubble_at, "page"), (paper_at - 0.1, "page")]
     acts = [
@@ -269,7 +268,7 @@ def main(project: str, only: int | None = None) -> None:
         add("The suspects", finale.lineup(suspects, voice, plate))
     for round_ in rounds if only is None else [rounds[only - 1]]:
         built = build_round(round_, before[round_.number - 1], suspects, voice, plate)
-        add("Who did it?" if round_.number == 6 else f"Clue {round_.number}", built)
+        add(f"Clue {round_.number}" if round_.bridge else "Who did it?", built)
     if only is None:
         add("Case closed", finale.ending(rounds[-1].board, suspects, voice, plate))
 

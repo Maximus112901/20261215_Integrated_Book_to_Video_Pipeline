@@ -14,13 +14,13 @@ import math
 import skia
 
 from .character import draw_character, make
-from .fit import fit
+from .fit import centred, fit
 from .fx import _back, _out, _u
 from .gridcard import EDGE, INK_COL, PAPER, draw_ring
 from .paint import ellipse, fill, ink, path_poly, rrect, stroke
 from .steamer import ship
 from .strokes import draw_badge, draw_strokes
-from .text import draw_text, text_width
+from .text import draw_text
 
 BOX = (610.0, 80.0, 1230.0, 780.0)              # the panel: x, y, width, height
 PAPER_AT, PAPER_SIZE = (655.0, 124.0), (1140.0, 692.0)
@@ -48,15 +48,6 @@ def _sheet(cv, x, y, w, h):
 def strip(cv, t, item, head):
     x, _, w, _ = BOX
     gap, top, tall = 20.0, 180.0, 440.0
-    ring = item.get('ring')
-    if ring and t >= ring['at']:
-        frame = rrect(x - 18, top - 24, w + 36, tall + 156, 36)
-        cv.drawPath(frame, fill('#1b1230', 0.7))
-        draw_ring(cv, frame, ring['at'], ring['dur'], t, 18)
-        left = max(0, math.ceil(ring['at'] + ring['dur'] - t))
-        cv.drawCircle(x + w / 2, top - 70, 54, fill('#f7f4ff'))
-        cv.drawCircle(x + w / 2, top - 70, 54, ink(7))
-        draw_text(cv, str(left), x + w / 2, top - 46, 68, INK_COL)
     wide = (w - gap * 3) / 4
     for i, who in enumerate(item['suspects']):
         left = x + i * (wide + gap)
@@ -81,10 +72,7 @@ def strip(cv, t, item, head):
                 _scale_about(cv, _pop(t, note['at'], item['until']), left + wide / 2, top + tall + 190)
                 cv.drawPath(rrect(left, top + tall + 126, wide, 128, 18), fill('#ffd84a'))
                 cv.drawPath(rrect(left, top + tall + 126, wide, 128, 18), ink(5))
-                size, blocks, tall_text = fit((note['text'],), wide - 24, 116, range(34, 23, -2))
-                for j, line in enumerate(blocks[0]):
-                    draw_text(cv, line, left + wide / 2, top + tall + 190 - tall_text / 2 + size * 0.95 + j * size * 1.22,
-                              size, INK_COL)
+                centred(cv, note['text'], left + wide / 2, top + tall + 190, wide - 24, 116, INK_COL, range(34, 23, -2))
                 cv.restore()
 
 
@@ -116,7 +104,7 @@ def case(cv, t, item, head):
     wide, tall = (w - 90) / 2, 224.0
     for i, (room, label) in enumerate(CASE_ROOMS):
         left, top = x + 30 + (i % 2) * (wide + 30), y + 104 + (i // 2) * (tall + 14)
-        killer = now['placed'].get('A') == room == 'pilot'
+        killer = room == 'pilot' and room in now['placed'].values()  # only the killer is ever put there
         cv.drawPath(rrect(left, top, wide, tall, 14), fill('#ffd9d4' if killer else '#e9eefb'))
         cv.drawPath(rrect(left, top, wide, tall, 14), ink(5))
         draw_text(cv, label, left + 20, top + 48, 40, INK_COL, align='left')
@@ -136,13 +124,13 @@ def case(cv, t, item, head):
         draw_badge(cv, letter, cx, cy, 44, who['colour'])
         draw_text(cv, who['name'], cx + 60, cy + 4, 36, INK_COL, align='left')
         if out:
-            where = ' (on the bank)' if now['placed'].get(letter) == 'bank' else ''
+            on_bank = now['placed'].get(letter) == 'bank'
 
-            def mark(cx=cx, cy=cy, where=where):
+            def mark(cx=cx, cy=cy, on_bank=on_bank):
                 draw_text(cv, 'cleared', cx + 60, cy + 46, 34, '#1f8f4e', align='left')
                 draw_strokes(cv, [{'tick': [cx, cy + 74], 'at': 0.0, 'dur': 0.0}], t)
-                if where:
-                    draw_text(cv, where.strip(' ()'), cx + 60, cy + 82, 28, INK_COL, align='left')
+                if on_bank:
+                    draw_text(cv, 'on the bank', cx + 60, cy + 82, 28, INK_COL, align='left')
 
             fresh(letter not in before['cleared'], cx + 60, cy + 40, mark)
 

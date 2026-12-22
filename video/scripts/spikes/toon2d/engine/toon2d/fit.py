@@ -1,7 +1,7 @@
 """Card and speech text: wrap words to a width and pick the largest size that fits a box."""
 import functools
 
-from .text import text_width
+from .text import draw_text, text_width
 
 
 def wrap(text, size, width):
@@ -24,3 +24,10 @@ def fit(texts, width, height, sizes=range(64, 29, -2)):
         if tall <= height and all(text_width(line, size) <= width for block in blocks for line in block):
             return size, blocks, tall
     raise ValueError('the card text does not fit its box: shorten it')
+
+
+def centred(cv, words, x, y, width, height, colour, sizes=range(64, 27, -2)):
+    """Words at the largest size that fits, centred on (x, y)."""
+    size, blocks, tall = fit((words,), width, height, sizes)
+    for i, line in enumerate(blocks[0]):
+        draw_text(cv, line, x, y - tall / 2 + size * 0.95 + i * size * 1.22, size, colour)

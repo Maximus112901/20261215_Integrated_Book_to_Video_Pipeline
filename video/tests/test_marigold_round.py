@@ -106,6 +106,7 @@ def test_items_are_drawn_one_after_another_inside_their_time():
         lambda data: data["reveal"][1]["draw"].append({"sole": "boot", "x": 1, "y": 1}),
         lambda data: data["reveal"][1]["draw"].append({"sole": "ship", "x": 1, "y": 1, "flip": 1}),
         lambda data: data["board"].update(cleared=["E"]),
+        lambda data: data["premise"][2]["acted"][0].update(count=0),
         lambda data: data["board"]["placed"].update(A="galley"),
         lambda data: data["board"]["notes"].update(galley="x"),
         lambda data: data["board"].pop("time"),
@@ -130,7 +131,7 @@ def test_a_scene_does_not_depend_on_what_came_before_it():
             {"kind": "strip", "notes": [{"at": start + 2}]},
             {
                 "kind": "ship",
-                "events": [{"at": start + 1, "cross": start + 2}],
+                "events": [{"at": start + 1}],
                 "draw": [{"cross": [535, 206], "at": start + 5, "dur": 0.2}],
                 "ring": {"at": start + 6, "dur": 20},
             },

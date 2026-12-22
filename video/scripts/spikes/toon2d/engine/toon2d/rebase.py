@@ -6,7 +6,7 @@ its own.
 """
 
 NEVER = 1e8  # a default "until" that no rebase may touch
-TIMES = ('at', 'until', 'kick', 'from', 'tick_at', 'new_at', 'cross')   # a drawing's `cross` is [x, y], not a time
+TIMES = ('at', 'until', 'kick', 'from', 'new_at')
 
 
 def shifted(value, start):
