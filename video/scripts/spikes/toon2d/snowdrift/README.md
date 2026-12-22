@@ -24,9 +24,13 @@ measured loudness; it did not watch or listen.
 - 2026-12-22: render scene by scene and stitch, so one scene can change alone.
 - 2026-12-22: the one-image Gemini sheet is licensed for video (terms pages read that day; the use
   policy changes on 2027-01-05).
+- 2026-12-22: the pack's 12x12 video grids (they are "easy" and are not the printed pages); the cold
+  open joined to the front; no casebook mention, because this is a standalone case.
 
-Still open for the owner: whether to build the mini-games and hints or cut "a few games" from the
-opening; whether to drop the spoken clue that the evidence line repeats; the new spec lines and the
+Changed by the agent on 2026-12-22, for the owner to confirm: the opening no longer promises games
+and hints, which are not built.
+
+Still open for the owner: whether to build the mini-games and hints; whether to drop the spoken clue that the evidence line repeats; the new spec lines and the
 cold-open sheet; effect levels; whether the gags distract from the word search.
 
 ## The setup
@@ -96,6 +100,17 @@ $PY -m toon2d.scenes /tmp/snowdrift --only puzzle4,evidence4
 - Cold open (24 s, a separate file, about -26 LUFS against -16 for the main video):
   `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4`.
 - New unapproved text in the spec: `acts.reveal` and `pov_cold_open`.
+
+## Release kit
+
+From `video/`, after `toon2d.scenes` and `coldopen.py`:
+
+```bash
+$PY $T/snowdrift/release.py /tmp/snowdrift COLD.mp4 OUT
+```
+
+It writes the joined video, its captions, `upload.md` (titles, description, chapters, music credits,
+the owner's gates) and a thumbnail draft into `OUT`. It uploads nothing and clears nothing.
 
 ## Cloud environment
 
