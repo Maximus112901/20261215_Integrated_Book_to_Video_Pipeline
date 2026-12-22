@@ -255,10 +255,9 @@ def main(project: str, puzzle_limit: int = 10) -> None:
             talk_scene("solve", steps, poses, board_card(steps[0].start, "Let's solve it"))
         )
         verdict = say(spec["lines"]["verdict"], 1.6)
-        teaser = say(spec["lines"]["teaser_close"], 0.5)
         outro = say(spec["lines"]["outro"], 2.5)
-        cues.extend([(verdict.start, "page"), (teaser.start, "page")])
-        for scene in closing_scenes(verdict, teaser, outro, timings):
+        cues.extend([(verdict.start, "page"), (outro.start, "page")])
+        for scene in closing_scenes(verdict, outro, timings):
             stage(scene)
     # paper for each new board screen, then every mouth follows the voice
     cues.extend(

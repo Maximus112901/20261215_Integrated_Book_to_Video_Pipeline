@@ -235,7 +235,7 @@ def evidence_scene(number: int, line: Line, timings: list[dict]) -> Scene:
     return scene
 
 
-def closing_scenes(verdict: Line, teaser: Line, outro: Line, timings: list[dict]) -> list[Scene]:
+def closing_scenes(verdict: Line, outro: Line, timings: list[dict]) -> list[Scene]:
     """After the solving: the Colonel is caught out, and the train gets away at dawn."""
     caught = Scene("caught", verdict.first, "train_car", "golden", timings, {"room": "baggage"})
     caught.carriage()
@@ -258,7 +258,7 @@ def closing_scenes(verdict: Line, teaser: Line, outro: Line, timings: list[dict]
     caught.look(verdict.first, [620, 1500, 920])
     caught.look(verdict.word("Strike"), [640, 1490, 820])
 
-    away = Scene("departure", teaser.first, "snow_train", "golden", timings)
+    away = Scene("departure", outro.first, "snow_train", "golden", timings)
     away.fx("snow", z=8.0, n=60, size=3)
     away.fx("train_windows", z=0.99)
     away.cast = [
@@ -266,15 +266,13 @@ def closing_scenes(verdict: Line, teaser: Line, outro: Line, timings: list[dict]
         actor("Conductor", 620, 1600, z=0.9, face=-0.3, hold="lantern", expr="happy"),
         actor("Cook", 860, 1600, z=0.9, face=-0.3, expr="happy"),
     ]
-    away.act(teaser.start, "detective", x=150, dur=1.6)
-    away.act(teaser.start + 1.8, "detective", pose="think", expr="sly")
-    away.act(teaser.end, "Conductor", pose="wave", hold="")
-    away.act(outro.start, "detective", pose="wave", expr="happy", hop=36)
+    away.act(outro.start, "detective", x=150, dur=1.2)
+    away.act(outro.start, "Conductor", pose="wave", hold="")
+    away.act(outro.start + 1.3, "detective", pose="wave", expr="happy", hop=36)
     away.act(outro.start + 0.4, "Cook", pose="cheer", hop=40)
     for k in range(3):
         at = outro.start + 0.6 + k * 0.7
         away.fx("puff", z=0.99, x=-240, y=880, at=at, r=200, n=16, col="#eef1ff")
         away.sound(at, "whoosh")
-    away.look(teaser.first, [430, 1240, 900])
     away.look(outro.first, [540, 1100, 1120])
     return [caught, away]

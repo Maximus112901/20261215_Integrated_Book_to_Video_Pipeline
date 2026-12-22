@@ -159,10 +159,9 @@ Who did you name before the solution? No spoilers in replies, please.
    open lines) and the cold open sheet (`book/designs/snowdrift-two/cold_open/case-1.md`).
 3. Approve the likeness of the cast used here. It has no record.
 4. Add the real-names list for the book and check the names against it.
-5. Decide on the closing line about the casebook: the book is not on Amazon, so no viewer can get it.
-6. Check that the thumbnail draft is what you want.
-7. Answer YouTube's altered or synthetic content question.
-8. Audience: not made for kids.
+5. Check that the thumbnail draft is what you want.
+6. Answer YouTube's altered or synthetic content question.
+7. Audience: not made for kids.
 """
 
 
