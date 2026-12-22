@@ -204,8 +204,8 @@ def reaction(cv, t):
     cv.translate(960, 420)
     cv.scale(zoom, zoom)
     cv.translate(-960, -420)
-    muttering = 2.9 < t < 4.4
-    figure(cv, t, abs(math.sin(t * 13)) if muttering else 0.0)
+    # one slow mouthed word while its line is typed: no voice, so no chattering loop
+    figure(cv, t, math.sin(math.pi * min(1.0, max(0.0, (t - 0.9) / 0.9))))
     cv.restore()
 
 

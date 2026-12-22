@@ -24,7 +24,7 @@ snowman and biscuit, the effect levels, the brightness of the night opening, and
 - Sets: the code-drawn carriage `engine/toon2d/traincar.py`; grid card `engine/toon2d/packcard.py`.
 - Acted scenes (opening, suspect intro, puzzle 1 and its evidence line): `staging.py`, with moving
   things in `engine/toon2d/fx.py`, objects in `trainprops.py`, costume pieces in `railcast.py`.
-  Only the Lounge and Dining cars are furnished; puzzles 2 to 10 are not staged.
+  All five cars are furnished.
 - Object pictures: `cut_sprites.py` cuts the Gemini sheets in `sprites/` (licence entry required,
   else the code drawing is used). Plan of objects per scene: [render_plan.md](render_plan.md).
 - Sound: `sounds.py`. The music bed, opening cue, ducking and the chime, tick, page and clock effects
@@ -64,11 +64,24 @@ Claude Code, brief from the owner's research workflow) so it can be made again w
 The case notes and cold open are in `book/designs/snowdrift-two/`. The cold-open sheet and case notes
 are drafts the owner has not reviewed.
 
-## Test renders of 2026-12-21 (unapproved)
+## Test renders (unapproved)
 
-- Full: build with puzzle count `10`, then plan, render, join and check as above (about 11 min of video).
-  It shows each hidden clue, a clue board and the solving scene.
-- Cold open: `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4` (24 s).
+All puzzles are acted (`staging.py` for puzzle 1, `stage_rounds.py` for 2 to 10 and the closing
+scenes), with a clue board, a solving scene and `captions.en.srt`. Mini-games and hints are not built.
+
+Render scene by scene, from `engine/`, after `words`:
+
+```bash
+$PY -m toon2d.scenes /tmp/snowdrift            # renders only changed scenes, then stitches final.mp4
+$PY -m toon2d.scenes /tmp/snowdrift --list     # what would render
+$PY -m toon2d.scenes /tmp/snowdrift --only puzzle4,evidence4
+```
+
+- A clip is reused while its storyboard, words and grid are unchanged, even if it moves in time.
+- A change to drawing code is not detected: use `--only` or `--all`. The tool warns.
+- Scenes join with a hard cut. The sound is mixed again each time.
+- `plan`, `render`, `join` and `check` above still work for a whole-video render.
+- Cold open (24 s, a separate file): `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4`.
 - New unapproved text in the spec: `acts.reveal` and `pov_cold_open`.
 
 ## Open before an upload

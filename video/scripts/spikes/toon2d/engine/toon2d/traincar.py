@@ -2,7 +2,6 @@
 
 The world is the portrait world of the other sets: actors stand at y 1620 to 1760. Things that move (snow, swinging
 lamps, lit windows) are live effects in fx.py; a storyboard scene lists them.
-Only the lounge and the dining car are furnished so far; the other rooms have the shared walls and floor.
 """
 import skia
 
@@ -14,9 +13,9 @@ WALL_Z, SUBJECT_Z, NEAR_Z = 1.12, 1.0, 0.62
 WINDOWS = (-760, -320, 120, 560, 1000, 1440)          # left edges, 340 wide
 TABLE = (590, 1470, 480)                              # left, top, width of the dining table
 WOOD = {'engine': '#4a3a3a', 'dining': '#8a4a30', 'lounge': '#4f3a5c', 'sleeper': '#3a3a5a', 'baggage': '#6a4a2a', 'objects': '#4f3a5c'}
-CURTAIN = {'dining': '#2f7a68', 'lounge': '#b03848'}
-CARPET = {'dining': '#3f6a6a', 'lounge': '#8a2f42'}
-FLOOR = {'dining': '#a8683c', 'lounge': '#6a4030'}
+CURTAIN = {'dining': '#2f7a68', 'lounge': '#b03848', 'sleeper': '#3a5a9a', 'engine': '#5a4a4a', 'baggage': '#7a6a3a'}
+CARPET = {'dining': '#3f6a6a', 'lounge': '#8a2f42', 'sleeper': '#3a4a7a'}
+FLOOR = {'dining': '#a8683c', 'lounge': '#6a4030', 'sleeper': '#5a4050', 'engine': '#5a5560', 'baggage': '#8a6a44'}
 
 
 def _rect(cv, x, y, w, h, col, line=3.5):
@@ -105,6 +104,33 @@ def train_car(mood, room='lounge'):
             _armchair(cv, -190, 1600, '#3f6a58')
             _armchair(cv, 1270, 1600, '#3f6a58')
             _bookcase(cv, 1500, 1560)
+        if room == 'sleeper':                                  # two berths, one above the other
+            for x in (-420, 1230):
+                for y in (1250, 1530):
+                    _rect(cv, x, y, 460, 90, '#e8e4f4')
+                    _put(cv, rrect(x + 20, y - 40, 130, 56, 24), '#ffffff')
+                    _rect(cv, x, y + 62, 460, 34, '#3a5a9a')
+                for post in (x - 14, x + 450):
+                    _rect(cv, post, 1140, 24, 500, '#7a4526')
+        if room == 'engine':                                   # the firebox, pipes and dials
+            _put(cv, rrect(-380, 1150, 420, 470, 60), '#3a3848', 7)
+            _put(cv, rrect(-280, 1360, 220, 170, 40), '#ff8a30', 7)
+            for i in range(4):
+                cv.drawLine(-250 + i * 55, 1360, -250 + i * 55, 1530, stroke('#24222e', 14))
+            for y in (1080, 1130):
+                cv.drawLine(-560, y, 2400, y, stroke('#1b1220', 30))
+                cv.drawLine(-560, y, 2400, y, stroke('#b87a40', 20))
+            for x in (60, 190, 1300):
+                cv.drawCircle(x, 1250, 52, fill('#f6f1ea'))
+                cv.drawCircle(x, 1250, 52, stroke('#d0a048', 14))
+                cv.drawLine(x, 1250, x + 30, 1222, ink(7))
+        if room == 'baggage':                                  # luggage racks with plain suitcases
+            for y in (1180, 1380):
+                _rect(cv, -500, y, 2900, 22, '#7a4526')
+                for i, col in enumerate(('#8a3a34', '#2f5a86', '#3f6a58', '#7a5a34') * 3):
+                    x = -440 + i * 230
+                    _put(cv, rrect(x, y - 96 - (i % 3) * 14, 170, 96 + (i % 3) * 14, 16), col)
+                    cv.drawLine(x + 20, y - 50, x + 150, y - 50, stroke('#d0a048', 7))
         if room == 'objects':                                  # one long table across the picture
             _table(cv, -420, 1500, 1920)
         if room == 'dining':

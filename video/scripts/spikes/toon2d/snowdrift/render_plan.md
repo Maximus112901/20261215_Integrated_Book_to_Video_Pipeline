@@ -5,8 +5,8 @@ staged; every row for puzzles 2 to 10, the mini-games and the reveal is a propos
 The three parts added on 2026-12-21 are built as unapproved test renders: the hidden clue and board
 (`make_project.py PROJECT 10`), the solving scene (same command) and the cold open (`coldopen.py`, a
 separate file). The cold open is drawn in code with a generic masked outline, not the culprit's rig,
-and leaves out the luggage of the sheet's reaction beat. Puzzles 2 to 10 are not acted, and the
-mini-games and hints are not built.
+and leaves out the luggage of the sheet's reaction beat. Puzzles 2 to 10 and two closing scenes
+(the Colonel caught out, the train at dawn) are acted. The mini-games and hints are not built.
 
 ## How to read it
 

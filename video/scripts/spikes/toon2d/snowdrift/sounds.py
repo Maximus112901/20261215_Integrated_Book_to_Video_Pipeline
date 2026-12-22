@@ -146,6 +146,7 @@ def mix(
     opening_end: float,
     out: Path,
     settings: AudioSettings,
+    foley_boost_db: float = 0.0,
 ) -> np.ndarray:
     """The voice with the music and every cue (time in seconds, sound name) added to it.
 
@@ -174,7 +175,7 @@ def mix(
             first = round(levels.foley_start_s[name] * rate)
             clip = clip[first : first + round(levels.foley_max_s[name] * rate)]
             clip = faded_out(clip, round(levels.foley_fade_s * rate))
-            made[name] = clip * db_to_linear(levels.foley_db[name])
+            made[name] = clip * db_to_linear(levels.foley_db[name] + foley_boost_db)
         else:
             made[name] = SOUNDS[name](rate) * 10 ** (GAIN_DB[name] / 20)
     for at, name in cues:

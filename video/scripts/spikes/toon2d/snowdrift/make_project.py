@@ -25,6 +25,7 @@ from make_project import (  # noqa: E402
     word_slots,
 )
 from sounds import mix  # noqa: E402
+from stage_rounds import closing_scenes, evidence_scene, search_scene
 from staging import (  # noqa: E402
     FOUND_S,
     SEARCH_S,
@@ -36,54 +37,48 @@ from staging import (  # noqa: E402
     suspects,
 )
 
+from kdp_longform.application.captions import srt_text  # noqa: E402
+from kdp_longform.domain.narration import Cue  # noqa: E402
 from kdp_longform.infrastructure.config import load_audio_settings  # noqa: E402
 
 HERE = Path(__file__).parent
 SPEC = HERE / "data" / "episode-spec.json"
 PACK = HERE / "data" / "video-pack.json"
 DARK_S = 0.7  # a beat of darkness after the opening question, before anyone answers it
-# Which carriage each puzzle is searched in, after its sub-theme.
-ROOMS = [
-    "dining",
-    "dining",
-    "lounge",
-    "sleeper",
-    "lounge",
-    "lounge",
-    "engine",
-    "dining",
-    "baggage",
-    "engine",
-]
+FOLEY_BOOST_DB = 5.0  # the config's effect levels are set for the main engine's quieter mix
+FPS = 30
+LETTER_S, LEFTOVER_LEAD_S = 0.09, 0.6  # keep equal to engine/toon2d/packcard.py
+PAUSE_S = 0.18  # a gap this long inside a line closes the mouth
+LOUD_ENOUGH = 0.02
 
 
-def unstaged_round(number, title, intro, prompts, reading, evidence) -> dict:
-    """Puzzles 2 to 10: the detective beside the grid, no action yet."""
-    keys = [{"w": intro.first, "frame": [540, 1350, 1000]}]
-    acts, found = [], []
-    for index, (word, line) in enumerate(prompts):
-        keys.append({"w": line.first, "frame": [540, 1350, 1000] if index % 2 else "detective"})
-        found.append({"word": word, "at": round(line.end + SEARCH_S, 3)})
-        idle = ("think", "hips", "shrug")[index % 3]
-        acts.append({"w": line.first, "who": "detective", "pose": idle, "expr": "neutral"})
-    keys.append({"w": reading.first, "frame": [540, 1350, 1000]})
-    acts.append(
-        {"w": reading.first, "who": "detective", "pose": "think", "expr": "sly", "talk": True}
-    )
-    keys.append({"w": evidence.first, "frame": "detective:face"})
-    acts.append({"w": evidence.first, "who": "detective", "pose": "point", "expr": "smug"})
-    return {
-        "id": f"puzzle{number}",
-        "start_word": intro.first,
-        "set": "train_car",
-        "set_args": {"room": ROOMS[number - 1]},
-        "mood": "interior",
-        "cast": [actor("detective", 520, face=-0.2)],
-        "shift": 0.24,
-        "keys": keys,
-        "acts": acts,
-        "grid": {"puzzle": str(number), "title": title, "found": found},
-    }
+def speech_parts(samples: np.ndarray, rate: int) -> list[tuple[float, float]]:
+    """The stretches of a line that have sound, so a mouth moves only then."""
+    loud = np.flatnonzero(np.abs(samples) > LOUD_ENOUGH)
+    if loud.size == 0:
+        return []
+    breaks = np.flatnonzero(np.diff(loud) > int(PAUSE_S * rate))
+    starts = np.concatenate(([loud[0]], loud[breaks + 1]))
+    ends = np.concatenate((loud[breaks], [loud[-1]]))
+    return [(float(a) / rate, float(b) / rate) for a, b in zip(starts, ends, strict=True)]
+
+
+def lip_sync(board: list[dict], timings: list[dict], mouth: list[tuple[float, float]]) -> None:
+    """Replace every scene's talk marks with the detective's true speech."""
+
+    def mark(at: float, talking: bool) -> dict:
+        word = max((i for i, slot in enumerate(timings) if slot["start"] <= at), default=0)
+        delay = round(max(0.0, at - timings[word]["start"]), 3)
+        return {"w": word, "delay": delay, "who": "detective", "talk": talking}
+
+    marks = [
+        mark(at, talking) for start, end in mouth for at, talking in ((start, True), (end, False))
+    ]
+    for scene in board:
+        acts = [
+            {key: value for key, value in act.items() if key != "talk"} for act in scene["acts"]
+        ]
+        scene["acts"] = acts + marks
 
 
 REVEAL_LEAD_S = 1.0  # after the last word is found, before the hidden letters light
@@ -165,14 +160,17 @@ def main(project: str, puzzle_limit: int = 10) -> None:
         first, start = len(timings), state["cursor"]
         duration = len(samples) / rate
         timings.extend(word_slots(text, start, duration))
-        gap = LINE_GAP_S + pause
-        pieces.extend([samples, np.zeros(int(gap * rate), dtype=np.float32)])
-        state.update(cursor=start + duration + gap, rate=rate)
+        # Whole frames for each line, so a scene keeps its timing wherever an edit moves it.
+        frame = rate // FPS
+        length = -(-(len(samples) + int((LINE_GAP_S + pause) * rate)) // frame) * frame
+        pieces.extend([samples, np.zeros(length - len(samples), dtype=np.float32)])
+        state.update(cursor=start + length / rate, rate=rate)
         spoken_spans.append((start, start + duration))
+        mouth.extend((start + a, start + b) for a, b in speech_parts(samples, rate))
         script.append(text)
         return Line(first, timings[first:])
 
-    board, puzzles, cues, spoken_spans = [], {}, [], []
+    board, puzzles, cues, spoken_spans, mouth = [], {}, [], [], []
 
     def stage(scene, **extra) -> None:
         board.append(scene.data(**extra))
@@ -208,13 +206,19 @@ def main(project: str, puzzle_limit: int = 10) -> None:
             "at": round(prompts[-1][1].end + SEARCH_S + REVEAL_LEAD_S, 3),
             "text": data["clue"],
         }
-        cues.append((reveal["at"], "whoosh"))
+        letters = sum(char.isalpha() for char in data["clue"])
+        cues.extend(
+            (reveal["at"] + LEFTOVER_LEAD_S + index * LETTER_S, "tick")
+            for index in range(0, letters, 4)
+        )
         reading = say(data["clue"], 0.3)
         evidence = say(" ".join(round_["evidence"]), BOARD_S)
         board_at = round(evidence.end + 0.2, 3)
         clue = case["clues"][number - 1]
         marks = marks + clue_marks(clue["fact"], clue["names"], board_at + 0.5)
-        cues.append((board_at + 0.5, "tick"))
+        cues.extend([(evidence.start, "page"), (board_at, "page"), (board_at + 0.5, "tick")])
+        for _, line in prompts:
+            cues.extend([(line.end + SEARCH_S, "chime"), (line.end + SEARCH_S + 0.05, "tick")])
         for _, line in prompts:  # a clock tick for each second of the timer
             cues.extend((line.end + second, "clock") for second in range(int(SEARCH_S)))
         if number == 1:
@@ -225,9 +229,10 @@ def main(project: str, puzzle_limit: int = 10) -> None:
             stage(scene, shift=0.24, grid=card)
             stage(dining_evidence(evidence, timings), grid={"board": board_card(board_at)})
         else:
-            entry = unstaged_round(number, title, intro, prompts, reading, evidence)
-            entry["grid"].update(reveal=reveal, board=board_card(board_at))
-            board.append(entry)
+            scene, found = search_scene(number, intro, prompts, reading, timings)
+            card = {"puzzle": str(number), "title": title, "found": found, "reveal": reveal}
+            stage(scene, shift=0.24, grid=card)
+            stage(evidence_scene(number, evidence, timings), grid={"board": board_card(board_at)})
         if number == spec["hunch"]["after_puzzle"] and puzzle_limit == 10:
             check = [say(text) for text in spec["acts"]["checks"][0]["lines"]]
             board.append(talk_scene("hunch", check, ["think", "point"], board_card(check[0].start)))
@@ -244,13 +249,24 @@ def main(project: str, puzzle_limit: int = 10) -> None:
             for who, kind, value in SOLVE_MARKS[index]:
                 at = round(line.start + (line.end - line.start) * 0.7, 3)
                 marks.append({"at": at, "who": who, "kind": kind, "text": value})
-                cues.append((at, "thud" if kind == "culprit" else "pop"))
+                cues.append((at, "thud" if kind == "culprit" else "tick"))
         poses = ["point", "think", "point", "point", "shrug", "think", "point"]
         board.append(
             talk_scene("solve", steps, poses, board_card(steps[0].start, "Let's solve it"))
         )
-        close = [say(spec["lines"]["verdict"], 0.5), say(spec["lines"]["outro"], 1.0)]
-        board.append(talk_scene("close", close, ["shrug", "wave"], board_card(close[0].start)))
+        verdict = say(spec["lines"]["verdict"], 1.6)
+        teaser = say(spec["lines"]["teaser_close"], 0.5)
+        outro = say(spec["lines"]["outro"], 2.5)
+        cues.extend([(verdict.start, "page"), (teaser.start, "page")])
+        for scene in closing_scenes(verdict, teaser, outro, timings):
+            stage(scene)
+    # paper for each new board screen, then every mouth follows the voice
+    cues.extend(
+        (entry["grid"]["board"]["from"], "page")
+        for entry in board
+        if entry["id"] in ("hunch", "vote", "solve")
+    )
+    lip_sync(board, timings, mouth)
 
     audio = mix(
         np.concatenate(pieces),
@@ -260,6 +276,7 @@ def main(project: str, puzzle_limit: int = 10) -> None:
         opening_end,
         out / "audio",
         load_audio_settings(AUDIO_CONFIG),
+        FOLEY_BOOST_DB,
     )
     peak = float(np.max(np.abs(audio)))
     if peak > PEAK_CEILING:
@@ -269,13 +286,19 @@ def main(project: str, puzzle_limit: int = 10) -> None:
         handle.setsampwidth(2)
         handle.setframerate(state["rate"])
         handle.writeframes((np.clip(audio, -1, 1) * 32767).astype(np.int16).tobytes())
+    # The same line times that place the voice, so the file matches the burned-in words.
+    spoken_cues = [
+        Cue(start, text, end - start)
+        for (start, end), text in zip(spoken_spans, script, strict=True)
+    ]
+    (out / "captions.en.srt").write_text(srt_text(spoken_cues), encoding="utf-8")
     (out / "script.txt").write_text("\n".join(script) + "\n", encoding="utf-8")
     (out / "timings.json").write_text(json.dumps(timings, indent=1), encoding="utf-8")
     (out / "storyboard.json").write_text(
         json.dumps(
             {
                 "title": "Snowdrift Express",
-                "fps": 30,
+                "fps": FPS,
                 "end_pad": 1.0,
                 "lowercase": False,
                 "puzzles": puzzles,

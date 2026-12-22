@@ -9,6 +9,7 @@ import os
 import numpy as np
 import skia
 
+from .caseprops import CASE_PROPS
 from .light import MOODS, _grade_arr, grade_color, halo
 from .paint import INK, ellipse, fill, from_array, ink, path_poly, path_smooth, rrect, shade, stroke, to_array
 
@@ -159,8 +160,9 @@ def snowman(pen, t):
 
 PROPS = {f.__name__: f for f in (lantern, scarf, poker, cane, tea_tray, violin_case, magnifier, luggage_cart, decanter,
                                  napkin, plate, cloche, biscuit, snowman)}
+PROPS.update(CASE_PROPS)
 # How an object hangs in the hand: x, y, degrees, size.
-GRIP = {'violin_case': (4, 160, 0, 0.78), 'magnifier': (0, 6, 14, 1.0), 'poker': (0, 40, 60, 0.9), 'lantern': (0, 170, 0, 0.9)}
+GRIP = {'violin_case': (4, 160, 0, 0.78), 'magnifier': (0, 6, 14, 1.0), 'poker': (0, 40, 60, 0.9), 'lantern': (0, 170, 0, 0.9), 'cane': (6, 190, 0, 0.9)}
 
 
 SPRITES = {}    # name -> {image, height, grip}: pictures that replace a code drawing

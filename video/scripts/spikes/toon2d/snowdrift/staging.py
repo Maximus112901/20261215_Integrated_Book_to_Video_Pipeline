@@ -211,7 +211,7 @@ def suspects(lines: list[Line], timings: list[dict]) -> list[Scene]:
         "Cook": {"pose": "wave", "expr": "happy"},
         "Violinist": {"pose": "stand", "hold": "violin_case", "expr": "sad"},
         "Colonel": {"pose": "arms_crossed", "expr": "angry"},
-        "Porter": {"pose": "cheer", "expr": "laughing"},
+        "Porter": {"pose": "cheer", "expr": "happy"},
     }
     caught = names.at("Not")
     for name, x in places.items():
@@ -284,9 +284,8 @@ def dining_search(
         scene.look(line.first, [540, 1360, 960 if word == "NAPKIN" else 1000])
         # The answer turns up on the table only when the grid shows it.
         scene.fx("prop", z=0.985, prop=word.lower(), x=places[word], y=TABLE_Y + 6, at=at, entry="pop")
-        scene.act(at, "detective", pose="cheer", expr="laughing", hop=44)
+        scene.act(at, "detective", pose="cheer", expr="happy", hop=44)
         scene.act(at + 1.0, "detective", pose="hips", expr="happy", look=[0, 0])
-        scene.sound(at, "chime")
 
     one, two, three = (line.end for _, line in prompts)
     scene.act(one + 4, "detective", look=[-0.9, 0.2], expr="deadpan")
