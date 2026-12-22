@@ -4,6 +4,8 @@ A spike (ADR 0029), not part of `kdp_longform` and not approved for upload. Stag
 round 6 with its 20 s thinking pause. Rounds 1 to 5, the case board, the accusation, the toolkit
 recap and the cold open are **not built**. They wait until the owner has watched the clip.
 
+The full brief, with rounds 1 to 5 and what was decided since: [BRIEF.md](BRIEF.md).
+
 ## Decisions of the owner (2026-12-22)
 
 - Voice: Kokoro, as set in `video/config/audio.toml`.
@@ -33,6 +35,9 @@ when more than 0.6 s of silence follows, and the `think` pose shows the hand on 
 now list `holds` (spans with no camera movement) and `overlay` (the panels).
 
 ## Render (from `video/`)
+
+A fresh Linux container first needs the venv (`work/t2d-venv`, see the setup lines in the
+[Snowdrift README](../snowdrift/README.md)) and the Kokoro model files in `input/models/kokoro/`.
 
 ```bash
 T=scripts/spikes/toon2d; PY=$PWD/work/t2d-venv/bin/python
