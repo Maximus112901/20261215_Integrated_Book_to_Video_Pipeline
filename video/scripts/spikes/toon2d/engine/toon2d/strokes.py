@@ -55,7 +55,7 @@ def _stroke(cv, item, u):
             break
         part = min(1.0, left / length)
         paint = stroke(colour, width)
-        if part < 1:
+        if part < 0.999:                    # nearer to 1, Skia's 32-bit float makes it 1 and returns no effect
             paint.setPathEffect(skia.TrimPathEffect.Make(0.0, part))
         cv.drawPath(path, paint)
         tip = skia.PathMeasure(path, False).getPosTan(length * part)[0]

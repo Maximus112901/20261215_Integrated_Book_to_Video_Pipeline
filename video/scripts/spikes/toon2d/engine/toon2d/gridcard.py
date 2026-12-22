@@ -90,7 +90,7 @@ def draw_ring(cv, path, start, duration, t, width=14):
     cv.drawPath(path, stroke('#cfc6e6', width))
     if share > 0.001:
         paint = stroke('#ff5a4a' if (1 - share) * duration <= 3.0 else GOLD, width)
-        if share < 1:
+        if share < 0.999:
             paint.setPathEffect(skia.TrimPathEffect.Make(0.0, share))
         cv.drawPath(path, paint)
 
