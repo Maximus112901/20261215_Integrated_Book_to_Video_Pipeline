@@ -44,3 +44,6 @@ Closes the open point about the clue list leaving the screen.
 
 To ask before building: do the two hint drawings stay (beside or under the clues) or go? And is "say"
 the text on screen, as now, or also a spoken line?
+
+**Decided:** "drop the hint drawings, keep only the clues during the pause". The answer after the pause
+still shows the working, so the reveal drawings must stand without the hint drawings under them.
