@@ -16,3 +16,13 @@ Found so far, not acted on:
   in the infirmary, only from 11:15 to 11:30.
 - Proposed, not approved: the reveal cites the purser's list and round 3's times; the clue card says
   that the purser's list shows what each key opens.
+
+## 2. The case does not hang together
+
+Owner: "Looks ok so far but the clues and the overall case feel disconnected and just placed on?
+Let's use Opus to review and reinforce the script further and also design the hook and opening scene
+better to be coherent with the rest of the case board and clue presentation. Or did i miss
+something?"
+
+Asked for: an Opus review with a proposal, in REVIEW.md. Nothing in the video changes until the owner
+approves it.
