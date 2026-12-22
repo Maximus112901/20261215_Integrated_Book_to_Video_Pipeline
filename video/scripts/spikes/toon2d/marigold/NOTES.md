@@ -47,3 +47,14 @@ the text on screen, as now, or also a spoken line?
 
 **Decided:** "drop the hint drawings, keep only the clues during the pause". The answer after the pause
 still shows the working, so the reveal drawings must stand without the hint drawings under them.
+
+Owner, later: "for note 4: just be spoken, the text displayed in the bubble should be the clues before
+the solution appears". So "pause and compare with a friend" is spoken only, and the bubble's text is
+the round's clues until the answer shows.
+
+## 5. Replace the story (2026-12-22)
+
+Owner: "no more notes, let's replace the story completely to prevent the flaws from repeating".
+
+The notes are complete. The new story goes to STORY.md for approval. The video and the round data are
+unchanged until the owner approves it.
