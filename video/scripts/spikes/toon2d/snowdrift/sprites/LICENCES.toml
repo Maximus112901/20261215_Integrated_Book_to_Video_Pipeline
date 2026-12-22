@@ -10,3 +10,14 @@ source = "Made by the owner in Gemini Apps with the sheet 1 prompt in ../sprite_
 commercial_use = true
 video_use = true
 accessed = "2026-12-19"
+
+# Both terms pages were opened on 2026-12-22: the Terms of Service say Google won't claim ownership
+# of generated content. The use policy (last modified 2024-12-17) changes on 2027-01-05.
+# The owner approved this sheet on 2026-12-22, on the Gemini terms they accepted on 2026-12-15.
+[[file]]
+path = "sheet2.jpg"
+licence = "Google Terms of Service (effective 2026-07-30): Google claims no ownership of generated output"
+source = "Made by the owner in Gemini Apps with the all-in-one prompt in ../sprite_prompts.md. Terms: https://policies.google.com/terms and https://policies.google.com/terms/generative-ai/use-policy"
+commercial_use = true
+video_use = true
+accessed = "2026-12-22"

@@ -1,6 +1,6 @@
 # Object sprite sheets for the Snowdrift video (made in Gemini by the owner)
 
-Status 2026-12-22: the one-image sheet is in (`sprites/sheet2.jpg`, 24 objects, cut cleanly) and waits for its licence entry. Sheet 1 is made (`sprites/sheet1.jpg`), the cutter is built (`cut_sprites.py`) and
+Status 2026-12-22: the one-image sheet is in (`sprites/sheet2.jpg`, 24 objects, cut cleanly) and is licensed. Sheet 1 is made (`sprites/sheet1.jpg`), the cutter is built (`cut_sprites.py`) and
 four of its objects are in the video (`sprites/LICENCES.toml`, approved by the owner). The app makes no call to
 Gemini. What each scene needs is in [render_plan.md](render_plan.md).
 
