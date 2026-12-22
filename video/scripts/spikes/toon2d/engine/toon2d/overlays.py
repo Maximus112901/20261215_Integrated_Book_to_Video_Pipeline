@@ -1,12 +1,11 @@
 """Panels drawn over the finished picture, fixed on screen to the right of the detective.
 
 A storyboard scene lists them under `overlay`: {"kind": name, "at": seconds, "until": seconds, ...}.
-  card     a text card: either `lines` as [[time, text], ...], or a `headline` with an optional `small` line
-  strip    the suspects side by side with their letter badges
+  strip    the suspects side by side with their letter badges; `notes` adds a line under one
   ship     the steamer cut open, where the suspects act out the clues (see steamer.py)
-  bubble   the thinking pause: a thought bubble whose scratch paper fills in, with a ring timer round it
+  bubble   the thinking pause: a thought bubble that holds the clues, with a ring timer round it
   paper    the same scratch paper without the bubble, for the answer
-  board    the case board: the answers of the solved rounds
+  case     the case board: the ship's rooms with what is known after each round
   verdict  the dark stage with a spotlight on the culprit
 The text keeps clear of the safe zone of config/video.toml (72 px margin, clear corners on the right).
 """
@@ -46,42 +45,6 @@ def _sheet(cv, x, y, w, h):
     cv.drawPath(rrect(x, y, w, h, 28), stroke(EDGE, 7))
 
 
-def _name_card(cv, item, x, w):
-    y, h = 280.0, 380.0
-    _sheet(cv, x, y, w, h)
-    size, blocks, tall = fit((item['headline'],), w - 100, 220, range(150, 49, -4))
-    small = item.get('small', '')
-    baseline = y + ((h - (90 if small else 0)) - tall) / 2 + size * 0.95
-    for line in blocks[0]:
-        draw_text(cv, line, x + w / 2, baseline, size, '#a8323c')
-        baseline += size * 1.22
-    if small:
-        size, blocks, _ = fit((small,), w - 80, 100, range(54, 27, -2))
-        for i, line in enumerate(blocks[0]):
-            draw_text(cv, line, x + w / 2, y + h - 40 - (len(blocks[0]) - 1 - i) * size * 1.2, size, INK_COL)
-
-
-def card(cv, t, item, head):
-    x, y, w, h = BOX
-    _scale_about(cv, _pop(t, item['at'], item['until']), x + w / 2, y + h / 2)
-    if 'headline' in item:
-        _name_card(cv, item, x, w)
-        return
-    _sheet(cv, x, y, w, h)
-    size, blocks, tall = fit(tuple(text for _, text in item['lines']), w - 90, h - 70)
-    baseline = y + (h - tall) / 2 + size * 0.92
-    for (at, _), block in zip(item['lines'], blocks):
-        u = max(0.0, min(1.0, (t - at) / 0.3))
-        for line in block:
-            if u > 0:                            # each line slides in as it is spoken
-                cv.save()
-                cv.clipRect(skia.Rect.MakeXYWH(x, y, w * u, h))
-                draw_text(cv, line, x + 45, baseline, size, INK_COL, align='left')
-                cv.restore()
-            baseline += size * 1.22
-        baseline += size * 0.4
-
-
 def strip(cv, t, item, head):
     x, _, w, _ = BOX
     gap, top, tall = 20.0, 180.0, 440.0
@@ -112,29 +75,76 @@ def strip(cv, t, item, head):
         draw_text(cv, who['name'], left + wide / 2, top + tall + 60, 40, '#fff3d6')
         draw_text(cv, who['role'], left + wide / 2, top + tall + 98, 28, '#e8d9b8')
         cv.restore()
+        for note in item.get('notes', []):
+            if note['letter'] == who['letter'] and t >= note['at']:
+                cv.save()
+                _scale_about(cv, _pop(t, note['at'], item['until']), left + wide / 2, top + tall + 190)
+                cv.drawPath(rrect(left, top + tall + 126, wide, 128, 18), fill('#ffd84a'))
+                cv.drawPath(rrect(left, top + tall + 126, wide, 128, 18), ink(5))
+                size, blocks, tall_text = fit((note['text'],), wide - 24, 116, range(34, 23, -2))
+                for j, line in enumerate(blocks[0]):
+                    draw_text(cv, line, left + wide / 2, top + tall + 190 - tall_text / 2 + size * 0.95 + j * size * 1.22,
+                              size, INK_COL)
+                cv.restore()
 
 
-def board(cv, t, item, head):
-    """The case board: one row a round, ticked as the rounds are solved."""
+CASE_ROOMS = (('pilot', 'Pilot house'), ('saloon', 'Saloon'), ('boiler', 'Boiler deck'),
+              ('infirmary', 'Infirmary'))       # in the places they take in the cutaway ship
+
+
+def case(cv, t, item, head):
+    """The case board. What differs from `before` pops in at `new_at`."""
     x, y, w, h = BOX
     _scale_about(cv, _pop(t, item['at'], item['until']), x + w / 2, y + h / 2)
     _sheet(cv, x, y, w, h)
-    draw_text(cv, 'Case board', x + w / 2, y + 82, 58, '#a8323c')
-    for i, row in enumerate(item['rows']):
-        top = y + 112 + i * 108
-        cv.drawLine(x + 30, top, x + w - 30, top, stroke(EDGE, 3))
-        draw_text(cv, str(i + 1), x + 58, top + 68, 52, INK_COL)
-        done = i < item['done'] and not (i == item.get('new') and t < item['tick_at'])
-        if not done:
-            draw_text(cv, row['technique'], x + 110, top + 66, 36, '#9a8f82', align='left')
-            continue
-        size, blocks, tall = fit((row['answer'],), w - 220, 92, range(44, 25, -2))
-        for j, line in enumerate(blocks[0]):
-            draw_text(cv, line, x + 110, top + 54 - tall / 2 + size * 0.95 + j * size * 1.22, size, INK_COL,
-                      align='left')
-        tick = {'tick': [x + w - 70, top + 56], 'at': item['tick_at'] if i == item.get('new') else 0.0,
-                'dur': 0.35 if i == item.get('new') else 0.0}
-        draw_strokes(cv, [tick], t)
+    now, before, new_at = item['state'], item['before'], item['new_at']
+    k = max(0.01, _back(_u(t, new_at, 0.35)))
+
+    def fresh(changed, cx, cy, draw):
+        """Draw what was there already; make what is new wait and then pop."""
+        if not changed:
+            draw()
+        elif t >= new_at:
+            cv.save()
+            _scale_about(cv, k, cx, cy)
+            draw()
+            cv.restore()
+
+    draw_text(cv, 'Case board', x + 40, y + 76, 58, '#a8323c', align='left')
+    fresh(now['time'] != before['time'], x + w - 200, y + 56,
+          lambda: draw_text(cv, 'Time: ' + now['time'], x + w - 200, y + 76, 54, INK_COL))
+    wide, tall = (w - 90) / 2, 224.0
+    for i, (room, label) in enumerate(CASE_ROOMS):
+        left, top = x + 30 + (i % 2) * (wide + 30), y + 104 + (i // 2) * (tall + 14)
+        killer = now['placed'].get('A') == room == 'pilot'
+        cv.drawPath(rrect(left, top, wide, tall, 14), fill('#ffd9d4' if killer else '#e9eefb'))
+        cv.drawPath(rrect(left, top, wide, tall, 14), ink(5))
+        draw_text(cv, label, left + 20, top + 48, 40, INK_COL, align='left')
+        note = now['notes'].get(room)
+        if note:
+            fresh(note != before['notes'].get(room), left + wide / 2, top + 100,
+                  lambda left=left, top=top, note=note: draw_text(cv, note, left + wide / 2, top + 112, 44, '#a8323c'))
+        here = [who for who in item['suspects'] if now['placed'].get(who['letter']) == room]
+        for j, who in enumerate(here):
+            cx, cy = left + 70 + j * 120, top + 166
+            fresh(before['placed'].get(who['letter']) != room, cx, cy,
+                  lambda cx=cx, cy=cy, who=who: draw_badge(cv, who['letter'], cx, cy, 42, who['colour']))
+    for i, who in enumerate(item['suspects']):
+        letter = who['letter']
+        cx, cy = x + 90 + i * 300, y + 640
+        out = letter in now['cleared']
+        draw_badge(cv, letter, cx, cy, 44, who['colour'])
+        draw_text(cv, who['name'], cx + 60, cy + 4, 36, INK_COL, align='left')
+        if out:
+            where = ' (on the bank)' if now['placed'].get(letter) == 'bank' else ''
+
+            def mark(cx=cx, cy=cy, where=where):
+                draw_text(cv, 'cleared', cx + 60, cy + 46, 34, '#1f8f4e', align='left')
+                draw_strokes(cv, [{'tick': [cx, cy + 74], 'at': 0.0, 'dur': 0.0}], t)
+                if where:
+                    draw_text(cv, where.strip(' ()'), cx + 60, cy + 82, 28, INK_COL, align='left')
+
+            fresh(letter not in before['cleared'], cx + 60, cy + 40, mark)
 
 
 def verdict(cv, t, item, head):
@@ -181,22 +191,24 @@ def _scratch_paper(cv, t, item):
     cv.drawPath(rrect(*PAPER_AT, *PAPER_SIZE, 14), fill('#fffdf4'))
     cv.drawPath(rrect(*PAPER_AT, *PAPER_SIZE, 14), stroke('#d9ccb0', 4))
     cv.translate(*PAPER_AT)
-    note = item.get('note')
-    noted = note is not None and t < note['until']
-    if noted:
-        size, blocks, _ = fit((note['text'],), PAPER_SIZE[0] - 160, 300)
-        layer = skia.Paint()
-        layer.setAlphaf(min(1.0, (note['until'] - t) / 0.4))
-        cv.saveLayer(None, layer)
-        for i, line in enumerate(blocks[0]):
-            draw_text(cv, line, PAPER_SIZE[0] / 2, 200 + i * size * 1.25, size, INK_COL)
-        cv.restore()
+    clues = item.get('lines')
+    if clues:                                    # the pause shows the clues, and nothing to solve them with
+        room = 290 if item['draw'] else PAPER_SIZE[1] - 60
+        size, blocks, tall = fit(tuple(text for _, text in clues), PAPER_SIZE[0] - 90, room, range(64, 29, -2))
+        baseline = (30 if item['draw'] else (PAPER_SIZE[1] - tall) / 2) + size * 0.92
+        for (at, _), block in zip(clues, blocks):
+            u = max(0.0, min(1.0, (t - at) / 0.3))
+            for line in block:
+                if u > 0:
+                    cv.save()
+                    cv.clipRect(skia.Rect.MakeXYWH(0, 0, PAPER_SIZE[0] * u, PAPER_SIZE[1]))
+                    draw_text(cv, line, 45, baseline, size, INK_COL, align='left')
+                    cv.restore()
+                baseline += size * 1.22
+            baseline += size * 0.4
     tip = draw_strokes(cv, item['draw'], t)
     if tip:
         _pencil(cv, *tip)
-    elif noted:                                  # tapping: two quick knocks, then a wait
-        beat = (t - item['at']) % 1.4
-        _pencil(cv, 570, 600 - 34 * abs(math.sin(beat * math.pi / 0.35)) * (beat < 0.7))
 
 
 def paper(cv, t, item, head):
@@ -221,7 +233,7 @@ def bubble(cv, t, item, head):
     _scratch_paper(cv, t, item)
 
 
-KINDS = {f.__name__: f for f in (card, strip, bubble, paper, board, ship, verdict)}
+KINDS = {f.__name__: f for f in (strip, bubble, paper, case, ship, verdict)}
 
 
 def draw_overlays(cv, items, t, head=None):

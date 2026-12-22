@@ -2,8 +2,7 @@
 
 Run from `video/` (Skia comes in for this one run only):
     uv run --with skia-python==144.1 python scripts/spikes/toon2d/marigold/coldopen.py OUT.mp4
-The narration is the brief's (BRIEF.md). The title it announces is a working title: the owner has
-not decided it.
+The narration is the approved story's (STORY.md).
 """
 
 import math
@@ -27,13 +26,10 @@ LEAD_S = 3.0  # the watch ticks before anyone speaks
 GAP_S = 1.9
 TAIL_S = 3.0
 LINES = (
-    "Eleven-forty.",
-    "A watch stops.",
-    "Six clues, one killer.",
-    "Only 1% get all six.",
-    "Ready?",
+    "Mr. Pike's watch stopped when he did.",
+    "It doesn't say when.",
 )
-STOPS_AT = 1  # the line during which the watch stops ticking
+STOPS_AT = 0  # the line during which the watch stops ticking
 
 
 CRACKS = (  # the smashed glass, from the point of the blow
@@ -62,7 +58,7 @@ def watch(cv, x, y, hand):
             x + inner * math.sin(angle), y - inner * math.cos(angle),
             x + outer * math.sin(angle), y - outer * math.cos(angle), ink(12),
         )  # fmt: skip
-    for share, length, width in ((11.667 / 12, 112, 24), (40 / 60, 170, 16)):  # 11:40
+    for share, length, width in (((11 + 20 / 60) / 12, 112, 24), (20 / 60, 170, 16)):  # 11:20
         angle = share * math.tau
         cv.drawLine(x, y, x + length * math.sin(angle), y - length * math.cos(angle), ink(width))
     cv.drawLine(x, y, x + 180 * math.sin(hand), y - 180 * math.cos(hand), stroke("#c8323c", 7))

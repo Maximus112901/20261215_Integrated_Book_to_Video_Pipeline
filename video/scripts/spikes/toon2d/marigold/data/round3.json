@@ -1,311 +1,721 @@
 {
-  "round": 3,
-  "technique": {
-    "name": "Spot the contradiction",
-    "formal": "proof by contradiction"
-  },
-  "lead_in": "Clue three.",
-  "premise": [
+ "round": 3,
+ "lead_in": "The only way up to the pilot house is one stair. That night it had fresh paint.",
+ "premise": [
+  {
+   "say": "Twelve steps, painted from the bottom up.",
+   "card": "12 steps, painted from the bottom up.",
+   "acted": [
     {
-      "say": "The log says exactly one of these three statements is false.",
-      "card": "The log says exactly one of these three statements is false.",
-      "acted": [
-        {
-          "do": "thing",
-          "on": "log",
-          "what": "log",
-          "room": "saloon"
-        },
-        {
-          "do": "tag",
-          "on": "false",
-          "room": "saloon",
-          "text": "one is false"
-        }
-      ]
-    },
-    {
-      "say": "Barnaby says: Doctor Frost and I were together in the infirmary from eleven fifteen to eleven thirty.",
-      "card": "Barnaby: 'Dr. Frost and I were together in the infirmary from 11:15 to 11:30.'",
-      "acted": [
-        {
-          "do": "person",
-          "on": "barnaby",
-          "who": "B",
-          "room": "infirmary",
-          "spot": "left",
-          "says": "We were together, 11:15 to 11:30."
-        },
-        {
-          "do": "person",
-          "on": "frost",
-          "who": "C",
-          "room": "infirmary",
-          "spot": "right",
-          "act": "stand"
-        }
-      ]
-    },
-    {
-      "say": "Doctor Frost says: Barnaby is telling the truth.",
-      "card": "Dr. Frost: 'Barnaby is telling the truth.'",
-      "acted": [
-        {
-          "do": "person",
-          "on": "frost",
-          "who": "B",
-          "room": "infirmary",
-          "spot": "left",
-          "act": "stand"
-        },
-        {
-          "do": "person",
-          "on": "frost",
-          "who": "C",
-          "room": "infirmary",
-          "spot": "right",
-          "says": "He is telling the truth."
-        }
-      ]
-    },
-    {
-      "say": "Silas says: I knocked at the infirmary at eleven twenty and nobody answered.",
-      "card": "Silas: 'I knocked at the infirmary at 11:20 and nobody answered.'",
-      "acted": [
-        {
-          "do": "person",
-          "on": "silas",
-          "who": "D",
-          "room": "infirmary",
-          "spot": "left",
-          "says": "At 11:20 nobody answered."
-        },
-        {
-          "do": "thing",
-          "on": "knocked",
-          "what": "door",
-          "room": "infirmary"
-        }
-      ]
-    },
-    {
-      "say": "Who lied?",
-      "card": "Who lied?",
-      "acted": [
-        {
-          "do": "ask",
-          "on": "who"
-        }
-      ]
+     "do": "show",
+     "on": "steps",
+     "what": "stair",
+     "text": "12 steps"
     }
-  ],
-  "send_off": "Pause, and work it out.",
-  "bubble": {
-    "note": "Your turn. Pause and compare with a friend.",
-    "hint1": [
-      {
-        "line": [
-          [
-            60,
-            40
-          ],
-          [
-            320,
-            40
-          ],
-          [
-            320,
-            210
-          ],
-          [
-            60,
-            210
-          ],
-          [
-            60,
-            40
-          ]
-        ]
-      },
-      {
-        "text": "S1",
-        "x": 150,
-        "y": 150,
-        "size": 70
-      },
-      {
-        "text": "Barnaby",
-        "x": 110,
-        "y": 262,
-        "size": 40
-      },
-      {
-        "line": [
-          [
-            440,
-            40
-          ],
-          [
-            700,
-            40
-          ],
-          [
-            700,
-            210
-          ],
-          [
-            440,
-            210
-          ],
-          [
-            440,
-            40
-          ]
-        ]
-      },
-      {
-        "text": "S2",
-        "x": 530,
-        "y": 150,
-        "size": 70
-      },
-      {
-        "text": "Dr. Frost",
-        "x": 490,
-        "y": 262,
-        "size": 40
-      },
-      {
-        "line": [
-          [
-            820,
-            40
-          ],
-          [
-            1080,
-            40
-          ],
-          [
-            1080,
-            210
-          ],
-          [
-            820,
-            210
-          ],
-          [
-            820,
-            40
-          ]
-        ]
-      },
-      {
-        "text": "S3",
-        "x": 910,
-        "y": 150,
-        "size": 70
-      },
-      {
-        "text": "Silas",
-        "x": 870,
-        "y": 262,
-        "size": 40
-      }
-    ],
-    "hint2": [
-      {
-        "text": "if S1 is false, then S2 is...",
-        "x": 150,
-        "y": 420,
-        "size": 56
-      },
-      {
-        "line": [
-          [
-            330,
-            120
-          ],
-          [
-            436,
-            120
-          ]
-        ]
-      },
-      {
-        "line": [
-          [
-            413,
-            108
-          ],
-          [
-            436,
-            120
-          ],
-          [
-            413,
-            132
-          ]
-        ]
-      }
-    ]
+   ]
   },
-  "reveal": [
+  {
+   "say": "The bottom step at eight, then one every seven minutes.",
+   "card": "Bottom step at 8:00, then one every 7 minutes.",
+   "acted": [
     {
-      "say": "If Barnaby lied, the doctor lied too, and that is two.",
-      "draw": [
-        {
-          "text": "false too: two lies, not one",
-          "x": 250,
-          "y": 500,
-          "size": 50
-        }
-      ]
-    },
-    {
-      "say": "So both told the truth, and Silas lied.",
-      "draw": [
-        {
-          "tick": [
-            190,
-            320
-          ]
-        },
-        {
-          "tick": [
-            570,
-            320
-          ]
-        },
-        {
-          "cross": [
-            950,
-            320
-          ]
-        }
-      ]
-    },
-    {
-      "say": "That clears Barnaby and the doctor until eleven thirty.",
-      "draw": [
-        {
-          "text": "B and C clear until 11:30",
-          "x": 120,
-          "y": 580,
-          "size": 54
-        }
-      ]
-    },
-    {
-      "say": "The watch stopped at eleven forty. Silas lied about something. Keep an eye on him.",
-      "draw": [
-        {
-          "text": "watch stopped 11:40",
-          "x": 120,
-          "y": 660,
-          "size": 54
-        }
-      ]
+     "do": "show",
+     "on": "bottom",
+     "what": "stair",
+     "text": "8:00, then every 7 minutes"
     }
+   ]
+  },
+  {
+   "say": "And the tin says dry in two and a half hours.",
+   "card": "The tin says: dry in two and a half hours.",
+   "acted": [
+    {
+     "do": "show",
+     "on": "tin",
+     "what": "tin",
+     "text": "Dry in 2 1/2 hours"
+    }
+   ]
+  },
+  {
+   "say": "Which steps were still wet at eleven?",
+   "card": "Which steps were still wet at 11:00?",
+   "acted": [
+    {
+     "do": "ask",
+     "on": "wet",
+     "room": "pilot"
+    }
+   ]
+  }
+ ],
+ "send_off": "Pause, and compare with a friend.",
+ "reveal": [
+  {
+   "say": "The fifth step was painted at eight twenty-eight, so it dried just before eleven.",
+   "draw": [
+    {
+     "line": [
+      [
+       40,
+       640
+      ],
+      [
+       40,
+       600
+      ],
+      [
+       128,
+       600
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       128,
+       600
+      ],
+      [
+       128,
+       560
+      ],
+      [
+       216,
+       560
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       216,
+       560
+      ],
+      [
+       216,
+       520
+      ],
+      [
+       304,
+       520
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       304,
+       520
+      ],
+      [
+       304,
+       480
+      ],
+      [
+       392,
+       480
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       392,
+       480
+      ],
+      [
+       392,
+       440
+      ],
+      [
+       480,
+       440
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       480,
+       440
+      ],
+      [
+       480,
+       400
+      ],
+      [
+       568,
+       400
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       568,
+       400
+      ],
+      [
+       568,
+       360
+      ],
+      [
+       656,
+       360
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       656,
+       360
+      ],
+      [
+       656,
+       320
+      ],
+      [
+       744,
+       320
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       744,
+       320
+      ],
+      [
+       744,
+       280
+      ],
+      [
+       832,
+       280
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       832,
+       280
+      ],
+      [
+       832,
+       240
+      ],
+      [
+       920,
+       240
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       920,
+       240
+      ],
+      [
+       920,
+       200
+      ],
+      [
+       1008,
+       200
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1008,
+       200
+      ],
+      [
+       1008,
+       160
+      ],
+      [
+       1096,
+       160
+      ]
+     ]
+    },
+    {
+     "text": "dry at:",
+     "x": 40,
+     "y": 80,
+     "size": 46
+    },
+    {
+     "text": "10:30",
+     "x": 44,
+     "y": 588,
+     "size": 30
+    },
+    {
+     "text": "10:37",
+     "x": 132,
+     "y": 548,
+     "size": 30
+    },
+    {
+     "text": "10:44",
+     "x": 220,
+     "y": 508,
+     "size": 30
+    },
+    {
+     "text": "10:51",
+     "x": 308,
+     "y": 468,
+     "size": 30
+    },
+    {
+     "text": "10:58",
+     "x": 396,
+     "y": 428,
+     "size": 30
+    },
+    {
+     "text": "step 5: painted 8:28",
+     "x": 40,
+     "y": 150,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "say": "The sixth dried at five past.",
+   "draw": [
+    {
+     "text": "11:05",
+     "x": 484,
+     "y": 388,
+     "size": 30
+    },
+    {
+     "text": "step 6: dry 11:05",
+     "x": 40,
+     "y": 215,
+     "size": 44
+    }
+   ]
+  },
+  {
+   "say": "From the sixth step up, the paint was wet.",
+   "draw": [
+    {
+     "text": "11:12",
+     "x": 572,
+     "y": 348,
+     "size": 30
+    },
+    {
+     "text": "11:19",
+     "x": 660,
+     "y": 308,
+     "size": 30
+    },
+    {
+     "text": "11:26",
+     "x": 748,
+     "y": 268,
+     "size": 30
+    },
+    {
+     "text": "11:33",
+     "x": 836,
+     "y": 228,
+     "size": 30
+    },
+    {
+     "text": "11:40",
+     "x": 924,
+     "y": 188,
+     "size": 30
+    },
+    {
+     "text": "11:47",
+     "x": 1012,
+     "y": 148,
+     "size": 30
+    },
+    {
+     "line": [
+      [
+       506,
+       404
+      ],
+      [
+       492,
+       436
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       528,
+       404
+      ],
+      [
+       514,
+       436
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       550,
+       404
+      ],
+      [
+       536,
+       436
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       568,
+       404
+      ],
+      [
+       554,
+       436
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       594,
+       364
+      ],
+      [
+       580,
+       396
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       616,
+       364
+      ],
+      [
+       602,
+       396
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       638,
+       364
+      ],
+      [
+       624,
+       396
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       656,
+       364
+      ],
+      [
+       642,
+       396
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       682,
+       324
+      ],
+      [
+       668,
+       356
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       704,
+       324
+      ],
+      [
+       690,
+       356
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       726,
+       324
+      ],
+      [
+       712,
+       356
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       744,
+       324
+      ],
+      [
+       730,
+       356
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       770,
+       284
+      ],
+      [
+       756,
+       316
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       792,
+       284
+      ],
+      [
+       778,
+       316
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       814,
+       284
+      ],
+      [
+       800,
+       316
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       832,
+       284
+      ],
+      [
+       818,
+       316
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       858,
+       244
+      ],
+      [
+       844,
+       276
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       880,
+       244
+      ],
+      [
+       866,
+       276
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       902,
+       244
+      ],
+      [
+       888,
+       276
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       920,
+       244
+      ],
+      [
+       906,
+       276
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       946,
+       204
+      ],
+      [
+       932,
+       236
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       968,
+       204
+      ],
+      [
+       954,
+       236
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       990,
+       204
+      ],
+      [
+       976,
+       236
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1008,
+       204
+      ],
+      [
+       994,
+       236
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1034,
+       164
+      ],
+      [
+       1020,
+       196
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1056,
+       164
+      ],
+      [
+       1042,
+       196
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1078,
+       164
+      ],
+      [
+       1064,
+       196
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       1096,
+       164
+      ],
+      [
+       1082,
+       196
+      ]
+     ]
+    },
+    {
+     "text": "steps 6 to 12: wet",
+     "x": 660,
+     "y": 690,
+     "size": 48
+    }
+   ]
+  },
+  {
+   "say": "By midnight it was all dry. On those seven steps there is one set of prints, up and down.",
+   "draw": [
+    {
+     "text": "one set of prints",
+     "x": 40,
+     "y": 290,
+     "size": 48
+    }
+   ]
+  }
+ ],
+ "bridge": "Nobody jumps seven steps. That print is our killer's.",
+ "board": {
+  "time": "11:00",
+  "cleared": [
+   "D"
   ],
-  "answer": "Silas lied. Alibi only to 11:30"
+  "placed": {
+   "D": "bank"
+  },
+  "notes": {
+   "saloon": "somebody",
+   "infirmary": "somebody",
+   "pilot": "one print"
+  }
+ }
 }

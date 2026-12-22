@@ -1,98 +1,225 @@
 {
-  "round": 6,
-  "technique": {"name": "Cross it out", "formal": "process of elimination"},
-  "lead_in": "Last clue.",
-  "premise": [
+ "round": 6,
+ "premise": [
+  {
+   "say": "At eleven, somebody was in the saloon.",
+   "card": "At 11:00, somebody was in the saloon.",
+   "acted": [
     {
-      "say": "Four people, four places, one each: the saloon, the infirmary, the boiler deck and the pilot-house deck.",
-      "card": "At 11:40 each suspect was in a different place, one person per place: saloon, infirmary, boiler deck, pilot-house deck.",
-      "acted": [
-        {"do": "light", "room": "saloon", "on": "saloon"},
-        {"do": "light", "room": "infirmary", "on": "infirmary"},
-        {"do": "light", "room": "boiler", "on": "boiler"},
-        {"do": "light", "room": "pilot", "on": "pilot-house"}
-      ]
-    },
-    {
-      "say": "Silas was not in the saloon, the infirmary or on the pilot-house deck.",
-      "card": "1. Silas was not in the saloon, the infirmary or on the pilot-house deck.",
-      "acted": [
-        {"do": "absent", "who": "D", "room": "saloon", "on": "saloon"},
-        {"do": "absent", "who": "D", "room": "infirmary", "on": "infirmary"},
-        {"do": "absent", "who": "D", "room": "pilot", "on": "pilot-house"}
-      ]
-    },
-    {
-      "say": "Barnaby was not in the saloon.",
-      "card": "2. Barnaby was not in the saloon.",
-      "acted": [{"do": "absent", "who": "B", "room": "saloon", "on": "saloon"}]
-    },
-    {
-      "say": "A guest heard a man sneeze in the infirmary.",
-      "card": "3. A guest heard a man sneeze in the infirmary.",
-      "acted": [{"do": "sneeze", "room": "infirmary", "on": "sneeze"}]
-    },
-    {
-      "say": "And Doctor Frost was in neither the saloon nor the infirmary.",
-      "card": "4. Dr. Frost was not in the saloon and not in the infirmary.",
-      "acted": [
-        {"do": "absent", "who": "C", "room": "saloon", "on": "saloon"},
-        {"do": "absent", "who": "C", "room": "infirmary", "on": "infirmary"}
-      ]
-    },
-    {
-      "say": "Where was everyone?",
-      "card": "Where was everyone? Who was on the pilot-house deck?",
-      "acted": [{"do": "ask", "on": "where"}]
+     "do": "light",
+     "on": "saloon",
+     "room": "saloon"
     }
-  ],
-  "send_off": "Pause, and work it out.",
-  "bubble": {
-    "note": "Your turn. Pause and compare with a friend.",
-    "hint1": [
-      {"line": [[450, 138], [1130, 138]]},
-      {"line": [[24, 274], [1130, 274]]},
-      {"line": [[24, 410], [1130, 410]]},
-      {"line": [[24, 546], [1130, 546]]},
-      {"line": [[24, 682], [1130, 682]]},
-      {"line": [[450, 16], [450, 682]]},
-      {"line": [[620, 16], [620, 682]]},
-      {"line": [[790, 16], [790, 682]]},
-      {"line": [[960, 16], [960, 682]]},
-      {"line": [[1130, 16], [1130, 682]]},
-      {"text": "Saloon", "x": 28, "y": 222, "size": 46},
-      {"text": "Infirmary", "x": 28, "y": 358, "size": 46},
-      {"text": "Boiler deck", "x": 28, "y": 494, "size": 46},
-      {"text": "Pilot-house deck", "x": 28, "y": 630, "size": 46},
-      {"badge": "A", "x": 535, "y": 56},
-      {"text": "Odette", "x": 476, "y": 124, "size": 32},
-      {"badge": "B", "x": 705, "y": 56},
-      {"text": "Barnaby", "x": 636, "y": 124, "size": 32},
-      {"badge": "C", "x": 875, "y": 56},
-      {"text": "Dr. Frost", "x": 800, "y": 124, "size": 32},
-      {"badge": "D", "x": 1045, "y": 56},
-      {"text": "Silas", "x": 1000, "y": 124, "size": 32}
-    ],
-    "hint2": [{"cross": [1045, 206]}, {"cross": [1045, 342]}, {"cross": [1045, 614]}]
+   ]
   },
-  "reveal": [
+  {
+   "say": "Somebody with a cough was in the infirmary.",
+   "card": "Someone with a cough was in the infirmary.",
+   "acted": [
     {
-      "say": "Silas can only be on the boiler deck.",
-      "draw": [{"tick": [1045, 478]}, {"cross": [535, 478]}, {"cross": [705, 478]}, {"cross": [875, 478]}]
-    },
-    {
-      "say": "The sneeze came from a man, and the only man left is Barnaby, so he is in the infirmary.",
-      "draw": [{"cross": [535, 342]}, {"cross": [875, 342]}, {"tick": [705, 342]}]
-    },
-    {
-      "say": "The doctor is not in the saloon or the infirmary, and the boiler deck is taken, so she is on the pilot-house deck.",
-      "draw": [{"cross": [875, 206]}, {"tick": [875, 614]}, {"cross": [535, 614]}, {"cross": [705, 614]}]
-    },
-    {
-      "say": "That leaves Odette in the saloon.",
-      "draw": [{"cross": [705, 206]}, {"tick": [535, 206]}]
+     "do": "light",
+     "on": "infirmary",
+     "room": "infirmary"
     }
+   ]
+  },
+  {
+   "say": "And the killer's sole was a ship slipper.",
+   "card": "The killer's sole was a ship slipper.",
+   "acted": [
+    {
+     "do": "show",
+     "on": "slipper",
+     "what": "soles"
+    }
+   ]
+  },
+  {
+   "say": "Odette, Barnaby or Doctor Frost. Which one was up there with Mr. Pike?",
+   "card": "Who was in the pilot house: Odette, Barnaby or Dr. Frost?",
+   "acted": [
+    {
+     "do": "ask",
+     "on": "which",
+     "room": "pilot"
+    }
+   ]
+  }
+ ],
+ "send_off": "Pause, and compare with a friend.",
+ "reveal": [
+  {
+   "say": "Hold that thought. Someone's about to be very unhappy."
+  },
+  {
+   "say": "Only Barnaby coughs, so he was in the infirmary. So much for my hunch.",
+   "draw": [
+    {
+     "line": [
+      [
+       40,
+       180
+      ],
+      [
+       370,
+       180
+      ],
+      [
+       370,
+       540
+      ],
+      [
+       40,
+       540
+      ],
+      [
+       40,
+       180
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       405,
+       180
+      ],
+      [
+       735,
+       180
+      ],
+      [
+       735,
+       540
+      ],
+      [
+       405,
+       540
+      ],
+      [
+       405,
+       180
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       770,
+       180
+      ],
+      [
+       1100,
+       180
+      ],
+      [
+       1100,
+       540
+      ],
+      [
+       770,
+       540
+      ],
+      [
+       770,
+       180
+      ]
+     ]
+    },
+    {
+     "text": "Saloon",
+     "x": 130,
+     "y": 150,
+     "size": 46
+    },
+    {
+     "text": "Infirmary",
+     "x": 475,
+     "y": 150,
+     "size": 46
+    },
+    {
+     "text": "Pilot house",
+     "x": 825,
+     "y": 150,
+     "size": 46
+    },
+    {
+     "badge": "B",
+     "x": 570,
+     "y": 340
+    },
+    {
+     "text": "Barnaby",
+     "x": 490,
+     "y": 460,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "say": "The print isn't the doctor's, so she wasn't upstairs. She was in the saloon.",
+   "draw": [
+    {
+     "badge": "C",
+     "x": 205,
+     "y": 340
+    },
+    {
+     "text": "Dr. Frost",
+     "x": 115,
+     "y": 460,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "say": "That leaves one person on that stair.",
+   "draw": [
+    {
+     "text": "?",
+     "x": 910,
+     "y": 390,
+     "size": 110
+    }
+   ]
+  },
+  {
+   "say": "Odette.",
+   "draw": [
+    {
+     "badge": "A",
+     "x": 935,
+     "y": 340
+    },
+    {
+     "text": "Odette",
+     "x": 860,
+     "y": 460,
+     "size": 46
+    },
+    {
+     "tick": [
+      1050,
+      600
+     ]
+    }
+   ]
+  }
+ ],
+ "board": {
+  "time": "11:00",
+  "cleared": [
+   "D",
+   "C",
+   "B"
   ],
-  "ask": "A, B, C or D?",
-  "answer": "Dr. Frost: pilot house. Odette: saloon"
+  "placed": {
+   "D": "bank",
+   "B": "infirmary",
+   "C": "saloon",
+   "A": "pilot"
+  },
+  "notes": {}
+ }
 }

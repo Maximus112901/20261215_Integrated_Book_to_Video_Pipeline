@@ -1,7 +1,7 @@
 # Marigold: the owner's notes on the full video, to be analyzed later
 
-The owner is still giving notes (from 2026-12-22). Collect them here. Change nothing until the owner
-says to.
+The owner's notes on the first full video (2026-12-22). The notes are complete and the story was
+replaced.
 
 ## 1. Round 4: the keys
 
@@ -56,5 +56,5 @@ the round's clues until the answer shows.
 
 Owner: "no more notes, let's replace the story completely to prevent the flaws from repeating".
 
-The notes are complete. The new story goes to STORY.md for approval. The video and the round data are
-unchanged until the owner approves it.
+The notes are complete. The new story is in STORY.md. The owner, on it: "approve the story, build
+it".

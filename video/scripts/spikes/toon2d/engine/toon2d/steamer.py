@@ -6,15 +6,10 @@ Overlay kind `ship`, full screen. The item holds:
   events    [{"do": name, "at": s, "until": s, ...}, ...]
               crew    the suspects in a row in front of the dark ship
               light   a room lights up and shows its name (`room`)
-              absent  a suspect (`who`) tries a `room`; at `cross` a red cross takes them out
-              sneeze  a sneeze from behind the infirmary curtain, heard by a guest
               ask     a question mark in every room, or in one `room`
-              person  a suspect (`who`) stands at `spot` in a `room`; may say words (`says`), show a
-                      boot (`shoe`), an ink blot (`ink`) or act (`act`)
-              thing   an object (`what`) in a `room`
-              tag     a short note (`text`) in a `room`
-              keys    the key board, with one key gone, unnumbered so that it gives nothing away
-Crosses leave with their clue, so no picture adds up the clues before the viewer has.
+              person  a suspect (`who`) stands at `spot` in a `room`; may say words (`says`)
+              extra   the same for somebody who is not a suspect (`who`: pike)
+              show    a large picture of one thing over the ship (`what`, with `text`)
 """
 import math
 
@@ -22,10 +17,10 @@ import skia
 
 from .character import draw_character, make
 from .fit import fit
-from .fx import _back, _out, _u
+from .fx import _back, _u
 from .light import halo
 from .paint import ellipse, fill, ink, lin_grad, path_poly, path_smooth, rng, rrect, stroke
-from .strokes import draw_badge
+from .strokes import draw_badge, draw_sole
 from .text import draw_text, text_width
 
 W, H = 1920, 1080
@@ -207,66 +202,6 @@ def crew(cv, t, item, suspects):
         draw_badge(cv, who['letter'], x + 92, 640 + 900 * (1 - rise), 46, who['colour'])
 
 
-def absent(cv, t, item, suspects):
-    who = next(s for s in suspects if s['letter'] == item['who'])
-    crossed = t >= item['cross']
-    k = max(0.01, _back(_u(t, item['at'], 0.28)))
-    layer = skia.Paint()
-    layer.setAlphaf(1 - 0.6 * _u(t, item['cross'] + 0.1, 0.3))      # crossed out, the figure turns pale
-    cv.saveLayer(None, layer)
-    cv.save()
-    cv.translate(STAND_X, FLOOR + 14)
-    cv.scale(k, k)
-    _figure(cv, who, 0, 0, SIZE, t, 'shrug' if crossed else 'wave', 'sad' if crossed else 'happy')
-    cv.restore()
-    cv.restore()
-    draw_badge(cv, who['letter'], STAND_X - 160, 150, 40 * k, who['colour'])
-    if crossed:
-        first, second = _u(t, item['cross'], 0.14), _u(t, item['cross'] + 0.14, 0.14)
-        for (x0, y0, x1, y1), u in (((-110, 90, 110, 350), first), ((110, 90, -110, 350), second)):
-            if u > 0:
-                line = (STAND_X + x0, y0, STAND_X + x0 + (x1 - x0) * u, y0 + (y1 - y0) * u)
-                cv.drawLine(*line, ink(34))
-                cv.drawLine(*line, stroke('#e03a46', 24))
-
-
-GUEST = {'type': 'fg-marigold-guest', 'look': {}}
-
-
-def sneeze(cv, t, item, suspects):
-    """The curtain hides who it is: the clue gives only the sound."""
-    age = t - item['cross']
-    shake = 9 * math.exp(-age * 3) * math.sin(age * 38) if age > 0 else 0.0
-    slide = _out(_u(t, item['at'], 0.3))
-    cv.save()
-    cv.translate(shake, 0)
-    right = 470 + 390 * slide
-    cv.drawLine(462, 62, 868, 62, ink(9))
-    folds = [(470 + (right - 470) * i / 16, 330 + (8 if i % 2 else 0)) for i in range(17)]
-    curtain = path_poly([(470, 66), (right, 66), *reversed(folds)])
-    cv.drawPath(curtain, fill('#f4f6fb'))
-    for i in range(1, 16):
-        x = folds[i][0]
-        cv.drawLine(x, 70, x + 3 * math.sin(t * 1.6 + i), 328, stroke('#c3cee4', 6 if i % 2 else 3))
-    cv.drawPath(curtain, ink(5))
-    cv.restore()
-    jump = 34 * math.sin(math.pi * min(1.0, age / 0.3)) if age > 0 else 0.0
-    _figure(cv, GUEST, 250, FLOOR + 14 - jump, SIZE, t, 'stand' if age > 0 else 'think', 'shocked' if age > 0 else 'neutral', 0.6)
-    _box(cv, 178, 354, 144, 40, '#2b1d2f', 3, 10)
-    draw_text(cv, 'a guest', 250, 384, 30, '#fff3d6')
-    if age > 0:
-        k = max(0.01, _back(_u(t, item['cross'], 0.25)))
-        cv.save()
-        cv.translate(665, 190)
-        cv.rotate(-5)
-        cv.scale(k, k)
-        burst = [((205 if i % 2 else 158) * math.cos(i * math.pi / 13), (104 if i % 2 else 70) * math.sin(i * math.pi / 13)) for i in range(26)]
-        cv.drawPath(path_poly(burst), fill('#ffd84a'))
-        cv.drawPath(path_poly(burst), ink(6))
-        draw_text(cv, 'ACHOO!', 0, 24, 68, '#a8323c')
-        cv.restore()
-
-
 def _question_marks(cv, t, event):
     rooms = [ROOMS[event['room']]] if 'room' in event else list(ROOMS.values())
     for i, (x, y, _) in enumerate(rooms):
@@ -282,29 +217,7 @@ def _question_marks(cv, t, event):
 
 
 SPOTS = {'left': 170, 'mid': 450, 'right': 710}
-INKS = {'blue': '#1d3470', 'brown': '#4a2a14'}
-
-
-def _boot(cv, x, y, heel):
-    """A shoe seen from the side, in a round inset: the clue is the heel."""
-    cv.drawCircle(x, y, 82, fill('#f7f4ff'))
-    cv.drawCircle(x, y, 82, ink(6))
-    if heel:
-        shape = [(x - 42, y - 56), (x - 2, y - 56), (x + 4, y - 4), (x + 54, y + 12), (x + 56, y + 30),
-                 (x + 2, y + 30), (x - 18, y + 16), (x - 24, y + 48), (x - 40, y + 48), (x - 46, y)]
-    else:
-        shape = [(x - 46, y - 14), (x - 12, y - 6), (x + 20, y + 2), (x + 54, y + 16), (x + 56, y + 36),
-                 (x - 50, y + 36), (x - 56, y + 8)]
-    cv.drawPath(path_poly(shape), fill('#6a3a22'))
-    cv.drawPath(path_poly(shape), ink(5))
-
-
-def _blot(cv, x, y, colour, r=58):
-    random = rng(11)
-    points = [(x + r * random.uniform(0.6, 1.15) * math.cos(i * math.tau / 14),
-               y + r * random.uniform(0.6, 1.15) * math.sin(i * math.tau / 14)) for i in range(14)]
-    cv.drawPath(path_smooth(points), fill(colour))
-    cv.drawCircle(x + r * 1.15, y + r * 0.6, r * 0.18, fill(colour))
+EXTRAS = {'pike': {'type': 'fg-marigold-pike', 'look': {}, 'name': 'Mr. Pike'}}
 
 
 def _speech(cv, words, x, y, w, k):
@@ -322,182 +235,155 @@ def _speech(cv, words, x, y, w, k):
 
 
 def person(cv, t, item, suspects):
-    who = next(s for s in suspects if s['letter'] == item['who'])
+    extra = EXTRAS.get(item['who']) if item['do'] == 'extra' else None
+    who = extra or next(s for s in suspects if s['letter'] == item['who'])
     x = SPOTS[item['spot']]
     k = max(0.01, _back(_u(t, item['at'], 0.28)))
-    act = item.get('act', 'wave')
     cv.save()
     cv.translate(x, FLOOR + 14)
     cv.scale(k, k)
-    if act == 'sleep':                                 # lying on the coal
-        cv.translate(200, -40)
-        cv.rotate(-78)
-        _figure(cv, who, 0, 0, SIZE, t, 'stand', 'asleep')
-    else:
-        _figure(cv, who, 0, 0, SIZE, t, 'think' if act == 'mirror' else act, 'smug' if act == 'mirror' else None,
-                0.3 if x < 500 else -0.3)
+    _figure(cv, who, 0, 0, SIZE, t, 'wave', None, 0.3 if x < 500 else -0.3)
     cv.restore()
-    if act == 'sleep':
-        for i in range(3):
-            age = (t * 0.6 + i / 3) % 1
-            draw_text(cv, 'Z', x + 40 + 70 * age, 230 - 120 * age, 34 + 30 * age, '#fff3d6')
-    if act == 'mirror':
-        cv.drawLine(x + 96, 250, x + 112, 300, ink(14))
-        cv.drawPath(ellipse(x + 90, 214, 40, 46), fill('#d9a441'))
-        cv.drawPath(ellipse(x + 90, 214, 40, 46), ink(6))
-        cv.drawPath(ellipse(x + 90, 214, 28, 34), fill('#cfe4ff'))
-        cv.drawLine(x + 76, 214, x + 96, 190, stroke('#ffffff', 6))
-    draw_badge(cv, who['letter'], x - 118 if x > 140 else x + 118, 320, 36 * k, who['colour'])
+    if extra:
+        _box(cv, x - 92, 354, 184, 40, '#2b1d2f', 3, 10)
+        draw_text(cv, extra['name'], x, 384, 30, '#fff3d6')
+    else:
+        draw_badge(cv, who['letter'], x - 118 if x > 140 else x + 118, 320, 36 * k, who['colour'])
     later = _back(_u(t, item['at'] + 0.35, 0.3))
-    if later <= 0:
-        return
-    side = 1 if x < 500 else -1
-    if 'shoe' in item:
-        _boot(cv, x + 160 * side, 190, item['shoe'] == 'heel')
-    if 'ink' in item:
-        _blot(cv, x + 160 * side, 290, INKS[item['ink']], 50 * later)
-    if 'says' in item:
+    if later > 0 and 'says' in item:
         _speech(cv, item['says'], 292 if item['spot'] != 'mid' else 560, 88, 290, max(0.01, later))
 
 
-def _clock(cv, x, y):
-    cv.drawPath(ellipse(x, y, 96, 96), fill('#d9a441'))
-    cv.drawPath(ellipse(x, y, 96, 96), ink(7))
-    cv.drawPath(ellipse(x, y, 78, 78), fill('#fbf6e6'))
-    cv.drawPath(ellipse(x, y, 78, 78), ink(5))
+def _lines(cv, words, x, y, w, h, colour='#2b1d2f', sizes=range(64, 27, -2)):
+    """Words centred in a box."""
+    size, blocks, tall = fit((words,), w, h, sizes)
+    for i, line in enumerate(blocks[0]):
+        draw_text(cv, line, x, y - tall / 2 + size * 0.95 + i * size * 1.22, size, colour)
+
+
+def _dial(cv, x, y, r, time):
+    """A clock face with its hands at `time` ("h:mm")."""
+    hours, minutes = (int(part) for part in time.split(':'))
+    cv.drawPath(ellipse(x, y, r, r), fill('#d9a441'))
+    cv.drawPath(ellipse(x, y, r, r), ink(8))
+    cv.drawPath(ellipse(x, y, r * 0.83, r * 0.83), fill('#fbf6e6'))
+    cv.drawPath(ellipse(x, y, r * 0.83, r * 0.83), ink(5))
     for i in range(12):
         a = i * math.tau / 12
-        cv.drawLine(x + 62 * math.sin(a), y - 62 * math.cos(a), x + 72 * math.sin(a), y - 72 * math.cos(a), ink(6))
-    cv.drawLine(x, y, x, y - 62, ink(7))              # both hands at twelve
-    cv.drawLine(x, y, x, y - 42, ink(14))
+        cv.drawLine(x + r * 0.66 * math.sin(a), y - r * 0.66 * math.cos(a),
+                    x + r * 0.76 * math.sin(a), y - r * 0.76 * math.cos(a), ink(8))
+    for share, length, width in (((hours % 12 + minutes / 60) / 12, 0.42, 20), (minutes / 60, 0.66, 12)):
+        a = share * math.tau
+        cv.drawLine(x, y, x + r * length * math.sin(a), y - r * length * math.cos(a), ink(width))
 
 
-def _watch(cv, x, y):
-    cv.drawPath(ellipse(x, y - 108, 22, 22), stroke('#d9a441', 12))
-    cv.drawPath(ellipse(x, y, 92, 92), fill('#d9a441'))
-    cv.drawPath(ellipse(x, y, 92, 92), ink(7))
-    cv.drawPath(ellipse(x, y, 72, 72), fill('#f4ecd8'))
-    for points in (((-58, -30), (-6, 4), (-24, 30), (-8, 66)), ((-6, 4), (40, -16), (62, -40)), ((-6, 4), (30, 34))):
-        cv.drawPath(path_poly([(x + a, y + b) for a, b in points], close=False), ink(5))
-    draw_text(cv, '?', x + 6, y - 14, 70, '#a8323c')
+def _clock_prop(cv, t, text):
+    _dial(cv, 0, -10, 210, text)
+    draw_text(cv, 'the landing clock: ' + text, 0, 270, 56, '#fff3d6')
 
 
-def _prints(cv, x, y, t, age):
-    """Narrow-heeled prints walk away from the pilot house: a sole and a small square heel."""
-    for i in range(6):
-        if age < i * 0.22:
-            break
-        px, py = x - i * 88, y + (20 if i % 2 else -6)
-        cv.drawPath(ellipse(px - 12, py, 30, 16), fill('#1c1424'))
-        cv.drawPath(rrect(px + 27, py - 7, 13, 14, 3), fill('#1c1424'))
+def _watch_prop(cv, t, text):
+    cv.drawPath(ellipse(0, -232, 40, 40), stroke('#d9a441', 22))
+    _dial(cv, 0, -10, 210, text)
+    for points in (((60, -60), (130, -55), (172, -90)), ((60, -60), (50, -130), (70, -168)), ((60, -60), (90, 20), (150, 60))):
+        cv.drawPath(path_poly(points, close=False), stroke('#5a4a6a', 4))
+    draw_text(cv, "Pike's watch: " + text, 0, 270, 56, '#fff3d6')
 
 
-def _door(cv, x, y, age):
-    _box(cv, x - 80, y - 170, 160, 252, '#8a5a3a', 7, 8)
-    for top in (y - 150, y - 34):
-        _box(cv, x - 58, top, 116, 96, '#a87048', 4, 6)
-    cv.drawCircle(x + 54, y - 34, 12, fill('#e6b43c'))
-    cv.drawCircle(x + 54, y - 34, 12, ink(4))
-    for i, at in enumerate((0.2, 0.55, 0.9)):
-        if age > at:
-            draw_text(cv, 'knock', x - 130, y - 120 + i * 62, 40, '#a8323c')
+def _lid_prop(cv, t, text):
+    cv.drawPath(ellipse(0, 0, 270, 270), fill('#d9a441'))
+    cv.drawPath(ellipse(0, 0, 270, 270), ink(8))
+    cv.drawPath(ellipse(0, 0, 230, 230), stroke('#a8782a', 6))
+    _lines(cv, text, 0, 0, 360, 300)
 
 
-def _handle(cv, x, y):
-    cv.drawCircle(x, y, 140, fill('#8a5a3a'))
-    cv.drawCircle(x, y, 140, ink(8))
-    cv.drawPath(rrect(x - 90, y - 22, 180, 44, 22), fill('#e6b43c'))
-    cv.drawPath(rrect(x - 90, y - 22, 180, 44, 22), ink(6))
-    cv.drawCircle(x - 66, y, 42, fill('#e6b43c'))
-    cv.drawCircle(x - 66, y, 42, ink(6))
-    _blot(cv, x + 22, y - 4, INKS['blue'], 34)
+def _log_prop(cv, t, text):
+    _box(cv, -440, -230, 440, 460, '#fbf6e6', 8, 14)
+    _box(cv, 0, -230, 440, 460, '#fbf6e6', 8, 14)
+    for i in range(7):
+        cv.drawLine(-400, -150 + i * 52, -40, -150 + i * 52, stroke('#8a7a9a', 7))
+    draw_text(cv, "Captain's log", 220, -140, 54, '#a8323c')
+    _lines(cv, text, 220, 40, 360, 260)
 
 
-def _log(cv, x, y):
-    _box(cv, x - 170, y - 90, 170, 190, '#fbf6e6', 6, 8)
-    _box(cv, x, y - 90, 170, 190, '#fbf6e6', 6, 8)
-    for i in range(5):
-        for left in (x - 148, x + 22):
-            cv.drawLine(left, y - 50 + i * 30, left + 126, y - 50 + i * 30, stroke('#8a7a9a', 6))
+def _river_prop(cv, t, text):
+    _box(cv, -500, -40, 1000, 190, '#2c4a92', 6, 20)
+    for i in range(3):
+        cv.drawPath(path_smooth([(x, 20 + i * 45 + 10 * math.sin(x * 0.03 + t * 2)) for x in range(-480, 481, 40)], close=False),
+                    stroke('#8fa8e8', 6))
+    cv.drawPath(path_poly([(-140, -60), (120, -60), (80, 10), (-110, 10)]), fill('#efe6d4'))
+    cv.drawPath(path_poly([(-140, -60), (120, -60), (80, 10), (-110, 10)]), ink(7))
+    _box(cv, -70, -140, 130, 80, '#a8323c', 6, 8)
+    _box(cv, 10, -200, 40, 60, '#2b1d2f', 0)
+    _lines(cv, text, 0, 225, 940, 120, '#fff3d6')
 
 
-def thing(cv, t, item, suspects):
-    age = t - item['at']
-    k = max(0.01, _back(_u(t, item['at'], 0.3)))
-    what = item['what']
-    if what == 'prints':
-        _prints(cv, 560, 366, t, age)
-        return
-    x, y = {'clock': (750, 180), 'watch': (710, 210), 'door': (770, 260), 'handle': (600, 200),
-            'log': (434, 200), 'shout': (440, 140)}[what]
-    cv.save()
-    cv.translate(x, y)
-    cv.scale(k, k)
-    cv.translate(-x, -y)
-    if what == 'clock':
-        _clock(cv, x, y)
-    elif what == 'watch':
-        _watch(cv, x, y)
-    elif what == 'door':
-        _door(cv, x, y, age)
-    elif what == 'handle':
-        _handle(cv, x, y)
-    elif what == 'log':
-        _log(cv, x, y)
-    else:
-        burst = [((180 if i % 2 else 138) * math.cos(i * math.pi / 13), (96 if i % 2 else 64) * math.sin(i * math.pi / 13))
-                 for i in range(26)]
-        shape = path_poly([(x + a, y + b) for a, b in burst])
-        cv.drawPath(shape, fill('#ffd84a'))
-        cv.drawPath(shape, ink(6))
-        draw_text(cv, 'MURDER!', x, y + 20, 54, '#a8323c')
-    cv.restore()
+def _stair_prop(cv, t, text):
+    for k in range(12):
+        x, y = -470 + k * 78, 190 - k * 34
+        _box(cv, x, y - 34, 80, 200 - y + 34, '#9a6a3c', 5)
+        draw_text(cv, str(k + 1), x + 40, y + 12, 32, '#fff3d6')
+    _lines(cv, text, -220, -200, 480, 130, '#fff3d6')
 
 
-def tag(cv, t, item, suspects):
-    k = max(0.01, _back(_u(t, item['at'], 0.3)))
-    wide = text_width(item['text'], 52) + 60
-    x, y = ROOM_W - wide / 2 - 20, 300
-    cv.save()
-    cv.translate(x, y)
-    cv.scale(k, k)
-    _box(cv, -wide / 2, -44, wide, 88, '#ffd84a', 6, 18)
-    draw_text(cv, item['text'], 0, 19, 52, '#2b1d2f')
-    cv.restore()
+def _tin_prop(cv, t, text):
+    _box(cv, -190, -170, 380, 390, '#b8c4d0', 8, 24)
+    cv.drawPath(ellipse(0, -170, 190, 40), fill('#f4f6fb'))
+    cv.drawPath(ellipse(0, -170, 190, 40), ink(8))
+    _box(cv, -190, -90, 380, 240, '#f4ecd8', 6)
+    _lines(cv, text, 0, 30, 340, 220)
+    draw_text(cv, 'PAINT', 0, 200, 44, '#2b1d2f')
 
 
-def _key(cv, x, y, swing):
-    cv.save()
-    cv.translate(x, y)
-    cv.rotate(swing)
-    cv.drawPath(ellipse(0, 26, 24, 24), stroke('#e6b43c', 14))
-    cv.drawLine(0, 50, 0, 124, stroke('#e6b43c', 14))
-    for tooth in (98, 120):
-        cv.drawLine(0, tooth, 24, tooth, stroke('#e6b43c', 13))
-    cv.restore()
+def _print_prop(cv, t, text):
+    draw_sole(cv, 'print', 0, 0, scale=1.9)
 
 
-def keys(cv, t, item, suspects):
-    """Twelve hooks, one empty, hung unevenly: with tidy rows a viewer could count to a wrong key."""
+def _soles_prop(cv, t, text):
+    for x, sole, name in ((-330, 'ship', 'Odette, Silas'), (0, 'ship', 'Barnaby'), (330, 'frost', 'Dr. Frost')):
+        draw_sole(cv, sole, x, -35, scale=1.5)
+        draw_text(cv, name, x, 230, 48, '#fff3d6')
+
+
+def _jar_prop(cv, t, text):
+    cv.drawPath(rrect(-200, -200, 400, 380, 60), fill('#cfe6f0', 0.9))
+    cv.drawPath(rrect(-200, -200, 400, 380, 60), ink(8))
+    _box(cv, -150, -250, 300, 55, '#b06a3a', 7, 12)
+    random = rng(17)
+    for i in range(17 if text.endswith('left') else 30):
+        x, y = -135 + (i % 6) * 54 + random.uniform(-6, 6), 135 - (i // 6) * 46 + random.uniform(-6, 6)
+        cv.drawPath(ellipse(x, y, 25, 20), fill('#c8503c'))
+        cv.drawPath(ellipse(x, y, 25, 20), ink(4))
+    _box(cv, -170, -150, 340, 130, '#fbf6e6', 5, 10)
+    _lines(cv, 'Cough drops', 0, -85, 300, 100, sizes=range(46, 29, -2))
+    draw_text(cv, text, 0, 250, 56, '#fff3d6')
+
+
+def _paper_prop(cv, t, text):
+    _box(cv, -240, -270, 480, 540, '#fbf6e6', 8, 10)
+    draw_text(cv, 'Bill of sale', 0, -180, 60, '#2b1d2f')
+    for i in range(3):
+        cv.drawLine(-190, -130 + i * 46, 190, -130 + i * 46, stroke('#8a7a9a', 7))
+    _lines(cv, text, 0, 90, 420, 200, '#a8323c')
+
+
+PROPS = {'clock': _clock_prop, 'watch': _watch_prop, 'lid': _lid_prop, 'log': _log_prop, 'river': _river_prop,
+         'stair': _stair_prop, 'tin': _tin_prop, 'print': _print_prop, 'soles': _soles_prop, 'jar': _jar_prop,
+         'paper': _paper_prop}
+
+
+def show(cv, t, item, suspects):
+    """A large picture of one thing, so that it reads on a phone."""
     k = max(0.01, _back(_u(t, item['at'], 0.35)))
     cv.save()
-    cv.translate(W / 2, H / 2 - 40)
+    cv.translate(W / 2, H / 2 - 50)
     cv.scale(k, k)
-    _box(cv, -520, -300, 1040, 600, '#8a5a3a', 10, 30)
-    draw_text(cv, "Purser's spare keys, 1 to 12", 0, -214, 56, '#fff3d6')
-    random = rng(8)
-    for i in range(12):
-        x = -400 + (i % 6) * 160 + random.uniform(-48, 48)
-        y = -150 + (i // 6) * 200 + random.uniform(-45, 45)
-        cv.drawCircle(x, y, 11, fill('#2b1d2f'))
-        if i != 4:
-            _key(cv, x, y, 5 * math.sin(t * 2 + i * 1.7))
-        else:
-            draw_text(cv, '?', x, y + 110, 90, '#ffd84a')
+    _box(cv, -560, -320, 1120, 640, '#2b1d2f', 10, 30)
+    PROPS[item['what']](cv, t, item.get('text', ''))
     cv.restore()
 
 
-IN_ROOM = {'absent': absent, 'sneeze': sneeze, 'person': person, 'thing': thing, 'tag': tag}
+IN_ROOM = {'person': person, 'extra': person}
 
 
 def ship(cv, t, item, head):
@@ -537,7 +423,7 @@ def ship(cv, t, item, head):
             crew(cv, t, event, item['suspects'])
         elif event['do'] == 'ask':
             _question_marks(cv, t, event)
-        elif event['do'] == 'keys':
-            keys(cv, t, event, item['suspects'])
+        elif event['do'] == 'show':
+            show(cv, t, event, item['suspects'])
     cv.restore()
     cv.restore()

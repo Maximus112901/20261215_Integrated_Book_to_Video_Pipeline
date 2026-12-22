@@ -1,7 +1,8 @@
 # Marigold: the replacement story
 
-**Proposed, not approved.** It replaces the story of BRIEF.md and the proposal in REVIEW.md. The video
-and the round data are unchanged. Kept: the Marigold, 1894, Auburn Curls, the four suspect names and
+**Approved for building by the owner (2026-12-22); the built video is not approved.** It replaces
+the story of BRIEF.md and the proposal in REVIEW.md. The changes made while building are listed in
+[README.md](README.md). Kept: the Marigold, 1894, Auburn Curls, the four suspect names and
 roles, the four rooms, six puzzles, the 20 s pause and the sign-off. New: the victim, the motive, the
 killer, every clue and the ending.
 
@@ -90,10 +91,10 @@ and compare with a friend." The bubble shows the lines in the **Clues** rows and
 
 ### 4. The sole
 
-- **Clues:** the print from the stair, and three soles seen from below: "Ship slippers: Odette, Silas",
-  "Ship slippers, big: Barnaby", "Doctor Frost's own". All one length as drawn. Line: "Which soles
-  could have left this print?"
-- **The trick:** Frost's sole looks exactly like the print. A sole leaves its mirror image, so hers
+- **Clues:** the print from the stair, and three soles seen from below: "Odette, Silas", "Barnaby",
+  "Dr. Frost". All one size, each stamped "R"; Frost's is mirrored. Line: "Which soles could have left
+  it?"
+- **The trick:** Frost's stamp looks exactly like the print's. A sole leaves its mirror image, so hers
   would print the other way round. The two ship slippers match.
 - **Answer:** "A print is a sole in a mirror. Hers looks the same, so it can't have made it."
 - **Drawn:** each sole flips over and lands on the print. Frost's misses; the others fit.
@@ -103,8 +104,8 @@ and compare with a friend." The bubble shows the lines in the **Clues** rows and
 ### 5. The cough drops
 
 - **Say:** "The cough drops live in a jar screwed to the infirmary shelf."
-- **Clues:** "30 drops at 8:00, when the first one is taken." / "One every quarter hour, on the dot.
-  Nobody else touches them." / "At midnight: 17 left."
+- **Clues:** "30 drops at 8:00, when the first one is taken." / "Then one every quarter hour, until the
+  patient dozed off." / "Nobody else touches them. 17 are left."
 - **Answer:** "Thirteen are gone. The first went at eight, so the thirteenth went twelve quarters
   later. At eleven, somebody with a cough was at that jar."
 - **Drawn:** thirteen drops in a row, each with its time, 8:00 to 11:00; the last one glows.

@@ -4,15 +4,18 @@ A drawing is a list of items, each with `at` (seconds) and `dur`, in paper units
   {"line": [[x, y], ...]}   {"cross": [x, y]}   {"tick": [x, y]}      strokes, trimmed along their length
   {"text": "...", "x", "y", "size"}                                   wiped from left to right
   {"badge": "A", "x", "y", "colour"}                                  pops in
+  {"sole": "print" | "ship" | "frost", "x", "y"}                      a sole or its print; with "flip"
+                                        it turns over, from "start" to (x, y), into what it would print
 A pure function of the time, so frames can render in any order.
 """
 import json
+import math
 import zlib
 
 import skia
 
 from .fx import _back
-from .paint import fill, ink, rng, stroke
+from .paint import fill, ink, path_smooth, rng, stroke
 from .text import draw_text, text_width
 
 PENCIL, RED, GREEN = '#3b3350', '#d0353f', '#1f8f4e'
@@ -78,6 +81,32 @@ def draw_badge(cv, letter, x, y, r, colour):
     draw_text(cv, letter, x, y + r * 0.46, r * 1.3, '#ffffff')
 
 
+SOLES = ('print', 'ship', 'frost')   # the stamp reads "R" on a ship slipper and mirrored on Dr. Frost's
+PRINT_COL = '#241b30'
+
+
+def _sole_shape():
+    return path_smooth([(0, -115), (40, -96), (46, -48), (28, 6), (34, 66), (24, 108), (0, 116), (-24, 108),
+                        (-34, 66), (-28, 6), (-46, -48), (-40, -96)])
+
+
+def draw_sole(cv, kind, x, y, scale=1.0, turn=None):
+    """A sole with its stamp, centred on (x, y). `turn` 0..1 flips it over into its print: the
+    stamp comes out mirrored. A print is a ship slipper turned all the way."""
+    printed = kind == 'print' or (turn is not None and turn >= 0.5)
+    mirror = -1.0 if kind in ('frost', 'print') else 1.0
+    if turn is not None:
+        mirror *= math.cos(math.pi * turn)
+    cv.save()
+    cv.translate(x, y)
+    cv.scale(scale, scale)
+    cv.drawPath(_sole_shape(), fill(PRINT_COL if printed else '#b06a3a'))
+    cv.drawPath(_sole_shape(), ink(5))
+    cv.scale(mirror if abs(mirror) > 0.02 else 0.02, 1.0)
+    draw_text(cv, 'R', 0, -34, 68, '#f4ecd8')
+    cv.restore()
+
+
 def draw_strokes(cv, items, t):
     """Draw every item as far as it has got at time t. Returns the pencil's place while it draws, else None."""
     pencil = None
@@ -85,7 +114,16 @@ def draw_strokes(cv, items, t):
         if t < item['at']:
             continue
         u = min(1.0, (t - item['at']) / item['dur']) if item['dur'] > 0 else 1.0
-        if 'badge' in item:
+        if 'sole' in item:
+            x, y = item['x'], item['y']
+            if item.get('flip'):
+                from_x, from_y = item.get('start', (x, y))
+                eased = u * u * (3 - 2 * u)
+                draw_sole(cv, item['sole'], from_x + (x - from_x) * eased, from_y + (y - from_y) * eased, turn=eased)
+            else:
+                draw_sole(cv, item['sole'], x, y, scale=max(0.01, _back(u)))
+            tip = (x, y)
+        elif 'badge' in item:
             draw_badge(cv, item['badge'], item['x'], item['y'], 36 * max(0.01, _back(u)), item['colour'])
             tip = (item['x'], item['y'])
         elif 'text' in item:

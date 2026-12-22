@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from round_file import PAUSE_S, Round, hint_schedule, parse_round, plain, scheduled
+from round_file import PAUSE_S, Board, Round, parse_round, plain, scheduled
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
@@ -39,15 +39,13 @@ def _snowdrift_builder():
 shared = _snowdrift_builder()
 
 FPS = 30
-STRIP_S = 2.8  # the suspects alone on screen, after the lead-in (round 6, and a test clip)
-LEAD_IN_S = 0.6  # the other rounds go straight to the clues: the lineup has shown the suspects
-BOARD_S = 3.0  # the case board with its new tick
-CLUE_GAP_S = 0.75  # after an acted clue, so that its last cross can be read
-LIST_S = 6.5  # the full list of clues on screen, before "Pause, and work it out."
-LEAD_S = 0.45  # a figure enters a room this long before the room is named
+LEAD_IN_S = 0.6
+CLUE_GAP_S = 0.75  # after an acted clue, so that it can be read
+BUBBLE_GAP_S = 1.6  # from the last clue to "Pause, and compare": the bubble opens with the clues
+LEAD_S = 0.45  # a figure enters a room this long before it is named
 PAUSE_LEAD_S = 0.15  # from the last spoken word to the start of the pause
 CLOSE_S = 0.3  # the bubble closes after the full pause, before anyone speaks
-TECHNIQUE_S = 4.0
+ANSWER_S = 1.8  # the finished answer stays up before the case board
 END_S = 2.5
 # The camera stands still for the whole clip: the panels are fixed on screen and must not slide
 # against the detective. World units; she stands left of the panel.
@@ -128,35 +126,30 @@ def scene(name: str, first_word: int, start: float, end: float, plate: Path, **p
     }  # fmt: skip
 
 
-def acted_out(round_: Round, premise: list, end: float, suspects: list[dict]) -> dict:
+def acted_out(round_: Round, premise: list, start: float, end: float, suspects: list) -> dict:
     """The clues as scenes in the cutaway steamer. Every action hangs on a spoken word."""
-    start = round(premise[0].start - 0.3, 3)
     views, events = [{"room": "all", "at": start}], []
     for i, (line, step) in enumerate(zip(premise, round_.premise, strict=True)):
         line_end = premise[i + 1].start - 0.1 if i + 1 < len(premise) else end
         clue = []
         for action in step.acted:
             word = next(slot for slot in line.slots if plain(slot["word"]) == action["on"])
-            lead = LEAD_S if action["do"] in ("absent", "sneeze", "person") else 0.0
-            clue.append({**action, "at": round(word["start"] - lead, 3)})
-            if lead:
-                clue[-1]["cross"] = round(word["start"] + 0.3, 3)
-        do = clue[0]["do"]
-        if do == "light":
-            events.append({"do": "crew", "at": start + 0.2, "until": clue[0]["at"]})
-        elif do != "ask":  # the first figure or thing is there for the whole line
-            clue[0]["at"] = round(line.start - 0.05, 3)
-        # One room: go close. Several rooms in one sentence: stay wide, so every mark can be read.
+            lead = LEAD_S if action["do"] in ("person", "extra") else 0.0
+            clue.append({**action, "at": round(max(start, word["start"] - lead), 3)})
+        if clue[0]["do"] != "ask":  # the first figure or thing is there for the whole line
+            clue[0]["at"] = round(max(start, line.start - 0.05), 3)
+        # One room: go close. Several rooms in one sentence, or a large picture: stay wide.
         rooms = {event.get("room", "all") for event in clue}
         room = rooms.pop() if len(rooms) == 1 else "all"
         if room != views[-1]["room"]:
-            views.append({"room": room, "at": round(line.start - 0.4, 3)})
+            views.append({"room": room, "at": round(max(start, line.start - 0.4), 3)})
         for event in clue:
             event["until"] = line_end
-        for event in clue:
-            # the key board stays up from line to line: a second event would make it pop again
-            if event["do"] == "keys" and events and events[-1]["do"] == "keys":
-                events[-1]["until"] = line_end
+            previous = events[-1] if events else {}
+            # one picture over two lines stays up: a second event would make it pop again
+            same = all(event.get(key) == previous.get(key) for key in ("do", "what", "text"))
+            if event["do"] == "show" and same:
+                previous["until"] = line_end
             else:
                 events.append(event)
     return {"kind": "ship", "at": start, "until": end, "suspects": suspects,
@@ -167,45 +160,49 @@ def act(line, delay: float = 0.0, **change) -> dict:
     return {"w": line.first, "delay": delay, "who": "detective", **change}
 
 
-def board_rows(rounds: list[Round]) -> list[dict]:
-    return [{"technique": item.technique, "answer": item.answer} for item in rounds]
+BLANK = Board("?", (), {}, {})
 
 
-def build_round(round_: Round, rows: list[dict], suspects, voice: Voice, plate: Path, alone: bool):
+def board_panel(before: Board, state: Board, suspects: list, at: float, until: float) -> dict:
+    """The case board; what differs from `before` pops in a moment after it opens."""
+
+    def plain_state(board: Board) -> dict:
+        return {"time": board.time, "cleared": list(board.cleared),
+                "placed": board.placed, "notes": board.notes}  # fmt: skip
+
+    return {"kind": "case", "at": at, "until": until, "new_at": round(at + 0.6, 3),
+            "before": plain_state(before), "state": plain_state(state),
+            "suspects": suspects}  # fmt: skip
+
+
+def build_round(round_: Round, before: Board, suspects, voice: Voice, plate: Path):
     """The two scenes of one round, its sound cues and its pause."""
-    last = bool(round_.ask)  # it ends on the suspects and leaves its board row to the accusation
-    strip = alone or last
-    lead = voice.say(round_.lead_in, STRIP_S if strip else LEAD_IN_S)
+    lead = voice.say(round_.lead_in, LEAD_IN_S) if round_.lead_in else None
     premise = [voice.say(step.say, CLUE_GAP_S) for step in round_.premise[:-1]]
-    premise.append(voice.say(round_.premise[-1].say, LIST_S))
+    premise.append(voice.say(round_.premise[-1].say, BUBBLE_GAP_S))
     send_off = voice.say(round_.send_off, PAUSE_LEAD_S + PAUSE_S + CLOSE_S + 0.1)
     pause_at = round(send_off.end + PAUSE_LEAD_S, 3)
     pause_end = pause_at + PAUSE_S
     reveal = [voice.say(step.say) for step in round_.reveal[:-1]]
-    tail = TECHNIQUE_S + 1.4 + (0.0 if last else BOARD_S)
-    reveal.append(voice.say(round_.reveal[-1].say, tail))
-    ask = voice.say(round_.ask, END_S) if last else None
-    drawing = with_colours(hint_schedule(round_, pause_at), suspects)
+    reveal.append(voice.say(round_.reveal[-1].say, ANSWER_S if round_.bridge else 1.2))
+    bridge = voice.say(round_.bridge, 1.0) if round_.bridge else None
 
-    card_at = round(premise[-1].end + 0.5, 3)
-    ship = acted_out(round_, premise, card_at + 0.3, suspects)
-    lines = [[card_at + 0.3 + i * 0.3, step.card] for i, step in enumerate(round_.premise)]
+    opening = lead or premise[0]
+    bubble_at = round(premise[-1].end + 0.5, 3)
+    ship_at = round(opening.start, 3)  # a scene starts with a word: nothing may be earlier
+    ship = acted_out(round_, premise, ship_at, bubble_at + 0.3, suspects)
+    clues = [[round(bubble_at + 0.3 + i * 0.3, 3), s.card] for i, s in enumerate(round_.premise)]
+    picture = [{**item, "at": bubble_at, "dur": 0.0} for item in round_.picture]
     panels = [
         ship,
-        {"kind": "card", "at": card_at, "until": pause_at, "lines": lines},
-        {"kind": "bubble", "at": pause_at, "until": round(pause_end + CLOSE_S, 3),
-         "ring": {"at": pause_at, "dur": PAUSE_S}, "draw": drawing,
-         "note": {"until": round(pause_at + 8.0, 3), "text": round_.note}},
+        {"kind": "bubble", "at": bubble_at, "until": round(pause_end + CLOSE_S, 3),
+         "ring": {"at": pause_at, "dur": PAUSE_S}, "lines": clues, "draw": picture},
     ]  # fmt: skip
-    if strip:
-        panels.insert(
-            0, {"kind": "strip", "at": lead.start, "until": ship["at"] + 0.3, "suspects": suspects}
-        )
     first = scene(
-        f"round{round_.number}-premise", lead.first, lead.start, reveal[0].start, plate,
+        f"round{round_.number}-premise", opening.first, opening.start, reveal[0].start, plate,
         cast=[DETECTIVE],
         acts=[
-            act(lead, pose="wave", expr="happy"),
+            act(opening, pose="wave", expr="happy"),
             act(premise[-1], pose="point", expr="neutral", look=[0.8, -0.1]),
             # she thinks through the whole pause and looks up at her own bubble
             act(send_off, pose="think", expr="sly", look=[0.8, -0.6]),
@@ -213,48 +210,29 @@ def build_round(round_: Round, rows: list[dict], suspects, voice: Voice, plate: 
         overlay=panels,
     )  # fmt: skip
 
-    # already drawn when the scene opens: a time before it would tie this clip to the ones before
-    answer = [{**item, "at": reveal[0].start, "dur": 0.0} for item in drawing]
+    answer, paper_at = [], None
     for line, step in zip(reveal, round_.reveal, strict=True):
-        began = line.start + (line.end - line.start) * 0.35
+        if not step.draw:
+            continue
+        paper_at = line.start if paper_at is None else paper_at
+        began = line.start + (line.end - line.start) * 0.2
         answer.extend(with_colours(scheduled(step.draw, began, line.end), suspects))
-    technique_at = round(reveal[-1].end + 0.9, 3)
-    technique_end = round(technique_at + TECHNIQUE_S, 3)
     end = voice.cursor + 1.0
-    settle = round(technique_at - reveal[-1].start, 3)
-    card = {
-        "kind": "card",
-        "at": technique_at,
-        "until": technique_end,
-        "headline": round_.technique,
-    }
-    if round_.formal:
-        card["small"] = round_.formal
-    panels = [
-        {"kind": "paper", "at": reveal[0].start, "until": technique_at - 0.1, "draw": answer},
-        card,
-    ]
+    board_at = round(bridge.start - 0.2, 3) if bridge else end + 5
+    panels = [{"kind": "paper", "at": paper_at, "until": min(board_at, end + 5) - 0.1,
+               "draw": answer}]  # fmt: skip
+    cues = [(ship_at, "page"), (bubble_at, "page"), (paper_at - 0.1, "page")]
     acts = [
         act(line, pose=("point", "hips")[i % 2], expr="neutral", look=[0.8, 0])
         for i, line in enumerate(reveal[1:-1])
     ]
-    acts += [
-        act(reveal[-1], pose="cheer", expr="happy", hop=30, look=[0, 0]),
-        act(reveal[-1], delay=settle, pose="hips", expr="smug"),
-    ]
-    cues = [(ship["at"], "page"), (card_at, "page"), (reveal[0].start - 0.1, "page")]
-    cues.append((technique_at, "chime"))
-    if ask:
-        acts.append(act(ask, pose="point", expr="smug", look=[0.8, 0]))
-        strip_at = round(ask.start - 0.2, 3)
-        panels.append({"kind": "strip", "at": strip_at, "until": end + 5, "suspects": suspects})
+    acts.append(act(reveal[-1], pose="cheer", expr="happy", hop=30, look=[0, 0]))
+    if bridge:
+        panels.append(board_panel(before, round_.board, suspects, board_at, end + 5))
+        acts.append(act(bridge, pose="hips", expr="smug", look=[0.8, 0]))
+        cues.append((board_at + 0.6, "tick"))
     else:
-        tick_at = round(technique_end + 0.6, 3)
-        panels.append(
-            {"kind": "board", "at": technique_end, "until": end + 5, "rows": rows,
-             "done": round_.number, "new": round_.number - 1, "tick_at": tick_at}
-        )  # fmt: skip
-        cues.append((tick_at, "tick"))
+        cues.append((reveal[-1].start, "chime"))
     second = scene(
         f"round{round_.number}-reveal", reveal[0].first, reveal[0].start, end, plate,
         cast=[{**DETECTIVE, "pose": "point", "expr": "happy"}],
@@ -271,7 +249,7 @@ def main(project: str, only: int | None = None) -> None:
     import finale  # it imports this module's scene helpers
 
     rounds = [read_round(number) for number in range(1, 7)]
-    rows = board_rows(rounds)
+    before = [BLANK, *(round_.board for round_ in rounds[:-1])]
     suspects = json.loads((HERE / "data" / "suspects.json").read_text(encoding="utf-8"))
     out = Path(project)
     out.mkdir(parents=True, exist_ok=True)
@@ -287,13 +265,13 @@ def main(project: str, only: int | None = None) -> None:
         pauses.extend(built[2:])
 
     if only is None:
+        add("Sold for scrap", finale.opening(suspects, voice, plate))
         add("The suspects", finale.lineup(suspects, voice, plate))
     for round_ in rounds if only is None else [rounds[only - 1]]:
-        built = build_round(round_, rows, suspects, voice, plate, only is not None)
-        add(f"Clue {round_.number}", built)
+        built = build_round(round_, before[round_.number - 1], suspects, voice, plate)
+        add("Who did it?" if round_.number == 6 else f"Clue {round_.number}", built)
     if only is None:
-        add("Who did it?", finale.accusation(rows, suspects, voice, plate))
-        add("The six tricks", finale.toolkit(rows, voice, plate))
+        add("Case closed", finale.ending(rounds[-1].board, suspects, voice, plate))
 
     shared.lip_sync(scenes, voice.timings, voice.mouth)
     audio = shared.mix(

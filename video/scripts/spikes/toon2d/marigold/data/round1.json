@@ -1,171 +1,349 @@
 {
-  "round": 1,
-  "technique": {
-    "name": "Work backwards",
-    "formal": ""
-  },
-  "lead_in": "Clue one.",
-  "premise": [
+ "round": 1,
+ "lead_in": "Sharp eyes now. The clock won't wait for us. When did he fall? His watch is a clue, and a liar.",
+ "premise": [
+  {
+   "say": "Pike set it right at six, by the landing clock.",
+   "card": "Set right at 6:00 by the landing clock.",
+   "acted": [
     {
-      "say": "Silas shouted 'Murder!' when the saloon clock struck twelve.",
-      "card": "Silas shouted 'Murder!' when the saloon clock struck twelve.",
-      "acted": [
-        {
-          "do": "person",
-          "on": "silas",
-          "who": "D",
-          "room": "saloon",
-          "spot": "left"
-        },
-        {
-          "do": "thing",
-          "on": "murder",
-          "what": "shout",
-          "room": "saloon"
-        },
-        {
-          "do": "thing",
-          "on": "clock",
-          "what": "clock",
-          "room": "saloon"
-        }
-      ]
-    },
-    {
-      "say": "Doctor Frost reached the pilot house five minutes later.",
-      "card": "Dr. Frost reached the pilot house 5 minutes later.",
-      "acted": [
-        {
-          "do": "person",
-          "on": "frost",
-          "who": "C",
-          "room": "pilot",
-          "spot": "left"
-        },
-        {
-          "do": "tag",
-          "on": "five",
-          "room": "pilot",
-          "text": "+5 min"
-        }
-      ]
-    },
-    {
-      "say": "She says Crane had been dead twenty-five minutes when she arrived.",
-      "card": "She says Crane had been dead 25 minutes when she arrived.",
-      "acted": [
-        {
-          "do": "person",
-          "on": "she",
-          "who": "C",
-          "room": "pilot",
-          "spot": "left",
-          "says": "Dead 25 minutes.",
-          "act": "point"
-        },
-        {
-          "do": "thing",
-          "on": "crane",
-          "what": "watch",
-          "room": "pilot"
-        }
-      ]
-    },
-    {
-      "say": "When did he die?",
-      "card": "When did he die?",
-      "acted": [
-        {
-          "do": "ask",
-          "on": "when",
-          "room": "pilot"
-        }
-      ]
+     "do": "show",
+     "on": "six",
+     "what": "clock",
+     "text": "6:00"
     }
-  ],
-  "send_off": "Pause, and work it out.",
-  "bubble": {
-    "note": "Your turn. Pause and compare with a friend.",
-    "hint1": [
-      {
-        "text": "12:00",
-        "x": 90,
-        "y": 200,
-        "size": 84
-      },
-      {
-        "text": "+5 = 12:05",
-        "x": 440,
-        "y": 200,
-        "size": 84
-      }
-    ],
-    "hint2": [
-      {
-        "line": [
-          [
-            900,
-            320
-          ],
-          [
-            240,
-            320
-          ]
-        ]
-      },
-      {
-        "line": [
-          [
-            263,
-            332
-          ],
-          [
-            240,
-            320
-          ],
-          [
-            263,
-            308
-          ]
-        ]
-      },
-      {
-        "text": "undo the 25 min",
-        "x": 330,
-        "y": 410,
-        "size": 60
-      }
-    ]
+   ]
   },
-  "reveal": [
+  {
+   "say": "The lid says it gains four minutes every hour.",
+   "card": "The lid says: gains 4 minutes every hour.",
+   "acted": [
     {
-      "say": "Start at the end and undo each step:",
-      "draw": [
-        {
-          "text": "start at the end",
-          "x": 90,
-          "y": 520,
-          "size": 54
-        }
-      ]
+     "do": "show",
+     "on": "lid",
+     "what": "lid",
+     "text": "Gains 4 minutes every hour"
+    }
+   ]
+  },
+  {
+   "say": "It stopped showing eleven twenty. When did he really fall?",
+   "card": "It stopped showing 11:20. When did he fall?",
+   "acted": [
+    {
+     "do": "show",
+     "on": "stopped",
+     "what": "watch",
+     "text": "11:20"
+    }
+   ]
+  }
+ ],
+ "send_off": "Pause, and compare with a friend.",
+ "reveal": [
+  {
+   "say": "Each real hour, the watch counts sixty-four minutes.",
+   "draw": [
+    {
+     "text": "1 real hour = 64 watch minutes",
+     "x": 180,
+     "y": 90,
+     "size": 52
     },
     {
-      "say": "twelve oh five, minus twenty-five, is eleven forty.",
-      "draw": [
-        {
-          "text": "12:05 - 25 = 11:40",
-          "x": 90,
-          "y": 640,
-          "size": 84
-        },
-        {
-          "tick": [
-            1040,
-            610
-          ]
-        }
+     "text": "Real time",
+     "x": 20,
+     "y": 190,
+     "size": 44
+    },
+    {
+     "line": [
+      [
+       60,
+       240
+      ],
+      [
+       1080,
+       240
       ]
+     ]
+    },
+    {
+     "line": [
+      [
+       90,
+       222
+      ],
+      [
+       90,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "6:00",
+     "x": 42,
+     "y": 310,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       280,
+       222
+      ],
+      [
+       280,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "7:00",
+     "x": 232,
+     "y": 310,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       470,
+       222
+      ],
+      [
+       470,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "8:00",
+     "x": 422,
+     "y": 310,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       660,
+       222
+      ],
+      [
+       660,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "9:00",
+     "x": 612,
+     "y": 310,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       850,
+       222
+      ],
+      [
+       850,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "10:00",
+     "x": 802,
+     "y": 310,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       1040,
+       222
+      ],
+      [
+       1040,
+       258
+      ]
+     ]
+    },
+    {
+     "text": "11:00",
+     "x": 992,
+     "y": 310,
+     "size": 40
     }
-  ],
-  "answer": "Crane died at 11:40"
+   ]
+  },
+  {
+   "say": "From six to eleven twenty is three hundred and twenty.",
+   "draw": [
+    {
+     "text": "His watch",
+     "x": 20,
+     "y": 420,
+     "size": 44
+    },
+    {
+     "line": [
+      [
+       60,
+       470
+      ],
+      [
+       1080,
+       470
+      ]
+     ]
+    },
+    {
+     "line": [
+      [
+       90,
+       452
+      ],
+      [
+       90,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "6:00",
+     "x": 42,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       280,
+       452
+      ],
+      [
+       280,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "7:04",
+     "x": 232,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       470,
+       452
+      ],
+      [
+       470,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "8:08",
+     "x": 422,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       660,
+       452
+      ],
+      [
+       660,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "9:12",
+     "x": 612,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       850,
+       452
+      ],
+      [
+       850,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "10:16",
+     "x": 802,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "line": [
+      [
+       1040,
+       452
+      ],
+      [
+       1040,
+       488
+      ]
+     ]
+    },
+    {
+     "text": "11:20",
+     "x": 992,
+     "y": 540,
+     "size": 40
+    },
+    {
+     "text": "6:00 to 11:20 = 320",
+     "x": 600,
+     "y": 620,
+     "size": 46
+    }
+   ]
+  },
+  {
+   "say": "That is five real hours. He fell at eleven.",
+   "draw": [
+    {
+     "text": "320 / 64 = 5 hours",
+     "x": 60,
+     "y": 620,
+     "size": 46
+    },
+    {
+     "tick": [
+      1040,
+      350
+     ]
+    },
+    {
+     "text": "11:00",
+     "x": 930,
+     "y": 190,
+     "size": 56
+    }
+   ]
+  }
+ ],
+ "bridge": "So where was this ship at eleven?",
+ "board": {
+  "time": "11:00",
+  "cleared": [],
+  "placed": {},
+  "notes": {}
+ }
 }

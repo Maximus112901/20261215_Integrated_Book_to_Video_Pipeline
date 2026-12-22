@@ -5,6 +5,9 @@ nothing else is changed. The brief is the source of the story's words.
 
 ## Since the brief (2026-12-22)
 
+- **The story below is replaced** by [STORY.md](STORY.md), approved by the owner on 2026-12-22. The
+  technique cards, toolkit recap, hint drawings and countdown are removed.
+
 - The owner saw the first round 6 clip: "looks good so far but maybe before we write the full list, we
   animate the scenario and sub scenarios also?" Done for round 6: each clue is acted out in the cutaway
   steamer before the full list appears. Read as applying to rounds 1-5 too; not confirmed.

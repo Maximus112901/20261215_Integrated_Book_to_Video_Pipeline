@@ -1,0 +1,20 @@
+# Mr. Pike, the owner of the Marigold. PLACEHOLDER. Not reviewed, no likeness record.
+id = "marigold-pike"
+height_heads = 8.0
+shoulder_heads = 1.6
+hip_heads = 1.35
+hair_style = "short"
+outfit = "jacket"
+features = ["moustache"]
+seed = 48
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#b8b4b0"
+top = "#5a3044"
+top_shade = "#40212f"
+shirt = "#f2e8d0"
+bottom = "#2c2430"
