@@ -13,7 +13,7 @@
   "rounds": [
     {
       "puzzle": 1,
-      "grid_id": "p1-print",
+      "grid_id": "p1-v12-easy",
       "lines": {
         "intro": "Supper comes first, so let's peek at the Dining Car."
       },
@@ -44,7 +44,7 @@
     },
     {
       "puzzle": 2,
-      "grid_id": "p2-print",
+      "grid_id": "p2-v12-easy",
       "lines": {
         "intro": "Now for the stove, where it's nice and warm."
       },
@@ -75,7 +75,7 @@
     },
     {
       "puzzle": 3,
-      "grid_id": "p3-print",
+      "grid_id": "p3-v12-easy",
       "lines": {
         "intro": "Listen for the lamps flickering down the corridor."
       },
@@ -106,7 +106,7 @@
     },
     {
       "puzzle": 4,
-      "grid_id": "p4-print",
+      "grid_id": "p4-v12-easy",
       "lines": {
         "intro": "Something woolly is hiding in this one."
       },
@@ -137,7 +137,7 @@
     },
     {
       "puzzle": 5,
-      "grid_id": "p5-print",
+      "grid_id": "p5-v12-easy",
       "lines": {
         "intro": "Pull up a chair, because medals are next."
       },
@@ -168,7 +168,7 @@
     },
     {
       "puzzle": 6,
-      "grid_id": "p6-print",
+      "grid_id": "p6-v12-easy",
       "lines": {
         "intro": "Poke about in the embers with me."
       },
@@ -199,7 +199,7 @@
     },
     {
       "puzzle": 7,
-      "grid_id": "p7-print",
+      "grid_id": "p7-v12-easy",
       "lines": {
         "intro": "Down to the front, where all the noise is."
       },
@@ -230,7 +230,7 @@
     },
     {
       "puzzle": 8,
-      "grid_id": "p8-print",
+      "grid_id": "p8-v12-easy",
       "lines": {
         "intro": "Time for tea, and I won't say no."
       },
@@ -261,7 +261,7 @@
     },
     {
       "puzzle": 9,
-      "grid_id": "p9-print",
+      "grid_id": "p9-v12-easy",
       "lines": {
         "intro": "Watch your step among all that luggage."
       },
@@ -292,7 +292,7 @@
     },
     {
       "puzzle": 10,
-      "grid_id": "p10-print",
+      "grid_id": "p10-v12-easy",
       "lines": {
         "intro": "Last grid, so make it count."
       },
@@ -398,7 +398,7 @@
     "promise": "Stay with me, and you'll name the killer before I do.",
     "persona": "I'm Auburn Curls, and snow I can forgive, but a fib, never.",
     "contract": [
-      "Ten puzzles, a few little games, two hints and then the answer.",
+      "Ten puzzles, and then the answer.",
       "Every clue you need will be on this screen."
     ],
     "meet": [

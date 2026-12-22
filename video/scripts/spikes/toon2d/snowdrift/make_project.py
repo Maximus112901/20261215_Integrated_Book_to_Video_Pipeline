@@ -316,7 +316,7 @@ OPENING = [
     "Who's dead on the night train?",
     "Stay with me, and you'll name the killer before I do.",
     "I'm Auburn Curls, and snow I can forgive, but a fib, never.",
-    "Ten puzzles, a few little games, two hints and then the answer.",
+    "Ten puzzles, and then the answer.",
     "Every clue you need will be on this screen.",
 ]
 SUSPECT_LINES = [

@@ -173,7 +173,7 @@ def opening(lines: list[Line], timings: list[dict]) -> list[Scene]:
     lounge.sound(fib, "thud")
     lounge.look(persona.word("fib"), [430, 1410, 640])
 
-    items = {"Ten": "10 puzzles", "few": "a few games", "two": "2 hints", "answer": "the answer"}
+    items = {"Ten": "10 puzzles", "answer": "the answer"}
     lounge.says(contract)
     lounge.act(contract.start, "detective", pose="point", expr="happy")
     lounge.fx(
