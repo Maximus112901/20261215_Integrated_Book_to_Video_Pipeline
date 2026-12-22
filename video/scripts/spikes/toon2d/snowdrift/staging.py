@@ -13,7 +13,12 @@ SNOW = {"fx": "snow", "z": 3.0, "n": 170, "size": 7}
 LAMPS = (-130, 520, 1170)
 TABLE_X, TABLE_Y = 830, 1470  # dining car: the table and its top
 SNOWMAN_X = 556  # behind the window beside the grid card, seen from the puzzle camera
-BOUNDS = [-504, -378, 2424, 2298]  # the train sets are painted this wide, more than the portrait sets
+BOUNDS = [
+    -504,
+    -378,
+    2424,
+    2298,
+]  # the train sets are painted this wide, more than the portrait sets
 
 # toon2d cast made by the character generator: the detective's spec in scripts/figgen/specs/ and one
 # spec per suspect beside this file. The extra pieces are the features named in the case notes.
@@ -242,7 +247,13 @@ def suspects(lines: list[Line], timings: list[dict]) -> list[Scene]:
     # The five objects land side by side, with nobody near them.
     table = Scene("objects", objects.first, "train_car", "golden", timings, {"room": "objects"})
     table.carriage()
-    names_of = {"Lantern": "lantern", "Scarf": "scarf", "Poker": "poker", "Cane": "cane", "Tea": "tea_tray"}
+    names_of = {
+        "Lantern": "lantern",
+        "Scarf": "scarf",
+        "Poker": "poker",
+        "Cane": "cane",
+        "Tea": "tea_tray",
+    }
     for i, (word, name) in enumerate(names_of.items()):
         at = objects.at(word)
         table.fx(
@@ -283,7 +294,9 @@ def dining_search(
         scene.act(line.end + 0.5, "detective", pose="think", look=[0.8, -0.3])
         scene.look(line.first, [540, 1360, 960 if word == "NAPKIN" else 1000])
         # The answer turns up on the table only when the grid shows it.
-        scene.fx("prop", z=0.985, prop=word.lower(), x=places[word], y=TABLE_Y + 6, at=at, entry="pop")
+        scene.fx(
+            "prop", z=0.985, prop=word.lower(), x=places[word], y=TABLE_Y + 6, at=at, entry="pop"
+        )
         scene.act(at, "detective", pose="cheer", expr="happy", hop=44)
         scene.act(at + 1.0, "detective", pose="hips", expr="happy", look=[0, 0])
 
