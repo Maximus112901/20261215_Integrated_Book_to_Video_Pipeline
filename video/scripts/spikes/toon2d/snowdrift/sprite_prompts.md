@@ -38,6 +38,20 @@ The style matches the cast. Kept: cane, violin case, tea tray, luggage cart. Red
 a hat, and the poker reads as a crutch, too close to the cane (two of the five items). Both follow
 the shapes of the code drawings in the attached still, so attach a still without them.
 
+## All in one (sheets 1b to 4 as one image)
+
+Try this first. Attach `style-still.png`. Save it as `sheet2.png`. If objects are missing, merged or
+badly drawn, run only the matching sheet below for those.
+
+```text
+Match the art style of the attached cartoon: thick, even, dark plum outlines, flat colours, one simple shadow tone, rounded friendly shapes. Use the picture for style only, not for object shapes. Draw one landscape sprite sheet of exactly 24 separate Victorian objects in a strict grid of 6 columns and 4 rows. All cells are the same size. One object is centred in each cell and fills no more than two thirds of it, so there is wide empty space between objects and nothing touches or overlaps. Straight-on side view, same outline thickness for all, each object complete and not cropped.
+Row 1: a long red knitted scarf with cream stripes hanging in a loose U shape with both fringed ends down, not a hat; a black iron fireplace poker standing upright with a brass ring handle and a small hook at its tip, not a walking stick; a glass wine decanter with a stopper, half full of red wine; a white cloth napkin folded into a standing triangle; a small bundle of kindling sticks tied with string; a black coal shovel with a wooden handle, standing upright.
+Row 2: a closed silver dome food cover with a brass knob and no tray; one round golden biscuit on a small white dish; a brass wall-lamp bracket with a flat wall plate and one curved arm, no lamp; a neat stack of three folded pale blue flannel cloths; a pair of plum wool gloves side by side; a brass bugle with one loop.
+Row 3: a low black iron fireplace grate with pointed bars and a round ornament; a brass fireside stand holding one black iron poker; a black iron railway coupling made of two buffers joined by a chain link; a golden crumpet with small holes; a triangular sandwich with a white filling; an empty white saucer with a blue ring, seen slightly from above.
+Row 4: a tied mustard-yellow cloth bundle with a knot on top; a square wooden crate with a diagonal brace; a dark blue carpet holdall with two brown leather straps; a closed plum travel trunk with brass corners and a plain front; a white dinner plate with a blue ring standing on its edge; a brass magnifying glass standing upright with its wooden handle at the bottom.
+Background: one solid flat bright green (#00FF00) everywhere. No shadows on the background, no green in the objects, no grid lines, no borders, no text, no labels, no numbers, no people.
+```
+
 ## Sheet 1b
 
 Attach a still that shows the cast and none of these objects (the suspects standing in the lounge).
