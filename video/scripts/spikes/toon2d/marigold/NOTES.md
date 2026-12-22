@@ -1,0 +1,18 @@
+# Marigold: the owner's notes on the full video, to be analyzed later
+
+The owner is still giving notes (from 2026-12-22). Collect them here. Change nothing until the owner
+says to.
+
+## 1. Round 4: the keys
+
+Owner: "where did the key numbering come from? how is Key 8 the pilot house key?" Then, to a
+proposed rewording: "no not yet".
+
+Found so far, not acted on:
+
+- The numbering (1 to 12) and "Key 8 is the spare pilot-house key" are both from the brief. No clue
+  before the reveal says what any key opens.
+- "Open to anyone, so Barnaby or the doctor" does not narrow to those two. Round 3 is what puts both
+  in the infirmary, only from 11:15 to 11:30.
+- Proposed, not approved: the reveal cites the purser's list and round 3's times; the clue card says
+  that the purser's list shows what each key opens.
