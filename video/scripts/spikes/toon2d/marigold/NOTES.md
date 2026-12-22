@@ -26,3 +26,11 @@ something?"
 
 Asked for: an Opus review with a proposal, in REVIEW.md. Nothing in the video changes until the owner
 approves it.
+
+## 3. No names for the solving steps
+
+Owner: "also maybe we don't need to name and repeat or label the solving steps used? just showing the
+steps is enough i think"
+
+Reaches: the technique card after each reveal, the technique names on the unsolved case board rows,
+and the toolkit recap (BRIEF.md asks for all three).
