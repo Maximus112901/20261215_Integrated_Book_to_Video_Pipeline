@@ -12,31 +12,32 @@ ROOMS = {2: "dining", 3: "lounge", 4: "sleeper", 5: "lounge", 6: "lounge", 7: "e
 FLOOR = 1740
 TABLETOP = TABLE_Y + 6
 # Where each found word turns up: word -> (prop, x, y, size). A word with no object is acted.
+# The grid panel covers the stage right of about x 900.
 FINDS = {
-    "FLUE": ("flue", 610, 1452, 1.0),
-    "KINDLING": ("kindling", 790, TABLETOP, 1.2),
-    "SHOVEL": ("shovel", 990, TABLETOP, 1.1),
+    "FLUE": ("flue", 590, 1452, 1.0),
+    "KINDLING": ("kindling", 730, TABLETOP, 1.2),
+    "SHOVEL": ("shovel", 860, TABLETOP, 1.1),
     "BRACKET": ("bracket", 660, 1250, 1.2),
     "GASLIGHT": ("gaslight", 850, 1240, 1.2),
     "LAMPLIGHT": ("lamplight", 900, FLOOR, 1.1),
-    "FLANNEL": ("flannel", 690, FLOOR, 1.4),
-    "GLOVES": ("gloves", 860, FLOOR, 1.4),
-    "SCARF": ("scarf", 1000, FLOOR, 1.1),
+    "FLANNEL": ("flannel", 590, FLOOR, 1.4),
+    "GLOVES": ("gloves", 730, FLOOR, 1.4),
+    "SCARF": ("scarf", 860, FLOOR, 1.1),
     "BUGLE": ("bugle", 690, 1600, 1.3),
     "CANE": ("cane", 870, FLOOR, 1.3),
     "IRONWORK": ("ironwork", 850, FLOOR, 1.2),
-    "BRAKE": ("brake", 660, FLOOR, 1.2),
-    "COUPLING": ("coupling", 850, FLOOR, 1.2),
-    "PISTON": ("piston", 990, FLOOR, 1.1),
-    "CRUMPET": ("crumpet", 690, TABLETOP, 1.2),
-    "SANDWICH": ("sandwich", 850, TABLETOP, 1.2),
-    "SAUCER": ("saucer", 1000, TABLETOP, 1.1),
-    "BUNDLE": ("bundle", 660, FLOOR, 1.1),
-    "CRATE": ("crate", 840, FLOOR, 1.1),
-    "HOLDALL": ("holdall", 1000, FLOOR, 1.0),
-    "FLAG": ("flag", 680, FLOOR, 1.3),
-    "PUNCH": ("punch", 860, 1600, 1.3),
-    "SEMAPHORE": ("semaphore", 990, FLOOR, 1.0),
+    "BRAKE": ("brake", 580, FLOOR, 1.2),
+    "COUPLING": ("coupling", 720, FLOOR, 1.2),
+    "PISTON": ("piston", 870, FLOOR, 1.1),
+    "CRUMPET": ("crumpet", 600, TABLETOP, 1.2),
+    "SANDWICH": ("sandwich", 740, TABLETOP, 1.2),
+    "SAUCER": ("saucer", 870, TABLETOP, 1.1),
+    "BUNDLE": ("bundle", 580, FLOOR, 1.1),
+    "CRATE": ("crate", 725, FLOOR, 1.1),
+    "HOLDALL": ("holdall", 870, FLOOR, 1.0),
+    "FLAG": ("flag", 580, FLOOR, 1.3),
+    "PUNCH": ("punch", 720, 1600, 1.3),
+    "SEMAPHORE": ("semaphore", 870, FLOOR, 1.0),
 }
 HOME = 320  # where the detective starts her search, left of everything she can find
 WANDER = (470, 180, 430, 250, 500, 200)
@@ -78,8 +79,8 @@ def _antic(scene: Scene, number: int, prompts: list[tuple[str, Line]]) -> None:
     """One piece of business of its own for each car."""
     one, two, three = (line.end for _, line in prompts)
     if number == 2:  # the stove spits, and she jumps back
-        scene.fx("prop", z=0.983, prop="stove", x=610, y=1726, s=1.0)
-        _puffs(scene, two + 4.0, 610, 1560, "#5a5060")
+        scene.fx("prop", z=0.983, prop="stove", x=590, y=1726, s=1.0)
+        _puffs(scene, two + 4.0, 590, 1560, "#5a5060")
         scene.act(two + 4.0, "detective", pose="shrug", expr="shocked", hop=70)
     elif number == 3:  # every lamp goes out and comes back
         for lamp in scene.live:
@@ -188,9 +189,9 @@ def evidence_scene(number: int, line: Line, timings: list[dict]) -> Scene:
         scene.act(line.start + 0.5, "detective", expr="scared")
         point(key + 0.3)
     elif number == 4:  # the Scarf is clean
-        show("scarf", 720, 1520, 1.8)
+        show("scarf", 720, FLOOR, 1.8)
         scene.act(third, "detective", x=500, dur=0.7, pose="hold", expr="sly")
-        scene.fx("puff", z=0.99, x=720, y=1440, at=key, r=170, n=16, sparks=True)
+        scene.fx("puff", z=0.99, x=720, y=1620, at=key, r=170, n=16, sparks=True)
         scene.sound(key, "clink")
         scene.act(key, "detective", pose="shrug", expr="happy", hold="")
     elif number == 5:  # the Colonel carried the Cane
