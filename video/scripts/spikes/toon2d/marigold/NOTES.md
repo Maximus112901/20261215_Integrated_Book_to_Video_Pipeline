@@ -34,3 +34,13 @@ steps is enough i think"
 
 Reaches: the technique card after each reveal, the technique names on the unsolved case board rows,
 and the toolkit recap (BRIEF.md asks for all three).
+
+## 4. Keep the clues up during the pause
+
+Owner: "Also in the pause part in the thought bubble, keep displaying the word problem/clues so the
+viewer can keep reading them, just say that they can pause and compare with a friend"
+
+Closes the open point about the clue list leaving the screen.
+
+To ask before building: do the two hint drawings stay (beside or under the clues) or go? And is "say"
+the text on screen, as now, or also a spoken line?
