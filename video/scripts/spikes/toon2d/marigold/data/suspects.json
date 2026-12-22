@@ -1,0 +1,34 @@
+[
+  {
+    "letter": "A",
+    "name": "Odette",
+    "role": "singer",
+    "type": "fg-marigold-odette",
+    "look": {},
+    "colour": "#b8326e"
+  },
+  {
+    "letter": "B",
+    "name": "Barnaby",
+    "role": "purser",
+    "type": "fg-marigold-barnaby",
+    "look": {"hat": "peaked", "accent": "#e6c25a"},
+    "colour": "#2a5fb0"
+  },
+  {
+    "letter": "C",
+    "name": "Dr. Frost",
+    "role": "ship's doctor",
+    "type": "fg-marigold-frost",
+    "look": {},
+    "colour": "#0f7f78"
+  },
+  {
+    "letter": "D",
+    "name": "Silas",
+    "role": "deckhand",
+    "type": "fg-marigold-silas",
+    "look": {"hat": "sailor_cap", "accent": "#2a3c78"},
+    "colour": "#c06a1a"
+  }
+]

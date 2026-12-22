@@ -71,7 +71,8 @@ def bake_plane(painter, mood_name, grade=True, haze=0.0, blur=0.0, lights=None, 
 
 _SRC_HASH = None
 # Modules that draw per frame only: an edit to them must not bake every set again.
-LIVE_ONLY = ('character.py', 'text.py', 'render.py', 'cli.py', 'fx.py', 'trainprops.py', 'railcast.py', 'director.py')
+LIVE_ONLY = ('character.py', 'text.py', 'render.py', 'cli.py', 'fx.py', 'trainprops.py', 'railcast.py', 'director.py',
+             'overlays.py', 'strokes.py', 'steamer.py')
 
 
 def _src_hash():

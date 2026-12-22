@@ -84,6 +84,17 @@ def draw_timer(cv, t0, t1, t):
     cv.restore()
 
 
+def draw_ring(cv, path, start, duration, t, width=14):
+    """A thin timer that fills along any closed path (a circle, a bubble's edge) from `start` for `duration` s."""
+    share = max(0.0, min(1.0, (t - start) / duration))
+    cv.drawPath(path, stroke('#cfc6e6', width))
+    if share > 0.001:
+        paint = stroke('#ff5a4a' if (1 - share) * duration <= 3.0 else GOLD, width)
+        if share < 1:
+            paint.setPathEffect(skia.TrimPathEffect.Make(0.0, share))
+        cv.drawPath(path, paint)
+
+
 def _color4(hexcol, alpha):
     h = hexcol.lstrip('#')
     return skia.Color4f(int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, alpha)

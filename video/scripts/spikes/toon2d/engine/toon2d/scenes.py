@@ -72,6 +72,9 @@ def scene_stories(story, words):
                 if key['w'] <= inside[-1]]
         part = dict(scene, start_word=0, acts=acts, keys=keys, live=_rebase(scene.get('live', []), t0),
                     shakes=_rebase(scene.get('shakes', []), t0))
+        for key in ('overlay', 'holds'):
+            if scene.get(key):
+                part[key] = _rebase(scene[key], t0)
         grid = scene.get('grid')
         if grid:
             grid = _rebase(grid, t0)

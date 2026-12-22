@@ -124,7 +124,7 @@ def pose_angles(pose, t, seed=0):
     elif pose == 'hold':
         P.update(arm_f=(28, 88), hand_f='grip')
     elif pose == 'think':
-        P.update(arm_f=(18, 168), hand_f='chin', arm_b=(-10, 85), cross=False)
+        P.update(arm_f=(50, 218), hand_f='chin', arm_b=(-10, 85), cross=False)
     elif pose == 'wave':
         P.update(arm_f=(140 + 15 * math.sin(t * 9), 175 + 25 * math.sin(t * 9)), hand_f='palm')
     elif pose == 'cheer':
@@ -951,6 +951,8 @@ def draw_character(cv, spec, x, y, scale, t, mood_name='day'):
             _hand(ctx, 'mitt', hp, ha, cv)
     # head
     _draw_head(ctx, sp, 0, top - 75, P['head_tilt'], P)
+    if P['hand_f'] == 'chin':                          # the head would cover the hand on the chin
+        draw_arm(*arms[1])
     cv.restore()
     cv.restore()
 

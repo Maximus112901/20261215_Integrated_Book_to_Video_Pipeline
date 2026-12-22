@@ -118,6 +118,8 @@ def plan(story, words, total=None):
             if all(abs(st - k[0]) > 2.4 for k in allk + auto) and st - t0 > 0.4:
                 auto.append([st, pattern[pi % len(pattern)], 0.0, False])
                 pi += 1
+        holds = sc.get('holds', [])
+        auto = [k for k in auto if not _held(holds, k[0])]
         allk = sorted(allk + auto, key=lambda k: k[0])
         # resolve relative beats into absolute frames
         prev = allk[0][1]
@@ -151,12 +153,25 @@ def plan(story, words, total=None):
                    set_args=sc.get('set_args', {}), cast=cast, acts=sc.get('acts', []), live=sc.get('live', []),
                    shakes=sc.get('shakes', []), bloom=sc.get('bloom', 0.45),
                    beats=res, calm=calm, grid=sc.get('grid'))
+        for key in ('holds', 'overlay'):
+            if sc.get(key):
+                scd[key] = sc[key]
         make_safe_track(scd, words, story.get('fps', FPS))
         out_scenes.append(scd)
     return dict(fps=story.get('fps', FPS), duration=round(end_t, 3), scenes=out_scenes, captions=chunk_captions(words, end_t))
 
 
 # ----------------------------------------------------------------------------- camera evaluation
+def _held(holds, t):
+    """The hold that covers time t, or None. holds: [{"from": s, "until": s}], spans when the camera stands still."""
+    return next((h for h in holds if h['from'] <= t < h['until']), None)
+
+
+def _drifting(holds, a, b):
+    """Seconds between a and b in which the slow drift runs."""
+    return max(0.0, b - a - sum(max(0.0, min(b, h['until']) - max(a, h['from'])) for h in holds))
+
+
 def frame_at(scene, t):
     """Camera frame (cx, cy, h, roll) at time t: the beat camera plus the face-safety offset track."""
     fr = _beat_frame(scene, t)
@@ -175,7 +190,7 @@ def frame_at(scene, t):
 
 def _beat_frame(scene, t):
     """Camera frame (cx, cy, h, roll) at time t inside a scene: eased moves around beats + slow drift."""
-    beats = scene['beats']
+    beats, holds = scene['beats'], scene.get('holds', [])
     f = list(beats[0]['frame']) + [beats[0].get('roll', 0.0)]
     t_last = beats[0]['t']
     for k in range(1, len(beats)):
@@ -184,10 +199,13 @@ def _beat_frame(scene, t):
         dur = move_duration(f, target)
         # the move lands just after the word onset, but never starts before the last one has finished
         ms = max(b['t'] - dur * 0.35, t_last)
+        hold = _held(holds, ms)
+        if hold:
+            ms = hold['until']
         if t < ms:
             break
         # drift from t_last to ms
-        d = max(0.0, ms - t_last)
+        d = _drifting(holds, t_last, ms)
         f[2] *= (1 - DRIFT) ** d
         f[0] += d * 6    # the same sideways creep as after the last beat; without it the next move starts with a jump
         u = (t - ms) / dur
@@ -196,7 +214,7 @@ def _beat_frame(scene, t):
             return tuple(f[i] + (target[i] - f[i]) * e for i in range(4))
         f = target
         t_last = ms + dur
-    d = max(0.0, t - t_last)
+    d = _drifting(holds, t_last, t)
     return (f[0] + d * 6, f[1], f[2] * (1 - DRIFT) ** d, f[3])
 
 
@@ -485,8 +503,11 @@ SMALL = {'a', 'an', 'the', 'of', 'to', 'in', 'on', 'at', 'and', 'or', 'but', 'is
          'as', 'if', 'he', 'she', 'we', 'you', 'i', 'my', 'his', 'her', 'was', 'up', 'no', 'not', 'one', 'be'}
 
 
+CAP_GAP = 0.6              # a silence longer than this takes the caption off the screen
+
+
 def chunk_captions(words, end_t):
-    """1-2 words per caption, switched on word onsets."""
+    """1-2 words per caption, switched on word onsets. Before a longer silence it ends with its last word."""
     out = []
     i = 0
     n = len(words)
@@ -502,11 +523,12 @@ def chunk_captions(words, end_t):
             if not ends_clause and fits and (na in SMALL or quick) and words[i + 1]['sent'] == w['sent']:
                 group.append(i + 1)
         txt = [words[k]['w'] for k in group]
-        out.append(dict(s=words[group[0]]['s'], words=txt))
+        out.append(dict(s=words[group[0]]['s'], words=txt, said=words[group[-1]]['e']))
         i = group[-1] + 1
     for k in range(len(out)):
         nxt = out[k + 1]['s'] if k + 1 < len(out) else end_t
-        out[k]['e'] = round(nxt, 3)
+        said = out[k].pop('said')
+        out[k]['e'] = round(said if nxt - said > CAP_GAP else nxt, 3)
     return out
 
 
@@ -531,6 +553,7 @@ def validate(story, words):
     from .light import MOODS
     from .character import ARCHETYPES
     from .fx import FX
+    from .overlays import KINDS
     reg, err = _registry(), []
     if not isinstance(words, list) or not words:
         raise SystemExit('words.json is empty: run `words` (or `silent`) first')
@@ -588,6 +611,14 @@ def validate(story, words):
                 err.append('%s: unknown live effect %r (one of %s)' % (tag, item, ', '.join(sorted(FX))))
             elif not _fin(item.get('z', 1.0), 0.2, 40) or not all(_fin(item.get(k, 0), -1e4, 1e4) for k in ('x', 'y', 'at')):
                 err.append('%s: live effect %r has a number out of range' % (tag, item['fx']))
+        for item in sc.get('overlay', []) or []:
+            if not isinstance(item, dict) or item.get('kind') not in KINDS:
+                err.append('%s: unknown overlay %r (one of %s)' % (tag, item, ', '.join(sorted(KINDS))))
+            elif not (_fin(item.get('at'), 0, 3600) and _fin(item.get('until'), 0, 3600)):
+                err.append('%s: overlay %r needs "at" and "until" in seconds' % (tag, item['kind']))
+        for hold in sc.get('holds', []) or []:
+            if not (isinstance(hold, dict) and _fin(hold.get('from'), 0, 3600) and _fin(hold.get('until'), 0, 3600)):
+                err.append('%s: hold %r needs "from" and "until" in seconds' % (tag, hold))
         for hit in sc.get('shakes', []) or []:
             if not (isinstance(hit, dict) and _fin(hit.get('at'), 0, 3600) and _fin(hit.get('amp', 14), 0, 100)):
                 err.append('%s: shake %r needs "at" in seconds and "amp" 0-100' % (tag, hit))

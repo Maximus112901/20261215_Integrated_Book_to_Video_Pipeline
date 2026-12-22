@@ -1,0 +1,20 @@
+# Marigold suspect, PLACEHOLDER for the round 6 test clip. Not reviewed, no likeness record.
+id = "marigold-barnaby"
+height_heads = 8.0
+shoulder_heads = 1.55
+hip_heads = 1.2
+hair_style = "short"
+outfit = "jacket"
+features = ["moustache"]
+seed = 47
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#5a3a22"
+top = "#27406e"
+top_shade = "#1a2c4e"
+shirt = "#f2e8d0"
+bottom = "#1c2438"

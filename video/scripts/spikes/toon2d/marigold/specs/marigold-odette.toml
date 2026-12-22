@@ -1,0 +1,20 @@
+# Marigold suspect, PLACEHOLDER for the round 6 test clip. Not reviewed, no likeness record.
+id = "marigold-odette"
+height_heads = 8.0
+shoulder_heads = 1.25
+hip_heads = 1.2
+hair_style = "long"
+outfit = "dress"
+features = []
+seed = 46
+
+[palette]
+skin = "#fee0c5"
+skin_shade = "#e8b896"
+shoes = "#2a1810"
+ink = "#150d0d"
+hair = "#3a1a12"
+top = "#a3245c"
+top_shade = "#701840"
+shirt = "#f0c0d4"
+bottom = "#a3245c"

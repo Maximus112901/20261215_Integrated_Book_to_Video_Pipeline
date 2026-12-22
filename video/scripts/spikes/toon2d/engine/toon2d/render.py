@@ -24,6 +24,7 @@ from . import director as dr
 from . import props as pr
 from . import trainprops
 from .fx import FX
+from .overlays import draw_overlays
 
 POSE_S = 0.24   # a pose change takes this long (s); an instant change read as a jump cut
 SEG = 60   # frames per chunk file (2 s at 30 fps)
@@ -167,6 +168,10 @@ class Runtime:
             from .gridcard import draw_grid
             found = [(f['word'], dr.onset(self.words, f['w']) if f['w'] else 0.0) for f in grid.get('found', [])]
             draw_grid(surf.getCanvas(), puzzle, grid.get('clue', ''), found, t, grid.get('timer'))
+        if sc[i].get('overlay'):
+            faces = dr.faces_at(sc[i], self.words, t)
+            head = dr.face_on_screen(dr.frame_at(sc[i], t), faces[0]) if faces else None
+            draw_overlays(surf.getCanvas(), sc[i]['overlay'], t, head)
         cap = dr.caption_at(self.plan['captions'], t)
         if cap:
             draw_caption(surf.getCanvas(), [w.lower() if self.plan['story'].get('lowercase', True) else w for w in cap['words']], t - cap['s'])
