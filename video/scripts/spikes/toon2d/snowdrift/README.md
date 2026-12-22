@@ -1,22 +1,33 @@
-# Snowdrift case in the Tidewater toon2d style (saved setup, 2026-12-21)
+# Snowdrift case in the Tidewater toon2d style (saved setup, 2026-12-22)
 
-A spike (ADR 0029): not part of `kdp_longform`, no licence or safe-zone check, not approved, not for
-upload as it stands. The owner chose this style on 2026-12-21. Only the opening, suspects and puzzle 1
-have been rendered (80 s, `t2d.py check` passed; stills read, not watched or listened to by the agent).
+A spike (ADR 0029): not part of `kdp_longform`, no licence or safe-zone check beyond the sprite
+sheets, not approved, not for upload as it stands. The owner chose this style on 2026-12-21. A full
+test render of 2026-12-22 (10 min 46 s) covers all ten puzzles. The agent read sampled stills and
+measured loudness; it did not watch or listen.
 
-## Saved configuration (2026-12-21)
+## Saved configuration (2026-12-22)
 
 | Setting | Value | Where it is set |
 |---|---|---|
 | Puzzle timer | 10 s, one clock tick each second | `SEARCH_S` in `staging.py` and `engine/toon2d/packcard.py` (keep them equal); `timer_s` in the spec |
 | Music bed | the two calm beds, ducked under speech | `bed_files`, `bed_db`, `duck_db` in `config/audio.toml` |
 | Opening cue | Mysterious Strange Things, until puzzle 1 | `stinger_files` in `config/audio.toml` |
-| Library effects | chime, tick, page, clock | `foley_files`, `foley_db` in `config/audio.toml` |
+| Library effects | chime on a found word, pen click on grid marks, page on layout changes, clock | `foley_files`, `foley_db` in `config/audio.toml`; `FOLEY_BOOST_DB` in `make_project.py` |
 | Code-made effects | the rest | `GAIN_DB` in `sounds.py` |
-| Object pictures | cane, violin case, tea tray, luggage cart | `sprites/sheets.toml`, `sprites/LICENCES.toml` |
+| Object pictures | 24 from `sheet2.jpg`; cane, violin case, tea tray, luggage cart from `sheet1.jpg` | `sprites/sheets.toml`, `sprites/LICENCES.toml` |
 
-Still open for the owner: whether the gags distract from the word search, whether to keep the
-snowman and biscuit, the effect levels, the brightness of the night opening, and sheet 1b.
+## Decisions of the owner
+
+- 2026-12-21: Tidewater style with the figgen cast; 10 s timer.
+- 2026-12-21: add a killer POV cold open of 20 to 25 s, the hidden-clue reveal after each puzzle and
+  a step-by-step solving scene.
+- 2026-12-22: render scene by scene and stitch, so one scene can change alone.
+- 2026-12-22: the one-image Gemini sheet is licensed for video (terms pages read that day; the use
+  policy changes on 2027-01-05).
+
+Still open for the owner: whether to build the mini-games and hints or cut "a few games" from the
+opening; whether to drop the spoken clue that the evidence line repeats; the new spec lines and the
+cold-open sheet; effect levels; whether the gags distract from the word search.
 
 ## The setup
 
@@ -32,8 +43,9 @@ snowman and biscuit, the effect levels, the brightness of the night opening, and
 - Puzzle timer: 10 s (owner, 2026-12-21).
 - Words and grids: the pack's own, unchanged (`data/video-pack.json`, a copy of the factory export).
 - Narration: `data/episode-spec.json` (all ten puzzles written, lint clean, **not approved**). The
-  builder speaks only the intro, the timed words and the evidence line of each round, plus the opening
-  and suspect lines it holds itself. Mini-games, hunch, hints and reveal are not built yet.
+  builder speaks each round's intro, timed words and evidence line, the hidden clue, the solving
+  lines, the closing lines, and the opening and suspect lines it holds itself. Mini-games and hints
+  are not built.
 - Voice: Kokoro, as set in `video/config/audio.toml`.
 
 ## Render (cloud session, from `video/`)
@@ -64,10 +76,10 @@ Claude Code, brief from the owner's research workflow) so it can be made again w
 The case notes and cold open are in `book/designs/snowdrift-two/`. The cold-open sheet and case notes
 are drafts the owner has not reviewed.
 
-## Test renders (unapproved)
+## Editing one scene
 
 All puzzles are acted (`staging.py` for puzzle 1, `stage_rounds.py` for 2 to 10 and the closing
-scenes), with a clue board, a solving scene and `captions.en.srt`. Mini-games and hints are not built.
+scenes). The builder also writes `captions.en.srt`.
 
 Render scene by scene, from `engine/`, after `words`:
 
@@ -81,8 +93,15 @@ $PY -m toon2d.scenes /tmp/snowdrift --only puzzle4,evidence4
 - A change to drawing code is not detected: use `--only` or `--all`. The tool warns.
 - Scenes join with a hard cut. The sound is mixed again each time.
 - `plan`, `render`, `join` and `check` above still work for a whole-video render.
-- Cold open (24 s, a separate file): `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4`.
+- Cold open (24 s, a separate file, about -26 LUFS against -16 for the main video):
+  `work/t2d-venv/bin/python scripts/spikes/toon2d/snowdrift/coldopen.py OUT.mp4`.
 - New unapproved text in the spec: `acts.reveal` and `pov_cold_open`.
+
+## Cloud environment
+
+`20261215-book-to-video`: limited network with package registries, GitHub hosts and
+`policies.google.com` (added 2026-12-22 to read the Gemini terms). Its setup script installs the
+venv, the libraries and the Kokoro model files.
 
 ## Open before an upload
 
