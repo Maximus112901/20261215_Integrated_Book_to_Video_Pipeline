@@ -33,3 +33,106 @@ height = 250
 
 [[sheet.cell]]
 name = ""  # poker: reads as a crutch, too close to the cane, redo
+
+[[sheet]]
+file = "sheet2.jpg"
+columns = 6
+rows = 4
+
+[[sheet.cell]]
+name = "scarf"
+height = 130
+
+[[sheet.cell]]
+name = "poker"
+height = 215
+grip = [0.5, 0.08]
+
+[[sheet.cell]]
+name = "decanter"
+height = 140
+
+[[sheet.cell]]
+name = "napkin"
+height = 90
+
+[[sheet.cell]]
+name = "kindling"
+height = 90
+
+[[sheet.cell]]
+name = "shovel"
+height = 185
+
+[[sheet.cell]]
+name = "cloche"
+height = 110
+
+[[sheet.cell]]
+name = "biscuit"
+height = 60
+
+[[sheet.cell]]
+name = "bracket"
+height = 135
+
+[[sheet.cell]]
+name = "flannel"
+height = 90
+
+[[sheet.cell]]
+name = "gloves"
+height = 95
+
+[[sheet.cell]]
+name = "bugle"
+height = 90
+
+[[sheet.cell]]
+name = "ironwork"
+height = 170
+
+[[sheet.cell]]
+name = "fire_stand"
+height = 200
+
+[[sheet.cell]]
+name = "coupling"
+height = 90
+
+[[sheet.cell]]
+name = "crumpet"
+height = 68
+
+[[sheet.cell]]
+name = "sandwich"
+height = 78
+
+[[sheet.cell]]
+name = "saucer"
+height = 48
+
+[[sheet.cell]]
+name = "bundle"
+height = 125
+
+[[sheet.cell]]
+name = "crate"
+height = 150
+
+[[sheet.cell]]
+name = "holdall"
+height = 130
+
+[[sheet.cell]]
+name = "trunk"
+height = 170
+
+[[sheet.cell]]
+name = "plate"
+height = 108
+
+[[sheet.cell]]
+name = "magnifier"
+height = 142
+grip = [0.5, 0.85]
