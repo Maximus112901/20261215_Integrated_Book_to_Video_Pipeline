@@ -1,7 +1,9 @@
 # Snowdrift case in the Tidewater toon2d style (saved setup, 2026-12-22)
 
 A spike (ADR 0029): not part of `kdp_longform`, no licence or safe-zone check beyond the sprite
-sheets, not approved, not for upload as it stands. The owner chose this style on 2026-12-21. A full
+sheets, not approved.
+**Uploaded** by the owner (marked at their request, 2026-12-22); the link and title used are not
+recorded here. The owner chose this style on 2026-12-21. A full
 test render of 2026-12-22 (10 min 46 s) covers all ten puzzles. The agent read sampled stills and
 measured loudness; it did not watch or listen.
 
@@ -118,7 +120,7 @@ the owner's gates) and a thumbnail draft into `OUT`. It uploads nothing and clea
 `policies.google.com` (added 2026-12-22 to read the Gemini terms). Its setup script installs the
 venv, the libraries and the Kokoro model files.
 
-## Open before an upload
+## Not recorded at the upload
 
 Owner likeness approval for the new cast; a real-names list; the book is not on Amazon, so no "on
 Amazon" badge or release kit; two music files named in `config/audio.toml` are not in git (neither is used by this render).
